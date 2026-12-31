@@ -31,13 +31,14 @@ generated="$out/bindings"
 testing/check-swift-names.sh "$generated"
 
 snippet() { awk '/^```/{active=!active; next}active' "docs/$1.md"; }
+snippet rust | diff -u examples/hello.rs -
 {
   echo 'func documentedExample(_ makeDevice: () -> Device) throws {'
   snippet swift | sed 's/let device = single()/let device = makeDevice()/'
   echo '}'
 } > "$out/DocumentedExample.swift"
 snippet kotlin | sed -e 's/fun main() {/fun documentedExample(makeDevice: () -> Device) {/' \
-  -e 's/val device = single()/val device = makeDevice()/' > "$out/DocumentedExample.kt"
+  -e 's/single()\.use/makeDevice().use/' > "$out/DocumentedExample.kt"
 
 modules=()
 for map in "$generated"/*.modulemap; do modules+=(-Xcc "-fmodule-map-file=$map"); done
