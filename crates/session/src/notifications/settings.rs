@@ -53,20 +53,17 @@ impl State {
             });
         }
         let control_only = mode == PushMode::WhitelistControl;
-        let mut config = input.clone();
-        let bytes = if control_only {
-            None
+        let (bytes, requested_apps) = if control_only {
+            (None, None)
         } else {
-            if config.is_object() && config.get("apps").is_none() {
-                config["apps"] = self.delivery.policy.apps.clone();
-            }
-            let bytes = whitelist(&config)?;
+            let list = Whitelist::parse(input, None)?;
+            let bytes = list.encode(&self.delivery.policy.apps);
             if mode == PushMode::Changed
                 && self.delivery.uploaded_whitelist.as_ref() == Some(&bytes)
             {
-                None
+                (None, None)
             } else {
-                Some(bytes)
+                (Some(bytes), list.apps)
             }
         };
         for key in [
@@ -82,15 +79,6 @@ impl State {
                 return Err(invalid("Notification preferences must be booleans"));
             }
         }
-        let requested_apps = if input.get("apps").is_some() {
-            bytes.as_ref().map(|bytes| {
-                even_protocol::g2::services::parse_whitelist_json(bytes)
-                    .expect("validated whitelist")["app"]["list"]
-                    .clone()
-            })
-        } else {
-            None
-        };
         self.delivery.settings_error = None;
         if bytes.is_some() {
             self.delivery.whitelist_check = None;

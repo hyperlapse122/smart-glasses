@@ -12,60 +12,123 @@ fn invalid(detail: &str) -> SdkError {
     }
 }
 
-pub(crate) fn whitelist(value: &Value) -> Result<Vec<u8>> {
-    if !value.is_object() {
-        return Err(invalid("Expected notification preferences"));
-    }
-    let flag = |key: &str| match value.get(key) {
-        None | Some(Value::Null) => Ok(true),
-        Some(value) => value
-            .as_bool()
-            .ok_or_else(|| invalid("Notification preferences must be booleans")),
-    };
-    let mut apps = Vec::new();
-    if let Some(rows) = value.get("apps") {
-        let mut ids = HashSet::new();
-        for row in rows
-            .as_array()
-            .ok_or_else(|| invalid("apps must be an array"))?
-        {
-            let id = row["id"].as_str().unwrap_or("").trim();
-            if id.is_empty() {
-                return Err(invalid("Enter an app ID"));
-            }
-            if !ids.insert(id) {
-                continue;
-            }
-            if apps.len() >= 60 {
-                return Err(invalid("Whitelist limit of 60 reached"));
-            }
-            let name = row["name"].as_str().unwrap_or("").trim();
-            apps.push(json!({"id":id, "name":if name.is_empty(){id}else{name}}));
-        }
-    } else {
-        for &(id, name) in DEFAULT_WHITELIST_APPS {
-            let (id, name) = if id == "com.oddrealities.example.sample" {
-                ("dev.h82.evenrealities.example", "EvenRealities")
+const APP_LIMIT: usize = 60;
+
+fn default_apps() -> Value {
+    DEFAULT_WHITELIST_APPS
+        .iter()
+        .map(|&(id, name)| {
+            if id == "com.oddrealities.example.sample" {
+                json!({"id":"dev.h82.evenrealities.example", "name":"EvenRealities"})
             } else {
-                (id, name)
-            };
-            apps.push(json!({"id":id,"name":name}));
+                json!({"id":id, "name":name})
+            }
+        })
+        .collect()
+}
+
+fn normalize_apps(rows: &Value) -> Result<Value> {
+    let rows = rows
+        .as_array()
+        .ok_or_else(|| invalid("apps must be an array"))?;
+    let mut apps = Vec::with_capacity(rows.len().min(APP_LIMIT));
+    let mut ids = HashSet::with_capacity(apps.capacity());
+    for row in rows {
+        let id = row["id"].as_str().unwrap_or("").trim();
+        if id.is_empty() {
+            return Err(invalid("Enter an app ID"));
+        }
+        if !ids.insert(id) {
+            continue;
+        }
+        if apps.len() >= APP_LIMIT {
+            return Err(invalid("Whitelist limit of 60 reached"));
+        }
+        let name = row["name"].as_str().unwrap_or("").trim();
+        apps.push(json!({"id":id, "name":if name.is_empty(){id}else{name}}));
+    }
+    Ok(Value::Array(apps))
+}
+
+struct Whitelist {
+    apps: Option<Value>,
+    calendar: bool,
+    call: bool,
+    message: bool,
+    ios_mail: bool,
+    enabled: bool,
+}
+
+enum AppUpload {
+    Unchanged,
+    Full,
+    Add { apps: Value, bytes: Vec<u8> },
+}
+
+impl Whitelist {
+    fn parse(input: &Value, apps: Option<&Value>) -> Result<Self> {
+        if !input.is_object() {
+            return Err(invalid("Expected notification preferences"));
+        }
+        let flag = |key: &str| match input.get(key) {
+            None | Some(Value::Null) => Ok(true),
+            Some(value) => value
+                .as_bool()
+                .ok_or_else(|| invalid("Notification preferences must be booleans")),
+        };
+        Ok(Self {
+            apps: apps
+                .or_else(|| input.get("apps"))
+                .map(normalize_apps)
+                .transpose()?,
+            calendar: flag("calendar")?,
+            call: flag("call")?,
+            message: flag("message")?,
+            ios_mail: flag("iosMail")?,
+            enabled: flag("enabled")?,
+        })
+    }
+
+    fn encode(&self, stored: &Value) -> Vec<u8> {
+        whitelist_json(
+            self.calendar,
+            self.call,
+            self.message,
+            self.ios_mail,
+            self.enabled,
+            Some(self.apps.as_ref().unwrap_or(stored)),
+        )
+        .into_bytes()
+    }
+
+    fn for_notification(mut self, stored: &Value, id: &str, name: &str) -> AppUpload {
+        let rows = self.apps.as_ref().unwrap_or(stored).as_array().unwrap();
+        if rows.iter().any(|row| row["id"] == id) {
+            return AppUpload::Unchanged;
+        }
+        if rows.len() >= APP_LIMIT {
+            return AppUpload::Full;
+        }
+        self.apps
+            .get_or_insert_with(|| stored.clone())
+            .as_array_mut()
+            .unwrap()
+            .push(json!({"id":id,"name":name.trim()}));
+        AppUpload::Add {
+            bytes: self.encode(stored),
+            apps: self.apps.unwrap(),
         }
     }
-    Ok(whitelist_json(
-        flag("calendar")?,
-        flag("call")?,
-        flag("message")?,
-        flag("iosMail")?,
-        flag("enabled")?,
-        Some(&Value::Array(apps)),
-    )
-    .into_bytes())
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn whitelist(input: &Value) -> Result<Vec<u8>> {
+        Ok(Whitelist::parse(input, None)?.encode(&default_apps()))
+    }
+
     #[test]
     fn whitelist_fields_match_the_document_and_preserve_explicit_false() {
         let bytes = whitelist(&json!({"enabled":false,"calendar":false,"apps":[
@@ -650,21 +713,12 @@ impl State {
                 detail: "Another G2 operation is pending".into(),
             });
         }
-        let file_settings = if skipped.is_none() && !emulator {
-            let mut config = p.get("preferences").cloned().unwrap_or_else(|| json!({}));
-            if !config.is_object() {
-                return Err(invalid("Expected notification preferences"));
-            }
-            config["apps"] = p
-                .get("apps")
-                .cloned()
-                .or_else(|| config.get("apps").cloned())
-                .unwrap_or_else(|| self.delivery.policy.apps.clone());
-            let list = even_protocol::g2::services::parse_whitelist_json(whitelist(&config)?)
-                .map_err(|e| invalid(&e.to_string()))?;
-            Some((config, list["app"]["list"].as_array().unwrap().clone()))
+        let upload = if skipped.is_none() && !emulator {
+            let empty = json!({});
+            Whitelist::parse(p.get("preferences").unwrap_or(&empty), p.get("apps"))?
+                .for_notification(&self.delivery.policy.apps, app_id, &app)
         } else {
-            None
+            AppUpload::Unchanged
         };
         self.delivery
             .policy
@@ -706,7 +760,9 @@ impl State {
             }
             return self.overlay_after_close();
         }
-        let (mut whitelist_prefs, mut items) = file_settings.unwrap();
+        if matches!(upload, AppUpload::Full) {
+            return self.overlay();
+        }
         let data = notification_file_json(
             id,
             app_id,
@@ -720,14 +776,8 @@ impl State {
             Some(time),
         )
         .into_bytes();
-        if !items.iter().any(|a| a["id"] == app_id) {
-            if items.len() >= 60 {
-                return self.overlay();
-            }
-            items.push(json!({"id":app_id,"name":app}));
-            whitelist_prefs["apps"] = Value::Array(items);
-            let bytes = whitelist(&whitelist_prefs)?;
-            self.delivery.policy.pending_apps = Some(whitelist_prefs["apps"].clone());
+        if let AppUpload::Add { apps, bytes } = upload {
+            self.delivery.policy.pending_apps = Some(apps);
             self.delivery.file = Some(data);
             self.delivery.phase = Phase::Whitelist;
             self.upload_notification_file(0, bytes)
