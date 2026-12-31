@@ -1,6 +1,6 @@
 //! The next moment a tick has work. Each owner answers for its own timers, next
 //! to the code that expires them.
-use crate::{Link, LinkPhase, Pending, State};
+use crate::{Link, LinkPhase, Pending, State, firmware::dedicated::Setup};
 
 /// When a wait that began at `started` ends. One that has not begun starts
 /// with the next tick, so it is due at once.
@@ -42,6 +42,7 @@ impl State {
             self.heartbeat_deadline(now),
             self.notification_deadline(now),
             self.dashboard_deadline(),
+            self.ota_deadline(now),
             self.efs_deadline(now),
         ];
         deadlines.extend(self.links.iter().map(|link| link.deadline(now)));
@@ -50,13 +51,18 @@ impl State {
                 self.ai_deadline(now),
                 self.hub_deadline(now),
                 self.navigation_deadline(),
-                self.apps_deadline(now),
             ]);
+            if self.ota.is_none() {
+                deadlines.push(self.apps_deadline(now));
+            }
         }
         deadlines.into_iter().flatten().min()
     }
 
     fn heartbeat_deadline(&self, now: i64) -> Option<i64> {
+        if self.ota.is_some() {
+            return None;
+        }
         let ready = |index: usize| self.links[index].snapshot.phase == LinkPhase::Ready;
         let right = ready(0).then(|| after(self.g2_heartbeat_ms, crate::G2_HEARTBEAT_MS, now));
         let left = &self.links[1].snapshot;
@@ -67,6 +73,27 @@ impl State {
             after(last, crate::BRIDGE_LEFT_HEARTBEAT_MS, now)
         });
         right.into_iter().chain(left).min()
+    }
+
+    fn ota_deadline(&self, now: i64) -> Option<i64> {
+        let ota = self.ota.as_ref()?;
+        let millis = |value: u64| i64::try_from(value).unwrap_or(i64::MAX);
+        let settle = ota.dedicated.as_ref().and_then(|link| match link.setup {
+            Setup::Settling(due) => Some(due),
+            _ => None,
+        });
+        let transfer = ota
+            .write_deadline
+            .or_else(|| ota.writes.is_empty().then(|| ota.transfer.due()).flatten());
+        let heartbeat = ota
+            .subscribed
+            .then(|| after(ota.last_heartbeat, crate::G2_HEARTBEAT_MS, now));
+        settle
+            .into_iter()
+            .chain(transfer)
+            .map(millis)
+            .chain(heartbeat)
+            .min()
     }
 
     fn efs_deadline(&self, now: i64) -> Option<i64> {

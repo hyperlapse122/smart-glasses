@@ -268,7 +268,10 @@ impl State {
         if key == "preview-dashboard-ext-layout" {
             return self.dashboard.preview(p.get("layout")).map(drop);
         }
-        if self.links[0].snapshot.phase != LinkPhase::Ready || self.efs.is_some() {
+        if self.links[0].snapshot.phase != LinkPhase::Ready
+            || self.ota.is_some()
+            || self.efs.is_some()
+        {
             return Err(SdkError::InvalidState {
                 detail: "Dashboard requires a ready right lens".into(),
             });
