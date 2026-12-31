@@ -8,7 +8,7 @@ with tempfile.TemporaryDirectory(dir="target") as directory:
     for name in ["Cargo.toml","Cargo.lock","testing/contract.rs"]:
         (root/name).parent.mkdir(parents=True,exist_ok=True)
         shutil.copy(name,root/name)
-    for name in ["app","smart-glasses","testing/g2-simulator","drivers"]:
+    for name in ["app","smart-glasses","testing/g2-simulator","testing/session-tests","drivers"]:
         shutil.copytree(name,root/name)
     source=root/"testing/g2-simulator/src/lib.rs"
     text=source.read_text()
