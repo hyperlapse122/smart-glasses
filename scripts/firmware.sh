@@ -69,6 +69,14 @@ case ${1:-contract} in
   host)
     cargo test -p even-emulator-core --lib -- --test-threads=1
     cargo test -p even-emulator-bridge --lib --test gatt_source_guards --test source_client_guards -- --test-threads=1 ;;
+  bridge)
+    # The reference binary caches two different boards. Run each case in a fresh process.
+    tests=$(cargo test -p even-emulator-bridge --test server -- --list --skip renode_ota_routes_both_lenses_over_websocket)
+    names=$(printf '%s\n' "$tests" | sed -n 's/: test$//p')
+    test "$(printf '%s\n' "$names" | wc -l)" -eq 17
+    while read -r name; do
+      cargo test -p even-emulator-bridge --test server -- "$name" --exact --test-threads=1
+    done <<< "$names" ;;
   gatt)
     cargo test -p even-emulator-bridge --test gatt_source_parity -- --include-ignored --test-threads=1 --skip full_dfu_uuids_route_wire_and_notifications ;;
   wire) cargo test -p even-emulator-core --test wire_events -- --test-threads=1 ;;
