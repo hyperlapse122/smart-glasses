@@ -1,0 +1,11 @@
+[package]
+name = "glasses-control"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+even-protocol = { git = "https://github.com/hyperlapse122/even-realities.git", rev = "09bc6bb882c6cb784ed14bacde525220381fe07a" }
+thiserror = "2"
+regex-lite = "0.1"

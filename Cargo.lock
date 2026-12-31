@@ -451,6 +451,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "glasses-control"
+version = "0.1.0"
+dependencies = [
+ "even-protocol",
+ "regex-lite",
+ "thiserror",
+]
+
+[[package]]
 name = "glob"
 version = "0.3.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"

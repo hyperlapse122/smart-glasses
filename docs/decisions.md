@@ -78,3 +78,12 @@ Keep portable session tests in the default workspace. They exercise the
 pinned SDK with synthetic input and require no board. Track those tests
 independently of driver features. A passing reference test does not count
 as a new simulator response or a ported SDK declaration.
+
+## 009. Validate control frames before presenting diagnostics
+
+The glasses-control package accepts complete notifications. It validates
+ordering and checksums before reporting a reply. The diagnostic formatter
+suppresses sensitive payloads and bounds transport detail. The device role
+is local to the adapter and does not appear in the common API.
+The ledger also reconciles the 24 connection test names ported with the
+bridge selection package.
