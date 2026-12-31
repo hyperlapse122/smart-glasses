@@ -99,7 +99,7 @@ impl State {
             self.ai_receive(&message.payload, now_ms)?;
         }
         if role == DeviceRole::G2Right && matches!(message.sid, 0xc4 | 0xc5) {
-            self.efs_response(message.sid, message.payload.clone())?;
+            self.efs_response(message.sid, &message.payload)?;
         }
 
         self.apply_pending_g2(role, generation, message, now_ms)
