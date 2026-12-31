@@ -1,0 +1,12 @@
+[workspace]
+resolver = "3"
+members = ["smart-glasses", "drivers/g2", "testing/g2-simulator", "app"]
+exclude = ["testing/g2-firmware"]
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+[workspace.dependencies]
+smart-glasses = { path = "smart-glasses" }
+g2-driver = { path = "drivers/g2" }
+g2-simulator = { path = "testing/g2-simulator" }

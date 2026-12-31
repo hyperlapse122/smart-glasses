@@ -5,12 +5,12 @@ Run `cargo run -p glasses-app --example hello`. Change the constructor to
 In an app, poll from the event loop until input arrives. Close even on error.
 
 ```rust
-fn main() -> Result<(), smart_glasses::Error> {
-    let mut device = glasses_app::single();
+fn main() -> Result<(), glasses_app::Failure> {
+    let device = glasses_app::single();
     device.connect()?;
-    let result = device.show("Hello").and_then(|_| device.poll());
+    let result = device.show("Hello".into()).and_then(|_| device.poll_tap());
     device.disconnect()?;
-    assert_eq!(result?, Some(smart_glasses::Input::Tap));
+    assert!(result?);
     Ok(())
 }
 ```
