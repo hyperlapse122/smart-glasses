@@ -272,3 +272,17 @@ Keep a navigation route and a shared right-lens update mutually exclusive.
 The adapter must still serialize subscriptions on a connection. Its
 callback identifies only the role and generation, so a late subscription
 result from an earlier attempt on that connection is ambiguous.
+
+## Standalone source baseline
+
+The last remote EvenRealities snapshot is `09bc6bb882c6cb784ed14bacde525220381fe07a`.
+The Mac checkout at `5ddb5b2` had no common history with that snapshot.
+The comparison found 104 changed paths under crates and docs and no
+additional paths there. We used the remote snapshot for reproducibility.
+The source inventory records one primary destination per original file.
+The binding and firmware directories contain more detailed maps.
+
+Cache tests now use the production session cache. The nested firmware
+workspace shares the protocol, SDK and audio implementations with the
+root workspace. It compiles independently and runs only on explicit
+request. Native clients generate their ABI modules from these local crates.

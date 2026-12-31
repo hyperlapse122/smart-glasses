@@ -1,0 +1,1166 @@
+source	destination	disposition
+.cargo/config.toml		Upstream repository configuration
+.config/nextest.toml		Upstream repository configuration
+.gitattributes		Upstream repository configuration
+.github/ISSUE_TEMPLATE/bug.md		Upstream issue intake template
+.github/actions/renode/action.yml		Upstream repository configuration
+.github/dependabot.yml		Upstream repository configuration
+.github/pull_request_template.md		Upstream pull request template
+.github/workflows/ci.yml		Upstream repository configuration
+.github/workflows/emulator.yml		Upstream repository configuration
+.github/workflows/pr-title.yml		Upstream repository configuration
+.gitignore		Upstream repository configuration
+.gitleaks.toml		Upstream repository configuration
+CODE_OF_CONDUCT.md	docs/reference/CODE_OF_CONDUCT.md	Original narrative or notice retained with source attribution and adjusted links
+CONTRIBUTING.md	docs/reference/CONTRIBUTING.md	Selected original sections; omitted upstream-only or mixed-source material
+Cargo.lock	testing/firmware/Cargo.lock	Resolved for local workspace
+Cargo.toml	testing/firmware/Cargo.toml	Emulator workspace
+LICENSE	testing/firmware/LICENSE	Emulator workspace
+LICENSE-DOCS	testing/firmware/LICENSE-DOCS	Emulator workspace
+NOTICE	testing/firmware/NOTICE	Emulator workspace
+README.md	docs/reference/README.md	Selected original sections; omitted upstream-only or mixed-source material
+SECURITY.md	docs/reference/SECURITY.md	Original narrative or notice retained with source attribution and adjusted links
+THIRD_PARTY_NOTICES.md	testing/firmware/THIRD_PARTY_NOTICES.md	Emulator workspace
+android/README.md	bindings/android/README.md	local Gradle, Cargo and SDK inputs
+android/VERIFICATION.md		historical example-app verification report
+android/app/build.gradle.kts		example application and its tests
+android/app/src/androidTest/kotlin/dev/h82/evenrealities/example/ConsolePanelUiTest.kt		example application and its tests
+android/app/src/androidTest/kotlin/dev/h82/evenrealities/example/EmulatorIntegrationTest.kt		example application and its tests
+android/app/src/androidTest/kotlin/dev/h82/evenrealities/example/FirmwarePanelUiTest.kt		example application and its tests
+android/app/src/androidTest/kotlin/dev/h82/evenrealities/example/MatrixDriverTest.kt		example application and its tests
+android/app/src/androidTest/kotlin/dev/h82/evenrealities/example/MockBindingsTest.kt		example application and its tests
+android/app/src/androidTest/kotlin/dev/h82/evenrealities/example/RawHealthFilesTest.kt		example application and its tests
+android/app/src/androidTest/kotlin/dev/h82/evenrealities/example/SecureGoMoreKeyStoreTest.kt		example application and its tests
+android/app/src/androidTest/kotlin/dev/h82/evenrealities/example/SpeechControlsUiTest.kt		example application and its tests
+android/app/src/debug/AndroidManifest.xml		example application and its tests
+android/app/src/debug/kotlin/dev/h82/evenrealities/example/TestControlActivity.kt		example application and its tests
+android/app/src/main/AndroidManifest.xml		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/ActionCatalog.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/ActionStatus.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/AiDetails.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/AiMonitor.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/AiQuestions.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/AiRequests.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/AiSessionState.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/AndroidBridgeProbe.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/AndroidEmulatorDiscovery.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/AppActions.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/BluetoothAccess.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/ConnectionCoordinator.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/ConnectionSelectionPolicy.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/ConsoleLog.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/ConsoleWrite.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/ConversationHistory.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/DashboardPanel.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/DeviceFormats.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/DeviceStatusPanel.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/EvenAiControls.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/EvenNotificationListener.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/FilePanel.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/FirmwareDownload.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/FirmwarePanel.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/GlassAppControls.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/GlassFeatureRows.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/GlassesSpeechPanel.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/GlassesSpeechWorkflow.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/GoMoreAckFence.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/GoMoreController.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/GoMoreKeyCoordinator.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/HostInference.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/ImageHubPanel.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/InferencePanel.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/LocalBleBridge.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/LocalBridgePanel.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/LocalBridgeProtocol.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/LocalBridgeReceiver.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/LocalBridgeSessionHost.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/LocalDocumentStore.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/LocalFeatures.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/MainActivity.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/MicCapabilities.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/MicCapture.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/MockTools.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/NavigationMenu.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/NavigationPanel.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/NotificationPanel.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/OwnershipStore.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/PanelItem.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/PhoneMicrophone.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/SecureGoMoreKeyStore.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/SessionSlot.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/SettingControls.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/SkillSelection.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/ToolPanels.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/ToolsValues.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/TranscribeControls.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/TranslatePanel.kt		example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/WhitelistDraft.kt		example application and its tests
+android/app/src/main/res/drawable/nav_back.xml		example application and its tests
+android/app/src/main/res/drawable/nav_gear.xml		example application and its tests
+android/app/src/main/res/drawable/nav_home.xml		example application and its tests
+android/app/src/main/res/drawable/nav_library.xml		example application and its tests
+android/app/src/main/res/drawable/nav_talk.xml		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/AiBindingsTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/AiMonitorTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/AiQuestionsTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/AiRequestsTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/AiScreenTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/AiSessionStateTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/AndroidBleFrameworkTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/AndroidPhonePcmInputTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/AppActionsTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/BluetoothAccessTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/ConnectionBoundaryTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/ConnectionCoordinatorTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/ConnectionSelectionPolicyTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/ConsoleHexTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/ConsoleWriteTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/ConversationHistoryTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/DeviceFormatsTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/DocumentParityTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/FileRequestTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/FirmwareCacheTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/FirmwareCancelTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/FirmwareDownloadTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/FirmwareHost.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/FirmwareInputTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/FirmwarePreparationTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/FirmwareRealSourceTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/G2BundleInputTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/G2InstallationStatusTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/GlassFeatureUiTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/GlassesSpeechPanelTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/GlassesSpeechWorkflowTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/GoMoreAckFenceTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/GoMoreFirmwareTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/GoMoreKeyCoordinatorTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/GoMoreNativeTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/HealthClearFenceTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/HealthExportTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/HealthOperationStatusTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/HostInferenceTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/HubImageInputTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/LocalBridgeTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/MicCaptureTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/MockToolsTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/MountedAppTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/MountedConnectionTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/MountedDriverTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/MountedFirmware.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/MountedFirmwareActionsTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/MountedFirmwareAppsTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/MountedFirmwareTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/MountedFirmwareUpdateTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/MountedGlassesQuestionTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/MountedGlassesSpeechTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/MountedPermissionTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/MountedToolsTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/NotificationListenerTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/NotificationRecordsTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/NotificationRestoreTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/OwnershipStoreTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/PhoneMicrophoneTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/QuicklistPayloadTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/RawHealthFilePolicyTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/RenodeGlasses.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/SessionSlotTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/SkillSelectionTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/StatusTextTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/TelepromptFilesTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/ToolsValuesTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/TranscribeControlsTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/TranslateVoiceTest.kt		example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/WhitelistDraftTest.kt		example application and its tests
+android/build.gradle.kts	bindings/android/build.gradle.kts	remove example plugins and retain local package version default
+android/consumer/build.gradle.kts		example Android application and instrumentation tests
+android/consumer/gradle.properties		example Android application and instrumentation tests
+android/consumer/settings.gradle.kts		example Android application and instrumentation tests
+android/consumer/src/androidTest/kotlin/dev/h82/evenrealities/consumer/TestingArtifactTest.kt		example Android application and instrumentation tests
+android/consumer/src/main/AndroidManifest.xml		example Android application and instrumentation tests
+android/consumer/src/main/kotlin/dev/h82/evenrealities/consumer/MainActivity.kt		example Android application and instrumentation tests
+android/evidence/2026-12-29-shared-session.txt		historical evidence and captures
+android/evidence/gomore-raw-export.png		historical evidence and captures
+android/evidence/h82-mock-ai.png		historical evidence and captures
+android/evidence/jvm-reconnected.json		historical evidence and captures
+android/evidence/jvm-reconnected.png		historical evidence and captures
+android/evidence/local-bridge-renode.png		historical evidence and captures
+android/evidence/note-renode.png		historical evidence and captures
+android/evidence/notification-renode.png		historical evidence and captures
+android/evidence/offline-pairing-renode.png		historical evidence and captures
+android/evidence/renode-three-peers.png		historical evidence and captures
+android/evidence/transcribe-renode-queued.png		historical evidence and captures
+android/gradle.properties	bindings/android/gradle.properties	Source retained.
+android/gradle/wrapper/gradle-wrapper.jar		compiled Gradle bootstrap JAR
+android/gradle/wrapper/gradle-wrapper.properties	bindings/android/gradle/wrapper/gradle-wrapper.properties	Source retained.
+android/gradlew		launcher requires excluded Gradle bootstrap JAR
+android/gradlew.bat		launcher requires excluded Gradle bootstrap JAR
+android/host-consumer/build.gradle.kts	bindings/android/host-consumer/build.gradle.kts	Source retained.
+android/host-consumer/settings.gradle.kts	bindings/android/host-consumer/settings.gradle.kts	resolve SDK artifact exclusively from the local publication
+android/host-consumer/src/test/kotlin/dev/h82/evenrealities/consumer/ConsumerTest.kt	bindings/android/host-consumer/src/test/kotlin/dev/h82/evenrealities/consumer/ConsumerTest.kt	Source retained.
+android/host-testing/build.gradle.kts	bindings/android/host-testing/build.gradle.kts	resolve local generated bindings and libraries
+android/host-testing/src/main/kotlin/dev/h82/evenrealities/testing/EmulatorFixture.kt	bindings/android/host-testing/src/main/kotlin/dev/h82/evenrealities/testing/EmulatorFixture.kt	Source retained.
+android/host-testing/src/test/kotlin/dev/h82/evenrealities/testing/BridgeOptionsTest.kt	bindings/android/host-testing/src/test/kotlin/dev/h82/evenrealities/testing/BridgeOptionsTest.kt	Source retained.
+android/host-testing/src/test/kotlin/dev/h82/evenrealities/testing/EmulatorFixtureTest.kt	bindings/android/host-testing/src/test/kotlin/dev/h82/evenrealities/testing/EmulatorFixtureTest.kt	Source retained.
+android/parity/actions.tsv	bindings/android/parity/actions.tsv	Source retained.
+android/parity/ble-source.tsv	bindings/android/parity/ble-source.tsv	Source retained.
+android/parity/test-mapping.tsv	bindings/android/parity/test-mapping.tsv	Source retained.
+android/sdk/build.gradle.kts	bindings/android/sdk/build.gradle.kts	resolve local generated bindings and libraries
+android/sdk/src/main/AndroidManifest.xml	bindings/android/sdk/src/main/AndroidManifest.xml	Source retained.
+android/sdk/src/main/kotlin/dev/h82/evenrealities/AndroidBleGattTransport.kt	bindings/android/sdk/src/main/kotlin/dev/h82/evenrealities/AndroidBleGattTransport.kt	Source retained.
+android/sdk/src/main/kotlin/dev/h82/evenrealities/AndroidBleTransport.kt	bindings/android/sdk/src/main/kotlin/dev/h82/evenrealities/AndroidBleTransport.kt	Source retained.
+android/sdk/src/main/kotlin/dev/h82/evenrealities/AndroidBond.kt	bindings/android/sdk/src/main/kotlin/dev/h82/evenrealities/AndroidBond.kt	Source retained.
+android/sdk/src/main/kotlin/dev/h82/evenrealities/AndroidBondPlatform.kt	bindings/android/sdk/src/main/kotlin/dev/h82/evenrealities/AndroidBondPlatform.kt	Source retained.
+android/sdk/src/main/kotlin/dev/h82/evenrealities/BridgeRuntime.kt	bindings/android/sdk/src/main/kotlin/dev/h82/evenrealities/BridgeRuntime.kt	Source retained.
+android/sdk/src/main/kotlin/dev/h82/evenrealities/DeviceClock.kt	bindings/android/sdk/src/main/kotlin/dev/h82/evenrealities/DeviceClock.kt	Source retained.
+android/sdk/src/main/kotlin/dev/h82/evenrealities/EmulatorDiscovery.kt	bindings/android/sdk/src/main/kotlin/dev/h82/evenrealities/EmulatorDiscovery.kt	Source retained.
+android/sdk/src/main/kotlin/dev/h82/evenrealities/EmulatorGattTransport.kt	bindings/android/sdk/src/main/kotlin/dev/h82/evenrealities/EmulatorGattTransport.kt	Source retained.
+android/sdk/src/main/kotlin/dev/h82/evenrealities/EvenRealities.kt	bindings/android/sdk/src/main/kotlin/dev/h82/evenrealities/EvenRealities.kt	Source retained.
+android/sdk/src/main/kotlin/dev/h82/evenrealities/G2InstallationRecovery.kt	bindings/android/sdk/src/main/kotlin/dev/h82/evenrealities/G2InstallationRecovery.kt	Source retained.
+android/sdk/src/main/kotlin/dev/h82/evenrealities/GattTransport.kt	bindings/android/sdk/src/main/kotlin/dev/h82/evenrealities/GattTransport.kt	Source retained.
+android/sdk/src/main/kotlin/dev/h82/evenrealities/GlassFeatureState.kt	bindings/android/sdk/src/main/kotlin/dev/h82/evenrealities/GlassFeatureState.kt	Source retained.
+android/sdk/src/main/kotlin/dev/h82/evenrealities/R1FirmwareUpdater.kt	bindings/android/sdk/src/main/kotlin/dev/h82/evenrealities/R1FirmwareUpdater.kt	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/AndroidBleGattTransportTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/AndroidBleGattTransportTest.kt	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/AndroidBondAddressTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/AndroidBondAddressTest.kt	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/AuthDiagnosticTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/AuthDiagnosticTest.kt	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/ClockOffsetsTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/ClockOffsetsTest.kt	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/DeviceClockTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/DeviceClockTest.kt	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/EmulatorGattTransportTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/EmulatorGattTransportTest.kt	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/EvenRealitiesWiringTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/EvenRealitiesWiringTest.kt	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/G2InstallationRecoveryTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/G2InstallationRecoveryTest.kt	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/GattProfileFixtures.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/GattProfileFixtures.kt	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/GattWriteLimitsTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/GattWriteLimitsTest.kt	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/Lc3SourceProbeTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/Lc3SourceProbeTest.kt	use local shared LC3 fixtures
+android/sdk/src/test/kotlin/dev/h82/evenrealities/R1FirmwareInstallTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/R1FirmwareInstallTest.kt	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/R1FirmwareUpdaterTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/R1FirmwareUpdaterTest.kt	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/SessionGattQueueTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/SessionGattQueueTest.kt	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/SessionLogTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/SessionLogTest.kt	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/SettingTicketTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/SettingTicketTest.kt	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/SettingsRenodeIntegrationTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/SettingsRenodeIntegrationTest.kt	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/SnapshotPublicationTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/SnapshotPublicationTest.kt	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/SourceGattContractTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/SourceGattContractTest.kt	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/UnpairRenodeTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/UnpairRenodeTest.kt	Source retained.
+android/settings.gradle.kts	bindings/android/settings.gradle.kts	remove example module
+android/test-tools/bridge-relay.py	bindings/android/test-tools/bridge-relay.py	Source retained.
+android/test-tools/check-parity.py	bindings/android/test-tools/check-parity.py	resolve parity data from the ported package
+android/testing/build.gradle.kts	bindings/android/testing/build.gradle.kts	Source retained.
+android/testing/src/main/AndroidManifest.xml	bindings/android/testing/src/main/AndroidManifest.xml	Source retained.
+android/testing/src/main/kotlin/dev/h82/evenrealities/testing/EmulatorControl.kt	bindings/android/testing/src/main/kotlin/dev/h82/evenrealities/testing/EmulatorControl.kt	Source retained.
+apple/ACTION_COVERAGE.md		generated example-app coverage report
+apple/Consumer/Package.swift		example Swift executable
+apple/Consumer/Sources/Consumer/main.swift		example Swift executable
+apple/Example/EvenRealitiesExample.xcodeproj/project.pbxproj		example application and its tests
+apple/Example/EvenRealitiesExample.xcodeproj/project.xcworkspace/contents.xcworkspacedata		example application and its tests
+apple/Example/EvenRealitiesExample.xcodeproj/xcshareddata/xcschemes/EvenRealitiesExample.xcscheme		example application and its tests
+apple/Example/EvenRealitiesExample.xcodeproj/xcshareddata/xcschemes/EvenRealitiesTestHarness.xcscheme		example application and its tests
+apple/Example/EvenRealitiesExample/ActionStatus.swift		example application and its tests
+apple/Example/EvenRealitiesExample/AudioFeatures.swift		example application and its tests
+apple/Example/EvenRealitiesExample/BluetoothSystemMonitor.swift		example application and its tests
+apple/Example/EvenRealitiesExample/ConnectionScreen.swift		example application and its tests
+apple/Example/EvenRealitiesExample/ConnectionScreenPolicy.swift		example application and its tests
+apple/Example/EvenRealitiesExample/ConnectionStartup.swift		example application and its tests
+apple/Example/EvenRealitiesExample/ConnectionTargetVault.swift		example application and its tests
+apple/Example/EvenRealitiesExample/ConsoleEventSummary.swift		example application and its tests
+apple/Example/EvenRealitiesExample/ConsoleLog.swift		example application and its tests
+apple/Example/EvenRealitiesExample/ConsoleRawSection.swift		example application and its tests
+apple/Example/EvenRealitiesExample/DestinationScreen.swift		example application and its tests
+apple/Example/EvenRealitiesExample/DeviceStatusSections.swift		example application and its tests
+apple/Example/EvenRealitiesExample/DeviceStatusText.swift		example application and its tests
+apple/Example/EvenRealitiesExample/EvenAiControlSection.swift		example application and its tests
+apple/Example/EvenRealitiesExample/EvenAiController.swift		example application and its tests
+apple/Example/EvenRealitiesExample/EvenRealitiesExampleApp.swift		example application and its tests
+apple/Example/EvenRealitiesExample/FirmwareDownload.swift		example application and its tests
+apple/Example/EvenRealitiesExample/FirmwareResetCoordinator.swift		example application and its tests
+apple/Example/EvenRealitiesExample/FirmwareSection.swift		example application and its tests
+apple/Example/EvenRealitiesExample/FormatDraft.swift		example application and its tests
+apple/Example/EvenRealitiesExample/GlassAppSections.swift		example application and its tests
+apple/Example/EvenRealitiesExample/GlassFeatureRows.swift		example application and its tests
+apple/Example/EvenRealitiesExample/GoMoreFeatures.swift		example application and its tests
+apple/Example/EvenRealitiesExample/GoMoreKeyCoordinator.swift		example application and its tests
+apple/Example/EvenRealitiesExample/GoMoreKeyVault.swift		example application and its tests
+apple/Example/EvenRealitiesExample/HealthFeatures.swift		example application and its tests
+apple/Example/EvenRealitiesExample/HomeShortcuts.swift		example application and its tests
+apple/Example/EvenRealitiesExample/ImageHubFeatures.swift		example application and its tests
+apple/Example/EvenRealitiesExample/Info.plist		example application and its tests
+apple/Example/EvenRealitiesExample/LocalFeatures.swift		example application and its tests
+apple/Example/EvenRealitiesExample/NotificationSections.swift		example application and its tests
+apple/Example/EvenRealitiesExample/OnDeviceAssistant.swift		example application and its tests
+apple/Example/EvenRealitiesExample/PhoneAudioRecorder.swift		example application and its tests
+apple/Example/EvenRealitiesExample/RingOwnershipStore.swift		example application and its tests
+apple/Example/EvenRealitiesExample/SettingControls.swift		example application and its tests
+apple/Example/EvenRealitiesExample/SettingsUnitsSection.swift		example application and its tests
+apple/Example/EvenRealitiesExample/TelepromptSection.swift		example application and its tests
+apple/Example/EvenRealitiesExample/ToolsFeatures.swift		example application and its tests
+apple/Example/EvenRealitiesExample/TranscriptionControlsPolicy.swift		example application and its tests
+apple/Example/EvenRealitiesExample/routes.json		example application and its tests
+apple/Example/EvenRealitiesExampleTests/BridgeControlTests.swift		example application and its tests
+apple/Example/EvenRealitiesExampleTests/ConnectionCoordinatorTests.swift		example application and its tests
+apple/Example/EvenRealitiesExampleTests/ConnectionScreenPolicyTests.swift		example application and its tests
+apple/Example/EvenRealitiesExampleTests/ConnectionStartupTests.swift		example application and its tests
+apple/Example/EvenRealitiesExampleTests/ConsoleLogTests.swift		example application and its tests
+apple/Example/EvenRealitiesExampleTests/ConsolePrivacyTests.swift		example application and its tests
+apple/Example/EvenRealitiesExampleTests/DeviceStatusTextTests.swift		example application and its tests
+apple/Example/EvenRealitiesExampleTests/EvenAiVoiceTests.swift		example application and its tests
+apple/Example/EvenRealitiesExampleTests/FirmwareDownloadTests.swift		example application and its tests
+apple/Example/EvenRealitiesExampleTests/FirmwareResetTests.swift		example application and its tests
+apple/Example/EvenRealitiesExampleTests/FormatDraftTests.swift		example application and its tests
+apple/Example/EvenRealitiesExampleTests/GoMoreFirmwareTests.swift		example application and its tests
+apple/Example/EvenRealitiesExampleTests/GoMoreKeyCoordinatorTests.swift		example application and its tests
+apple/Example/EvenRealitiesExampleTests/GoMoreStorageTests.swift		example application and its tests
+apple/Example/EvenRealitiesExampleTests/HomeShortcutsTests.swift		example application and its tests
+apple/Example/EvenRealitiesExampleTests/RingOwnershipStoreTests.swift		example application and its tests
+apple/Example/EvenRealitiesExampleTests/ToolsScreenTests.swift		example application and its tests
+apple/Example/EvenRealitiesExampleTests/TranscriptionControlsPolicyTests.swift		example application and its tests
+apple/Example/EvenRealitiesExampleUITests/ActionCatalogUITests.swift		example application and its tests
+apple/Example/EvenRealitiesExampleUITests/ConnectionSwitchUITests.swift		example application and its tests
+apple/Example/EvenRealitiesExampleUITests/DeviceFlowsUITests.swift		example application and its tests
+apple/Example/EvenRealitiesExampleUITests/FirmwareUITestCase.swift		example application and its tests
+apple/Example/EvenRealitiesExampleUITests/GlassAppsUITests.swift		example application and its tests
+apple/Example/EvenRealitiesExampleUITests/MatrixDriverTests.swift		example application and its tests
+apple/Example/EvenRealitiesExampleUITests/NativeFlowsUITests.swift		example application and its tests
+apple/Example/EvenRealitiesExampleUITests/Reveal.swift		example application and its tests
+apple/Example/EvenRealitiesTestHarness/TestHarnessApp.swift		example application and its tests
+apple/Example/project.yml		example application and its tests
+apple/ExampleData/LinuxSupport/Combine/Combine.swift		example application support package and tests
+apple/ExampleData/Package.swift		example application support package and tests
+apple/ExampleData/Sources/EvenExampleData/AiHistoryRecords.swift		example application support package and tests
+apple/ExampleData/Sources/EvenExampleData/AppActionConstraints.swift		example application support package and tests
+apple/ExampleData/Sources/EvenExampleData/AssistantHistory.swift		example application support package and tests
+apple/ExampleData/Sources/EvenExampleData/Dictation.swift		example application support package and tests
+apple/ExampleData/Sources/EvenExampleData/EvenAiObservation.swift		example application support package and tests
+apple/ExampleData/Sources/EvenExampleData/GlassesAudio.swift		example application support package and tests
+apple/ExampleData/Sources/EvenExampleData/HostInference.swift		example application support package and tests
+apple/ExampleData/Sources/EvenExampleData/InferenceProviders.swift		example application support package and tests
+apple/ExampleData/Sources/EvenExampleData/LocalFeatures.swift		example application support package and tests
+apple/ExampleData/Sources/EvenExampleData/NotificationHistory.swift		example application support package and tests
+apple/ExampleData/Sources/EvenExampleData/PhoneMicrophone.swift		example application support package and tests
+apple/ExampleData/Sources/EvenExampleData/PixelConversion.swift		example application support package and tests
+apple/ExampleData/Sources/EvenExampleData/SessionSlot.swift		example application support package and tests
+apple/ExampleData/Sources/EvenExampleData/SpeechPCM.swift		example application support package and tests
+apple/ExampleData/Sources/EvenExampleData/SpeechProviders.swift		example application support package and tests
+apple/ExampleData/Sources/EvenExampleData/Teleprompt.swift		example application support package and tests
+apple/ExampleData/Sources/EvenExampleData/ToolsValues.swift		example application support package and tests
+apple/ExampleData/Tests/EvenExampleDataTests/AiHistoryRecordsTests.swift		example application support package and tests
+apple/ExampleData/Tests/EvenExampleDataTests/AppActionTests.swift		example application support package and tests
+apple/ExampleData/Tests/EvenExampleDataTests/AppleProviderTests.swift		example application support package and tests
+apple/ExampleData/Tests/EvenExampleDataTests/AssistantHistoryTests.swift		example application support package and tests
+apple/ExampleData/Tests/EvenExampleDataTests/DictationTests.swift		example application support package and tests
+apple/ExampleData/Tests/EvenExampleDataTests/EvenAiObservationTests.swift		example application support package and tests
+apple/ExampleData/Tests/EvenExampleDataTests/GlassesAudioTests.swift		example application support package and tests
+apple/ExampleData/Tests/EvenExampleDataTests/HostInferenceTests.swift		example application support package and tests
+apple/ExampleData/Tests/EvenExampleDataTests/LocalFeatureStoreTests.swift		example application support package and tests
+apple/ExampleData/Tests/EvenExampleDataTests/NotificationHistoryTests.swift		example application support package and tests
+apple/ExampleData/Tests/EvenExampleDataTests/PhoneMicrophoneTests.swift		example application support package and tests
+apple/ExampleData/Tests/EvenExampleDataTests/PixelConversionTests.swift		example application support package and tests
+apple/ExampleData/Tests/EvenExampleDataTests/SessionSlotTests.swift		example application support package and tests
+apple/ExampleData/Tests/EvenExampleDataTests/SpeechPCMTests.swift		example application support package and tests
+apple/ExampleData/Tests/EvenExampleDataTests/TelepromptTests.swift		example application support package and tests
+apple/ExampleData/Tests/EvenExampleDataTests/ToolsValuesTests.swift		example application support package and tests
+apple/HostTesting/Generated	bindings/apple/HostTesting/Generated	Source retained.
+apple/HostTesting/Package.swift	bindings/apple/HostTesting/Package.swift	Source retained.
+apple/HostTesting/Sources/EvenRealitiesHostTesting/EmulatorFixture.swift	bindings/apple/HostTesting/Sources/EvenRealitiesHostTesting/EmulatorFixture.swift	Source retained.
+apple/HostTesting/Tests/EvenRealitiesHostTestingTests/AsyncFixtureTests.swift	bindings/apple/HostTesting/Tests/EvenRealitiesHostTestingTests/AsyncFixtureTests.swift	Source retained.
+apple/HostTesting/Tests/EvenRealitiesHostTestingTests/BridgeOptionsTests.swift	bindings/apple/HostTesting/Tests/EvenRealitiesHostTestingTests/BridgeOptionsTests.swift	Source retained.
+apple/HostTesting/Tests/EvenRealitiesHostTestingTests/CoexistenceTests.swift	bindings/apple/HostTesting/Tests/EvenRealitiesHostTestingTests/CoexistenceTests.swift	Source retained.
+apple/HostTesting/Tests/EvenRealitiesHostTestingTests/EmulatorFixtureTests.swift	bindings/apple/HostTesting/Tests/EvenRealitiesHostTestingTests/EmulatorFixtureTests.swift	Source retained.
+apple/Package.swift	bindings/apple/Package.swift	Source retained.
+apple/README.md	bindings/apple/README.md	local Swift package and generation inputs
+apple/Sources/EvenRealities/AppleBond.swift	bindings/apple/Sources/EvenRealities/AppleBond.swift	Source retained.
+apple/Sources/EvenRealities/BluetoothLink.swift	bindings/apple/Sources/EvenRealities/BluetoothLink.swift	Source retained.
+apple/Sources/EvenRealities/BluetoothScan.swift	bindings/apple/Sources/EvenRealities/BluetoothScan.swift	Source retained.
+apple/Sources/EvenRealities/BluetoothTransport.swift	bindings/apple/Sources/EvenRealities/BluetoothTransport.swift	Source retained.
+apple/Sources/EvenRealities/BluetoothWriteQueue.swift	bindings/apple/Sources/EvenRealities/BluetoothWriteQueue.swift	Source retained.
+apple/Sources/EvenRealities/BridgeProbe.swift	bindings/apple/Sources/EvenRealities/BridgeProbe.swift	Source retained.
+apple/Sources/EvenRealities/DeviceClock.swift	bindings/apple/Sources/EvenRealities/DeviceClock.swift	Source retained.
+apple/Sources/EvenRealities/EmulatorDiscovery.swift	bindings/apple/Sources/EvenRealities/EmulatorDiscovery.swift	Source retained.
+apple/Sources/EvenRealities/EmulatorTransport.swift	bindings/apple/Sources/EvenRealities/EmulatorTransport.swift	Source retained.
+apple/Sources/EvenRealities/EvenRealitiesClient.swift	bindings/apple/Sources/EvenRealities/EvenRealitiesClient.swift	Source retained.
+apple/Sources/EvenRealities/R1FirmwareUpdater.swift	bindings/apple/Sources/EvenRealities/R1FirmwareUpdater.swift	Source retained.
+apple/Sources/EvenRealities/Transport.swift	bindings/apple/Sources/EvenRealities/Transport.swift	Source retained.
+apple/Sources/EvenRealitiesTesting/EmulatorControl.swift	bindings/apple/Sources/EvenRealitiesTesting/EmulatorControl.swift	Source retained.
+apple/Tests/DocumentParityHost/Package.swift		example parity tests require excluded EvenExampleData
+apple/Tests/DocumentParityHost/Tests/DocumentParityTests/DocumentParityTests.swift		example parity tests require excluded EvenExampleData
+apple/Tests/EvenRealitiesTests/AppleBondTests.swift	bindings/apple/Tests/EvenRealitiesTests/AppleBondTests.swift	Source retained.
+apple/Tests/EvenRealitiesTests/BleNativeTransportTests.swift	bindings/apple/Tests/EvenRealitiesTests/BleNativeTransportTests.swift	Source retained.
+apple/Tests/EvenRealitiesTests/BluetoothAccessTests.swift	bindings/apple/Tests/EvenRealitiesTests/BluetoothAccessTests.swift	Source retained.
+apple/Tests/EvenRealitiesTests/BluetoothEntryPointTests.swift	bindings/apple/Tests/EvenRealitiesTests/BluetoothEntryPointTests.swift	Source retained.
+apple/Tests/EvenRealitiesTests/BluetoothOperationTests.swift	bindings/apple/Tests/EvenRealitiesTests/BluetoothOperationTests.swift	Source retained.
+apple/Tests/EvenRealitiesTests/ConnectionPolicyTests.swift	bindings/apple/Tests/EvenRealitiesTests/ConnectionPolicyTests.swift	Source retained.
+apple/Tests/EvenRealitiesTests/DeviceClockTests.swift	bindings/apple/Tests/EvenRealitiesTests/DeviceClockTests.swift	Source retained.
+apple/Tests/EvenRealitiesTests/EmulatorDiscoveryTests.swift	bindings/apple/Tests/EvenRealitiesTests/EmulatorDiscoveryTests.swift	Source retained.
+apple/Tests/EvenRealitiesTests/EmulatorTransportLifecycleTests.swift	bindings/apple/Tests/EvenRealitiesTests/EmulatorTransportLifecycleTests.swift	Source retained.
+apple/Tests/EvenRealitiesTests/EvenRealitiesClientWiringTests.swift	bindings/apple/Tests/EvenRealitiesTests/EvenRealitiesClientWiringTests.swift	Source retained.
+apple/Tests/EvenRealitiesTests/FirmwareCapabilityTests.swift	bindings/apple/Tests/EvenRealitiesTests/FirmwareCapabilityTests.swift	Source retained.
+apple/Tests/EvenRealitiesTests/GoMoreInteropTests.swift	bindings/apple/Tests/EvenRealitiesTests/GoMoreInteropTests.swift	Source retained.
+apple/Tests/EvenRealitiesTests/Lc3SourceProbeTests.swift	bindings/apple/Tests/EvenRealitiesTests/Lc3SourceProbeTests.swift	use local shared LC3 fixtures
+apple/Tests/EvenRealitiesTests/LiveBridgeTransportTests.swift	bindings/apple/Tests/EvenRealitiesTests/LiveBridgeTransportTests.swift	Source retained.
+apple/Tests/EvenRealitiesTests/LiveR1FirmwareUpdaterTests.swift	bindings/apple/Tests/EvenRealitiesTests/LiveR1FirmwareUpdaterTests.swift	Source retained.
+apple/Tests/EvenRealitiesTests/R1FirmwareInstallTests.swift	bindings/apple/Tests/EvenRealitiesTests/R1FirmwareInstallTests.swift	Source retained.
+apple/Tests/EvenRealitiesTests/R1FirmwareUpdaterTests.swift	bindings/apple/Tests/EvenRealitiesTests/R1FirmwareUpdaterTests.swift	Source retained.
+apple/Tests/EvenRealitiesTests/SessionTimelineTests.swift	bindings/apple/Tests/EvenRealitiesTests/SessionTimelineTests.swift	Source retained.
+apple/Tests/EvenRealitiesTests/SettingTicketTests.swift	bindings/apple/Tests/EvenRealitiesTests/SettingTicketTests.swift	Source retained.
+apple/Tests/EvenRealitiesTests/SnapshotPublicationTests.swift	bindings/apple/Tests/EvenRealitiesTests/SnapshotPublicationTests.swift	Source retained.
+apple/Tests/EvenRealitiesTests/StorageInteropTests.swift	bindings/apple/Tests/EvenRealitiesTests/StorageInteropTests.swift	Source retained.
+apple/Tests/EvenRealitiesTests/TransportTests.swift	bindings/apple/Tests/EvenRealitiesTests/TransportTests.swift	Source retained.
+apple/VERIFICATION.md		historical example-app verification report
+apple/action-coverage.py	bindings/apple/action-coverage.py	accept route/source/evidence inputs explicitly
+apple/ble-source.tsv	bindings/apple/ble-source.tsv	Source retained.
+apple/evidence/bridge-fresh.json		historical evidence and captures
+apple/evidence/brightness.json		historical evidence and captures
+apple/evidence/control-advanced.png		historical evidence and captures
+apple/evidence/current-sdk-ready.png		historical evidence and captures
+apple/evidence/current-sdk-teleprompt.json		historical evidence and captures
+apple/evidence/devices-ready.png		historical evidence and captures
+apple/evidence/devices-reconnected.png		historical evidence and captures
+apple/evidence/fresh-offline-pairing.json		historical evidence and captures
+apple/evidence/gomore-observed.json		historical evidence and captures
+apple/evidence/heartbeat-stability.json		historical evidence and captures
+apple/evidence/mobile21-pairing-autonomous.json		historical evidence and captures
+apple/evidence/mobile21-pairing-autonomous.png		historical evidence and captures
+apple/evidence/mobile24-g2-ota-timeout.json		historical evidence and captures
+apple/evidence/mobile24-g2-ota-timeout.png		historical evidence and captures
+apple/evidence/mobile30-g2-ota-readback.json		historical evidence and captures
+apple/evidence/mobile9-firmware-pairing.json		historical evidence and captures
+apple/evidence/newid-bridge.json		historical evidence and captures
+apple/evidence/newid-brightness.json		historical evidence and captures
+apple/evidence/newid-devices-ready.png		historical evidence and captures
+apple/evidence/notification-overlay.json		historical evidence and captures
+apple/evidence/offline-pairing-complete.png		historical evidence and captures
+apple/evidence/offline-pairing.json		historical evidence and captures
+apple/evidence/paired-stability-disagreement.json		historical evidence and captures
+apple/evidence/paired-stability-link-state.png		historical evidence and captures
+apple/evidence/quicklist-persisted.png		historical evidence and captures
+apple/evidence/r1-firmware-cache.png		historical evidence and captures
+apple/evidence/r1-firmware-offline.png		historical evidence and captures
+apple/evidence/r1-firmware-update.json		historical evidence and captures
+apple/evidence/reconnect-after.json		historical evidence and captures
+apple/evidence/reconnect-before.json		historical evidence and captures
+apple/evidence/reconnect-brightness.json		historical evidence and captures
+apple/evidence/settings-brightness.json		historical evidence and captures
+apple/evidence/settings-observed.png		historical evidence and captures
+apple/evidence/teleprompt-note-preview.png		historical evidence and captures
+apple/evidence/teleprompt-restored-preview.png		historical evidence and captures
+apple/test-mapping.tsv	bindings/apple/test-mapping.tsv	Source retained.
+assets/renode/README.md	testing/g2-firmware/assets/renode/README.md	Local source or adapted test
+assets/renode/g2/NOTICE.md	testing/g2-firmware/assets/renode/g2/NOTICE.md	Local source or adapted test
+assets/renode/g2/README.md	testing/g2-firmware/assets/renode/g2/README.md	Local source or adapted test
+assets/renode/g2/boot-bootloader.resc	testing/g2-firmware/assets/renode/g2/boot-bootloader.resc	Local source or adapted test
+assets/renode/g2/boot-main.resc	testing/g2-firmware/assets/renode/g2/boot-main.resc	Local source or adapted test
+assets/renode/g2/cs/G2AdcBoardDetect.cs	testing/g2-firmware/assets/renode/g2/cs/G2AdcBoardDetect.cs	Local source or adapted test
+assets/renode/g2/cs/G2ClkgenRtc.cs	testing/g2-firmware/assets/renode/g2/cs/G2ClkgenRtc.cs	Local source or adapted test
+assets/renode/g2/cs/G2Gpio.cs	testing/g2-firmware/assets/renode/g2/cs/G2Gpio.cs	Local source or adapted test
+assets/renode/g2/cs/G2Iom.cs	testing/g2-firmware/assets/renode/g2/cs/G2Iom.cs	Local source or adapted test
+assets/renode/g2/cs/G2Mspi.cs	testing/g2-firmware/assets/renode/g2/cs/G2Mspi.cs	Local source or adapted test
+assets/renode/g2/cs/G2NemaStream.cs	testing/g2-firmware/assets/renode/g2/cs/G2NemaStream.cs	Local source or adapted test
+assets/renode/g2/cs/G2Pacer.cs	testing/g2-firmware/assets/renode/g2/cs/G2Pacer.cs	Local source or adapted test
+assets/renode/g2/cs/G2Pwrctrl.cs	testing/g2-firmware/assets/renode/g2/cs/G2Pwrctrl.cs	Local source or adapted test
+assets/renode/g2/cs/G2Stimer.cs	testing/g2-firmware/assets/renode/g2/cs/G2Stimer.cs	Local source or adapted test
+assets/renode/g2/cs/G2Timer.cs	testing/g2-firmware/assets/renode/g2/cs/G2Timer.cs	Local source or adapted test
+assets/renode/g2/cs/G2Trace.cs	testing/g2-firmware/assets/renode/g2/cs/G2Trace.cs	Local source or adapted test
+assets/renode/g2/cs/G2Uart.cs	testing/g2-firmware/assets/renode/g2/cs/G2Uart.cs	Local source or adapted test
+assets/renode/g2/cs/G2Uart1Shell.cs	testing/g2-firmware/assets/renode/g2/cs/G2Uart1Shell.cs	Local source or adapted test
+assets/renode/g2/model.json	testing/g2-firmware/assets/renode/g2/model.json	Local source or adapted test
+assets/renode/g2/platform/apollo510-g2.repl	testing/g2-firmware/assets/renode/g2/platform/apollo510-g2.repl	Local source or adapted test
+assets/renode/licenses/g2emu-MIT.txt	testing/g2-firmware/assets/renode/licenses/g2emu-MIT.txt	Local source or adapted test
+assets/renode/licenses/renode-MIT.txt	testing/g2-firmware/assets/renode/licenses/renode-MIT.txt	Local source or adapted test
+assets/renode/r1/R1_Board.cs	testing/g2-firmware/assets/renode/r1/R1_Board.cs	Local source or adapted test
+assets/renode/r1/R1_Shim.cs	testing/g2-firmware/assets/renode/r1/R1_Shim.cs	Local source or adapted test
+assets/renode/r1/r1_nrf52840.repl	testing/g2-firmware/assets/renode/r1/r1_nrf52840.repl	Local source or adapted test
+bin/even-emu	testing/firmware/bin/even-emu	Emulator workspace
+crates/bindgen/Cargo.toml	testing/firmware/crates/bindgen/Cargo.toml	Local source or adapted test
+crates/bindgen/src/main.rs	testing/firmware/crates/bindgen/src/main.rs	Local source or adapted test
+crates/even-emulator-bridge/Cargo.toml	testing/firmware/crates/even-emulator-bridge/Cargo.toml	Local source or adapted test
+crates/even-emulator-bridge/src/auth.rs	testing/firmware/crates/even-emulator-bridge/src/auth.rs	Local source or adapted test
+crates/even-emulator-bridge/src/faults.rs	testing/firmware/crates/even-emulator-bridge/src/faults.rs	Local source or adapted test
+crates/even-emulator-bridge/src/lib.rs	testing/firmware/crates/even-emulator-bridge/src/lib.rs	Local source or adapted test
+crates/even-emulator-bridge/src/mdns.rs	testing/firmware/crates/even-emulator-bridge/src/mdns.rs	Local source or adapted test
+crates/even-emulator-bridge/src/server.rs	testing/firmware/crates/even-emulator-bridge/src/server.rs	Local source or adapted test
+crates/even-emulator-bridge/src/state.rs	testing/firmware/crates/even-emulator-bridge/src/state.rs	Local source or adapted test
+crates/even-emulator-bridge/tests/gatt_source_guards.rs	testing/firmware/crates/even-emulator-bridge/tests/gatt_source_guards.rs	Local source or adapted test
+crates/even-emulator-bridge/tests/gatt_source_parity.rs	testing/firmware/crates/even-emulator-bridge/tests/gatt_source_parity.rs	Local source or adapted test
+crates/even-emulator-bridge/tests/server.rs	testing/firmware/crates/even-emulator-bridge/tests/server.rs	Local source or adapted test
+crates/even-emulator-bridge/tests/source_client_guards.rs	testing/firmware/crates/even-emulator-bridge/tests/source_client_guards.rs	Local source or adapted test
+crates/even-emulator-cli/Cargo.toml	testing/firmware/crates/even-emulator-cli/Cargo.toml	Local source or adapted test
+crates/even-emulator-cli/src/bridge_cmd.rs	testing/firmware/crates/even-emulator-cli/src/bridge_cmd.rs	Local source or adapted test
+crates/even-emulator-cli/src/main.rs	testing/firmware/crates/even-emulator-cli/src/main.rs	Local source or adapted test
+crates/even-emulator-cli/src/server.rs	testing/firmware/crates/even-emulator-cli/src/server.rs	Local source or adapted test
+crates/even-emulator-cli/src/test_cmd.rs	testing/firmware/crates/even-emulator-cli/src/test_cmd.rs	Local source or adapted test
+crates/even-emulator-cli/tests/cli.rs	testing/firmware/crates/even-emulator-cli/tests/cli.rs	Local source or adapted test
+crates/even-emulator-core/Cargo.toml	testing/firmware/crates/even-emulator-core/Cargo.toml	Local source or adapted test
+crates/even-emulator-core/fonts/LICENSES/ark-pixel/OFL.txt	testing/firmware/crates/even-emulator-core/fonts/LICENSES/ark-pixel/OFL.txt	Local source or adapted test
+crates/even-emulator-core/fonts/LICENSES/cubic-11/OFL.txt	testing/firmware/crates/even-emulator-core/fonts/LICENSES/cubic-11/OFL.txt	Local source or adapted test
+crates/even-emulator-core/fonts/LICENSES/galmuri/LICENSE.txt	testing/firmware/crates/even-emulator-core/fonts/LICENSES/galmuri/LICENSE.txt	Local source or adapted test
+crates/even-emulator-core/fonts/OFL.txt	testing/firmware/crates/even-emulator-core/fonts/OFL.txt	Local source or adapted test
+crates/even-emulator-core/fonts/lens-cjk.gz	testing/firmware/crates/even-emulator-core/fonts/lens-cjk.gz	Local source or adapted test
+crates/even-emulator-core/src/backend/mod.rs	testing/firmware/crates/even-emulator-core/src/backend/mod.rs	Local source or adapted test
+crates/even-emulator-core/src/backend/renode/g2.rs	testing/firmware/crates/even-emulator-core/src/backend/renode/g2.rs	Local source or adapted test
+crates/even-emulator-core/src/backend/renode/mod.rs	testing/firmware/crates/even-emulator-core/src/backend/renode/mod.rs	Local source or adapted test
+crates/even-emulator-core/src/backend/renode/monitor.rs	testing/firmware/crates/even-emulator-core/src/backend/renode/monitor.rs	Local source or adapted test
+crates/even-emulator-core/src/backend/renode/process.rs	testing/firmware/crates/even-emulator-core/src/backend/renode/process.rs	Local source or adapted test
+crates/even-emulator-core/src/backend/renode/r1.rs	testing/firmware/crates/even-emulator-core/src/backend/renode/r1.rs	Local source or adapted test
+crates/even-emulator-core/src/backend/renode/readings.rs	testing/firmware/crates/even-emulator-core/src/backend/renode/readings.rs	Local source or adapted test
+crates/even-emulator-core/src/backend/renode/smp.rs	testing/firmware/crates/even-emulator-core/src/backend/renode/smp.rs	Local source or adapted test
+crates/even-emulator-core/src/config.rs	testing/firmware/crates/even-emulator-core/src/config.rs	Local source or adapted test
+crates/even-emulator-core/src/firmware.rs	testing/firmware/crates/even-emulator-core/src/firmware.rs	Local source or adapted test
+crates/even-emulator-core/src/g2/case.rs	testing/firmware/crates/even-emulator-core/src/g2/case.rs	Local source or adapted test
+crates/even-emulator-core/src/g2/hub.rs	testing/firmware/crates/even-emulator-core/src/g2/hub.rs	Local source or adapted test
+crates/even-emulator-core/src/g2/mod.rs	testing/firmware/crates/even-emulator-core/src/g2/mod.rs	Local source or adapted test
+crates/even-emulator-core/src/harness/command.rs	testing/firmware/crates/even-emulator-core/src/harness/command.rs	Local source or adapted test
+crates/even-emulator-core/src/harness/evidence.rs	testing/firmware/crates/even-emulator-core/src/harness/evidence.rs	Local source or adapted test
+crates/even-emulator-core/src/harness/evidence/tests.rs	testing/firmware/crates/even-emulator-core/src/harness/evidence/tests.rs	Local source or adapted test
+crates/even-emulator-core/src/harness/fake.rs	testing/firmware/crates/even-emulator-core/src/harness/fake.rs	Local source or adapted test
+crates/even-emulator-core/src/harness/job.rs	testing/firmware/crates/even-emulator-core/src/harness/job.rs	Local source or adapted test
+crates/even-emulator-core/src/harness/mod.rs	testing/firmware/crates/even-emulator-core/src/harness/mod.rs	Local source or adapted test
+crates/even-emulator-core/src/harness/report.rs	testing/firmware/crates/even-emulator-core/src/harness/report.rs	Local source or adapted test
+crates/even-emulator-core/src/harness/report/contract.rs	testing/firmware/crates/even-emulator-core/src/harness/report/contract.rs	Local source or adapted test
+crates/even-emulator-core/src/harness/run.rs	testing/firmware/crates/even-emulator-core/src/harness/run.rs	Local source or adapted test
+crates/even-emulator-core/src/harness/run/tests.rs	testing/firmware/crates/even-emulator-core/src/harness/run/tests.rs	Local source or adapted test
+crates/even-emulator-core/src/harness/scenario.rs	testing/firmware/crates/even-emulator-core/src/harness/scenario.rs	Local source or adapted test
+crates/even-emulator-core/src/harness/signal.rs	testing/firmware/crates/even-emulator-core/src/harness/signal.rs	Local source or adapted test
+crates/even-emulator-core/src/harness/watchdog.rs	testing/firmware/crates/even-emulator-core/src/harness/watchdog.rs	Local source or adapted test
+crates/even-emulator-core/src/input.rs	testing/firmware/crates/even-emulator-core/src/input.rs	Local source or adapted test
+crates/even-emulator-core/src/lib.rs	testing/firmware/crates/even-emulator-core/src/lib.rs	Local source or adapted test
+crates/even-emulator-core/src/render.rs	testing/firmware/crates/even-emulator-core/src/render.rs	Local source or adapted test
+crates/even-emulator-core/src/session.rs	testing/firmware/crates/even-emulator-core/src/session.rs	Local source or adapted test
+crates/even-emulator-core/src/state.rs	testing/firmware/crates/even-emulator-core/src/state.rs	Local source or adapted test
+crates/even-emulator-core/src/wire.rs	testing/firmware/crates/even-emulator-core/src/wire.rs	Local source or adapted test
+crates/even-emulator-core/tests/case_lifecycle.rs	testing/firmware/crates/even-emulator-core/tests/case_lifecycle.rs	Local source or adapted test
+crates/even-emulator-core/tests/common/mod.rs	testing/firmware/crates/even-emulator-core/tests/common/mod.rs	Local source or adapted test
+crates/even-emulator-core/tests/core.rs	testing/firmware/crates/even-emulator-core/tests/core.rs	Local source or adapted test
+crates/even-emulator-core/tests/fixtures/report-contract.json	testing/firmware/crates/even-emulator-core/tests/fixtures/report-contract.json	Local source or adapted test
+crates/even-emulator-core/tests/g2_protocol.rs	testing/firmware/crates/even-emulator-core/tests/g2_protocol.rs	Local source or adapted test
+crates/even-emulator-core/tests/independent_schema.rs	testing/firmware/crates/even-emulator-core/tests/independent_schema.rs	Local source or adapted test
+crates/even-emulator-core/tests/r1_dfu.rs	testing/firmware/crates/even-emulator-core/tests/r1_dfu.rs	Local source or adapted test
+crates/even-emulator-core/tests/r1_frame.rs	testing/firmware/crates/even-emulator-core/tests/r1_frame.rs	Local source or adapted test
+crates/even-emulator-core/tests/renode.rs	testing/firmware/crates/even-emulator-core/tests/renode.rs	Local source or adapted test
+crates/even-emulator-core/tests/renode_g2.rs	testing/firmware/crates/even-emulator-core/tests/renode_g2.rs	Local source or adapted test
+crates/even-emulator-core/tests/renode_g2_audio.rs	testing/firmware/crates/even-emulator-core/tests/renode_g2_audio.rs	Local source or adapted test
+crates/even-emulator-core/tests/renode_g2_controller.rs	testing/firmware/crates/even-emulator-core/tests/renode_g2_controller.rs	Local source or adapted test
+crates/even-emulator-core/tests/renode_g2_display.rs	testing/firmware/crates/even-emulator-core/tests/renode_g2_display.rs	Local source or adapted test
+crates/even-emulator-core/tests/renode_g2_dual.rs	testing/firmware/crates/even-emulator-core/tests/renode_g2_dual.rs	Local source or adapted test
+crates/even-emulator-core/tests/renode_g2_evenhub.rs	testing/firmware/crates/even-emulator-core/tests/renode_g2_evenhub.rs	Local source or adapted test
+crates/even-emulator-core/tests/renode_g2_files.rs	testing/firmware/crates/even-emulator-core/tests/renode_g2_files.rs	Local source or adapted test
+crates/even-emulator-core/tests/renode_g2_hey_even.rs	testing/firmware/crates/even-emulator-core/tests/renode_g2_hey_even.rs	Local source or adapted test
+crates/even-emulator-core/tests/renode_g2_io.rs	testing/firmware/crates/even-emulator-core/tests/renode_g2_io.rs	Local source or adapted test
+crates/even-emulator-core/tests/renode_g2_lens_input.rs	testing/firmware/crates/even-emulator-core/tests/renode_g2_lens_input.rs	Local source or adapted test
+crates/even-emulator-core/tests/renode_g2_ota.rs	testing/firmware/crates/even-emulator-core/tests/renode_g2_ota.rs	Local source or adapted test
+crates/even-emulator-core/tests/renode_g2_phone_commands.rs	testing/firmware/crates/even-emulator-core/tests/renode_g2_phone_commands.rs	Local source or adapted test
+crates/even-emulator-core/tests/renode_g2_recovery.rs	testing/firmware/crates/even-emulator-core/tests/renode_g2_recovery.rs	Local source or adapted test
+crates/even-emulator-core/tests/renode_g2_timer.rs	testing/firmware/crates/even-emulator-core/tests/renode_g2_timer.rs	Local source or adapted test
+crates/even-emulator-core/tests/renode_harness.rs	testing/firmware/crates/even-emulator-core/tests/renode_harness.rs	Local source or adapted test
+crates/even-emulator-core/tests/renode_r1.rs	testing/firmware/crates/even-emulator-core/tests/renode_r1.rs	Local source or adapted test
+crates/even-emulator-core/tests/renode_r1_board.rs	testing/firmware/crates/even-emulator-core/tests/renode_r1_board.rs	Local source or adapted test
+crates/even-emulator-core/tests/renode_r1_dfu.rs	testing/firmware/crates/even-emulator-core/tests/renode_r1_dfu.rs	Local source or adapted test
+crates/even-emulator-core/tests/renode_r1_sensors.rs	testing/firmware/crates/even-emulator-core/tests/renode_r1_sensors.rs	Local source or adapted test
+crates/even-emulator-core/tests/renode_r1_touch.rs	testing/firmware/crates/even-emulator-core/tests/renode_r1_touch.rs	Local source or adapted test
+crates/even-emulator-core/tests/renode_reset.rs	testing/firmware/crates/even-emulator-core/tests/renode_reset.rs	Local source or adapted test
+crates/even-emulator-core/tests/renode_sensors.rs	testing/firmware/crates/even-emulator-core/tests/renode_sensors.rs	Local source or adapted test
+crates/even-emulator-core/tests/renode_start_errors.rs	testing/firmware/crates/even-emulator-core/tests/renode_start_errors.rs	Local source or adapted test
+crates/even-emulator-core/tests/session.rs	testing/firmware/crates/even-emulator-core/tests/session.rs	Local source or adapted test
+crates/even-emulator-core/tests/session_contract.rs	testing/firmware/crates/even-emulator-core/tests/session_contract.rs	Local source or adapted test
+crates/even-emulator-core/tests/wire_events.rs	testing/firmware/crates/even-emulator-core/tests/wire_events.rs	Local source or adapted test
+crates/even-emulator-gpui/Cargo.toml		GPUI workbench outside library scope
+crates/even-emulator-gpui/src/attend.rs		GPUI workbench outside library scope
+crates/even-emulator-gpui/src/cli.rs		GPUI workbench outside library scope
+crates/even-emulator-gpui/src/device_host.rs		GPUI workbench outside library scope
+crates/even-emulator-gpui/src/host.rs		GPUI workbench outside library scope
+crates/even-emulator-gpui/src/lens.rs		GPUI workbench outside library scope
+crates/even-emulator-gpui/src/lib.rs		GPUI workbench outside library scope
+crates/even-emulator-gpui/src/main.rs		GPUI workbench outside library scope
+crates/even-emulator-gpui/src/matrix.rs		GPUI workbench outside library scope
+crates/even-emulator-gpui/src/model.rs		GPUI workbench outside library scope
+crates/even-emulator-gpui/src/stroke.rs		GPUI workbench outside library scope
+crates/even-emulator-gpui/src/token_store.rs		GPUI workbench outside library scope
+crates/even-emulator-gpui/src/wake.rs		GPUI workbench outside library scope
+crates/even-emulator-gpui/src/windows/common.rs		GPUI workbench outside library scope
+crates/even-emulator-gpui/src/windows/console.rs		GPUI workbench outside library scope
+crates/even-emulator-gpui/src/windows/console/catalog_view.rs		GPUI workbench outside library scope
+crates/even-emulator-gpui/src/windows/console/commands.rs		GPUI workbench outside library scope
+crates/even-emulator-gpui/src/windows/console/composer.rs		GPUI workbench outside library scope
+crates/even-emulator-gpui/src/windows/console/history.rs		GPUI workbench outside library scope
+crates/even-emulator-gpui/src/windows/console/history_view.rs		GPUI workbench outside library scope
+crates/even-emulator-gpui/src/windows/console/schema.rs		GPUI workbench outside library scope
+crates/even-emulator-gpui/src/windows/console/send_view.rs		GPUI workbench outside library scope
+crates/even-emulator-gpui/src/windows/device.rs		GPUI workbench outside library scope
+crates/even-emulator-gpui/src/windows/events.rs		GPUI workbench outside library scope
+crates/even-emulator-gpui/src/windows/inspector.rs		GPUI workbench outside library scope
+crates/even-emulator-gpui/src/windows/inspector/controls.rs		GPUI workbench outside library scope
+crates/even-emulator-gpui/src/windows/inspector/panels.rs		GPUI workbench outside library scope
+crates/even-emulator-gpui/src/windows/inspector/snapshot.rs		GPUI workbench outside library scope
+crates/even-emulator-gpui/src/windows/logs.rs		GPUI workbench outside library scope
+crates/even-emulator-gpui/src/windows/mac_mic.rs		GPUI workbench outside library scope
+crates/even-emulator-gpui/src/windows/mod.rs		GPUI workbench outside library scope
+crates/even-emulator-gpui/src/windows/scenarios.rs		GPUI workbench outside library scope
+crates/even-emulator-gpui/tests/attended.rs		GPUI workbench outside library scope
+crates/even-emulator-gpui/tests/console_window.rs		GPUI workbench outside library scope
+crates/even-emulator-gpui/tests/events_logs_window.rs		GPUI workbench outside library scope
+crates/even-emulator-gpui/tests/inspector_scenarios_window.rs		GPUI workbench outside library scope
+crates/even-emulator-gpui/tests/start_errors.rs		GPUI workbench outside library scope
+crates/even-emulator-gpui/tests/support/mod.rs		GPUI workbench outside library scope
+crates/even-emulator-gpui/tests/ui.rs		GPUI workbench outside library scope
+crates/even-lc3/Cargo.toml	crates/audio/Cargo.toml	Local source or adapted test
+crates/even-lc3/LICENSE	crates/audio/LICENSE	Local source or adapted test
+crates/even-lc3/LICENSE-DOCS	crates/audio/LICENSE-DOCS	Local source or adapted test
+crates/even-lc3/NOTICE.md	crates/audio/NOTICE.md	Local source or adapted test
+crates/even-lc3/build.rs	crates/audio/build.rs	Local source or adapted test
+crates/even-lc3/cpp/even_lc3.c	crates/audio/cpp/even_lc3.c	Local source or adapted test
+crates/even-lc3/cpp/even_lc3.h	crates/audio/cpp/even_lc3.h	Local source or adapted test
+crates/even-lc3/cpp/liblc3/LICENSE	crates/audio/cpp/liblc3/LICENSE	Local source or adapted test
+crates/even-lc3/cpp/liblc3/attdet.c	crates/audio/cpp/liblc3/attdet.c	Local source or adapted test
+crates/even-lc3/cpp/liblc3/attdet.h	crates/audio/cpp/liblc3/attdet.h	Local source or adapted test
+crates/even-lc3/cpp/liblc3/bits.c	crates/audio/cpp/liblc3/bits.c	Local source or adapted test
+crates/even-lc3/cpp/liblc3/bits.h	crates/audio/cpp/liblc3/bits.h	Local source or adapted test
+crates/even-lc3/cpp/liblc3/bwdet.c	crates/audio/cpp/liblc3/bwdet.c	Local source or adapted test
+crates/even-lc3/cpp/liblc3/bwdet.h	crates/audio/cpp/liblc3/bwdet.h	Local source or adapted test
+crates/even-lc3/cpp/liblc3/common.h	crates/audio/cpp/liblc3/common.h	Local source or adapted test
+crates/even-lc3/cpp/liblc3/energy.c	crates/audio/cpp/liblc3/energy.c	Local source or adapted test
+crates/even-lc3/cpp/liblc3/energy.h	crates/audio/cpp/liblc3/energy.h	Local source or adapted test
+crates/even-lc3/cpp/liblc3/fastmath.h	crates/audio/cpp/liblc3/fastmath.h	Local source or adapted test
+crates/even-lc3/cpp/liblc3/lc3.c	crates/audio/cpp/liblc3/lc3.c	Local source or adapted test
+crates/even-lc3/cpp/liblc3/lc3.h	crates/audio/cpp/liblc3/lc3.h	Local source or adapted test
+crates/even-lc3/cpp/liblc3/lc3_private.h	crates/audio/cpp/liblc3/lc3_private.h	Local source or adapted test
+crates/even-lc3/cpp/liblc3/ltpf.c	crates/audio/cpp/liblc3/ltpf.c	Local source or adapted test
+crates/even-lc3/cpp/liblc3/ltpf.h	crates/audio/cpp/liblc3/ltpf.h	Local source or adapted test
+crates/even-lc3/cpp/liblc3/ltpf_arm.h	crates/audio/cpp/liblc3/ltpf_arm.h	Local source or adapted test
+crates/even-lc3/cpp/liblc3/ltpf_mve.h	crates/audio/cpp/liblc3/ltpf_mve.h	Local source or adapted test
+crates/even-lc3/cpp/liblc3/ltpf_neon.h	crates/audio/cpp/liblc3/ltpf_neon.h	Local source or adapted test
+crates/even-lc3/cpp/liblc3/mdct.c	crates/audio/cpp/liblc3/mdct.c	Local source or adapted test
+crates/even-lc3/cpp/liblc3/mdct.h	crates/audio/cpp/liblc3/mdct.h	Local source or adapted test
+crates/even-lc3/cpp/liblc3/mdct_neon.h	crates/audio/cpp/liblc3/mdct_neon.h	Local source or adapted test
+crates/even-lc3/cpp/liblc3/plc.c	crates/audio/cpp/liblc3/plc.c	Local source or adapted test
+crates/even-lc3/cpp/liblc3/plc.h	crates/audio/cpp/liblc3/plc.h	Local source or adapted test
+crates/even-lc3/cpp/liblc3/sns.c	crates/audio/cpp/liblc3/sns.c	Local source or adapted test
+crates/even-lc3/cpp/liblc3/sns.h	crates/audio/cpp/liblc3/sns.h	Local source or adapted test
+crates/even-lc3/cpp/liblc3/spec.c	crates/audio/cpp/liblc3/spec.c	Local source or adapted test
+crates/even-lc3/cpp/liblc3/spec.h	crates/audio/cpp/liblc3/spec.h	Local source or adapted test
+crates/even-lc3/cpp/liblc3/tables.c	crates/audio/cpp/liblc3/tables.c	Local source or adapted test
+crates/even-lc3/cpp/liblc3/tables.h	crates/audio/cpp/liblc3/tables.h	Local source or adapted test
+crates/even-lc3/cpp/liblc3/tns.c	crates/audio/cpp/liblc3/tns.c	Local source or adapted test
+crates/even-lc3/cpp/liblc3/tns.h	crates/audio/cpp/liblc3/tns.h	Local source or adapted test
+crates/even-lc3/cpp/packet.c	crates/audio/cpp/packet.c	Local source or adapted test
+crates/even-lc3/fixtures/expected-decode.json	crates/audio/fixtures/expected-decode.json	Local source or adapted test
+crates/even-lc3/fixtures/valid-packet-204.json	crates/audio/fixtures/valid-packet-204.json	Local source or adapted test
+crates/even-lc3/fixtures/valid-packet-205.json	crates/audio/fixtures/valid-packet-205.json	Local source or adapted test
+crates/even-lc3/probes/host_probe.c	crates/audio/probes/host_probe.c	Local source or adapted test
+crates/even-lc3/src/lib.rs	crates/audio/src/lib.rs	Local source or adapted test
+crates/even-lc3/tests/native_fixtures.rs	crates/audio/tests/native_fixtures.rs	Local source or adapted test
+crates/even-lc3/tools/lc3_fixture_gen.c	crates/audio/tools/lc3_fixture_gen.c	Local source or adapted test
+crates/even-protocol/Cargo.toml	crates/even-protocol/Cargo.toml	Local source or adapted test
+crates/even-protocol/examples/DoubleOracle.java	crates/even-protocol/examples/DoubleOracle.java	Local source or adapted test
+crates/even-protocol/examples/bench-sdk.rs	crates/even-protocol/examples/bench-sdk.rs	Local source or adapted test
+crates/even-protocol/examples/differential_jvm_double.rs	crates/even-protocol/examples/differential_jvm_double.rs	Local source or adapted test
+crates/even-protocol/src/bytes.rs	crates/even-protocol/src/bytes.rs	Local source or adapted test
+crates/even-protocol/src/crc.rs	crates/even-protocol/src/crc.rs	Local source or adapted test
+crates/even-protocol/src/device.rs	crates/even-protocol/src/device.rs	Local source or adapted test
+crates/even-protocol/src/errors.rs	crates/even-protocol/src/errors.rs	Local source or adapted test
+crates/even-protocol/src/g2/apps.json	crates/even-protocol/src/g2/apps.json	Local source or adapted test
+crates/even-protocol/src/g2/companion.json	crates/even-protocol/src/g2/companion.json	Local source or adapted test
+crates/even-protocol/src/g2/dashboard.json	crates/even-protocol/src/g2/dashboard.json	Local source or adapted test
+crates/even-protocol/src/g2/device.json	crates/even-protocol/src/g2/device.json	Local source or adapted test
+crates/even-protocol/src/g2/efs.rs	crates/even-protocol/src/g2/efs.rs	Local source or adapted test
+crates/even-protocol/src/g2/evenai.json	crates/even-protocol/src/g2/evenai.json	Local source or adapted test
+crates/even-protocol/src/g2/frame.rs	crates/even-protocol/src/g2/frame.rs	Local source or adapted test
+crates/even-protocol/src/g2/hub.rs	crates/even-protocol/src/g2/hub.rs	Local source or adapted test
+crates/even-protocol/src/g2/image.rs	crates/even-protocol/src/g2/image.rs	Local source or adapted test
+crates/even-protocol/src/g2/mobile_services.rs	crates/even-protocol/src/g2/mobile_services.rs	Local source or adapted test
+crates/even-protocol/src/g2/ota.rs	crates/even-protocol/src/g2/ota.rs	Local source or adapted test
+crates/even-protocol/src/g2/services.rs	crates/even-protocol/src/g2/services.rs	Local source or adapted test
+crates/even-protocol/src/g2/settings.json	crates/even-protocol/src/g2/settings.json	Local source or adapted test
+crates/even-protocol/src/gatt.rs	crates/even-protocol/src/gatt.rs	Local source or adapted test
+crates/even-protocol/src/gatt/bridge.rs	crates/even-protocol/src/gatt/bridge.rs	Local source or adapted test
+crates/even-protocol/src/gatt/bridge/server.rs	crates/even-protocol/src/gatt/bridge/server.rs	Local source or adapted test
+crates/even-protocol/src/lib.rs	crates/even-protocol/src/lib.rs	Local source or adapted test
+crates/even-protocol/src/mini_json.rs	crates/even-protocol/src/mini_json.rs	Local source or adapted test
+crates/even-protocol/src/mobile.rs	crates/even-protocol/src/mobile.rs	Local source or adapted test
+crates/even-protocol/src/numeric.rs	crates/even-protocol/src/numeric.rs	Local source or adapted test
+crates/even-protocol/src/proto.rs	crates/even-protocol/src/proto.rs	Local source or adapted test
+crates/even-protocol/src/proto/fields.rs	crates/even-protocol/src/proto/fields.rs	Local source or adapted test
+crates/even-protocol/src/r1/dfu.rs	crates/even-protocol/src/r1/dfu.rs	Local source or adapted test
+crates/even-protocol/src/r1/frame.rs	crates/even-protocol/src/r1/frame.rs	Local source or adapted test
+crates/even-protocol/src/r1/health.rs	crates/even-protocol/src/r1/health.rs	Local source or adapted test
+crates/even-protocol/src/r1/phone.rs	crates/even-protocol/src/r1/phone.rs	Local source or adapted test
+crates/even-protocol/src/util.rs	crates/even-protocol/src/util.rs	Local source or adapted test
+crates/even-protocol/src/wire-independent.json	crates/even-protocol/src/wire-independent.json	Local source or adapted test
+crates/even-protocol/tests/fixtures/hub.json		Captured vectors omitted in favor of synthetic tests
+crates/even-protocol/tests/independent_schema.rs	testing/protocol-tests/tests/independent_schema.rs	Local source or adapted test
+crates/even-protocol/tests/mobile_services.rs	crates/even-protocol/tests/mobile_services.rs	Local source or adapted test
+crates/even-protocol/tests/r1_frame.rs	testing/protocol-tests/tests/r1_frame.rs	Local source or adapted test
+crates/even-protocol/tests/source_bytes.rs	crates/even-protocol/tests/source_bytes.rs	Local source or adapted test
+crates/even-protocol/tests/source_device.rs	crates/even-protocol/tests/source_device.rs	Local source or adapted test
+crates/even-protocol/tests/source_efs.rs	crates/even-protocol/tests/source_efs.rs	Local source or adapted test
+crates/even-protocol/tests/source_even_ai.rs	crates/even-protocol/tests/source_even_ai.rs	Local source or adapted test
+crates/even-protocol/tests/source_g2_firmware_pin.rs	crates/even-protocol/tests/source_g2_firmware_pin.rs	Local source or adapted test
+crates/even-protocol/tests/source_g2_service_more.rs	crates/even-protocol/tests/source_g2_service_more.rs	Local source or adapted test
+crates/even-protocol/tests/source_g2_vectors.rs	crates/even-protocol/tests/source_g2_vectors.rs	Local source or adapted test
+crates/even-protocol/tests/source_gomore_demo.rs	crates/even-protocol/tests/source_gomore_demo.rs	Local source or adapted test
+crates/even-protocol/tests/source_hub.rs	testing/protocol-tests/tests/source_hub.rs	Local source or adapted test
+crates/even-protocol/tests/source_image.rs	crates/even-protocol/tests/source_image.rs	Local source or adapted test
+crates/even-protocol/tests/source_mobile.rs	crates/even-protocol/tests/source_mobile.rs	Local source or adapted test
+crates/even-protocol/tests/source_numbers.rs	crates/even-protocol/tests/source_numbers.rs	Local source or adapted test
+crates/even-protocol/tests/source_proto.rs	crates/even-protocol/tests/source_proto.rs	Local source or adapted test
+crates/even-protocol/tests/source_r1_firmware_pin.rs	crates/even-protocol/tests/source_r1_firmware_pin.rs	Local source or adapted test
+crates/even-protocol/tests/source_ring_vectors.rs	crates/even-protocol/tests/source_ring_vectors.rs	Local source or adapted test
+crates/even-protocol/tests/source_vectors.rs	crates/even-protocol/tests/source_vectors.rs	Local source or adapted test
+crates/even-sdk/Cargo.toml	crates/session/Cargo.toml	Local source or adapted test
+crates/even-sdk/README.md	docs/reference/sdk/README.md	Selected original sections; omitted upstream-only or mixed-source material
+crates/even-sdk/src/action_progress.rs	crates/session/src/action_progress.rs	Local source or adapted test
+crates/even-sdk/src/connection.rs	crates/session/src/connection.rs	Local source or adapted test
+crates/even-sdk/src/connection/discovery.rs	crates/session/src/connection/discovery.rs	Local source or adapted test
+crates/even-sdk/src/connection/emulator_config.rs	crates/session/src/connection/emulator_config.rs	Local source or adapted test
+crates/even-sdk/src/connection/probe.rs	crates/session/src/connection/probe.rs	Local source or adapted test
+crates/even-sdk/src/connection/target.rs	crates/session/src/connection/target.rs	Local source or adapted test
+crates/even-sdk/src/console_transport.rs	crates/session/src/console_transport.rs	Local source or adapted test
+crates/even-sdk/src/dashboard.rs	crates/session/src/dashboard.rs	Local source or adapted test
+crates/even-sdk/src/dashboard/layout.rs	crates/session/src/dashboard/layout.rs	Local source or adapted test
+crates/even-sdk/src/deadline.rs	crates/session/src/deadline.rs	Local source or adapted test
+crates/even-sdk/src/device_settings.rs	crates/session/src/device_settings.rs	Local source or adapted test
+crates/even-sdk/src/device_settings/local_tools.rs	crates/session/src/device_settings/local_tools.rs	Local source or adapted test
+crates/even-sdk/src/device_settings/ticket.rs	crates/session/src/device_settings/ticket.rs	Local source or adapted test
+crates/even-sdk/src/efs_transfer.rs	crates/session/src/efs_transfer.rs	Local source or adapted test
+crates/even-sdk/src/even_ai.rs	crates/session/src/even_ai.rs	Local source or adapted test
+crates/even-sdk/src/even_ai/microphone.rs	crates/session/src/even_ai/microphone.rs	Local source or adapted test
+crates/even-sdk/src/even_ai/requests.rs	crates/session/src/even_ai/requests.rs	Local source or adapted test
+crates/even-sdk/src/even_ai/source_tests.rs	crates/session/src/even_ai/source_tests.rs	Local source or adapted test
+crates/even-sdk/src/even_ai/voice.rs	crates/session/src/even_ai/voice.rs	Local source or adapted test
+crates/even-sdk/src/firmware.rs	crates/session/src/firmware.rs	Local source or adapted test
+crates/even-sdk/src/firmware/cache.rs	crates/session/src/firmware/cache.rs	Local source or adapted test
+crates/even-sdk/src/firmware/cache/owner.rs	crates/session/src/firmware/cache/owner.rs	Local source or adapted test
+crates/even-sdk/src/firmware/cache/spec.rs	crates/session/src/firmware/cache/spec.rs	Local source or adapted test
+crates/even-sdk/src/firmware/cache/verified_files.rs	crates/session/src/firmware/cache/verified_files.rs	Local source or adapted test
+crates/even-sdk/src/firmware/cache/zip.rs	crates/session/src/firmware/cache/zip.rs	Local source or adapted test
+crates/even-sdk/src/firmware/dedicated.rs	crates/session/src/firmware/dedicated.rs	Local source or adapted test
+crates/even-sdk/src/firmware/fixture.rs	crates/session/src/firmware/fixture.rs	Local source or adapted test
+crates/even-sdk/src/firmware/installation.rs	crates/session/src/firmware/installation.rs	Local source or adapted test
+crates/even-sdk/src/firmware/report.rs	crates/session/src/firmware/report.rs	Local source or adapted test
+crates/even-sdk/src/firmware/request.rs	crates/session/src/firmware/request.rs	Local source or adapted test
+crates/even-sdk/src/firmware/request/acquisition.rs	crates/session/src/firmware/request/acquisition.rs	Local source or adapted test
+crates/even-sdk/src/firmware/request/acquisition/tests.rs	crates/session/src/firmware/request/acquisition/tests.rs	Local source or adapted test
+crates/even-sdk/src/firmware/transfer_tests.rs	crates/session/src/firmware/transfer_tests.rs	Local source or adapted test
+crates/even-sdk/src/g2_device_auth.rs	crates/session/src/g2_device_auth.rs	Local source or adapted test
+crates/even-sdk/src/glass_apps.rs	crates/session/src/glass_apps.rs	Local source or adapted test
+crates/even-sdk/src/glasses_status.rs	crates/session/src/glasses_status.rs	Local source or adapted test
+crates/even-sdk/src/gomore.rs	crates/session/src/gomore.rs	Local source or adapted test
+crates/even-sdk/src/gomore_setup.rs	crates/session/src/gomore_setup.rs	Local source or adapted test
+crates/even-sdk/src/health_history.rs	crates/session/src/health_history.rs	Local source or adapted test
+crates/even-sdk/src/hub.rs	crates/session/src/hub.rs	Local source or adapted test
+crates/even-sdk/src/hub/local.rs	crates/session/src/hub/local.rs	Local source or adapted test
+crates/even-sdk/src/hub/local/png.rs	crates/session/src/hub/local/png.rs	Local source or adapted test
+crates/even-sdk/src/hub/local/storage.rs	crates/session/src/hub/local/storage.rs	Local source or adapted test
+crates/even-sdk/src/lc3.rs	crates/session/src/lc3.rs	Local source or adapted test
+crates/even-sdk/src/lib.rs	crates/session/src/lib.rs	Local source or adapted test
+crates/even-sdk/src/mock.rs	crates/session/src/mock.rs	Local source or adapted test
+crates/even-sdk/src/navigation.rs	crates/session/src/navigation.rs	Local source or adapted test
+crates/even-sdk/src/notes.rs	crates/session/src/notes.rs	Local source or adapted test
+crates/even-sdk/src/notifications.rs	crates/session/src/notifications.rs	Local source or adapted test
+crates/even-sdk/src/notifications/capture.rs	crates/session/src/notifications/capture.rs	Local source or adapted test
+crates/even-sdk/src/notifications/settings.rs	crates/session/src/notifications/settings.rs	Local source or adapted test
+crates/even-sdk/src/r1_dfu.rs	crates/session/src/r1_dfu.rs	Local source or adapted test
+crates/even-sdk/src/r1_dfu/entry.rs	crates/session/src/r1_dfu/entry.rs	Local source or adapted test
+crates/even-sdk/src/r1_dfu/transfer.rs	crates/session/src/r1_dfu/transfer.rs	Local source or adapted test
+crates/even-sdk/src/r1_dfu/transfer/source_vectors.rs	crates/session/src/r1_dfu/transfer/source_vectors.rs	Local source or adapted test
+crates/even-sdk/src/redaction.rs	crates/session/src/redaction.rs	Local source or adapted test
+crates/even-sdk/src/ring.rs	crates/session/src/ring.rs	Local source or adapted test
+crates/even-sdk/src/ring/health_vectors.rs	crates/session/src/ring/health_vectors.rs	Local source or adapted test
+crates/even-sdk/src/ring/requests.rs	crates/session/src/ring/requests.rs	Local source or adapted test
+crates/even-sdk/src/session_diagnostics.rs	crates/session/src/session_diagnostics.rs	Local source or adapted test
+crates/even-sdk/src/session_report.rs	crates/session/src/session_report.rs	Local source or adapted test
+crates/even-sdk/src/storage.rs	crates/session/src/storage.rs	Local source or adapted test
+crates/even-sdk/src/storage/files.rs	crates/session/src/storage/files.rs	Local source or adapted test
+crates/even-sdk/src/storage/health.rs	crates/session/src/storage/health.rs	Local source or adapted test
+crates/even-sdk/src/tests/lifecycle.rs	crates/session/src/tests/lifecycle.rs	Local source or adapted test
+crates/even-sdk/src/tests/session_hardening.rs	crates/session/src/tests/session_hardening.rs	Local source or adapted test
+crates/even-sdk/src/traffic.rs	crates/session/src/traffic.rs	Local source or adapted test
+crates/even-sdk/src/translate.rs	crates/session/src/translate.rs	Local source or adapted test
+crates/even-sdk/test-mapping.tsv	docs/migration.tsv	Replaced by local test ledger
+crates/even-sdk/tests/connection.rs	crates/connection/tests/connection.rs	Local source or adapted test
+crates/even-sdk/tests/device_settings.rs	testing/session-tests/tests/device_settings.rs	Local source or adapted test
+crates/even-sdk/tests/emulator_config.rs	testing/session-tests/tests/emulator_config.rs	Local source or adapted test
+crates/even-sdk/tests/even_ai.rs		Depends on omitted packet captures. Synthetic cases in even_ai_parity.rs
+crates/even-sdk/tests/even_ai_parity.rs	testing/session-tests/tests/even_ai_parity.rs	Local source or adapted test
+crates/even-sdk/tests/even_ai_source.rs	testing/session-tests/tests/even_ai_source.rs	Local source or adapted test
+crates/even-sdk/tests/feature_registration.rs	testing/session-tests/tests/feature_registration.rs	Local source or adapted test
+crates/even-sdk/tests/firmware_cache.rs	testing/session-tests/tests/firmware_cache.rs	Local source or adapted test
+crates/even-sdk/tests/firmware_owner_reports.rs	testing/session-tests/tests/firmware_owner_reports.rs	Local source or adapted test
+crates/even-sdk/tests/firmware_owners_cache.rs	testing/session-tests/tests/firmware_owners_cache.rs	Local source or adapted test
+crates/even-sdk/tests/firmware_owners_parity.rs	testing/session-tests/tests/firmware_owners_parity.rs	Local source or adapted test
+crates/even-sdk/tests/firmware_owners_r1_entry.rs	testing/session-tests/tests/firmware_owners_r1_entry.rs	Local source or adapted test
+crates/even-sdk/tests/firmware_source_cases.rs	testing/session-tests/tests/firmware_source_cases.rs	Local source or adapted test
+crates/even-sdk/tests/fixtures/app_packets.json		Captured vectors omitted in favor of synthetic tests
+crates/even-sdk/tests/fixtures/dashboard_layout.json		Captured vectors omitted in favor of synthetic tests
+crates/even-sdk/tests/fixtures/even_ai.json		Captured vectors omitted in favor of synthetic tests
+crates/even-sdk/tests/g2_app_source_dashboard.rs	testing/session-tests/tests/g2_app_source_dashboard.rs	Local source or adapted test
+crates/even-sdk/tests/g2_app_source_packets.rs	testing/session-tests/tests/g2_app_source_packets.rs	Local source or adapted test
+crates/even-sdk/tests/g2_app_source_regressions.rs	testing/session-tests/tests/g2_app_source_regressions.rs	Local source or adapted test
+crates/even-sdk/tests/g2_app_source_support/mod.rs	testing/session-tests/tests/g2_app_source_support/mod.rs	Local source or adapted test
+crates/even-sdk/tests/g2_device_auth.rs	crates/control/tests/g2_device_auth.rs	Local source or adapted test
+crates/even-sdk/tests/g2_link.rs	testing/session-tests/tests/g2_link.rs	Local source or adapted test
+crates/even-sdk/tests/gatt_server.rs	crates/connection/tests/gatt_server.rs	Local source or adapted test
+crates/even-sdk/tests/glass_owner_parity.rs	testing/session-tests/tests/glass_owner_parity.rs	Local source or adapted test
+crates/even-sdk/tests/gomore_local_key.rs	testing/session-tests/tests/gomore_local_key.rs	Local source or adapted test
+crates/even-sdk/tests/health_history.rs	testing/session-tests/tests/health_history.rs	Local source or adapted test
+crates/even-sdk/tests/lc3_unavailable.rs	testing/session-tests/tests/lc3_unavailable.rs	Local source or adapted test
+crates/even-sdk/tests/local_hub.rs	testing/session-tests/tests/local_hub.rs	Local source or adapted test
+crates/even-sdk/tests/notifications.rs	testing/session-tests/tests/notifications.rs	Local source or adapted test
+crates/even-sdk/tests/port_extras.rs	testing/session-tests/tests/port_extras.rs	Local source or adapted test
+crates/even-sdk/tests/session_parity.rs	testing/session-tests/tests/session_parity.rs	Local source or adapted test
+crates/even-sdk/tests/storage.rs	crates/r1/tests/storage.rs	Local source or adapted test
+crates/even-sdk/tests/terminal.rs	testing/session-tests/tests/terminal.rs	Local source or adapted test
+crates/even-sdk/tests/traffic.rs	crates/control/tests/traffic.rs	Local source or adapted test
+crates/even-sdk/uniffi.toml	crates/session/uniffi.toml	Local source or adapted test
+crates/even-testing/Cargo.toml	testing/firmware/crates/even-testing/Cargo.toml	Local source or adapted test
+crates/even-testing/build.rs	testing/firmware/crates/even-testing/build.rs	Local source or adapted test
+crates/even-testing/src/actions.rs	testing/firmware/crates/even-testing/src/actions.rs	Local source or adapted test
+crates/even-testing/src/bin/even-test-host.rs	testing/firmware/crates/even-testing/src/bin/even-test-host.rs	Local source or adapted test
+crates/even-testing/src/bridge_options.rs	testing/firmware/crates/even-testing/src/bridge_options.rs	Local source or adapted test
+crates/even-testing/src/control.rs	testing/firmware/crates/even-testing/src/control.rs	Local source or adapted test
+crates/even-testing/src/evidence.rs	testing/firmware/crates/even-testing/src/evidence.rs	Local source or adapted test
+crates/even-testing/src/guards.rs	testing/firmware/crates/even-testing/src/guards.rs	Local source or adapted test
+crates/even-testing/src/lib.rs	testing/firmware/crates/even-testing/src/lib.rs	Local source or adapted test
+crates/even-testing/tests/bridge_options.rs	testing/firmware/crates/even-testing/tests/bridge_options.rs	Local source or adapted test
+crates/even-testing/tests/bridge_ownership.rs	testing/firmware/crates/even-testing/tests/bridge_ownership.rs	Local source or adapted test
+crates/even-testing/tests/command_contract.rs	testing/firmware/crates/even-testing/tests/command_contract.rs	Local source or adapted test
+crates/even-testing/tests/fixture_lifecycle.rs	testing/firmware/crates/even-testing/tests/fixture_lifecycle.rs	Local source or adapted test
+crates/even-testing/tests/fixtures.rs	testing/firmware/crates/even-testing/tests/fixtures.rs	Local source or adapted test
+crates/even-testing/tests/fixtures/gomore-ready-source.json	testing/firmware/crates/even-testing/tests/fixtures/gomore-ready-source.json	Local source or adapted test
+crates/even-testing/tests/fixtures/gomore-ready-source.txt	testing/firmware/crates/even-testing/tests/fixtures/gomore-ready-source.txt	Local source or adapted test
+crates/even-testing/tests/g2_update.rs	testing/firmware/crates/even-testing/tests/g2_update.rs	Local source or adapted test
+crates/even-testing/tests/gomore_demo_source.rs	testing/firmware/crates/even-testing/tests/gomore_demo_source.rs	Local source or adapted test
+crates/even-testing/tests/gomore_frame_source.rs	testing/firmware/crates/even-testing/tests/gomore_frame_source.rs	Local source or adapted test
+crates/even-testing/tests/gomore_live.rs	testing/firmware/crates/even-testing/tests/gomore_live.rs	Local source or adapted test
+crates/even-testing/tests/gomore_source_raw.rs	testing/firmware/crates/even-testing/tests/gomore_source_raw.rs	Local source or adapted test
+crates/even-testing/tests/host.rs	testing/firmware/crates/even-testing/tests/host.rs	Local source or adapted test
+crates/even-testing/tests/native_lifecycle.rs	testing/firmware/crates/even-testing/tests/native_lifecycle.rs	Local source or adapted test
+crates/even-testing/tests/offline_state.rs	testing/firmware/crates/even-testing/tests/offline_state.rs	Local source or adapted test
+crates/even-testing/tests/r1_dfu_faults.rs	testing/firmware/crates/even-testing/tests/r1_dfu_faults.rs	Local source or adapted test
+crates/even-testing/tests/r1_offline_session.rs	testing/firmware/crates/even-testing/tests/r1_offline_session.rs	Local source or adapted test
+crates/even-testing/tests/r1_source_scenario.rs	testing/firmware/crates/even-testing/tests/r1_source_scenario.rs	Local source or adapted test
+crates/even-testing/tests/r1_update.rs	testing/firmware/crates/even-testing/tests/r1_update.rs	Local source or adapted test
+crates/even-testing/tests/session.rs	testing/firmware/crates/even-testing/tests/session.rs	Local source or adapted test
+crates/even-testing/tests/session/official_ota.rs	testing/firmware/crates/even-testing/tests/session/official_ota.rs	Local source or adapted test
+crates/even-testing/tests/session/recovery.rs	testing/firmware/crates/even-testing/tests/session/recovery.rs	Local source or adapted test
+crates/even-testing/uniffi.toml	testing/firmware/crates/even-testing/uniffi.toml	Local source or adapted test
+docs/emulator/ARCHITECTURE.md	docs/reference/emulator/ARCHITECTURE.md	Original narrative or notice retained with source attribution and adjusted links
+docs/emulator/CHANGELOG.md		Retired Node package release note
+docs/emulator/LICENSE	docs/reference/emulator/LICENSE	License or attribution text preserved verbatim
+docs/emulator/LICENSE-DOCS	docs/reference/emulator/LICENSE-DOCS	License or attribution text preserved verbatim
+docs/emulator/NOTICE.md	testing/firmware/docs/emulator/NOTICE.md	Emulator workspace
+docs/emulator/README.md	docs/reference/emulator/README.md	Selected original sections; omitted upstream-only or mixed-source material
+docs/emulator/agents.md	docs/reference/emulator/agents.md	Original narrative or notice retained with source attribution and adjusted links
+docs/emulator/benchmark.md	docs/reference/emulator/benchmark.md	Original narrative or notice retained with source attribution and adjusted links
+docs/emulator/consumer.md	docs/reference/emulator/consumer.md	Original narrative or notice retained with source attribution and adjusted links
+docs/emulator/executor.md	docs/reference/emulator/executor.md	Original narrative or notice retained with source attribution and adjusted links
+docs/emulator/features.md	docs/reference/emulator/features.md	Selected original sections; omitted upstream-only or mixed-source material
+docs/emulator/gatt-bridge.md	docs/reference/emulator/gatt-bridge.md	Original narrative or notice retained with source attribution and adjusted links
+docs/emulator/gpui.md	docs/reference/emulator/gpui.md	Original narrative or notice retained with source attribution and adjusted links
+docs/emulator/renode-g2-case-power.md	docs/reference/emulator/renode-g2-case-power.md	Original narrative or notice retained with source attribution and adjusted links
+docs/emulator/renode-g2.md	docs/reference/emulator/renode-g2.md	Archived technical notes with local attribution and links
+docs/emulator/renode-r1.md	docs/reference/emulator/renode-r1.md	Archived technical notes with local attribution and links
+docs/emulator/verification.md	docs/reference/emulator/verification.md	Original narrative or notice retained with source attribution and adjusted links
+docs/maintenance.md	docs/reference/maintenance.md	Selected original sections; omitted upstream-only or mixed-source material
+docs/migration/action-validation.md		Upstream-only action driver workflow depends on excluded screenshots, generated reports, and fixtures
+docs/migration/architecture.md	docs/reference/migration/architecture.md	Selected original sections; omitted upstream-only or mixed-source material
+docs/migration/decisions.tsv		Machine-readable migration inventory or generated digest
+docs/migration/design.md	docs/reference/migration/design.md	Original narrative or notice retained with source attribution and adjusted links
+docs/migration/even-ai.md	docs/reference/migration/even-ai.md	Original narrative or notice retained with source attribution and adjusted links
+docs/migration/evidence/ai-voice.tsv		Generated migration evidence or run record
+docs/migration/evidence/android-app-declarations.tsv		Generated app declaration or fixture evidence
+docs/migration/evidence/android-live.json		Generated migration evidence or run record
+docs/migration/evidence/android-local-bridge.tsv		Generated migration evidence or run record
+docs/migration/evidence/android-phone-mic.tsv		Generated migration evidence or run record
+docs/migration/evidence/apple-mac.tsv		Generated migration evidence or run record
+docs/migration/evidence/apple-providers.tsv		Generated migration evidence or run record
+docs/migration/evidence/binding-freshness.md	docs/reference/migration/evidence/binding-freshness.md	Archived technical notes with local attribution and links
+docs/migration/evidence/ble-android-entry.tsv		Generated migration evidence or run record
+docs/migration/evidence/ble-android-recheck.tsv		Generated migration evidence or run record
+docs/migration/evidence/ble-apple-entry.tsv		Generated migration evidence or run record
+docs/migration/evidence/ble-apple-recheck.tsv		Generated migration evidence or run record
+docs/migration/evidence/ble-both.tsv		Generated migration evidence or run record
+docs/migration/evidence/bonding.tsv		Generated migration evidence or run record
+docs/migration/evidence/ci-files.tsv		Generated migration evidence or run record
+docs/migration/evidence/consumer-scripts.md	docs/reference/migration/evidence/consumer-scripts.md	Archived technical notes with local attribution and links
+docs/migration/evidence/consumer-scripts.tsv		Generated migration evidence or run record
+docs/migration/evidence/document-features.tsv		Generated migration evidence or run record
+docs/migration/evidence/emulator-audit.md	docs/reference/migration/evidence/emulator-audit.md	Archived technical notes with local attribution and links
+docs/migration/evidence/emulator-audit.tsv		Generated migration evidence or run record
+docs/migration/evidence/even-ai-owner.tsv		Generated migration evidence or run record
+docs/migration/evidence/files-audit.tsv		Generated migration evidence or run record
+docs/migration/evidence/firmware-owners-parity.tsv		Generated migration evidence or run record
+docs/migration/evidence/firmware-source.tsv		Generated migration evidence or run record
+docs/migration/evidence/g2-core-install.json		Generated migration evidence or run record
+docs/migration/evidence/g2-dedicated-install.json		Generated migration evidence or run record
+docs/migration/evidence/g2-link.tsv		Generated migration evidence or run record
+docs/migration/evidence/g2-sdk-fixtures.json		Generated app declaration or fixture evidence
+docs/migration/evidence/g2-websocket-install.json		Generated migration evidence or run record
+docs/migration/evidence/gatt-cccd-renode.md	docs/reference/migration/evidence/gatt-cccd-renode.md	Archived technical notes with local attribution and links
+docs/migration/evidence/gatt-guards.md	docs/reference/migration/evidence/gatt-guards.md	Archived technical notes with local attribution and links
+docs/migration/evidence/gomore-demo.md	docs/reference/migration/evidence/gomore-demo.md	Archived technical notes with local attribution and links
+docs/migration/evidence/gomore-key-app.tsv		Generated migration evidence or run record
+docs/migration/evidence/heartbeat.json		Generated migration evidence or run record
+docs/migration/evidence/host-commands.md	docs/reference/migration/evidence/host-commands.md	Archived technical notes with local attribution and links
+docs/migration/evidence/ios-app-declarations.tsv		Generated app declaration or fixture evidence
+docs/migration/evidence/ios-live.json		Generated migration evidence or run record
+docs/migration/evidence/lc3-files.tsv		Generated migration evidence or run record
+docs/migration/evidence/lc3-host.md	docs/reference/migration/evidence/lc3-host.md	Archived technical notes with local attribution and links
+docs/migration/evidence/lc3-native.md	docs/reference/migration/evidence/lc3-native.md	Archived technical notes with local attribution and links
+docs/migration/evidence/matrix-process.md	docs/reference/migration/evidence/matrix-process.md	Archived technical notes with local attribution and links
+docs/migration/evidence/protocol-files.tsv		Generated migration evidence or run record
+docs/migration/evidence/r1-dfu-engine.md	docs/reference/migration/evidence/r1-dfu-engine.md	Archived technical notes with local attribution and links
+docs/migration/evidence/r1-updater.tsv		Generated migration evidence or run record
+docs/migration/evidence/remaining-rows.tsv		Generated migration evidence or run record
+docs/migration/evidence/scenarios.json		Generated migration evidence or run record
+docs/migration/evidence/session-vertical.tsv		Generated migration evidence or run record
+docs/migration/evidence/shared-rust-rows.tsv		Generated migration evidence or run record
+docs/migration/evidence/switch-parity.tsv		Generated migration evidence or run record
+docs/migration/evidence/test-sdk-files.tsv		Generated migration evidence or run record
+docs/migration/evidence/updates.json		Generated migration evidence or run record
+docs/migration/files.tsv		Machine-readable migration inventory or generated digest
+docs/migration/firmware-cache.md	docs/reference/migration/firmware-cache.md	Original narrative or notice retained with source attribution and adjusted links
+docs/migration/firmware-transfers.md	docs/reference/migration/firmware-transfers.md	Original narrative or notice retained with source attribution and adjusted links
+docs/migration/historical/.changeset/pre/ble-scan-owner.md		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/.changeset/pre/emulator-entry.md		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/.changeset/pre/firmware-251.md		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/.changeset/pre/frame-validation.md		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/.changeset/pre/g2-microphone-decoder.md		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/.changeset/pre/headless-emulator.md		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/.changeset/pre/health-decoders.md		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/.changeset/pre/session-diagnostics.md		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/.changeset/pre/session-setup-cleanup.md		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/.changeset/pre/standalone-names.md		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/CONTRIBUTING.md		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/README.md		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/apps/README.md		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/apps/example-react-native/README.md		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/apps/example-react-native/THIRD_PARTY_NOTICES.md		Notice for a retired, excluded package or example; upstream umbrella notices retained
+docs/migration/historical/apps/example-react-native/e2e/mounted/README.md		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/apps/example-react-native/modules/even-adb-bridge/README.md		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/apps/example-react-native/modules/even-audio/README.md		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/apps/example-react-native/modules/even-notifications/README.md		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/apps/example-react-native/scripts/apple-foundation-host.md		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/apps/example-react-native/scripts/apple-speech-smoke.md		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/apps/example-react-native/src/features/even-ai/README.md		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/apps/example-react-native/src/features/g2-apps/README.md		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/apps/example-react-native/src/features/health/README.md		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/apps/example-react-native/src/firmware/README.md		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/docs/codeql-android.md		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/docs/codeql-matrix.md		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/docs/codeql-native.md		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/docs/codeql-renode.md		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/docs/maintenance.md		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/emulator/ARCHITECTURE.md		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/emulator/README.md		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/emulator/docs/consumer.md		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/emulator/docs/gatt-bridge.md		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/emulator/docs/node-sdk.md		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/emulator/docs/verification.md		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/emulator/metadata.json		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/packages/README.md		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/packages/lc3/CHANGELOG.md		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/packages/lc3/README.md		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/packages/lc3/metadata.json		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/packages/protocol/CHANGELOG.md		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/packages/protocol/LICENSE		Notice for a retired, excluded package or example; upstream umbrella notices retained
+docs/migration/historical/packages/protocol/LICENSE-DOCS		Notice for a retired, excluded package or example; upstream umbrella notices retained
+docs/migration/historical/packages/protocol/NOTICE.md		Notice for a retired, excluded package or example; upstream umbrella notices retained
+docs/migration/historical/packages/protocol/README.md		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/packages/protocol/metadata.json		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/packages/react-native/CHANGELOG.md		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/packages/react-native/LICENSE		Notice for a retired, excluded package or example; upstream umbrella notices retained
+docs/migration/historical/packages/react-native/LICENSE-DOCS		Notice for a retired, excluded package or example; upstream umbrella notices retained
+docs/migration/historical/packages/react-native/NOTICE.md		Notice for a retired, excluded package or example; upstream umbrella notices retained
+docs/migration/historical/packages/react-native/README.md		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/packages/react-native/even-bond.md		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/packages/react-native/even-discovery.md		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/packages/react-native/metadata.json		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/local-hub.md	docs/reference/migration/local-hub.md	Original narrative or notice retained with source attribution and adjusted links
+docs/migration/notifications.md	docs/reference/migration/notifications.md	Original narrative or notice retained with source attribution and adjusted links
+docs/migration/parity/actions.json		Machine-readable upstream parity contract or generated outcomes
+docs/migration/parity/android/README.md		Upstream app navigation evidence ledger
+docs/migration/parity/android/checks.tsv		Machine-readable upstream parity contract or generated outcomes
+docs/migration/parity/android/full-matrix.tsv		Machine-readable upstream parity contract or generated outcomes
+docs/migration/parity/expectations.json		Machine-readable upstream parity contract or generated outcomes
+docs/migration/parity/gallery-pick.png		Upstream gallery screenshot or image fixture
+docs/migration/parity/ios/full-matrix.tsv		Machine-readable upstream parity contract or generated outcomes
+docs/migration/parity/ios/results.tsv		Machine-readable upstream parity contract or generated outcomes
+docs/migration/parity/native-ui.json		Machine-readable upstream parity contract or generated outcomes
+docs/migration/parity/native.tsv		Machine-readable upstream parity contract or generated outcomes
+docs/migration/parity/navigation.md		Upstream screen and action inventory tied to omitted parity data
+docs/migration/physical-ble.md	docs/reference/migration/physical-ble.md	Original narrative or notice retained with source attribution and adjusted links
+docs/migration/report.ko.md		Superseded upstream installation report; the English architecture and verification records cover its scope
+docs/migration/test-declarations.sha256		Machine-readable migration inventory or generated digest
+docs/migration/tests.tsv		Machine-readable migration inventory or generated digest
+docs/migration/tree.sha256		Machine-readable migration inventory or generated digest
+docs/migration/verification.md	docs/reference/migration/verification.md	Selected original sections; omitted upstream-only or mixed-source material
+knowledge/analysis/README.md		Upstream local analysis directory instructions
+knowledge/compatibility.json		Upstream research inventory or index for excluded machine-readable data
+knowledge/docs/README.md	docs/reference/knowledge/README.md	Adapted index linking the retained reference set
+knowledge/docs/analysis/android-251.md		Official app bundle and schema extraction inventory
+knowledge/docs/analysis/evidence-and-confidence.md	docs/reference/knowledge/analysis/evidence-and-confidence.md	Selected original sections; omitted upstream-only or mixed-source material
+knowledge/docs/analysis/hey-even-wake-word.md		Mixed firmware-extracted model metadata and reverse-engineering evidence
+knowledge/docs/analysis/measurements/sdk-codec-2026-12-24.json		Generated benchmark measurements; narrative measurement summary retained
+knowledge/docs/analysis/measurements/sdk-codec-control-2026-12-24.json		Generated benchmark measurements; narrative measurement summary retained
+knowledge/docs/analysis/methodology.md	docs/reference/knowledge/analysis/methodology.md	Selected original sections; omitted upstream-only or mixed-source material
+knowledge/docs/analysis/proto-schema-extraction.md		Official app extraction workflow and extracted schema examples
+knowledge/docs/analysis/provenance.md	docs/reference/knowledge/analysis/provenance.md	Original narrative or notice retained with source attribution and adjusted links
+knowledge/docs/analysis/r1-251.md		Firmware-derived static comparison and extracted details
+knowledge/docs/analysis/r1-firmware.md		Firmware decompilation workflow and derived handler/storage details
+knowledge/docs/analysis/release-251.md		Mixed release report depends on app-derived catalogs, firmware traces, and generated migration evidence
+knowledge/docs/analysis/sdk-codec-performance.md	docs/reference/knowledge/analysis/sdk-codec-performance.md	Original narrative or notice retained with source attribution and adjusted links
+knowledge/docs/firmware/README.md	docs/reference/knowledge/firmware/README.md	Adapted index linking the retained reference set
+knowledge/docs/firmware/g2-ota-security.md		Firmware-derived authorization and verification internals
+knowledge/docs/firmware/g2-protocol-services.md		Firmware-derived service dispatch and app-derived field inventory
+knowledge/docs/firmware/g2-runtime.md	docs/reference/knowledge/firmware/g2-runtime.md	Selected original sections; omitted upstream-only or mixed-source material
+knowledge/docs/firmware/r1-protocol-handlers.md		Firmware-derived handler tables, pairing material, and fixed vectors
+knowledge/docs/firmware/r1-runtime.md	docs/reference/knowledge/firmware/r1-runtime.md	Selected original sections; omitted upstream-only or mixed-source material
+knowledge/docs/firmware/verification-checkpoints.md		Firmware-derived memory checkpoints, vectors, and captured output
+knowledge/docs/history/legacy-g1.md	docs/reference/knowledge/history/legacy-g1.md	Selected original sections; omitted upstream-only or mixed-source material
+knowledge/docs/history/protocol-notes-2026-12-15.md		Superseded app-derived and firmware-derived protocol dump
+knowledge/docs/implementation/rebuild-guide.md		Retired TypeScript app rebuild guide mixed with app-derived protocol and authorization details
+knowledge/docs/operations/next-version-playbook.md		Upstream analysis workflow depends on firmware and app extraction tools
+knowledge/docs/operations/testing-and-verification.md	docs/reference/knowledge/operations/testing-and-verification.md	Selected original sections; omitted upstream-only or mixed-source material
+knowledge/docs/protocols/README.md	docs/reference/knowledge/protocols/README.md	Selected original sections; omitted upstream-only or mixed-source material
+knowledge/docs/protocols/adb-ble-bridge.md		Retired application debug receiver workflow and raw traffic capture
+knowledge/docs/protocols/communication.md	docs/reference/knowledge/protocols/communication.md	Selected original sections; omitted upstream-only or mixed-source material
+knowledge/docs/protocols/firmware-ota.md		Mixed firmware extraction, offline authentication, and retired TypeScript update instructions
+knowledge/docs/protocols/gomore.md		Mixed official app extract, cloud catalog, and firmware-derived key handling
+knowledge/docs/protocols/r1-health.md	docs/reference/knowledge/protocols/r1-health.md	Selected original sections; omitted upstream-only or mixed-source material
+knowledge/docs/reference/cloud-api.md		Official app-derived cloud API and authentication catalog
+knowledge/docs/reference/external-repos.md	docs/reference/knowledge/reference/external-repos.md	Selected original sections; omitted upstream-only or mixed-source material
+knowledge/docs/reference/field-notes.md	docs/reference/knowledge/reference/field-notes.md	Selected original sections; omitted upstream-only or mixed-source material
+knowledge/docs/reference/g2-settings-codes.md		Official app-derived settings catalog and extraction instructions
+knowledge/docs/reference/open-questions.md	docs/reference/knowledge/reference/open-questions.md	Selected original sections; omitted upstream-only or mixed-source material
+knowledge/specs/README.md		Upstream research inventory or index for excluded machine-readable data
+knowledge/specs/app/README.md		Official app-derived catalogs or extraction documentation
+knowledge/specs/firmware/README.md		Upstream firmware asset metadata or asset acquisition documentation
+knowledge/specs/firmware/g2-2.5.0.14.metadata.json		Upstream firmware asset metadata or asset acquisition documentation
+knowledge/specs/firmware/r1-2.5.0.0005.metadata.json		Upstream firmware asset metadata or asset acquisition documentation
+knowledge/specs/firmware/versions/g2-2.5.1.12.metadata.json		Upstream firmware asset metadata or asset acquisition documentation
+knowledge/specs/firmware/versions/r1-2.5.1.0007.metadata.json		Upstream firmware asset metadata or asset acquisition documentation
+knowledge/specs/proto/README.md		Official app-derived schema, generated wire catalog, or its extraction documentation
+knowledge/specs/proto/proto_enums.json		Official app-derived schema, generated wire catalog, or its extraction documentation
+knowledge/specs/proto/proto_schema_raw.json		Official app-derived schema, generated wire catalog, or its extraction documentation
+knowledge/specs/proto/wire.json		Official app-derived schema, generated wire catalog, or its extraction documentation
+knowledge/tools/README.md		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/adb_ble_bridge.py		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/analysis/audit_proto_coverage.py		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/analysis/blutter-dart-field.patch		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/analysis/build_cloud_openapi.py		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/analysis/extract_cloud_endpoints.py		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/analysis/extract_cloud_methods.py		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/analysis/extract_enums.py		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/analysis/inspect_g2_hey_even.py		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/analysis/parse_proto.py		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/analysis/tests/test_audit_proto_coverage.py		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/analysis/tests/test_parse_proto.py		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/ghidra/BranchTo.java		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/ghidra/DecompileAddr.java		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/ghidra/ExportDecompiled.java		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/ghidra/FindGoMore.java		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/ghidra/FindGoMore2.java		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/ghidra/GoMoreDump.java		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/ghidra/ListExports.java		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/ghidra/README.md		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/ghidra/RefsTo.java		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/r1/raw_to_elf.py		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/update/README.md		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/update/fetch_firmware.py		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/update/inspect_r1.py		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/update/schema_diff.py		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/update/tests/test_compatibility.py		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/update/tests/test_fetch_firmware.py		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/update/tests/test_inspect_r1.py		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/update/tests/test_public_text.py		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/update/tests/test_schema_update.py		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/update/verify_assets.py		Research tooling for upstream analysis, extraction, capture, or downloads
+mise.toml		Local Rust toolchain selection
+rust-toolchain.toml		Use the recorders toolchain pin
+scenarios/full_pairing.json	testing/firmware/scenarios/full_pairing.json	Emulator workspace
+scenarios/g2_boot_touch.json	testing/firmware/scenarios/g2_boot_touch.json	Emulator workspace
+scenarios/g2_case_lifecycle.json	testing/firmware/scenarios/g2_case_lifecycle.json	Emulator workspace
+scenarios/g2_case_power.json	testing/firmware/scenarios/g2_case_power.json	Emulator workspace
+scenarios/g2_evenhub_page.json	testing/firmware/scenarios/g2_evenhub_page.json	Emulator workspace
+scenarios/r1_health_roundtrip.json	testing/firmware/scenarios/r1_health_roundtrip.json	Emulator workspace
+scripts/binary-inventory.json		Retired source validation, release or example tooling
+scripts/blocked-sha256.txt		Retired source validation, release or example tooling
+scripts/cargo-licenses.json		Retired source validation, release or example tooling
+scripts/ci-redact.py		Retired source validation, release or example tooling
+scripts/compatibility.py		Retired source validation, release or example tooling
+scripts/emulator/benchmark.py	testing/firmware/scripts/emulator/benchmark.py	Emulator workspace
+scripts/emulator/build-g2-fonts.py	testing/firmware/scripts/emulator/build-g2-fonts.py	Emulator workspace
+scripts/emulator/gpui-capture.sh		Retired source validation, release or example tooling
+scripts/emulator/gpui-dev.sh		Retired source validation, release or example tooling
+scripts/emulator/gpui-display.sh		Retired source validation, release or example tooling
+scripts/emulator/scenario-evidence.py	testing/firmware/scripts/emulator/scenario-evidence.py	Emulator workspace
+scripts/emulator/verify-g2-storage.py	testing/firmware/scripts/emulator/verify-g2-storage.py	Emulator workspace
+scripts/emulator/verify.sh		Retired source validation, release or example tooling
+scripts/emulator/wake_input.py	testing/firmware/scripts/emulator/wake_input.py	Emulator workspace
+scripts/emulator/with-linux-deps.sh		Retired source validation, release or example tooling
+scripts/lc3-speech-check.py		Retired source validation, release or example tooling
+scripts/lc3-speech-decode.c		Retired source validation, release or example tooling
+scripts/licenses.py		Retired source validation, release or example tooling
+scripts/public-check.py		Retired source validation, release or example tooling
+scripts/test_archive.py		Retired source validation, release or example tooling
+scripts/test_binding_inputs.py		Retired source validation, release or example tooling
+scripts/test_binding_stage.py		Retired source validation, release or example tooling
+scripts/test_ci_redact.py		Retired source validation, release or example tooling
+scripts/test_migration.py		Retired source validation, release or example tooling
+scripts/test_public_check.py		Retired source validation, release or example tooling
+scripts/wire-table.py		Retired source validation, release or example tooling
+t3.json		Upstream editor configuration
+tools/bench-sdk.py		Upstream packaging and device orchestration replaced by local scripts
+tools/binding_inputs.py		Upstream packaging and device orchestration replaced by local scripts
+tools/bindings.py		Upstream packaging and device orchestration replaced by local scripts
+tools/check-apks.sh		Upstream packaging and device orchestration replaced by local scripts
+tools/consumer-smoke.py		Upstream packaging and device orchestration replaced by local scripts
+tools/consumer-smoke.swift		Upstream packaging and device orchestration replaced by local scripts
+tools/firmware_tests.py		Upstream packaging and device orchestration replaced by local scripts
+tools/host_server.py	testing/firmware/tools/host_server.py	Emulator workspace
+tools/migration.py		Upstream packaging and device orchestration replaced by local scripts
+tools/packages.py		Upstream packaging and device orchestration replaced by local scripts
+tools/parity/android-release-inputs.json		Retired example application parity runner
+tools/parity/catalog.py		Retired example application parity runner
+tools/parity/channel.py		Retired example application parity runner
+tools/parity/devices.py		Retired example application parity runner
+tools/parity/evidence.py		Retired example application parity runner
+tools/parity/freshness.py		Retired example application parity runner
+tools/parity/gpui.py		Retired example application parity runner
+tools/parity/history.py		Retired example application parity runner
+tools/parity/ios-release-inputs.json		Retired example application parity runner
+tools/parity/live.py		Retired example application parity runner
+tools/parity/locks.py		Retired example application parity runner
+tools/parity/matrix_runner.py		Retired example application parity runner
+tools/parity/mounted.py		Retired example application parity runner
+tools/parity/parallel.py		Retired example application parity runner
+tools/parity/process_group.py		Retired example application parity runner
+tools/parity/process_identity.py		Retired example application parity runner
+tools/parity/record.py		Retired example application parity runner
+tools/parity/release.py		Retired example application parity runner
+tools/parity/report.py		Retired example application parity runner
+tools/parity/test_catalog.py		Retired example application parity runner
+tools/parity/test_channel.py		Retired example application parity runner
+tools/parity/test_cli.py		Retired example application parity runner
+tools/parity/test_devices.py		Retired example application parity runner
+tools/parity/test_evidence.py		Retired example application parity runner
+tools/parity/test_gpui.py		Retired example application parity runner
+tools/parity/test_history.py		Retired example application parity runner
+tools/parity/test_live.py		Retired example application parity runner
+tools/parity/test_locks.py		Retired example application parity runner
+tools/parity/test_matrix_runner.py		Retired example application parity runner
+tools/parity/test_mounted.py		Retired example application parity runner
+tools/parity/test_parallel.py		Retired example application parity runner
+tools/parity/test_process_group.py		Retired example application parity runner
+tools/parity/test_record.py		Retired example application parity runner
+tools/parity/test_release.py		Retired example application parity runner
+tools/parity/test_report.py		Retired example application parity runner
+tools/parity/test_timing_freshness.py		Retired example application parity runner
+tools/parity/timing.py		Retired example application parity runner
+tools/parity/validate.py		Retired example application parity runner
+tools/providers/EvenDictation.swift		Example application provider integration
+tools/providers/EvenSpeechPCM.swift		Example application provider integration
+tools/providers/apple-foundation-host.swift		Example application provider integration
+tools/providers/apple-speech-smoke.sh		Example application provider integration
+tools/providers/apple-speech-smoke.swift		Example application provider integration
+tools/providers/local-inference.py		Example application provider integration
+tools/remote-test-host	testing/firmware/tools/remote-test-host	Emulator workspace
+tools/test_firmware_tests.py		Upstream packaging and device orchestration replaced by local scripts
+tools/test_host_server.py	testing/firmware/tools/test_host_server.py	Emulator workspace
+tools/verify-checkout.sh		Upstream packaging and device orchestration replaced by local scripts
+tools/verify-host.sh		Upstream packaging and device orchestration replaced by local scripts

@@ -1,0 +1,262 @@
+source_path	disposition	destination	reason
+.github/ISSUE_TEMPLATE/bug.md	exclude		Upstream issue intake template
+.github/pull_request_template.md	exclude		Upstream pull request template
+CODE_OF_CONDUCT.md	adapt	docs/reference/CODE_OF_CONDUCT.md	Original narrative or notice retained with source attribution and adjusted links
+CONTRIBUTING.md	adapt	docs/reference/CONTRIBUTING.md	Selected original sections; omitted upstream-only or mixed-source material
+LICENSE	copy	docs/reference/LICENSE	License or attribution text preserved verbatim
+LICENSE-DOCS	copy	docs/reference/LICENSE-DOCS	License or attribution text preserved verbatim
+NOTICE	copy	docs/reference/NOTICE	License or attribution text preserved verbatim
+README.md	adapt	docs/reference/README.md	Selected original sections; omitted upstream-only or mixed-source material
+SECURITY.md	adapt	docs/reference/SECURITY.md	Original narrative or notice retained with source attribution and adjusted links
+THIRD_PARTY_NOTICES.md	adapt	docs/reference/THIRD_PARTY_NOTICES.md	Original narrative or notice retained with source attribution and adjusted links
+android/README.md	adapt	docs/reference/bindings/android/README.md	Selected original sections; omitted upstream-only or mixed-source material
+android/VERIFICATION.md	adapt	docs/reference/bindings/android/VERIFICATION.md	Selected original sections; omitted upstream-only or mixed-source material
+apple/ACTION_COVERAGE.md	exclude		Upstream action inventory tied to its app identifiers and evidence
+apple/README.md	adapt	docs/reference/bindings/apple/README.md	Selected original sections; omitted upstream-only or mixed-source material
+apple/VERIFICATION.md	adapt	docs/reference/bindings/apple/VERIFICATION.md	Selected original sections; omitted upstream-only or mixed-source material
+assets/renode/README.md	adapt	docs/reference/notices/renode/README.md	Original narrative or notice retained with source attribution and adjusted links
+assets/renode/g2/NOTICE.md	adapt	docs/reference/notices/renode/g2/NOTICE.md	Original narrative or notice retained with source attribution and adjusted links
+assets/renode/g2/README.md	exclude		Legacy launch and extraction instructions tied to upstream model paths
+assets/renode/licenses/g2emu-MIT.txt	copy	docs/reference/notices/renode/licenses/g2emu-MIT.txt	License or attribution text preserved verbatim
+assets/renode/licenses/renode-MIT.txt	copy	docs/reference/notices/renode/licenses/renode-MIT.txt	License or attribution text preserved verbatim
+crates/even-emulator-core/fonts/LICENSES/ark-pixel/OFL.txt	copy	docs/reference/notices/fonts/LICENSES/ark-pixel/OFL.txt	License or attribution text preserved verbatim
+crates/even-emulator-core/fonts/LICENSES/cubic-11/OFL.txt	copy	docs/reference/notices/fonts/LICENSES/cubic-11/OFL.txt	License or attribution text preserved verbatim
+crates/even-emulator-core/fonts/LICENSES/galmuri/LICENSE.txt	copy	docs/reference/notices/fonts/LICENSES/galmuri/LICENSE.txt	License or attribution text preserved verbatim
+crates/even-emulator-core/fonts/OFL.txt	copy	docs/reference/notices/fonts/OFL.txt	License or attribution text preserved verbatim
+crates/even-lc3/LICENSE	copy	docs/reference/notices/lc3/LICENSE	License or attribution text preserved verbatim
+crates/even-lc3/LICENSE-DOCS	copy	docs/reference/notices/lc3/LICENSE-DOCS	License or attribution text preserved verbatim
+crates/even-lc3/NOTICE.md	adapt	docs/reference/notices/lc3/NOTICE.md	Original narrative or notice retained with source attribution and adjusted links
+crates/even-lc3/cpp/liblc3/LICENSE	copy	docs/reference/notices/lc3/cpp/liblc3/LICENSE	License or attribution text preserved verbatim
+crates/even-sdk/README.md	adapt	docs/reference/sdk/README.md	Selected original sections; omitted upstream-only or mixed-source material
+docs/emulator/ARCHITECTURE.md	adapt	docs/reference/emulator/ARCHITECTURE.md	Original narrative or notice retained with source attribution and adjusted links
+docs/emulator/CHANGELOG.md	exclude		Retired Node package release note
+docs/emulator/LICENSE	copy	docs/reference/emulator/LICENSE	License or attribution text preserved verbatim
+docs/emulator/LICENSE-DOCS	copy	docs/reference/emulator/LICENSE-DOCS	License or attribution text preserved verbatim
+docs/emulator/NOTICE.md	adapt	docs/reference/emulator/NOTICE.md	Original narrative or notice retained with source attribution and adjusted links
+docs/emulator/README.md	adapt	docs/reference/emulator/README.md	Selected original sections; omitted upstream-only or mixed-source material
+docs/emulator/agents.md	adapt	docs/reference/emulator/agents.md	Original narrative or notice retained with source attribution and adjusted links
+docs/emulator/benchmark.md	adapt	docs/reference/emulator/benchmark.md	Original narrative or notice retained with source attribution and adjusted links
+docs/emulator/consumer.md	adapt	docs/reference/emulator/consumer.md	Original narrative or notice retained with source attribution and adjusted links
+docs/emulator/executor.md	adapt	docs/reference/emulator/executor.md	Original narrative or notice retained with source attribution and adjusted links
+docs/emulator/features.md	adapt	docs/reference/emulator/features.md	Selected original sections; omitted upstream-only or mixed-source material
+docs/emulator/gatt-bridge.md	adapt	docs/reference/emulator/gatt-bridge.md	Original narrative or notice retained with source attribution and adjusted links
+docs/emulator/gpui.md	adapt	docs/reference/emulator/gpui.md	Original narrative or notice retained with source attribution and adjusted links
+docs/emulator/renode-g2-case-power.md	adapt	docs/reference/emulator/renode-g2-case-power.md	Original narrative or notice retained with source attribution and adjusted links
+docs/emulator/renode-g2.md	adapt	docs/reference/emulator/renode-g2.md	Archived technical notes with local attribution and links
+docs/emulator/renode-r1.md	adapt	docs/reference/emulator/renode-r1.md	Archived technical notes with local attribution and links
+docs/emulator/verification.md	adapt	docs/reference/emulator/verification.md	Original narrative or notice retained with source attribution and adjusted links
+docs/maintenance.md	adapt	docs/reference/maintenance.md	Selected original sections; omitted upstream-only or mixed-source material
+docs/migration/action-validation.md	exclude		Upstream-only action driver workflow depends on excluded screenshots, generated reports, and fixtures
+docs/migration/architecture.md	adapt	docs/reference/migration/architecture.md	Selected original sections; omitted upstream-only or mixed-source material
+docs/migration/decisions.tsv	exclude		Machine-readable migration inventory or generated digest
+docs/migration/design.md	adapt	docs/reference/migration/design.md	Original narrative or notice retained with source attribution and adjusted links
+docs/migration/even-ai.md	adapt	docs/reference/migration/even-ai.md	Original narrative or notice retained with source attribution and adjusted links
+docs/migration/evidence/ai-voice.tsv	exclude		Generated migration evidence or run record
+docs/migration/evidence/android-app-declarations.tsv	exclude		Generated app declaration or fixture evidence
+docs/migration/evidence/android-live.json	exclude		Generated migration evidence or run record
+docs/migration/evidence/android-local-bridge.tsv	exclude		Generated migration evidence or run record
+docs/migration/evidence/android-phone-mic.tsv	exclude		Generated migration evidence or run record
+docs/migration/evidence/apple-mac.tsv	exclude		Generated migration evidence or run record
+docs/migration/evidence/apple-providers.tsv	exclude		Generated migration evidence or run record
+docs/migration/evidence/binding-freshness.md	adapt	docs/reference/migration/evidence/binding-freshness.md	Archived technical notes with local attribution and links
+docs/migration/evidence/ble-android-entry.tsv	exclude		Generated migration evidence or run record
+docs/migration/evidence/ble-android-recheck.tsv	exclude		Generated migration evidence or run record
+docs/migration/evidence/ble-apple-entry.tsv	exclude		Generated migration evidence or run record
+docs/migration/evidence/ble-apple-recheck.tsv	exclude		Generated migration evidence or run record
+docs/migration/evidence/ble-both.tsv	exclude		Generated migration evidence or run record
+docs/migration/evidence/bonding.tsv	exclude		Generated migration evidence or run record
+docs/migration/evidence/ci-files.tsv	exclude		Generated migration evidence or run record
+docs/migration/evidence/consumer-scripts.md	adapt	docs/reference/migration/evidence/consumer-scripts.md	Archived technical notes with local attribution and links
+docs/migration/evidence/consumer-scripts.tsv	exclude		Generated migration evidence or run record
+docs/migration/evidence/document-features.tsv	exclude		Generated migration evidence or run record
+docs/migration/evidence/emulator-audit.md	adapt	docs/reference/migration/evidence/emulator-audit.md	Archived technical notes with local attribution and links
+docs/migration/evidence/emulator-audit.tsv	exclude		Generated migration evidence or run record
+docs/migration/evidence/even-ai-owner.tsv	exclude		Generated migration evidence or run record
+docs/migration/evidence/files-audit.tsv	exclude		Generated migration evidence or run record
+docs/migration/evidence/firmware-owners-parity.tsv	exclude		Generated migration evidence or run record
+docs/migration/evidence/firmware-source.tsv	exclude		Generated migration evidence or run record
+docs/migration/evidence/g2-core-install.json	exclude		Generated migration evidence or run record
+docs/migration/evidence/g2-dedicated-install.json	exclude		Generated migration evidence or run record
+docs/migration/evidence/g2-link.tsv	exclude		Generated migration evidence or run record
+docs/migration/evidence/g2-sdk-fixtures.json	exclude		Generated app declaration or fixture evidence
+docs/migration/evidence/g2-websocket-install.json	exclude		Generated migration evidence or run record
+docs/migration/evidence/gatt-cccd-renode.md	adapt	docs/reference/migration/evidence/gatt-cccd-renode.md	Archived technical notes with local attribution and links
+docs/migration/evidence/gatt-guards.md	adapt	docs/reference/migration/evidence/gatt-guards.md	Archived technical notes with local attribution and links
+docs/migration/evidence/gomore-demo.md	adapt	docs/reference/migration/evidence/gomore-demo.md	Archived technical notes with local attribution and links
+docs/migration/evidence/gomore-key-app.tsv	exclude		Generated migration evidence or run record
+docs/migration/evidence/heartbeat.json	exclude		Generated migration evidence or run record
+docs/migration/evidence/host-commands.md	adapt	docs/reference/migration/evidence/host-commands.md	Archived technical notes with local attribution and links
+docs/migration/evidence/ios-app-declarations.tsv	exclude		Generated app declaration or fixture evidence
+docs/migration/evidence/ios-live.json	exclude		Generated migration evidence or run record
+docs/migration/evidence/lc3-files.tsv	exclude		Generated migration evidence or run record
+docs/migration/evidence/lc3-host.md	adapt	docs/reference/migration/evidence/lc3-host.md	Archived technical notes with local attribution and links
+docs/migration/evidence/lc3-native.md	adapt	docs/reference/migration/evidence/lc3-native.md	Archived technical notes with local attribution and links
+docs/migration/evidence/matrix-process.md	adapt	docs/reference/migration/evidence/matrix-process.md	Archived technical notes with local attribution and links
+docs/migration/evidence/protocol-files.tsv	exclude		Generated migration evidence or run record
+docs/migration/evidence/r1-dfu-engine.md	adapt	docs/reference/migration/evidence/r1-dfu-engine.md	Archived technical notes with local attribution and links
+docs/migration/evidence/r1-updater.tsv	exclude		Generated migration evidence or run record
+docs/migration/evidence/remaining-rows.tsv	exclude		Generated migration evidence or run record
+docs/migration/evidence/scenarios.json	exclude		Generated migration evidence or run record
+docs/migration/evidence/session-vertical.tsv	exclude		Generated migration evidence or run record
+docs/migration/evidence/shared-rust-rows.tsv	exclude		Generated migration evidence or run record
+docs/migration/evidence/switch-parity.tsv	exclude		Generated migration evidence or run record
+docs/migration/evidence/test-sdk-files.tsv	exclude		Generated migration evidence or run record
+docs/migration/evidence/updates.json	exclude		Generated migration evidence or run record
+docs/migration/files.tsv	exclude		Machine-readable migration inventory or generated digest
+docs/migration/firmware-cache.md	adapt	docs/reference/migration/firmware-cache.md	Original narrative or notice retained with source attribution and adjusted links
+docs/migration/firmware-transfers.md	adapt	docs/reference/migration/firmware-transfers.md	Original narrative or notice retained with source attribution and adjusted links
+docs/migration/historical/.changeset/pre/ble-scan-owner.md	exclude		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/.changeset/pre/emulator-entry.md	exclude		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/.changeset/pre/firmware-251.md	exclude		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/.changeset/pre/frame-validation.md	exclude		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/.changeset/pre/g2-microphone-decoder.md	exclude		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/.changeset/pre/headless-emulator.md	exclude		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/.changeset/pre/health-decoders.md	exclude		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/.changeset/pre/session-diagnostics.md	exclude		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/.changeset/pre/session-setup-cleanup.md	exclude		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/.changeset/pre/standalone-names.md	exclude		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/CONTRIBUTING.md	exclude		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/README.md	exclude		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/apps/README.md	exclude		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/apps/example-react-native/README.md	exclude		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/apps/example-react-native/THIRD_PARTY_NOTICES.md	exclude		Notice for a retired, excluded package or example; upstream umbrella notices retained
+docs/migration/historical/apps/example-react-native/e2e/mounted/README.md	exclude		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/apps/example-react-native/modules/even-adb-bridge/README.md	exclude		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/apps/example-react-native/modules/even-audio/README.md	exclude		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/apps/example-react-native/modules/even-notifications/README.md	exclude		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/apps/example-react-native/scripts/apple-foundation-host.md	exclude		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/apps/example-react-native/scripts/apple-speech-smoke.md	exclude		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/apps/example-react-native/src/features/even-ai/README.md	exclude		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/apps/example-react-native/src/features/g2-apps/README.md	exclude		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/apps/example-react-native/src/features/health/README.md	exclude		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/apps/example-react-native/src/firmware/README.md	exclude		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/docs/codeql-android.md	exclude		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/docs/codeql-matrix.md	exclude		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/docs/codeql-native.md	exclude		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/docs/codeql-renode.md	exclude		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/docs/maintenance.md	exclude		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/emulator/ARCHITECTURE.md	exclude		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/emulator/README.md	exclude		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/emulator/docs/consumer.md	exclude		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/emulator/docs/gatt-bridge.md	exclude		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/emulator/docs/node-sdk.md	exclude		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/emulator/docs/verification.md	exclude		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/emulator/metadata.json	exclude		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/packages/README.md	exclude		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/packages/lc3/CHANGELOG.md	exclude		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/packages/lc3/README.md	exclude		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/packages/lc3/metadata.json	exclude		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/packages/protocol/CHANGELOG.md	exclude		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/packages/protocol/LICENSE	exclude		Notice for a retired, excluded package or example; upstream umbrella notices retained
+docs/migration/historical/packages/protocol/LICENSE-DOCS	exclude		Notice for a retired, excluded package or example; upstream umbrella notices retained
+docs/migration/historical/packages/protocol/NOTICE.md	exclude		Notice for a retired, excluded package or example; upstream umbrella notices retained
+docs/migration/historical/packages/protocol/README.md	exclude		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/packages/protocol/metadata.json	exclude		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/packages/react-native/CHANGELOG.md	exclude		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/packages/react-native/LICENSE	exclude		Notice for a retired, excluded package or example; upstream umbrella notices retained
+docs/migration/historical/packages/react-native/LICENSE-DOCS	exclude		Notice for a retired, excluded package or example; upstream umbrella notices retained
+docs/migration/historical/packages/react-native/NOTICE.md	exclude		Notice for a retired, excluded package or example; upstream umbrella notices retained
+docs/migration/historical/packages/react-native/README.md	exclude		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/packages/react-native/even-bond.md	exclude		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/packages/react-native/even-discovery.md	exclude		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/historical/packages/react-native/metadata.json	exclude		Historical TypeScript/Node workspace material or retired upstream build instructions
+docs/migration/local-hub.md	adapt	docs/reference/migration/local-hub.md	Original narrative or notice retained with source attribution and adjusted links
+docs/migration/notifications.md	adapt	docs/reference/migration/notifications.md	Original narrative or notice retained with source attribution and adjusted links
+docs/migration/parity/actions.json	exclude		Machine-readable upstream parity contract or generated outcomes
+docs/migration/parity/android/README.md	exclude		Upstream app navigation evidence ledger
+docs/migration/parity/android/checks.tsv	exclude		Machine-readable upstream parity contract or generated outcomes
+docs/migration/parity/android/full-matrix.tsv	exclude		Machine-readable upstream parity contract or generated outcomes
+docs/migration/parity/expectations.json	exclude		Machine-readable upstream parity contract or generated outcomes
+docs/migration/parity/gallery-pick.png	exclude		Upstream gallery screenshot or image fixture
+docs/migration/parity/ios/full-matrix.tsv	exclude		Machine-readable upstream parity contract or generated outcomes
+docs/migration/parity/ios/results.tsv	exclude		Machine-readable upstream parity contract or generated outcomes
+docs/migration/parity/native-ui.json	exclude		Machine-readable upstream parity contract or generated outcomes
+docs/migration/parity/native.tsv	exclude		Machine-readable upstream parity contract or generated outcomes
+docs/migration/parity/navigation.md	exclude		Upstream screen and action inventory tied to omitted parity data
+docs/migration/physical-ble.md	adapt	docs/reference/migration/physical-ble.md	Original narrative or notice retained with source attribution and adjusted links
+docs/migration/report.ko.md	exclude		Superseded upstream installation report; the English architecture and verification records cover its scope
+docs/migration/test-declarations.sha256	exclude		Machine-readable migration inventory or generated digest
+docs/migration/tests.tsv	exclude		Machine-readable migration inventory or generated digest
+docs/migration/tree.sha256	exclude		Machine-readable migration inventory or generated digest
+docs/migration/verification.md	adapt	docs/reference/migration/verification.md	Selected original sections; omitted upstream-only or mixed-source material
+knowledge/analysis/README.md	exclude		Upstream local analysis directory instructions
+knowledge/compatibility.json	exclude		Upstream research inventory or index for excluded machine-readable data
+knowledge/docs/README.md	adapt	docs/reference/knowledge/README.md	Adapted index linking the retained reference set
+knowledge/docs/analysis/android-251.md	exclude		Official app bundle and schema extraction inventory
+knowledge/docs/analysis/evidence-and-confidence.md	adapt	docs/reference/knowledge/analysis/evidence-and-confidence.md	Selected original sections; omitted upstream-only or mixed-source material
+knowledge/docs/analysis/hey-even-wake-word.md	exclude		Mixed firmware-extracted model metadata and reverse-engineering evidence
+knowledge/docs/analysis/measurements/sdk-codec-2026-12-24.json	exclude		Generated benchmark measurements; narrative measurement summary retained
+knowledge/docs/analysis/measurements/sdk-codec-control-2026-12-24.json	exclude		Generated benchmark measurements; narrative measurement summary retained
+knowledge/docs/analysis/methodology.md	adapt	docs/reference/knowledge/analysis/methodology.md	Selected original sections; omitted upstream-only or mixed-source material
+knowledge/docs/analysis/proto-schema-extraction.md	exclude		Official app extraction workflow and extracted schema examples
+knowledge/docs/analysis/provenance.md	adapt	docs/reference/knowledge/analysis/provenance.md	Original narrative or notice retained with source attribution and adjusted links
+knowledge/docs/analysis/r1-251.md	exclude		Firmware-derived static comparison and extracted details
+knowledge/docs/analysis/r1-firmware.md	exclude		Firmware decompilation workflow and derived handler/storage details
+knowledge/docs/analysis/release-251.md	exclude		Mixed release report depends on app-derived catalogs, firmware traces, and generated migration evidence
+knowledge/docs/analysis/sdk-codec-performance.md	adapt	docs/reference/knowledge/analysis/sdk-codec-performance.md	Original narrative or notice retained with source attribution and adjusted links
+knowledge/docs/firmware/README.md	adapt	docs/reference/knowledge/firmware/README.md	Adapted index linking the retained reference set
+knowledge/docs/firmware/g2-ota-security.md	exclude		Firmware-derived authorization and verification internals
+knowledge/docs/firmware/g2-protocol-services.md	exclude		Firmware-derived service dispatch and app-derived field inventory
+knowledge/docs/firmware/g2-runtime.md	adapt	docs/reference/knowledge/firmware/g2-runtime.md	Selected original sections; omitted upstream-only or mixed-source material
+knowledge/docs/firmware/r1-protocol-handlers.md	exclude		Firmware-derived handler tables, pairing material, and fixed vectors
+knowledge/docs/firmware/r1-runtime.md	adapt	docs/reference/knowledge/firmware/r1-runtime.md	Selected original sections; omitted upstream-only or mixed-source material
+knowledge/docs/firmware/verification-checkpoints.md	exclude		Firmware-derived memory checkpoints, vectors, and captured output
+knowledge/docs/history/legacy-g1.md	adapt	docs/reference/knowledge/history/legacy-g1.md	Selected original sections; omitted upstream-only or mixed-source material
+knowledge/docs/history/protocol-notes-2026-12-15.md	exclude		Superseded app-derived and firmware-derived protocol dump
+knowledge/docs/implementation/rebuild-guide.md	exclude		Retired TypeScript app rebuild guide mixed with app-derived protocol and authorization details
+knowledge/docs/operations/next-version-playbook.md	exclude		Upstream analysis workflow depends on firmware and app extraction tools
+knowledge/docs/operations/testing-and-verification.md	adapt	docs/reference/knowledge/operations/testing-and-verification.md	Selected original sections; omitted upstream-only or mixed-source material
+knowledge/docs/protocols/README.md	adapt	docs/reference/knowledge/protocols/README.md	Selected original sections; omitted upstream-only or mixed-source material
+knowledge/docs/protocols/adb-ble-bridge.md	exclude		Retired application debug receiver workflow and raw traffic capture
+knowledge/docs/protocols/communication.md	adapt	docs/reference/knowledge/protocols/communication.md	Selected original sections; omitted upstream-only or mixed-source material
+knowledge/docs/protocols/firmware-ota.md	exclude		Mixed firmware extraction, offline authentication, and retired TypeScript update instructions
+knowledge/docs/protocols/gomore.md	exclude		Mixed official app extract, cloud catalog, and firmware-derived key handling
+knowledge/docs/protocols/r1-health.md	adapt	docs/reference/knowledge/protocols/r1-health.md	Selected original sections; omitted upstream-only or mixed-source material
+knowledge/docs/reference/cloud-api.md	exclude		Official app-derived cloud API and authentication catalog
+knowledge/docs/reference/external-repos.md	adapt	docs/reference/knowledge/reference/external-repos.md	Selected original sections; omitted upstream-only or mixed-source material
+knowledge/docs/reference/field-notes.md	adapt	docs/reference/knowledge/reference/field-notes.md	Selected original sections; omitted upstream-only or mixed-source material
+knowledge/docs/reference/g2-settings-codes.md	exclude		Official app-derived settings catalog and extraction instructions
+knowledge/docs/reference/open-questions.md	adapt	docs/reference/knowledge/reference/open-questions.md	Selected original sections; omitted upstream-only or mixed-source material
+knowledge/specs/README.md	exclude		Upstream research inventory or index for excluded machine-readable data
+knowledge/specs/app/README.md	exclude		Official app-derived catalogs or extraction documentation
+knowledge/specs/firmware/README.md	exclude		Upstream firmware asset metadata or asset acquisition documentation
+knowledge/specs/firmware/g2-2.5.0.14.metadata.json	exclude		Upstream firmware asset metadata or asset acquisition documentation
+knowledge/specs/firmware/r1-2.5.0.0005.metadata.json	exclude		Upstream firmware asset metadata or asset acquisition documentation
+knowledge/specs/firmware/versions/g2-2.5.1.12.metadata.json	exclude		Upstream firmware asset metadata or asset acquisition documentation
+knowledge/specs/firmware/versions/r1-2.5.1.0007.metadata.json	exclude		Upstream firmware asset metadata or asset acquisition documentation
+knowledge/specs/proto/README.md	exclude		Official app-derived schema, generated wire catalog, or its extraction documentation
+knowledge/specs/proto/proto_enums.json	exclude		Official app-derived schema, generated wire catalog, or its extraction documentation
+knowledge/specs/proto/proto_schema_raw.json	exclude		Official app-derived schema, generated wire catalog, or its extraction documentation
+knowledge/specs/proto/wire.json	exclude		Official app-derived schema, generated wire catalog, or its extraction documentation
+knowledge/tools/README.md	exclude		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/adb_ble_bridge.py	exclude		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/analysis/audit_proto_coverage.py	exclude		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/analysis/blutter-dart-field.patch	exclude		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/analysis/build_cloud_openapi.py	exclude		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/analysis/extract_cloud_endpoints.py	exclude		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/analysis/extract_cloud_methods.py	exclude		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/analysis/extract_enums.py	exclude		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/analysis/inspect_g2_hey_even.py	exclude		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/analysis/parse_proto.py	exclude		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/analysis/tests/test_audit_proto_coverage.py	exclude		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/analysis/tests/test_parse_proto.py	exclude		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/ghidra/BranchTo.java	exclude		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/ghidra/DecompileAddr.java	exclude		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/ghidra/ExportDecompiled.java	exclude		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/ghidra/FindGoMore.java	exclude		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/ghidra/FindGoMore2.java	exclude		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/ghidra/GoMoreDump.java	exclude		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/ghidra/ListExports.java	exclude		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/ghidra/README.md	exclude		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/ghidra/RefsTo.java	exclude		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/r1/raw_to_elf.py	exclude		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/update/README.md	exclude		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/update/fetch_firmware.py	exclude		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/update/inspect_r1.py	exclude		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/update/schema_diff.py	exclude		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/update/tests/test_compatibility.py	exclude		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/update/tests/test_fetch_firmware.py	exclude		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/update/tests/test_inspect_r1.py	exclude		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/update/tests/test_public_text.py	exclude		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/update/tests/test_schema_update.py	exclude		Research tooling for upstream analysis, extraction, capture, or downloads
+knowledge/tools/update/verify_assets.py	exclude		Research tooling for upstream analysis, extraction, capture, or downloads
