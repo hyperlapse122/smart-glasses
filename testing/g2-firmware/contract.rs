@@ -1,4 +1,4 @@
-include!("contract_shared.rs");
+include!("../contract.rs");
 use smart_glasses::Error;
 struct Hardware {
     host: Emulator,

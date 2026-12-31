@@ -8,10 +8,8 @@ manual runs. Use one checkout on the runner for local runs.
 
 Use one dedicated macOS runner with Renode, Xcode, Python 3.11 or later,
 Rust, a JDK, Kotlin and the dependency caches listed by
-`scripts/native-reference.sh --help`. Set `EVEN_SOURCE` to a read-only
-checkout containing commit `09bc6bb882c6cb784ed14bacde525220381fe07a`.
-The default is `../even-realities`. Preload Cargo dependencies for the
-pinned native workspace. The tests do not download release files.
+`scripts/native-reference.sh --help`. The local Rust workspace uses its own lockfile.
+The tests do not download release files.
 
 Set `EVEN_FIRMWARE_CACHE` to a private directory. The default is
 `$HOME/.cache/odd-realities/firmware`. Supply these files under that root.

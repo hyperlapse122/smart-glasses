@@ -1,0 +1,16 @@
+item	reason	retained_behavior_or_integration
+crates/even-sdk/**	parent dependency	Use local glasses-session
+crates/even-protocol/**	parent dependency	Use the local even-protocol crate and route its tests there
+crates/even-lc3/**	parent dependency	The local session uses g2-audio
+assets/renode/**	parent assets	Supply the approved board models at testing/firmware/assets/renode
+crates/even-emulator-gpui/**; scripts/emulator/gpui-*.sh; scripts/emulator/with-linux-deps.sh	GPUI excluded	The workspace contains the Rust CLI only
+knowledge/**	research inputs and downloader excluded	Use the bundled independent schema and the local firmware cache
+crates/even-emulator-core/tests/core.rs#schema_has_all_messages_and_auth_vector	requires app-derived wire catalog	Bundled schema and independent auth packet checks remain
+crates/even-emulator-core/tests/g2_protocol.rs#full_research_schema_covers_all_original_messages	requires app-derived wire catalog	The named-message count of that catalog is outside the staged suite
+crates/even-emulator-cli/tests/cli.rs#doctor_reports_schema_and_scenarios	requires app-derived wire catalog	doctor_reports_independent_schema_and_scenarios checks the bundled schema
+crates/even-emulator-core/src/backend/renode/readings.rs#ring_readings_come_from_firmware_reports_and_logs	inline captured R1 payloads	Replaced with synthetic R1 parser inputs
+scripts/emulator/verify.sh	uses the research downloader and GPUI	The parent adapts scripts/firmware.sh for local checks
+tools/firmware_tests.py; tools/test_firmware_tests.py	cross-platform gate targets excluded packages and mobile apps	The parent integrates the Rust suites through scripts/firmware.sh
+Cargo.lock; .cargo/**; rust-toolchain.toml	upstream workspace configuration	Resolve dependencies and use toolchain configuration during integration
+apple/**; android/**; other scripts and tools outside mapping.tsv	outside Rust firmware scope	Mobile applications, packaging, unrelated tooling and evidence stay outside the port
+firmware binaries; app packages and extracts; lens captures; keys; TypeScript	excluded artifact types	External firmware is read locally at runtime and credentials are supplied or generated at runtime

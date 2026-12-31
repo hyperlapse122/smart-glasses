@@ -1,0 +1,28 @@
+[package]
+name = "even-testing"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["lib", "cdylib", "staticlib"]
+
+[dependencies]
+uniffi.workspace = true
+even-emulator-core = { path = "../even-emulator-core" }
+even-emulator-bridge = { path = "../even-emulator-bridge" }
+serde_json.workspace = true
+signal-hook.workspace = true
+clap.workspace = true
+base64.workspace = true
+thiserror.workspace = true
+tiny_http = "0.12"
+tempfile = "3"
+
+[dev-dependencies]
+even-sdk = { workspace = true, features = ["renode-test-fixtures"] }
+tungstenite = "0.30"
+
+smart-glasses = { path = "../../../../crates/smart-glasses" }
+g2-driver = { path = "../../../../crates/g2" }
+sha2.workspace = true
