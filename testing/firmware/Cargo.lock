@@ -441,17 +441,28 @@ dependencies = [
  "clap",
  "even-emulator-bridge",
  "even-emulator-core",
+ "even-testkit",
  "serde_json",
  "sha2",
  "signal-hook",
  "smart-glasses",
  "smart-glasses-even",
+ "smart-glasses-even-protocol",
  "smart-glasses-even-session",
  "tempfile",
  "thiserror",
  "tiny_http",
  "tungstenite",
  "uniffi",
+]
+
+[[package]]
+name = "even-testkit"
+version = "0.2.0"
+dependencies = [
+ "g2-simulator",
+ "smart-glasses-even-protocol",
+ "smart-glasses-even-session",
 ]
 
 [[package]]
@@ -554,6 +565,14 @@ dependencies = [
  "futures-task",
  "pin-project-lite",
  "slab",
+]
+
+[[package]]
+name = "g2-simulator"
+version = "0.2.0"
+dependencies = [
+ "smart-glasses-core",
+ "smart-glasses-even-protocol",
 ]
 
 [[package]]

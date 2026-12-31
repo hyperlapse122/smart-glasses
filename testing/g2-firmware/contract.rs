@@ -118,7 +118,8 @@ impl Ble for Hardware {
 }
 #[test]
 fn dual_lens_contract() {
-    let (host, phone) = live_phone();
+    let storage = firmware_storage();
+    let (host, phone) = live_phone(storage.path());
     assert_eq!(run(&host, "status", json!({}))["executes_firmware"], true);
     contract(Hardware {
         host,

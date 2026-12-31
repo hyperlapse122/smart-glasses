@@ -20,7 +20,7 @@ capture_speech() {
   cargo test --locked -p even-emulator-core --test renode_g2_dual -- --ignored --exact capture_left_mic_speech
 }
 case ${1:-contract} in
-  contract) cargo test --locked -p even-testing --test board -- dual_lens_contract --exact ;;
+  contract) cargo test --locked -p even-testing --test board -- --test-threads=1 ;;
   displays) cargo test --locked -p even-emulator-core --test renode_g2_display --test renode_g2_evenhub --test renode_g2_lens_input -- --test-threads=1 ;;
   ring) cargo test --locked -p even-emulator-core --test renode_r1_board --test renode_r1_touch --test renode_r1_sensors -- --test-threads=1 ;;
   harness) cargo test --locked -p even-emulator-core --lib harness:: ;;

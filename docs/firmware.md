@@ -41,11 +41,35 @@ Set `EVEN_FIRMWARE_CACHE` to a private directory. The default is
 | g2 | 2.4.1.4, 2.5.0.14 and 2.5.1.12 | bundle.bin |
 | r1 | 2.5.0.0005 and 2.5.1.0007 | application.bin, application.dat and source.zip |
 
-For example, put the first lens bundle in `g2/2.5.0.14/bundle.bin`.
 Use the original ZIPs. Repacking extracted files changes their hash.
 
-Run `bash scripts/firmware.sh` for the shared contract. The optional
-arguments select additional suites.
+## Check the fixtures
+
+Run `cargo test --locked -p g2-simulator -p even-testkit` for both software
+contracts. The firmware comparison needs only three files under
+`EVEN_FIRMWARE_CACHE`.
+
+```text
+g2/2.5.0.14/bundle.bin
+r1/2.5.0.0005/application.bin
+r1/2.5.0.0005/application.dat
+```
+
+Unset `EVEN_G2_BOOT` and `EVEN_G2_MAIN` before running
+`bash scripts/firmware.sh contract`. The tests check the file hashes and
+stage each board in a fresh temporary directory. Missing or altered files
+fail before boot. Both tests require the Renode backend.
+
+The first contract exercises the tutorial page and taps. The second
+runs the same session scenario on the [in-memory peers](../testing/even-testkit/README.md)
+and on two G2 boards and an R1. It checks the GATT exchanges and compares
+session observations, including all 99 brightness echoes and readbacks.
+See the [comparison rules](design.md#test-the-host-session) for which
+fields must match. The manual and scheduled firmware job runs both.
+
+## Additional suites
+
+The optional arguments select additional suites.
 
 | Command argument | Evidence |
 | --- | --- |

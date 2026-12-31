@@ -177,8 +177,58 @@ impl Phone {
     }
 }
 
-fn live_phone() -> (Emulator, Phone) {
-    let config = json!({"g2DualFirmware":true});
+fn firmware_storage() -> tempfile::TempDir {
+    let mut builder = tempfile::Builder::new();
+    builder.prefix("glasses-contract-");
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        builder.permissions(std::fs::Permissions::from_mode(0o700));
+    }
+    builder.tempdir().unwrap()
+}
+
+fn pinned_devices(store: &std::path::Path) -> Value {
+    use even_emulator_core::g2::ota;
+    use even_sdk::firmware::cache::OfficialRelease;
+    use std::{env, fs, path::PathBuf};
+
+    for key in ["EVEN_G2_BOOT", "EVEN_G2_MAIN"] {
+        assert!(
+            env::var_os(key).is_none_or(|path| path.is_empty()),
+            "unset {key} to run the pinned firmware contracts"
+        );
+    }
+    let cache = env::var_os("EVEN_FIRMWARE_CACHE")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| {
+            PathBuf::from(env::var_os("HOME").unwrap()).join(".cache/odd-realities/firmware")
+        });
+    let g2 = cache.join("g2").join(ota::PREVIOUS_VERSION);
+    let release = OfficialRelease::PreviousR1.spec();
+    let r1 = cache.join("r1").join(release.version);
+    let stage = |root: &std::path::Path, name: &str, sha256: &str| {
+        let bytes =
+            fs::read(root.join(name)).unwrap_or_else(|e| panic!("cannot read pinned {name}: {e}"));
+        assert_eq!(ota::sha256_hex(&bytes), sha256, "wrong firmware for {name}");
+        fs::write(store.join(name), bytes).unwrap();
+    };
+    stage(&g2, "bundle.bin", ota::PREVIOUS_BUNDLE_SHA256);
+    for file in release.artifacts {
+        stage(&r1, file.name, file.pin.sha256);
+    }
+    json!({
+        "storageDir": store.join("storage"),
+        "firmwareDir": store,
+        "g2DualFirmware": true,
+        "g2Bundle": store.join("bundle.bin"),
+        "r1App": store.join("application.bin"),
+        "r1Dat": store.join("application.dat"),
+    })
+}
+
+fn live_phone(store: &std::path::Path) -> (Emulator, Phone) {
+    let config = pinned_devices(store);
     let host = Emulator::new(config.to_string()).unwrap();
     let setup: Value = serde_json::from_str(&host.start_bridge().unwrap()).unwrap();
     let url = format!(
