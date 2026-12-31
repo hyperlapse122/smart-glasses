@@ -926,6 +926,51 @@ fn late_notifications_from_a_replaced_link_are_counted_and_logged() {
 }
 
 #[test]
+fn accepted_frames_remain_in_order_when_the_service_cannot_decode_a_message() {
+    let session = session();
+    let right = attach(&session, RIGHT, "right-peer");
+    finish_right_setup(&session, right);
+    session.drain_events();
+
+    let first = services::devcfg_auth(0x77, true, 4, 0);
+    receive_g2(&session, RIGHT, right, 0x80, &first, 50);
+    let invalid = [0];
+    let mut frames = g2::encode_frame(
+        &invalid,
+        8,
+        0,
+        MTU.into(),
+        51,
+        g2::GLASSES_SOURCE,
+        g2::GLASSES_DEST,
+    );
+    let result = session.receive_notification(
+        RIGHT,
+        right,
+        G2_CONTROL_NOTIFY.into(),
+        frames.pop().unwrap(),
+        51,
+    );
+    assert!(matches!(result, Err(SdkError::Protocol { .. })));
+    let last = services::devcfg_auth(0x78, true, 4, 0);
+    receive_g2(&session, RIGHT, right, 0x80, &last, 52);
+
+    let events = session.drain_events();
+    assert_eq!(events.len(), 3);
+    for (event, (service, time, data)) in events.iter().zip([
+        (0x80, 50, first.as_slice()),
+        (8, 51, invalid.as_slice()),
+        (0x80, 52, last.as_slice()),
+    ]) {
+        assert_eq!(event.role, RIGHT);
+        assert_eq!(event.generation, right);
+        assert_eq!(event.service, Some(service));
+        assert_eq!(event.received_at_ms, time);
+        assert_eq!(event.payload, data);
+    }
+}
+
+#[test]
 fn malformed_and_rejected_frames_are_logged_with_their_error() {
     let session = session();
     let right = attach(&session, RIGHT, "right-peer");
