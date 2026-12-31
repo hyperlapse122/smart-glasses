@@ -1,0 +1,14 @@
+16f389272d6bfd2a02dde9b2f5b99048de8a55ffa03877accb45ec46fba15b81  org.jetbrains.kotlin:kotlin-compiler-embeddable:2.5.0
+68e7b6065b9270e64143b73156898182f9c167c4922ad921d5c1791872a52f8d  org.jetbrains.kotlin:kotlin-daemon-embeddable:2.5.0
+68077e48da6fe8ebcaf03371eb7e0b0103e75256e8a37f57b60fd8e48d3e6b7a  org.jetbrains.kotlin:kotlin-build-tools-api:2.5.0
+3277ac102ae17aad10a55abec75ff5696c8d109790396434b496e75087854203  org.jetbrains.kotlin:kotlin-reflect:1.6.10
+6163cdd7e635d01bf9f0329f9b4e7f67bb46454497c235e82d129fee470183a7  org.jetbrains.kotlin:kotlin-stdlib:2.5.0
+7b0f19724082cbfcbc66e5abea2b9bc92cf08a1ea11e191933ed43801eb3cd05  org.jetbrains:annotations:23.0.0
+260c4b1e22b1db9e110ee441c4f13ce115f841fa48c41d78750986214b395557  net.java.dev.jna:jna:5.18.1
+8e495b634469d64fb8acfa3495a065cbacc8a0fff55ce1e31007be4c16dc57d3  junit:junit:4.13.2
+66fdef91e9739348df7a096aa384a5685f4e875584cce89386a7a47251c4d8e9  org.hamcrest:hamcrest-core:1.3
+3cf6cd6892e32e2b4c1c39e0f52f5248a2f5b37646fdfbb79a66b46b618414ed  org.json:json:20240303
+b1050081b14bb7a3a7e55a4d3ef01b5dcfabc453b4573a4fc019767191d5f4e0  com.squareup.okhttp3:okhttp:4.12.0
+67543f0736fc422ae927ed0e504b98bc5e269fda0d3500579337cb713da28412  com.squareup.okio:okio-jvm:3.6.0
+5ca175b38df331fd64155b35cd8cae1251fa9ee369709b36d42e0a288ccce3fd  org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.10.2
+590a549f8c1db590c9d98a8a20424a1f581a34162a369e6a6bd884ce7d36d3d7  org.jetbrains.kotlinx:kotlinx-coroutines-test-jvm:1.10.2

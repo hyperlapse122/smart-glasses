@@ -1,0 +1,43 @@
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.jar.JarFile;
+import org.junit.Test;
+import org.junit.runner.JUnitCore;
+import org.junit.runner.Result;
+import org.junit.runner.notification.Failure;
+import org.junit.runner.notification.RunListener;
+
+class JUnitSuite {
+    public static void main(String[] args) throws Exception {
+        var tests = new ArrayList<Class<?>>();
+        try (var jar = new JarFile(args[0])) {
+            var entries = jar.stream().map(entry -> entry.getName())
+                .filter(name -> name.startsWith("dev/h82/") && name.endsWith(".class"))
+                .filter(name -> !name.contains("$"))
+                .sorted().toList();
+            for (String name : entries) {
+                Class<?> type = Class.forName(name.replace('/', '.').replaceFirst("\\.class$", ""),
+                    false, JUnitSuite.class.getClassLoader());
+                if (Arrays.stream(type.getMethods()).anyMatch(m -> m.isAnnotationPresent(Test.class))) {
+                    tests.add(type);
+                }
+            }
+        }
+        JUnitCore junit = new JUnitCore();
+        junit.addListener(new RunListener() {
+            public void testAssumptionFailure(Failure failure) {
+                System.out.println("Skipped " + failure.getDescription().getDisplayName());
+            }
+        });
+        Result result = junit.run(tests.toArray(Class<?>[]::new));
+        for (Failure failure : result.getFailures()) {
+            System.err.println(failure);
+            System.err.println(failure.getTrace());
+        }
+        int skipped = result.getAssumptionFailureCount();
+        int passed = result.getRunCount() - result.getFailureCount() - skipped;
+        System.out.printf("%d classes, %d passed, %d failed, %d skipped, %d ignored%n",
+            tests.size(), passed, result.getFailureCount(), skipped, result.getIgnoreCount());
+        if (!result.wasSuccessful() || passed == 0) System.exit(1);
+    }
+}
