@@ -13,3 +13,9 @@ try device.disconnect()
 precondition(tapped)
 print("Swift tap")
 ```
+
+The core exports SmartGlassesCapabilities, SmartGlassesError and
+SmartGlassesInput. Compile EvenRealitiesCore.swift as a separate Swift
+module against the same app library, as shown in [the runner](../testing/run.sh).
+Use a qualified name such as `EvenRealitiesCore.SettingOption` when an
+application defines a type with the same name.

@@ -13,7 +13,7 @@ touch usable. A one-link driver needs no synthetic second endpoint.
 Keep the test device below the driver. Give each instance a clock, peer state
 and an input queue. Reject interactions outside the observed fixture.
 A full reducer and reconnect snapshots can wait until retries are observable.
-The app crate wraps one trait object for UniFFI. No vendor SDK types cross it.
+The app wraps one trait object for UniFFI. The optional vendor module exports its own types separately.
 
 ## What the prototype proves
 

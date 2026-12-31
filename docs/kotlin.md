@@ -18,3 +18,10 @@ fun main() {
     }
 }
 ```
+
+Pass [bindgen.toml](../testing/app/bindgen.toml) to the generator with
+`--config`. Set `cdylib_name` under `[crates.even_sdk.bindings.kotlin]`
+to the app library name without a prefix or extension. This directs the
+Even bindings to the same library as the common types.
+For offline compilation, set `JNA_JAR` and `COROUTINES_JAR` to local
+JNA 5.18.1 and kotlinx-coroutines-core-jvm 1.10.2 jars.
