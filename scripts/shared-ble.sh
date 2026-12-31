@@ -13,7 +13,7 @@ name="probe"
 path="../../testing/shared-ble/probe.rs"
 [dependencies]
 recorders-core={path="../../../recorders/crates/recorders-core"}
-smart-glasses={path="../../smart-glasses"}
+smart-glasses={path="../../crates/smart-glasses"}
 futures-lite="2"
 MANIFEST
 cargo run --manifest-path target/shared/Cargo.toml --target-dir target

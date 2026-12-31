@@ -6,6 +6,6 @@ license = "Apache-2.0"
 publish = false
 
 [dependencies]
-even-protocol = { path = "../../crates/even-protocol" }
+even-protocol = { path = "../even-protocol" }
 thiserror = "2"
 regex-lite = "0.1"

@@ -1,4 +1,4 @@
-include!("../../testing/contract.rs");
+include!("../../contract.rs");
 use g2_simulator::Board;
 impl Fixture for Board {
     fn connected(&self) -> [bool; 2] {

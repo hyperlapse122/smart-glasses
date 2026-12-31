@@ -11,6 +11,6 @@ for name in files:
 pins = (root / "testing/session-tests/verbatim.txt").read_text().splitlines()
 for row in pins:
     digest, name = row.split()
-    if hashlib.sha256((root / "drivers/session/src" / name).read_bytes()).hexdigest() != digest:
+    if hashlib.sha256((root / "crates/session/src" / name).read_bytes()).hexdigest() != digest:
         raise SystemExit(f"Changed pinned module: {name}")
 print(f"{len(pins)} SDK module digests match 09bc6bb. All Cargo sources are independent of the retired repository.")

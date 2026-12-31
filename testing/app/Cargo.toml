@@ -5,6 +5,7 @@ edition.workspace = true
 license.workspace = true
 publish = false
 [dependencies]
+toy-driver = { path = "../toy-driver" }
 smart-glasses.workspace = true
 g2-driver.workspace = true
 g2-simulator = { workspace = true, optional = true }

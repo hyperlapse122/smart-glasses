@@ -53,7 +53,7 @@ p=Path("Cargo.toml")
 p.write_text(p.read_text().replace('"crates/*"',','.join('"crates/even-'+x+'"' for x in ['testing','sdk','lc3','emulator-core','emulator-bridge','emulator-cli'])).replace('gpui-kit = "1"',''))
 p=Path('crates/even-testing/Cargo.toml')
 with p.open('a') as f:
- for name,path in [('smart-glasses','smart-glasses'),('g2-driver','drivers/g2')]:
+ for name,path in [('smart-glasses','crates/smart-glasses'),('g2-driver','crates/g2')]:
   print(name+' = { path = "' + str(Path('../..').resolve()/path) + '" }',file=f)
  print('sha2.workspace = true',file=f)
 for crate in ('even-emulator-core', 'even-emulator-bridge', 'even-sdk'):
@@ -61,7 +61,7 @@ for crate in ('even-emulator-core', 'even-emulator-bridge', 'even-sdk'):
     manifest.write_text(manifest.read_text().replace('../even-protocol', '../../../../crates/even-protocol'))
 if suite in ('live', 'tools', 'contract', 'updates'):
     p = Path('crates/even-testing/Cargo.toml')
-    local = Path('../../drivers/session').resolve()
+    local = Path('../../crates/session').resolve()
     old = 'even-sdk = { path = "../even-sdk", features = ["renode-test-fixtures"] }'
     assert old in p.read_text()
     p.write_text(p.read_text().replace(old, 'even-sdk = { package = "glasses-session", features = ["renode-test-fixtures"], path = "' + str(local) + '" }'))

@@ -7,7 +7,7 @@ by the example.
 
 ```toml
 [dependencies]
-even_sdk = { package = "glasses-session", path = "drivers/session" }
+even_sdk = { package = "glasses-session", path = "crates/session" }
 ```
 
 Adjust the relative path from your manifest. The package is unpublished.

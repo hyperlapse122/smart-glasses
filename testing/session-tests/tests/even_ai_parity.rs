@@ -168,9 +168,9 @@ impl Owner {
 fn fixture(metadata_bytes: usize) -> Vec<u8> {
     fixture_bytes(
         if metadata_bytes == 4 {
-            include_str!("../../../drivers/audio/fixtures/valid-packet-204.json")
+            include_str!("../../../crates/audio/fixtures/valid-packet-204.json")
         } else {
-            include_str!("../../../drivers/audio/fixtures/valid-packet-205.json")
+            include_str!("../../../crates/audio/fixtures/valid-packet-205.json")
         },
         "/packetBase64",
     )
@@ -474,7 +474,7 @@ fn manual_native_capture_returns_only_current_wake_audio_even_with_late_vad_end(
             .unwrap();
         let voiced = fixture(5);
         let quiet = fixture_bytes(
-            include_str!("../../../drivers/audio/fixtures/expected-decode.json"),
+            include_str!("../../../crates/audio/fixtures/expected-decode.json"),
             "/plc/packetBase64",
         );
         owner.mic(&voiced, 10);
@@ -530,7 +530,7 @@ fn native_capture_detects_one_utterance_after_silence() {
     owner.wake(10);
     let voiced = fixture(5);
     let quiet = fixture_bytes(
-        include_str!("../../../drivers/audio/fixtures/expected-decode.json"),
+        include_str!("../../../crates/audio/fixtures/expected-decode.json"),
         "/plc/packetBase64",
     );
     for now in 11..23 {
@@ -618,7 +618,7 @@ fn malformed_lc3_and_left_lens_reconnect_recover_without_synthetic_pcm() {
     let mut owner = Owner::ready(false);
     owner.connect_left();
     let expected: Value = serde_json::from_str(include_str!(
-        "../../../drivers/audio/fixtures/expected-decode.json"
+        "../../../crates/audio/fixtures/expected-decode.json"
     ))
     .unwrap();
     let packet = fixture(4);

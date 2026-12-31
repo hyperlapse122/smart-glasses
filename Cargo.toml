@@ -1,12 +1,21 @@
 [workspace]
 resolver = "3"
-members = ["crates/even-protocol", "smart-glasses", "drivers/g2", "drivers/session", "drivers/control", "drivers/connection", "drivers/audio", "drivers/r1", "testing/g2-simulator", "testing/board-cache", "testing/protocol-tests", "testing/session-tests", "app"]
-exclude = ["testing/g2-firmware"]
+members = [
+    "crates/*",
+    "testing/app",
+    "testing/g2-simulator",
+    "testing/toy-driver",
+    "testing/board-cache",
+    "testing/protocol-tests",
+    "testing/session-tests",
+]
+exclude = ["testing/firmware", "testing/g2-firmware"]
+
 [workspace.package]
 version = "0.1.0"
 edition = "2024"
 license = "MIT"
 [workspace.dependencies]
-smart-glasses = { path = "smart-glasses" }
-g2-driver = { path = "drivers/g2" }
+smart-glasses = { path = "crates/smart-glasses" }
+g2-driver = { path = "crates/g2" }
 g2-simulator = { path = "testing/g2-simulator" }

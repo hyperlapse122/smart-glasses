@@ -10,7 +10,7 @@ name = "even_sdk"
 
 [dependencies]
 base64 = "0.23"
-even-protocol = { path = "../../crates/even-protocol" }
+even-protocol = { path = "../even-protocol" }
 flate2 = "1"
 futures-channel = "0.3"
 g2-audio = { path = "../audio" }
