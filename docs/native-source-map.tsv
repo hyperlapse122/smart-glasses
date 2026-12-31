@@ -178,11 +178,11 @@ android/gradlew		excluded	launcher requires excluded Gradle bootstrap JAR
 android/gradlew.bat		excluded	launcher requires excluded Gradle bootstrap JAR
 android/host-consumer/build.gradle.kts		excluded	No standalone Gradle or Maven distribution. The app crate generates Kotlin bindings.
 android/host-consumer/settings.gradle.kts		excluded	No standalone Gradle or Maven distribution. The app crate generates Kotlin bindings.
-android/host-consumer/src/test/kotlin/dev/h82/evenrealities/consumer/ConsumerTest.kt	testing/kotlin/host-consumer/src/test/kotlin/dev/h82/evenrealities/consumer/ConsumerTest.kt	ported	Source retained.
+android/host-consumer/src/test/kotlin/dev/h82/evenrealities/consumer/ConsumerTest.kt	testing/kotlin/host-consumer/src/test/kotlin/dev/h82/evenrealities/consumer/ConsumerTest.kt	adapted	Checks the local native resource JAR built for the current host
 android/host-testing/build.gradle.kts		excluded	No standalone Gradle or Maven distribution. The app crate generates Kotlin bindings.
 android/host-testing/src/main/kotlin/dev/h82/evenrealities/testing/EmulatorFixture.kt	testing/kotlin/host-testing/src/main/kotlin/dev/h82/evenrealities/testing/EmulatorFixture.kt	ported	Source retained.
 android/host-testing/src/test/kotlin/dev/h82/evenrealities/testing/BridgeOptionsTest.kt	testing/kotlin/host-testing/src/test/kotlin/dev/h82/evenrealities/testing/BridgeOptionsTest.kt	ported	Source retained.
-android/host-testing/src/test/kotlin/dev/h82/evenrealities/testing/EmulatorFixtureTest.kt	testing/kotlin/host-testing/src/test/kotlin/dev/h82/evenrealities/testing/EmulatorFixtureTest.kt	ported	Source retained.
+android/host-testing/src/test/kotlin/dev/h82/evenrealities/testing/EmulatorFixtureTest.kt	testing/kotlin/host-testing/src/test/kotlin/dev/h82/evenrealities/testing/EmulatorFixtureTest.kt	adapted	Open the local test endpoint through URI on JDK 21
 android/parity/actions.tsv	testing/kotlin/parity/actions.tsv	ported	Source retained.
 android/parity/ble-source.tsv	testing/kotlin/parity/ble-source.tsv	ported	Source retained.
 android/parity/test-mapping.tsv	testing/kotlin/parity/test-mapping.tsv	ported	Source retained.
