@@ -19,7 +19,8 @@ Suites
 Firmware runs share the board lock and use
 EVEN_FIRMWARE_CACHE (default ~/.cache/odd-realities/firmware).
 Builds use Python 3.11 or newer and Cargo.
-Android builds also use kotlinc and cached JNA, JUnit and Hamcrest JARs.
+The Android host and consumer suites run on Linux or macOS with JDK 21,
+kotlinc and cached JNA, JUnit and Hamcrest JARs.
 Override their paths with KOTLINC, JNA_JAR, JUNIT_JAR and HAMCREST_JAR.
 HELP
 }
@@ -40,7 +41,11 @@ case $suite in
   *) usage >&2; exit 2 ;;
 esac
 [[ $# -le 2 ]] || { usage >&2; exit 2; }
-[[ $(uname -s) = Darwin ]] || fail 'The native reference runner requires macOS.'
+case $(uname -s):$suite in
+  Darwin:*) extension=dylib ;;
+  Linux:android-*) extension=so ;;
+  *) fail 'Choose android-host or android-consumer on Linux. Apple suites require macOS.' ;;
+esac
 
 script="$(cd "$(dirname "$0")" && pwd)/native-reference.sh"
 cd "$(dirname "$script")/.."
@@ -84,11 +89,12 @@ prepare() {
 
 build_native() {
   local -a packages=(-p even-bindgen)
-  export MACOSX_DEPLOYMENT_TARGET=13.0
-  cargo build --locked -p smart-glasses-even-session --features uniffi >&2
+  if [[ $suite != android-* ]]; then
+    export MACOSX_DEPLOYMENT_TARGET=13.0
+    cargo build --locked -p smart-glasses-even-session --features uniffi >&2
+  fi
   if [[ $suite != apple-sdk ]]; then packages+=(-p even-testing); fi
   cargo build --locked --manifest-path testing/firmware/Cargo.toml "${packages[@]}" >&2
-  touch "$dir/native.ready"
 }
 
 generate() {
@@ -96,7 +102,7 @@ generate() {
   if [[ $2 = even_testing ]]; then workspace="$root/testing/firmware"; fi
   mkdir -p "$3"
   (cd "$workspace" && "$CARGO_TARGET_DIR/debug/even-bindgen" generate --no-format \
-    --metadata-no-deps --language "$1" --out-dir "$3" "$CARGO_TARGET_DIR/debug/lib$2.dylib") >&2
+    --metadata-no-deps --language "$1" --out-dir "$3" "$CARGO_TARGET_DIR/debug/lib$2.$extension") >&2
 }
 
 swift_binding() {
@@ -141,8 +147,8 @@ cached_jar() {
 }
 
 android_suite() {
-  local jna junit hamcrest class module test_source resources compiler
-  local kotlin="$dir/kotlin" fixture="$root/testing/kotlin/host-testing/src/main/kotlin"
+  local jna junit hamcrest module resources compiler
+  local kotlin="$reference/kotlin" fixture="$root/testing/kotlin/host-testing/src/main/kotlin"
   jna=${JNA_JAR:-$(cached_jar net.java.dev.jna jna 5.18.1 JNA_JAR)}
   junit=${JUNIT_JAR:-$(cached_jar junit junit 4.13.2 JUNIT_JAR)}
   hamcrest=${HAMCREST_JAR:-$(cached_jar org.hamcrest hamcrest-core 1.3 HAMCREST_JAR)}
@@ -156,52 +162,39 @@ android_suite() {
     fi
   fi
 
-  if [[ ! "$kotlin/fixture.jar" -nt "$dir/native.ready" || "$jna" -nt "$kotlin/fixture.jar" ]]; then
+  if [[ ! -f "$kotlin/fixture.jar" ]]; then
     printf 'Building the Kotlin host fixture and native resource JAR.\n' >&2
     generate kotlin even_testing "$kotlin/generated"
     "$compiler" "$fixture" "$kotlin/generated" -jvm-target 17 -cp "$jna" \
       -include-runtime -d "$kotlin/fixture-stage.jar" >&2
-    case $(uname -m) in
-      arm64) resources=darwin-aarch64 ;;
-      x86_64) resources=darwin-x86-64 ;;
-      *) fail 'Unsupported macOS architecture.' ;;
+    case $(uname -s):$(uname -m) in
+      Darwin:arm64) resources=darwin-aarch64 ;;
+      Darwin:x86_64) resources=darwin-x86-64 ;;
+      Linux:aarch64) resources=linux-aarch64 ;;
+      Linux:x86_64) resources=linux-x86-64 ;;
+      *) fail 'The Android host fixture requires an ARM64 or x86-64 machine.' ;;
     esac
     mkdir -p "$kotlin/resources/$resources"
-    cp "$CARGO_TARGET_DIR/debug/libeven_testing.dylib" "$kotlin/resources/$resources/"
+    cp "$CARGO_TARGET_DIR/debug/libeven_testing.$extension" "$kotlin/resources/$resources/"
     jar uf "$kotlin/fixture-stage.jar" -C "$kotlin/resources" "$resources"
     mv "$kotlin/fixture-stage.jar" "$kotlin/fixture.jar"
   fi
 
   case $1 in
-    android-host)
-      module=host-testing
-      class=dev.h82.evenrealities.testing.BridgeOptionsTest ;;
-    android-consumer)
-      module=host-consumer
-      class=dev.h82.evenrealities.consumer.ConsumerTest ;;
+    android-host) module=host-testing ;;
+    android-consumer) module=host-consumer ;;
   esac
-  test_source="$root/testing/kotlin/$module/src/test/kotlin/${class//./\/}.kt"
-  local tests="$kotlin/$1.jar"
-  if [[ ! "$tests" -nt "$kotlin/fixture.jar" || "$junit" -nt "$tests" || "$hamcrest" -nt "$tests" ]]; then
-    printf 'Building %s tests.\n' "$1" >&2
-    "$compiler" "$test_source" -jvm-target 17 -cp "$kotlin/fixture.jar:$dependencies" \
-      -d "$kotlin/$1-stage.jar" >&2
-    mv "$kotlin/$1-stage.jar" "$tests"
-  fi
-  case $mode in
-    list)
-      javap -classpath "$tests" "$class" | awk -v class="$class" '
-        /public final void / { sub(/\(\);$/, "", $4); print class "#" $4; count++ }
-        END { if (count != 1) exit 1 }
-      ' ;;
-    run)
-      local -a jna_options=(-Djna.nosys=true)
-      [[ $1 != android-host ]] || jna_options+=("-Djna.library.path=$CARGO_TARGET_DIR/debug")
-      java "${jna_options[@]}" -cp "$tests:$kotlin/fixture.jar:$dependencies" org.junit.runner.JUnitCore "$class" ;;
-  esac
+  local tests="$kotlin/$1.jar" classpath="$kotlin/fixture.jar:$dependencies"
+  printf 'Building %s tests.\n' "$1" >&2
+  "$compiler" "$root/testing/kotlin/$module/src/test/kotlin" -jvm-target 17 \
+    -cp "$classpath" -d "$tests" >&2
+  if [[ $mode = build ]]; then return; fi
+  local -a options=(-Djna.nosys=true)
+  [[ $1 != android-host ]] || options+=("-Djna.library.path=$CARGO_TARGET_DIR/debug")
+  java "${options[@]}" -cp "$tests:$classpath" testing/kotlin/test-tools/JUnitSuite.java "$tests" "$mode"
 }
 
-prepare
+if [[ $suite != android-* ]]; then prepare; fi
 build_native
 if [[ $suite = apple-sdk ]]; then
   unset EVEN_TEST_HOST EVEN_TEST_R1_INIT EVEN_TEST_R1_APPLICATION EVEN_G2_INSTALL_TEST EVEN_R1_FIRMWARE_TEST
