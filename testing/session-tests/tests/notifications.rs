@@ -1126,3 +1126,122 @@ fn restored_apps_and_the_disabled_switch_apply_without_a_write() {
     let switch = lens.written(4);
     assert_eq!(switch, packet(3, magic(&switch), 6, &[8, 1]));
 }
+
+fn start_unknown_app_upload(lens: &Lens) {
+    let mut input = sample();
+    input["appId"] = json!("com.example.auto");
+    action(&lens.app, SAMPLE, input);
+}
+
+fn acknowledge_settings_controls(lens: &mut Lens) {
+    lens.tick(1);
+    for command in [1, 3] {
+        let request = lens.written(4);
+        assert_eq!(Reader::new(&request).int(1), Some(command));
+        lens.receive(
+            4,
+            &wire::notification_comm_response(magic(&request), command, 0),
+        );
+    }
+}
+
+#[test]
+fn manual_edits_survive_the_acknowledgement_of_an_older_app_list() {
+    let mut lens = Lens::ready();
+    let removed = snapshot(&lens.app)["whitelistApps"][0]["id"].clone();
+    start_unknown_app_upload(&lens);
+    action(
+        &lens.app,
+        "action.tools.g2-add-whitelist-app",
+        json!({"appId":"com.example.new"}),
+    );
+    action(
+        &lens.app,
+        "action.tools.g2-remove-whitelist-app",
+        json!({"appId":removed}),
+    );
+    let first = wire::parse_whitelist_json(lens.upload(0, PATH, 1)).unwrap();
+    assert_eq!(first["app"]["list"][0]["id"], removed);
+    assert_eq!(first["app"]["list"][6]["id"], "com.example.auto");
+    lens.upload(1, PATH, 1);
+
+    let current = snapshot(&lens.app)["whitelistApps"].clone();
+    assert_eq!(current[5]["id"], "com.example.auto");
+    assert_eq!(current[6]["id"], "com.example.new");
+    assert!(
+        current
+            .as_array()
+            .unwrap()
+            .iter()
+            .all(|row| row["id"] != removed)
+    );
+    acknowledge_settings_controls(&mut lens);
+    let updated = wire::parse_whitelist_json(lens.upload(0, PATH, 1)).unwrap();
+    assert_eq!(updated["app"]["list"], current);
+}
+
+#[test]
+fn replacing_the_whole_app_list_supersedes_an_automatic_upload() {
+    for restore in [false, true] {
+        let mut lens = Lens::ready();
+        let defaults = snapshot(&lens.app)["whitelistApps"].clone();
+        start_unknown_app_upload(&lens);
+        let expected = if restore {
+            let restored = json!([{"id":"chat","name":"Chat"}]);
+            host(&lens.app, "begin", json!({"whitelistApps":restored}));
+            restored
+        } else {
+            action(&lens.app, "action.tools.g2-reset-whitelist-apps", json!({}));
+            defaults
+        };
+        lens.upload(0, PATH, 1);
+        lens.upload(1, PATH, 1);
+        assert_eq!(snapshot(&lens.app)["whitelistApps"], expected);
+    }
+}
+
+#[test]
+fn a_failed_automatic_upload_keeps_the_manual_edit_only() {
+    let mut lens = Lens::ready();
+    start_unknown_app_upload(&lens);
+    action(
+        &lens.app,
+        "action.tools.g2-add-whitelist-app",
+        json!({"appId":"manual"}),
+    );
+    for attempt in 0..3 {
+        if attempt > 0 {
+            lens.tick(60);
+        }
+        assert_eq!(lens.written(0xc4)[0], 0);
+        lens.receive(0xc4, &[0, 7]);
+    }
+    let state = snapshot(&lens.app);
+    assert_eq!(state["fileService"]["lastError"], "File START failed");
+    let apps = state["whitelistApps"].as_array().unwrap();
+    assert_eq!(apps.len(), 7);
+    assert_eq!(apps[6]["id"], "manual");
+}
+
+#[test]
+fn an_edit_that_would_exceed_the_pending_limit_leaves_both_lists_intact() {
+    let mut lens = Lens::ready();
+    let before = snapshot(&lens.app)["whitelistApps"].clone();
+    let mut input = sample();
+    input["appId"] = json!("auto");
+    input["apps"] = (0..59).map(|id| json!({"id":id.to_string()})).collect();
+    action(&lens.app, SAMPLE, input);
+    let error = lens
+        .app
+        .perform_action(
+            "action.tools.g2-add-whitelist-app".into(),
+            json!({"appId":"overflow"}).to_string(),
+        )
+        .unwrap_err();
+    assert!(error.to_string().contains("60"));
+    assert_eq!(snapshot(&lens.app)["whitelistApps"], before);
+    lens.upload(0, PATH, 1);
+    let after = snapshot(&lens.app)["whitelistApps"].clone();
+    assert_eq!(after.as_array().unwrap().len(), 60);
+    assert_eq!(after[59]["id"], "auto");
+}
