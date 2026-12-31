@@ -2,6 +2,7 @@
 
 import io
 import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -9,7 +10,7 @@ from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
-from live import reference_suite
+from live import read_startup, reference_suite
 
 HOST = """#!/usr/bin/env python3
 import json, os, sys
@@ -46,6 +47,7 @@ class LiveTests(unittest.TestCase):
             output = io.StringIO()
             with (
                 patch.dict(os.environ, EVEN_TEST_HOST=str(host)),
+                patch("live.require_firmware_lock"),
                 redirect_stdout(output),
             ):
                 reference_suite("list", [sys.executable, "-c", SUITE], env)
@@ -60,6 +62,40 @@ class LiveTests(unittest.TestCase):
             self.assertEqual(
                 history.read_text().splitlines(),
                 ["start", "stop"] * (1 if status else 2),
+            )
+
+    def test_timeout_applies_to_the_whole_line(self):
+        reader, writer = os.pipe()
+        with os.fdopen(reader, "rb") as stream, os.fdopen(writer, "wb") as source:
+            source.write(b"{")
+            source.flush()
+            with self.assertRaisesRegex(SystemExit, "Timed out"):
+                read_startup(stream, timeout=0.05)
+            source.write(b"{}\n")
+            source.flush()
+            self.assertEqual(read_startup(stream, timeout=1), b"{}")
+
+    def test_live_runner_requires_the_inherited_board_lock(self):
+        tools = Path(__file__).resolve().parent
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "python3").symlink_to(sys.executable)
+            env = dict(
+                os.environ, HOME=directory, PATH=f"{directory}:{os.environ['PATH']}"
+            )
+            check = ["python3", "-B", "-c", "import live; live.require_firmware_lock()"]
+            direct = subprocess.run(
+                check, cwd=tools, env=env, capture_output=True, check=False, timeout=5
+            )
+            self.assertNotEqual(direct.returncode, 0)
+            self.assertIn(b"firmware lock", direct.stderr)
+            lock = tools.parents[2] / "scripts/firmware-lock.sh"
+            subprocess.run(
+                ["bash", "-ec", 'source "$0"; exec "$@"', lock, *check],
+                cwd=tools,
+                env=env,
+                check=True,
+                timeout=5,
             )
 
     def test_fresh_host_per_method(self):
