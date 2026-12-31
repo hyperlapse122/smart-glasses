@@ -20,3 +20,11 @@ tests and use the same contract on Renode for each new simulator behavior.
 
 The workbench and device update flows stay out of scope. Keep firmware
 provisioning for the reference runner separate from updating a device.
+
+## 002. Keep bridge selection outside the device contract
+
+The glasses-connection package owns discovery, target selection, saved
+addresses, probe effects and server message validation. These operations
+can run before a driver exists. They do not add methods to Glasses or Ble.
+The package uses the pinned even-protocol validator and preserves the
+upstream UniFFI declarations. No firmware executes during its tests.

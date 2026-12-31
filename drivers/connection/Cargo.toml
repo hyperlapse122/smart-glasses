@@ -1,0 +1,12 @@
+[package]
+name = "glasses-connection"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+even-protocol = { git = "https://github.com/hyperlapse122/even-realities.git", rev = "09bc6bb882c6cb784ed14bacde525220381fe07a" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uniffi = "=0.33.0"

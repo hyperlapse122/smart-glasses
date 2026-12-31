@@ -204,3 +204,33 @@ firmware-tests/crates/even-testing/tests/r1_update.rs:33	excluded			Device firmw
 firmware-tests/crates/even-testing/tests/session/official_ota.rs:202	excluded			Device firmware updates are out of scope.
 firmware-tests/crates/even-testing/tests/session/official_ota.rs:207	excluded			Device firmware updates are out of scope.
 firmware-tests/apple/Tests/EvenRealitiesTests/LiveR1FirmwareUpdaterTests.swift:8	excluded			Device firmware updates are out of scope.
+sdk/connection.rs:16	ported	drivers/connection/src/connection.rs	drivers/connection/tests/gatt_server.rs	cargo test -p glasses-connection
+sdk/connection/discovery.rs:4	ported	drivers/connection/src/connection/discovery.rs	drivers/connection/tests/connection.rs	cargo test -p glasses-connection
+sdk/connection/discovery.rs:7	ported	drivers/connection/src/connection/discovery.rs	drivers/connection/tests/connection.rs	cargo test -p glasses-connection
+sdk/connection/discovery.rs:13	ported	drivers/connection/src/connection/discovery.rs	drivers/connection/tests/connection.rs	cargo test -p glasses-connection
+sdk/connection/discovery.rs:19	ported	drivers/connection/src/connection/discovery.rs	drivers/connection/tests/connection.rs	cargo test -p glasses-connection
+sdk/connection/discovery.rs:27	ported	drivers/connection/src/connection/discovery.rs	drivers/connection/tests/connection.rs	cargo test -p glasses-connection
+sdk/connection/discovery.rs:51	ported	drivers/connection/src/connection/discovery.rs	drivers/connection/tests/connection.rs	cargo test -p glasses-connection
+sdk/connection/discovery.rs:58	ported	drivers/connection/src/connection/discovery.rs	drivers/connection/tests/connection.rs	cargo test -p glasses-connection
+sdk/connection/discovery.rs:63	ported	drivers/connection/src/connection/discovery.rs	drivers/connection/tests/connection.rs	cargo test -p glasses-connection
+sdk/connection/discovery.rs:79	ported	drivers/connection/src/connection/discovery.rs	drivers/connection/tests/connection.rs	cargo test -p glasses-connection
+sdk/connection/discovery.rs:87	ported	drivers/connection/src/connection/discovery.rs	drivers/connection/tests/connection.rs	cargo test -p glasses-connection
+sdk/connection/discovery.rs:91	ported	drivers/connection/src/connection/discovery.rs	drivers/connection/tests/connection.rs	cargo test -p glasses-connection
+sdk/connection/emulator_config.rs:8	ported	drivers/connection/src/connection/emulator_config.rs	drivers/connection/tests/connection.rs	cargo test -p glasses-connection
+sdk/connection/probe.rs:7	ported	drivers/connection/src/connection/probe.rs	drivers/connection/tests/connection.rs	cargo test -p glasses-connection
+sdk/connection/probe.rs:13	ported	drivers/connection/src/connection/probe.rs	drivers/connection/tests/connection.rs	cargo test -p glasses-connection
+sdk/connection/probe.rs:32	ported	drivers/connection/src/connection/probe.rs	drivers/connection/tests/connection.rs	cargo test -p glasses-connection
+sdk/connection/probe.rs:57	ported	drivers/connection/src/connection/probe.rs	drivers/connection/tests/connection.rs	cargo test -p glasses-connection
+sdk/connection/probe.rs:64	ported	drivers/connection/src/connection/probe.rs	drivers/connection/tests/connection.rs	cargo test -p glasses-connection
+sdk/connection/probe.rs:68	ported	drivers/connection/src/connection/probe.rs	drivers/connection/tests/connection.rs	cargo test -p glasses-connection
+sdk/connection/probe.rs:86	ported	drivers/connection/src/connection/probe.rs	drivers/connection/tests/connection.rs	cargo test -p glasses-connection
+sdk/connection/target.rs:4	ported	drivers/connection/src/connection/target.rs	drivers/connection/tests/connection.rs	cargo test -p glasses-connection
+sdk/connection/target.rs:7	ported	drivers/connection/src/connection/target.rs	drivers/connection/tests/connection.rs	cargo test -p glasses-connection
+sdk/connection/target.rs:14	ported	drivers/connection/src/connection/target.rs	drivers/connection/tests/connection.rs	cargo test -p glasses-connection
+sdk/connection/target.rs:22	ported	drivers/connection/src/connection/target.rs	drivers/connection/tests/connection.rs	cargo test -p glasses-connection
+sdk/connection/target.rs:36	ported	drivers/connection/src/connection/target.rs	drivers/connection/tests/connection.rs	cargo test -p glasses-connection
+sdk/connection/target.rs:44	ported	drivers/connection/src/connection/target.rs	drivers/connection/tests/connection.rs	cargo test -p glasses-connection
+sdk/connection/target.rs:81	ported	drivers/connection/src/connection/target.rs	drivers/connection/tests/connection.rs	cargo test -p glasses-connection
+sdk/connection/target.rs:91	ported	drivers/connection/src/connection/target.rs	drivers/connection/tests/connection.rs	cargo test -p glasses-connection
+sdk/connection/target.rs:151	ported	drivers/connection/src/connection/target.rs	drivers/connection/tests/connection.rs	cargo test -p glasses-connection
+sdk/connection/target.rs:171	ported	drivers/connection/src/connection/target.rs	drivers/connection/tests/connection.rs	cargo test -p glasses-connection
