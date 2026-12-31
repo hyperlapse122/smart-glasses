@@ -9,7 +9,7 @@ publish = false
 even-protocol = { path = "../../crates/even-protocol" }
 flate2 = "1"
 futures-channel = "0.3"
-glasses-session = { path = "../../drivers/session" }
+glasses-session = { path = "../../crates/session" }
 thiserror = "2"
 
 [dev-dependencies]

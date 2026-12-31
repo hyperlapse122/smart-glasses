@@ -35,7 +35,7 @@ The g2-audio package owns the native LC3 decoder and per-stream sequence
 tracking. A packet can be decoded without opening a radio or running a
 firmware image. The fixture generator synthesizes its own signal. Native
 tests compare decoded samples, packet boundaries and loss handling.
-The imported source remains Apache-2.0. See drivers/audio/NOTICE.md.
+The imported source remains Apache-2.0. See crates/audio/NOTICE.md.
 
 ## 004. Replay a second touch only after the first is consumed
 

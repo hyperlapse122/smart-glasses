@@ -3,7 +3,7 @@ import re
 import subprocess
 import time
 
-source = Path("smart-glasses/src/lib.rs").read_text()
+source = Path("crates/smart-glasses/src/lib.rs").read_text()
 if source != Path("docs/common-api.rs").read_text():
     raise SystemExit("Common API changed. Review the public declarations against docs/common-api.rs")
 words = re.sub(r"([a-z])([A-Z])", r"\1 \2", source).replace("_", " ")

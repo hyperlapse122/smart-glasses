@@ -1,0 +1,9 @@
+[package]
+name = "toy-driver"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+smart-glasses.workspace = true

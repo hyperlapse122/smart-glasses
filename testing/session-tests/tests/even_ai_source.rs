@@ -3,11 +3,11 @@ use even_protocol::g2::ota::sha256_hex;
 use even_sdk::even_ai::{EvenAiMicrophone, pcm_waveform};
 use serde_json::{Value, json};
 
-const DECODE: &str = include_str!("../../../drivers/audio/fixtures/expected-decode.json");
+const DECODE: &str = include_str!("../../../crates/audio/fixtures/expected-decode.json");
 
 fn fixture() -> Vec<u8> {
     let data: Value = serde_json::from_str(include_str!(
-        "../../../drivers/audio/fixtures/valid-packet-204.json"
+        "../../../crates/audio/fixtures/valid-packet-204.json"
     ))
     .unwrap();
     STANDARD

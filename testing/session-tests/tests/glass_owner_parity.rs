@@ -39,7 +39,7 @@ fn acknowledged_microphone_setup_can_precede_dictation_and_conversation() {
     session.app.drain_effects();
 
     let fixture: Value = serde_json::from_str(include_str!(
-        "../../../drivers/audio/fixtures/valid-packet-204.json"
+        "../../../crates/audio/fixtures/valid-packet-204.json"
     ))
     .unwrap();
     let mic_packet = STANDARD
