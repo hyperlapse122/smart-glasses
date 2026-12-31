@@ -1,0 +1,15 @@
+# Adapted from hyperlapse122/recorders at f71e626fda97bd3f0d0c5b3b2f6cd3dda98aec9516389bf736781ca92258e3ef.
+# Copyright (c) 2026 Joosung Park. MIT License; see LICENSE.
+
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_size = 4
+indent_style = space
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{yml,yaml,json}]
+indent_size = 2
