@@ -558,3 +558,7 @@ sdk/mock.rs:149	ported	drivers/session/src/mock.rs	drivers/session/src/mock.rs	m
 sdk/mock.rs:160	ported	drivers/session/src/mock.rs	drivers/session/src/mock.rs	mock_quicklist_text (host runtime)
 sdk/mock.rs:173	ported	drivers/session/src/mock.rs	drivers/session/src/mock.rs	mock_briefing_text (host runtime)
 sdk/mock.rs:234	ported	drivers/session/src/mock.rs	drivers/session/src/mock.rs	mock_ai_answer (host runtime)
+sdk/storage.rs:43	ported	drivers/session/src/storage.rs	drivers/session/src/storage.rs	AppDocument (host runtime)
+sdk/storage.rs:176	ported	drivers/session/src/storage.rs	drivers/session/src/storage.rs	read_document (host runtime)
+sdk/storage.rs:187	ported	drivers/session/src/storage.rs	drivers/session/src/storage.rs	write_document (host runtime)
+sdk/storage.rs:194	ported	drivers/session/src/storage.rs	drivers/session/src/storage.rs	clear_document (host runtime)
