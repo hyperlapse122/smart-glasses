@@ -224,7 +224,7 @@ The [ledger](migration.tsv) names the implementation, test and evidence
 for each port. Each exclusion has its own reason. The totals count
 inventory entries, not distinct test functions. Several declarations
 share one integration test. The native reference runner executes tests
-from the pinned checkout. Action dispatch checks include rejected input
+from the local Swift and Kotlin source trees. Action dispatch checks include rejected input
 and do not establish successful device execution for every action.
 
 Keep the ordinary test gate independent of firmware. Compile first,

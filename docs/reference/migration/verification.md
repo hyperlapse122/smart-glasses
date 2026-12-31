@@ -24,7 +24,7 @@ Three `renode_g2_files` tests were deliberately run without the external schema.
 
 ## What these results do not prove
 
-* Hardware-specific behavior. [Physical BLE validation](physical-ble.md) is tracked in [issue 1](https://github.com/hyperlapse122/even-realities/issues/1).
+* Hardware-specific behavior. See the [physical BLE checklist](physical-ble.md).
 * AI, speech and health inference with an external service. The app runs used local demo providers, which are chosen explicitly. They never supply firmware replies.
 * Audio from a real phone microphone. The tests feed recorded samples on both platforms.
 * An R1 update of a physical ring. The bootloader part is a model, as in the original. The application firmware before and after the update is real.

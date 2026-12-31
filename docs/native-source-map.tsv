@@ -2,8 +2,8 @@ source_path	destination_path	status	notes
 LICENSE	testing/swift/LICENSE	ported	Source retained.
 LICENSE-DOCS	testing/swift/LICENSE-DOCS	ported	Source retained.
 NOTICE	testing/swift/NOTICE	adapted	adds port attribution with pinned source and summary of changes
-THIRD_PARTY_NOTICES.md	testing/swift/THIRD_PARTY_NOTICES.md	adapted	resolves upstream links at the pinned revision
-android/README.md	testing/kotlin/README.md	adapted	local Gradle, Cargo and SDK inputs
+THIRD_PARTY_NOTICES.md	testing/swift/THIRD_PARTY_NOTICES.md	adapted	Local links to retained notices and provenance
+android/README.md	testing/kotlin/README.md	adapted	Local Kotlin and Rust build inputs
 android/VERIFICATION.md		excluded	historical example-app verification report
 android/app/build.gradle.kts		excluded	example application and its tests
 android/app/src/androidTest/kotlin/dev/h82/evenrealities/example/ConsolePanelUiTest.kt		excluded	example application and its tests
@@ -206,7 +206,7 @@ android/sdk/src/test/kotlin/dev/h82/evenrealities/AndroidBondAddressTest.kt	test
 android/sdk/src/test/kotlin/dev/h82/evenrealities/AuthDiagnosticTest.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/AuthDiagnosticTest.kt	ported	Source retained.
 android/sdk/src/test/kotlin/dev/h82/evenrealities/ClockOffsetsTest.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/ClockOffsetsTest.kt	ported	Source retained.
 android/sdk/src/test/kotlin/dev/h82/evenrealities/DeviceClockTest.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/DeviceClockTest.kt	ported	Source retained.
-android/sdk/src/test/kotlin/dev/h82/evenrealities/EmulatorGattTransportTest.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/EmulatorGattTransportTest.kt	ported	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/EmulatorGattTransportTest.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/EmulatorGattTransportTest.kt	adapted	Whitespace normalized
 android/sdk/src/test/kotlin/dev/h82/evenrealities/EvenRealitiesWiringTest.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/EvenRealitiesWiringTest.kt	ported	Source retained.
 android/sdk/src/test/kotlin/dev/h82/evenrealities/G2InstallationRecoveryTest.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/G2InstallationRecoveryTest.kt	ported	Source retained.
 android/sdk/src/test/kotlin/dev/h82/evenrealities/GattProfileFixtures.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/GattProfileFixtures.kt	ported	Source retained.
@@ -367,7 +367,7 @@ apple/Tests/EvenRealitiesTests/BluetoothAccessTests.swift	testing/swift/Tests/Ev
 apple/Tests/EvenRealitiesTests/BluetoothEntryPointTests.swift	testing/swift/Tests/EvenRealitiesTests/BluetoothEntryPointTests.swift	ported	Source retained.
 apple/Tests/EvenRealitiesTests/BluetoothOperationTests.swift	testing/swift/Tests/EvenRealitiesTests/BluetoothOperationTests.swift	ported	Source retained.
 apple/Tests/EvenRealitiesTests/ConnectionPolicyTests.swift	testing/swift/Tests/EvenRealitiesTests/ConnectionPolicyTests.swift	ported	Source retained.
-apple/Tests/EvenRealitiesTests/DeviceClockTests.swift	testing/swift/Tests/EvenRealitiesTests/DeviceClockTests.swift	ported	Source retained.
+apple/Tests/EvenRealitiesTests/DeviceClockTests.swift	testing/swift/Tests/EvenRealitiesTests/DeviceClockTests.swift	adapted	Shared clock helper moved to testing/swift/ManualPhone.swift
 apple/Tests/EvenRealitiesTests/EmulatorDiscoveryTests.swift	testing/swift/Tests/EvenRealitiesTests/EmulatorDiscoveryTests.swift	ported	Source retained.
 apple/Tests/EvenRealitiesTests/EmulatorTransportLifecycleTests.swift	testing/swift/Tests/EvenRealitiesTests/EmulatorTransportLifecycleTests.swift	ported	Source retained.
 apple/Tests/EvenRealitiesTests/EvenRealitiesClientWiringTests.swift	testing/swift/Tests/EvenRealitiesTests/EvenRealitiesClientWiringTests.swift	ported	Source retained.
