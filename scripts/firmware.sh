@@ -31,6 +31,8 @@ case ${1:-contract} in
     cargo test --locked -p even-emulator-core --lib -- --test-threads=1
     cargo test --locked -p even-emulator-bridge --lib --test gatt_source_guards --test source_client_guards -- --test-threads=1 ;;
   speech) capture_speech ;;
+  scenarios)
+    TMPDIR="$dir" cargo test --locked -p even-emulator-cli --test reference -- --include-ignored --test-threads=1 --nocapture ;;
   tools)
     cargo test --locked -p even-testing --test gomore_demo_source
     cargo test --locked -p even-emulator-cli --test cli -- --test-threads=1

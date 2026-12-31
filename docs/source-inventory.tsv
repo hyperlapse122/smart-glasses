@@ -1090,7 +1090,7 @@ scripts/emulator/gpui-dev.sh		Retired source validation, release or example tool
 scripts/emulator/gpui-display.sh		Retired source validation, release or example tooling
 scripts/emulator/scenario-evidence.py	testing/firmware/scripts/emulator/scenario-evidence.py	Emulator workspace
 scripts/emulator/verify-g2-storage.py	testing/firmware/scripts/emulator/verify-g2-storage.py	Emulator workspace
-scripts/emulator/verify.sh		Retired source validation, release or example tooling
+scripts/emulator/verify.sh	testing/firmware/crates/even-emulator-cli/tests/reference.rs	Local CLI release checks and six board scenarios. Downloader and GPUI captures excluded.
 scripts/emulator/wake_input.py	testing/firmware/scripts/emulator/wake_input.py	Emulator workspace
 scripts/emulator/with-linux-deps.sh		Retired source validation, release or example tooling
 scripts/lc3-speech-check.py	scripts/lc3-speech-check.py	Check the local decoder against synthetic input and a local speech model
