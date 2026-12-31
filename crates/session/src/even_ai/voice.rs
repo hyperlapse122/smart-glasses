@@ -6,6 +6,7 @@ use crate::{
 };
 use even_protocol::g2::services as wire;
 use serde_json::{Value, json};
+use std::collections::VecDeque;
 
 const PCM_LIMIT: usize = 256 * 1024;
 const ACK_TIMEOUT_MS: i64 = 3_000;
@@ -51,13 +52,13 @@ enum Source {
 
 struct ReadyPcm {
     source: Source,
-    pcm: Vec<u8>,
+    pcm: VecDeque<u8>,
 }
 
 struct Capture {
     kind: CaptureKind,
     deadline: Option<i64>,
-    pcm: Vec<u8>,
+    pcm: VecDeque<u8>,
 }
 
 #[derive(Default)]
@@ -65,8 +66,8 @@ pub(super) struct Voice {
     pending: Option<Waiter>,
     capture: Option<Capture>,
     ready_pcm: Option<ReadyPcm>,
-    recent: Vec<u8>,
-    speech: Vec<u8>,
+    recent: VecDeque<u8>,
+    speech: VecDeque<u8>,
     silence: usize,
     audio_due: Option<i64>,
     pub(super) armed: bool,
@@ -122,10 +123,10 @@ impl std::fmt::Debug for Voice {
     }
 }
 
-fn append_bounded(buffer: &mut Vec<u8>, pcm: &[u8]) {
+fn append_bounded(buffer: &mut VecDeque<u8>, pcm: &[u8]) {
     let pcm = &pcm[pcm.len().saturating_sub(PCM_LIMIT)..];
     buffer.drain(..(buffer.len() + pcm.len()).saturating_sub(PCM_LIMIT));
-    buffer.extend_from_slice(pcm);
+    buffer.extend(pcm);
 }
 
 fn has_energy(pcm: &[u8], minimum: usize) -> bool {
@@ -167,7 +168,7 @@ impl Conversation {
     }
 
     pub(super) fn take_pcm(&mut self) -> Option<Vec<u8>> {
-        self.voice.ready_pcm.take().map(|ready| ready.pcm)
+        self.voice.ready_pcm.take().map(|ready| ready.pcm.into())
     }
 }
 
@@ -287,7 +288,7 @@ impl State {
                     kind: CaptureKind::Timed { duration, owns_mic },
                     deadline: (ready || self.ai.voice.native_wake)
                         .then(|| now.saturating_add(duration)),
-                    pcm: Vec::new(),
+                    pcm: VecDeque::new(),
                 });
                 Ok(())
             }
@@ -300,8 +301,8 @@ impl State {
                 if self.ai.voice.ready_pcm.is_some() || self.ai.local_reply_pending() {
                     return Err(invalid("a voice response is already in progress"));
                 }
-                let recent = &self.ai.voice.recent;
-                if !has_energy(recent, 160) {
+                let recent = &mut self.ai.voice.recent;
+                if !has_energy(recent.make_contiguous(), 160) {
                     let error = if recent.is_empty() {
                         "no_recent_audio"
                     } else {
@@ -313,7 +314,7 @@ impl State {
                 self.ai.voice.capture = None;
                 self.ai.voice.ready_pcm = Some(ReadyPcm {
                     source: Source::Recent,
-                    pcm: std::mem::take(&mut self.ai.voice.recent),
+                    pcm: std::mem::take(recent),
                 });
                 self.ai.voice.speech.clear();
                 self.ai.voice.silence = 0;
@@ -674,7 +675,7 @@ impl State {
                 self.ai.voice.capture = Some(Capture {
                     kind: CaptureKind::Vad,
                     deadline: Some(now.saturating_add(VAD_TIMEOUT_MS)),
-                    pcm: Vec::new(),
+                    pcm: VecDeque::new(),
                 });
             }
             2 => {

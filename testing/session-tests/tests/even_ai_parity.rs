@@ -465,6 +465,38 @@ fn demo_skill_actions_update_snapshot_and_send_corresponding_packets() {
 }
 
 #[test]
+fn long_native_wake_retains_the_newest_audio_and_notifications_in_order() {
+    let mut owner = Owner::ready(true);
+    owner.connect_left();
+    owner
+        .act("set-auto-capture", json!({"enable":true}))
+        .unwrap();
+    owner.wake(20);
+    owner.session.drain_events();
+    let reference = g2_audio::Lc3Decoder::new().unwrap();
+    let mut input = fixture(5);
+    let mut pcm = Vec::new();
+    for n in 0..600 {
+        input[204] = n as u8;
+        owner.mic(&input, n + 21);
+        pcm.extend(reference.decode(input.clone()).unwrap());
+    }
+
+    owner.act("capture-recent", json!({})).unwrap();
+    let capture = owner.session.take_even_ai_capture().unwrap();
+    assert_eq!(capture, pcm[pcm.len() - 256 * 1024..]);
+    assert!(owner.session.take_even_ai_capture().is_none());
+    let events = owner.session.drain_events();
+    assert_eq!(events.len(), 512);
+    for (event, n) in events.iter().zip(88..600) {
+        assert_eq!(event.role, LEFT);
+        assert_eq!(event.received_at_ms, n + 21);
+        assert_eq!(event.payload[204], n as u8);
+    }
+    assert!(owner.session.drain_events().is_empty());
+}
+
+#[test]
 fn manual_native_capture_returns_only_current_wake_audio_even_with_late_vad_end() {
     for vad in [false, true] {
         let mut owner = Owner::ready(true);
