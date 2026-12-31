@@ -1,7 +1,16 @@
 use smart_glasses::{Ble, Error};
+
+#[derive(Clone, Copy, Default, PartialEq, Eq)]
+enum Link {
+    #[default]
+    Unused,
+    Connected,
+    Released,
+}
+
 #[derive(Default)]
 pub struct Board {
-    links: [bool; 2],
+    links: [Link; 2],
     now: u64,
     due: Option<u64>,
     visible: bool,
@@ -16,7 +25,7 @@ impl Board {
         }
     }
     pub fn links(&self) -> [bool; 2] {
-        self.links
+        self.links.map(|link| link == Link::Connected)
     }
     pub fn visible(&self) -> bool {
         self.visible
@@ -38,16 +47,16 @@ impl Ble for Board {
         if !bond
             || notify != 0x5402
             || peer > 1
-            || self.links[peer as usize]
-            || (peer == 1 && !self.links[0])
+            || self.links[peer as usize] == Link::Connected
+            || (peer == 1 && self.links[0] != Link::Connected)
         {
             return Err(Error::Unsupported);
         }
-        self.links[peer as usize] = true;
+        self.links[peer as usize] = Link::Connected;
         Ok(())
     }
     fn write(&mut self, peer: u8, ch: u16, bytes: &[u8]) -> Result<(), Error> {
-        if self.links != [true, true]
+        if self.links() != [true, true]
             || self.visible
             || (peer, ch) != (1, 0x5401)
             || bytes
@@ -67,7 +76,7 @@ impl Ble for Board {
         Ok(())
     }
     fn receive(&mut self, peer: u8, ch: u16) -> Result<Option<Vec<u8>>, Error> {
-        if self.links != [true, true] || (peer, ch) != (1, 0x5402) {
+        if self.links() != [true, true] || (peer, ch) != (1, 0x5402) {
             return Err(Error::Unsupported);
         }
         if self.due.is_some_and(|t| t <= self.now) {
@@ -77,13 +86,15 @@ impl Ble for Board {
         Ok(None)
     }
     fn disconnect(&mut self, peer: u8) -> Result<(), Error> {
-        if peer > 1 || !self.links[peer as usize] {
-            return Err(Error::Unsupported);
-        }
-        *self
+        let link = self
             .links
-            .get_mut(peer as usize)
-            .ok_or(Error::Unsupported)? = false;
+            .get_mut(usize::from(peer))
+            .ok_or(Error::Unsupported)?;
+        match link {
+            Link::Unused => return Err(Error::Unsupported),
+            Link::Released => return Ok(()),
+            Link::Connected => *link = Link::Released,
+        }
         self.visible = false;
         self.clicks = 0;
         self.due = None;
