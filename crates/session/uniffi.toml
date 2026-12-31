@@ -1,0 +1,7 @@
+[bindings.kotlin]
+package_name = "dev.h82.evenrealities.bindings"
+cdylib_name = "even_sdk"
+
+[bindings.swift]
+module_name = "EvenRealitiesCore"
+ffi_module_name = "EvenRealitiesCoreFFI"

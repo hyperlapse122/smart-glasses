@@ -7,6 +7,7 @@ publish = false
 
 [lib]
 name = "even_sdk"
+crate-type = ["lib", "cdylib", "staticlib"]
 
 [dependencies]
 base64 = "0.23"

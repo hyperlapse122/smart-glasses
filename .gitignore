@@ -1,2 +1,9 @@
 /target/
 /.audit/
+
+**/.build/
+**/target/
+
+/bindings/apple/Generated/
+/bindings/android/**/build/
+/bindings/android/**/.gradle/

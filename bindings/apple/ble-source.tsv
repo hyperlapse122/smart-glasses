@@ -1,0 +1,58 @@
+source_file	line	status	apple_evidence_or_gap
+ble-plx-permissions.test.ts	17	platform-specific	Android 31+ runtime permission API.
+ble-plx-permissions.test.ts	39	platform-specific	Android runtime permission results.
+ble-plx-permissions.test.ts	56	platform-specific	Android permission bridge exceptions.
+ble-plx-permissions.test.ts	69	platform-specific	Android location permission.
+ble-plx-permissions.test.ts	84	host-policy	testAdapterWaitIgnoresTransientStatesAndCompletesOnReadyOrDenial covers Unknown, Resetting, and readiness.
+ble-plx-permissions.test.ts	99	host-policy	testAdapterAndAuthorizationGateScanAndConnect covers unauthorized and denied states. Apple reports TransportError.bluetoothUnavailable.
+ble-plx-permissions.test.ts	115	host-policy	testAdapterAndAuthorizationGateScanAndConnect covers unsupported state.
+ble-plx-permissions.test.ts	127	host-policy	testAdapterWaitTimesOutWithoutAnAdapterCallback exercises the native timeout path with a zero-duration deadline.
+ble-plx-permissions.test.ts	146	partial	The waiter has a cancellation handler. Cancellation after registration lacks an independent host regression.
+ble-plx-permissions.test.ts	162	host-policy	testAlreadyCancelledAdapterWaitThrowsCancellation.
+ble-plx-transport.test.ts	76	platform-specific	Android capabilities and MAC addressing.
+ble-plx-transport.test.ts	89	platform-specific	Apple exposes opaque device UUIDs and delegates pairing to CoreBluetooth. There is no equivalent capabilities object.
+ble-plx-transport.test.ts	102	platform-specific	Android bond-module capability.
+ble-plx-transport.test.ts	111	host-policy	testAdapterAndAuthorizationGateScanAndConnect exercises the shared admission guard. Native scan and connect calls were not invoked.
+ble-plx-transport.test.ts	138	host-policy	testAdapterAndAuthorizationGateScanAndConnect exercises the shared admission guard for off, unsupported, unauthorized, and unknown. Apple uses its own error type.
+ble-plx-transport.test.ts	169	partial	testAdapterWaitTimesOutWithoutAnAdapterCallback covers the deadline. CoreBluetooth state is a property and has no rejecting state-query promise.
+ble-plx-transport.test.ts	186	source-inspection	Apple tracks one active scan and uses synchronous stopScan. Native callback ordering is unverified.
+ble-plx-transport.test.ts	215	platform-specific	No asynchronous native stop result or queued-restart API.
+ble-plx-transport.test.ts	253	source-inspection	Apple calls the shared DeviceRole classifier and uses CoreBluetooth coalescing. Native scan results are unverified.
+ble-plx-transport.test.ts	302	source-inspection	Apple advertises peripheral.identifier.uuidString as Device.id and leaves address nil. Native discovery is unverified.
+ble-plx-transport.test.ts	323	source-inspection	stopScan disables discovery event admission. Active scans use explicit stop rather than an AbortSignal.
+ble-plx-transport.test.ts	340	platform-specific	Apple uses explicit stopScan and an event handler rather than an async iterator.
+ble-plx-transport.test.ts	352	platform-specific	CoreBluetooth's discovery callback has no scan error argument. Adapter state changes clear scan admission.
+ble-plx-transport.test.ts	370	platform-specific	CoreBluetooth scan has no throwing start result. The transport gates startup on state and authorization.
+ble-plx-transport.test.ts	387	partial	testReconnectDiscardsOldServiceAndNotificationObjects covers inventory invalidation. Apple exposes individual characteristic queries and does not expose this diagnostic inventory.
+ble-plx-transport.test.ts	404	partial	testReconnectDiscardsOldServiceAndNotificationObjects covers the right profile and raw payload route. Native CCCD acknowledgement and full connection sequence are unverified.
+ble-plx-transport.test.ts	481	partial	testDiscoveryRequiresCharacteristicsOnTheRightServiceAndTracksEachServiceOnce checks the left raw profile requirement. Native dual subscriptions are unverified.
+ble-plx-transport.test.ts	518	partial	testRingAppRequiresItsProfileButFirmwareConnectionCanUseAlternateServices covers app/firmware profile separation. Native concurrent R1 and G2 links are unverified.
+ble-plx-transport.test.ts	617	partial	Host discovery tests exercise profile-based admission and abbreviated lookup. Every missing/wrong G2 discovery fixture and native teardown are unverified.
+ble-plx-transport.test.ts	639	host-policy	testDiscoveryRequiresCharacteristicsOnTheRightServiceAndTracksEachServiceOnce rejects a raw characteristic on the wrong service.
+ble-plx-transport.test.ts	668	host-policy	testRingAppRequiresItsProfileButFirmwareConnectionCanUseAlternateServices rejects a DFU-only inventory for a normal R1 connection.
+ble-plx-transport.test.ts	678	partial	testRingAppRequiresItsProfileButFirmwareConnectionCanUseAlternateServices admits firmware discovery without app services. The firmware updater owns required profile characteristic checks.
+ble-plx-transport.test.ts	708	partial	DeviceRole is a closed enum. Discovery failure policy is host-tested. Native connect errors and native cancel-on-discovery-error are unverified.
+ble-plx-transport.test.ts	751	partial	testValueCallbackCompletesPendingReadAndRoutesSubscribedErrors verifies error routing. Native cancellation and notification teardown are unverified.
+ble-plx-transport.test.ts	784	partial	Apple subscribes after GATT discovery through a distinct API. Native CCCD error and cleanup are unverified.
+ble-plx-transport.test.ts	804	host-policy	testCancellationWhileConnectingOrDiscoveringRejectsLateCallbacks exercises cancellation and ignored late success. Native cancellation callback delivery is unverified.
+ble-plx-transport.test.ts	829	partial	testReconnectDiscardsOldServiceAndNotificationObjects covers stale service and notification objects. CoreBluetooth supplies the terminal disconnect barrier, whose delivery is unverified.
+ble-plx-transport.test.ts	867	partial	Native close drains pending permission waits and prevents future starts. The host tests cover the permission wait policy, not closing the native instance.
+ble-plx-transport.test.ts	899	source-inspection	Native close stops the scan, cancels links, clears state, and fails waiters. Physical cleanup is unverified.
+ble-plx-transport.test.ts	921	host-policy	testCancellationWhileConnectingOrDiscoveringRejectsLateCallbacks verifies late discovery cannot restore a cancelled link. Native cancellation is unverified.
+ble-plx-transport.test.ts	941	partial	A terminal callback fails a pending connect. The host regression exercises the link closing transition with cancellation. Native remote disconnect is unverified.
+ble-plx-transport.test.ts	958	partial	testReconnectDiscardsOldServiceAndNotificationObjects verifies distinct connections and invalidated old inventory. Native loss notification and reconnect are unverified.
+ble-plx-transport.test.ts	979	partial	The transport waits for the CoreBluetooth terminal callback before recycling a peripheral. Native disconnect ordering is unverified.
+ble-plx-transport.test.ts	1000	host-policy	testValueCallbackCompletesPendingReadAndRoutesSubscribedErrors and testReconnectDiscardsOldServiceAndNotificationObjects cover native Data/error/nil policy. No Base64 bridge.
+ble-plx-transport.test.ts	1025	platform-specific	CoreBluetooth carries Data directly. No Base64 bridge.
+ble-plx-writes-mtu.test.ts	60	partial	Apple rejects a concurrent write per link with operationInProgress and lets CoreBluetooth pace unacknowledged writes. JavaScript queue ordering and depth are not implemented.
+ble-plx-writes-mtu.test.ts	112	host-policy	testFullUUIDLookupAndPayloadLimitsUseATTAndModeCapacity covers the ATT boundary and the write-mode cap.
+ble-plx-writes-mtu.test.ts	130	unresolved	Apple cancels waits on link close. Per-write timeouts and a queue of writes are not implemented.
+ble-plx-writes-mtu.test.ts	167	source-inspection	An acknowledgement error fails the current write and releases the write slot. Native failure followed by successful write is unverified.
+ble-plx-writes-mtu.test.ts	185	host-policy	testFullUUIDLookupAndPayloadLimitsUseATTAndModeCapacity covers full/lowercase normalization and unknown/short rejection. Read additionally uses the shared role validator.
+ble-plx-writes-mtu.test.ts	201	partial	testFullUUIDLookupAndPayloadLimitsUseATTAndModeCapacity covers the derived MTU. CoreBluetooth manages negotiation and exposes no requestMtu API.
+ble-plx-writes-mtu.test.ts	218	platform-specific	No app-initiated CoreBluetooth MTU timeout/transaction. Native payload limits are reported by CoreBluetooth.
+ble-plx-writes-mtu.test.ts	239	platform-specific	No app-initiated CoreBluetooth MTU rejection.
+ble-plx-writes-mtu.test.ts	250	platform-specific	No CoreBluetooth requestMtu transaction.
+ble-plx-writes-mtu.test.ts	269	partial	testValueCallbackCompletesPendingReadAndRoutesSubscribedErrors covers direct Data delivery. No Base64 bridge or per-read timeout.
+ble-plx-writes-mtu.test.ts	303	partial	The discovery and lookup tests use full protocol UUIDs. No Apple MAC address parser.
+ble-plx-writes-mtu.test.ts	317	source-inspection	Each Apple link holds its own read, write, readiness, and subscription state. Concurrent native R1 and G2 operations are unverified.
