@@ -1245,3 +1245,61 @@ fn an_edit_that_would_exceed_the_pending_limit_leaves_both_lists_intact() {
     assert_eq!(after.as_array().unwrap().len(), 60);
     assert_eq!(after[59]["id"], "auto");
 }
+
+fn push_default_list(lens: &mut Lens) -> Vec<u8> {
+    lens.whitelist_commands(json!({}));
+    let data = lens.upload(0, PATH, 1);
+    let check = lens.written(4);
+    lens.receive(
+        4,
+        &wire::notification_whitelist_check(
+            magic(&check),
+            crc32c_default(&data).into(),
+            Some(2),
+            0,
+        ),
+    );
+    assert_eq!(snapshot(&lens.app)["whitelistStatus"], 2);
+    data
+}
+
+#[test]
+fn an_automatic_upload_invalidates_the_previous_settings_file() {
+    let mut lens = Lens::ready();
+    let original = push_default_list(&mut lens);
+    let defaults = snapshot(&lens.app)["whitelistApps"].clone();
+    let mut input = sample();
+    input["appId"] = json!("com.example.auto");
+    input["apps"] = json!([]);
+    action(&lens.app, SAMPLE, input);
+    assert_ne!(lens.upload(0, PATH, 1), original);
+    lens.upload(1, PATH, 1);
+    assert!(snapshot(&lens.app)["whitelistCrc"].is_null());
+    assert!(snapshot(&lens.app)["whitelistStatus"].is_null());
+    host(&lens.app, "begin", json!({"whitelistApps": defaults}));
+    action(&lens.app, PREFS, json!({"durationSec":5}));
+    acknowledge_settings_controls(&mut lens);
+    assert_eq!(lens.upload(0, PATH, 1), original);
+}
+
+#[test]
+fn only_a_direct_write_to_the_allowlist_invalidates_its_cached_bytes() {
+    for (kind, path) in [(0, "user/other.json"), (1, PATH), (0, PATH)] {
+        let mut lens = Lens::ready();
+        let original = push_default_list(&mut lens);
+        action(
+            &lens.app,
+            "action.file.upload",
+            json!({"fileType":kind,"path":path,"data":[123,125]}),
+        );
+        assert_eq!(lens.upload(kind, path, 1), b"{}");
+        action(&lens.app, PREFS, json!({"durationSec":5}));
+        acknowledge_settings_controls(&mut lens);
+        if kind == 0 && path == PATH {
+            assert_eq!(lens.upload(0, PATH, 1), original);
+        } else {
+            assert!(lens.app.drain_effects().is_empty());
+            assert_eq!(snapshot(&lens.app)["whitelistStatus"], 2);
+        }
+    }
+}
