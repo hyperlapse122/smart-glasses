@@ -1,5 +1,5 @@
-// Adapted from even-sdk at 09bc6bb. The imports target glasses-connection.
-use glasses_connection::connection::*;
+// Adapted from even-sdk at 09bc6bb.
+use even_sdk::connection::*;
 use serde_json::{Value, json};
 
 fn manual_target() -> ConnectionTarget {

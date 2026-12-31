@@ -1,5 +1,5 @@
 use even_protocol::g2::frame;
-use glasses_control::{G2DeviceAuthReply, decode_g2_device_auth, g2_device_auth_frames};
+use even_sdk::{G2DeviceAuthReply, decode_g2_device_auth, g2_device_auth_frames};
 
 fn reply(payload: &[u8], mtu: usize) -> Vec<Vec<u8>> {
     frame::encode_frame(payload, 0x80, 0x21, mtu, 7, 2, 1)

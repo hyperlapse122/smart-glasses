@@ -4,7 +4,7 @@
 //! Source R1 health-frame parsing vectors through the public Rust SDK.
 mod support;
 
-use r1_health::gomore::{GoMoreFrame, go_more_frame_from_wire};
+use even_sdk::gomore::{GoMoreFrame, go_more_frame_from_wire};
 const EPOCH: i64 = 1_797_563_045_000;
 fn parse(cmd: u8, sub: u8, data: &[u8], status: u8) -> GoMoreFrame {
     let frame = support::frame::encode_v2(2, cmd, sub, data, 1, status, "firmware").unwrap();
@@ -266,13 +266,17 @@ fn wire_checksums_validate_both_variants() {
         let mut damaged_outer = wire.clone();
         damaged_outer[1] ^= 1;
         let error = go_more_frame_from_wire(damaged_outer, EPOCH, 0).unwrap_err();
-        assert_eq!(error.to_string(), "outer CRC mismatch");
+        assert!(
+            matches!(error, even_sdk::SdkError::Protocol { detail } if detail == "protocol error: outer CRC mismatch")
+        );
 
         let mut damaged_model = wire;
         damaged_model[15] ^= 1;
         support::frame::write_outer_checksum(&mut damaged_model, variant).unwrap();
         let error = go_more_frame_from_wire(damaged_model, EPOCH, 0).unwrap_err();
-        assert!(error.to_string().starts_with("model CRC16 mismatch"));
+        assert!(
+            matches!(error, even_sdk::SdkError::Protocol { detail } if detail.starts_with("protocol error: model CRC16 mismatch"))
+        );
     }
 }
 

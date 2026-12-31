@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Adapted from EvenRealities. See NOTICE.
 
-use r1_health::{
+use even_sdk::{
     gomore::{GoMoreFrame, GoMoreValue},
     storage::{AppDocument, AppStorage, HealthSource, StorageError},
 };

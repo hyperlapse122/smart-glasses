@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // Adapted from EvenRealities. See NOTICE.
 
-#[path = "../../src/crc.rs"]
 mod crc;
 
 pub mod frame {
