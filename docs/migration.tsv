@@ -1340,3 +1340,14 @@ firmware-tests/crates/even-emulator-bridge/tests/server.rs:637	ported	scripts/fi
 firmware-tests/crates/even-emulator-bridge/tests/server.rs:739	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, a_write_in_flight_when_its_connection_closes_fails
 firmware-tests/crates/even-emulator-bridge/tests/server.rs:800	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, reads_device_name_and_enforces_notification_mtu_only_when_enabled
 firmware-tests/crates/even-emulator-bridge/tests/server.rs:974	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, notification_faults_delay_drop_disconnect_once_and_allow_reconnect
+actions/action.dashboard.disconnect-g2	ported	drivers/session/src/lib.rs	testing/session-tests/tests/session_parity.rs	scanned_roles_complete_setup_and_interleaved_setting_and_ring_requests
+actions/action.dashboard.disconnect-ring	ported	drivers/session/src/lib.rs	testing/session-tests/tests/session_parity.rs	scanned_roles_complete_setup_and_interleaved_setting_and_ring_requests
+actions/action.devices.connect-g2	ported	drivers/session/src/lib.rs	testing/session-tests/tests/session_parity.rs	scanned_roles_complete_setup_and_interleaved_setting_and_ring_requests
+actions/action.devices.connect-ring	ported	drivers/session/src/lib.rs	testing/session-tests/tests/session_parity.rs	scanned_roles_complete_setup_and_interleaved_setting_and_ring_requests
+actions/action.devices.refresh-system-state	ported	drivers/session/src/lib.rs	testing/session-tests/tests/session_parity.rs	scanned_roles_complete_setup_and_interleaved_setting_and_ring_requests
+actions/action.devices.start-scan	ported	drivers/session/src/lib.rs	testing/session-tests/tests/session_parity.rs	scanned_roles_complete_setup_and_interleaved_setting_and_ring_requests
+actions/action.devices.stop-scan	ported	drivers/session/src/lib.rs	testing/session-tests/tests/session_parity.rs	scanned_roles_complete_setup_and_interleaved_setting_and_ring_requests
+actions/action.glassapps.go-more-raw-clear	ported	drivers/r1/src/gomore.rs	drivers/r1/tests/health_history.rs	health_owner_roundtrips_point_daily_sleep_and_empty_ack
+actions/action.glassapps.go-more-raw-export	ported	drivers/r1/src/gomore.rs	drivers/r1/tests/health_history.rs	health_owner_roundtrips_point_daily_sleep_and_empty_ack
+actions/action.glassapps.go-more-ready-export	ported	drivers/r1/src/gomore.rs	drivers/r1/tests/health_history.rs	no_measurements_do_not_become_fake_health_values
+actions/action.glassapps.r1-health-analyze-raw	ported	drivers/r1/src/gomore.rs	drivers/r1/tests/health_history.rs	health_owner_roundtrips_point_daily_sleep_and_empty_ack
