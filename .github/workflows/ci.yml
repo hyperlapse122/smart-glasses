@@ -29,7 +29,7 @@ jobs:
       - *checkout
       - run: python3 scripts/migration.py --complete
       - run: python3 scripts/check-import.py
-      - run: python3 bindings/android/test-tools/check-parity.py
+      - run: python3 testing/kotlin/test-tools/check-parity.py
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -79,5 +79,4 @@ jobs:
           java-version: '21'
       - run: brew list kotlin || brew install kotlin
       - run: curl -fsSL https://repo.maven.apache.org/maven2/net/java/dev/jna/jna/5.18.1/jna-5.18.1.jar -o "$RUNNER_TEMP/jna.jar"
-      - run: JNA_JAR="$RUNNER_TEMP/jna.jar" bash scripts/bindings.sh
-      - run: bash testing/swift-transport/run.sh
+      - run: JNA_JAR="$RUNNER_TEMP/jna.jar" testing/run.sh bindings

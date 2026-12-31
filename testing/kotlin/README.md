@@ -1,44 +1,11 @@
-# Android SDK and test tools
+# Kotlin test clients
 
-EvenRealities is an independent project. The Android Gradle build includes the
-SDK in `sdk`, an Android test-control client in `testing`, and a JVM fixture in
-`host-testing`. Use Gradle 8.13, JDK 17, and Android SDK and Build Tools 36.
+Run `testing/run.sh bindings` to generate Kotlin and Swift from the same
+Rust app crate and exercise both device configurations.
 
-Generate the Kotlin sources from locally built Rust dynamic libraries. This
-example runs from the workspace root on macOS with the Cargo debug outputs in
-`target/debug`.
-
-```sh
-python3 bindings/android/generate-kotlin.py target/debug/even-bindgen \
-  target/debug/libeven_sdk.dylib target/dist/android/kotlin
-python3 bindings/android/generate-kotlin.py target/debug/even-bindgen \
-  target/debug/libeven_testing.dylib target/dist/host/kotlin
-mkdir -p target/dist/android/jvm
-cp target/debug/libeven_sdk.dylib target/dist/android/jvm/
-cp target/debug/libeven_testing.dylib target/dist/host/
-```
-
-Use the host SDK library in `android/jvm` for Android JVM tests. Add each
-NDK-built `libeven_sdk.so` to its ABI directory under `android/jniLibs` before
-packaging the AAR. For a host fixture that supports both Intel and Arm Macs,
-supply a universal `libeven_testing.dylib`. To override the distribution
-directory, pass `-PnativeBindingsDir=/absolute/path` to Gradle.
-
-Publish the SDKs to the local Maven repository, then verify the standalone
-JVM consumer against the local fixture artifact.
-
-```sh
-gradle -p bindings/android :sdk:publishReleasePublicationToMavenRepository \
-  :testing:publishReleasePublicationToMavenRepository \
-  :host-testing:publishReleasePublicationToMavenRepository
-gradle -p bindings/android/host-consumer test
-```
-
-The local Maven repository is `bindings/android/sdk/build/repo`. The packages
-default to version `0.2.0`. Use `-PevenVersion` in both builds for a different
-version, and `-PevenRepository` on the consumer to use another local repository.
-The early binding and consumer checks can also run through the macOS native
-reference runner's `android-host` and `android-consumer` suites.
+The Android sources here preserve platform adapters and regression cases.
+The optional [firmware tests](../../docs/firmware.md) compile the host
+fixture and its consumer directly into temporary JARs under `target`.
 
 A consumer supplies the requested Bluetooth permissions before scanning and owns the session:
 
@@ -114,7 +81,7 @@ update so their identities can be retained. A failed or cancelled readback does 
 installed version.
 
 The LC3 tests use `crates/audio/fixtures` or the absolute path set by
-`EVEN_LC3_FIXTURES`. Run `python3 bindings/android/test-tools/check-parity.py`
+`EVEN_LC3_FIXTURES`. Run `python3 testing/kotlin/test-tools/check-parity.py`
 to check the Android action inventory against its pinned catalog.
 
-[Source attribution and licenses](../apple/NOTICE)
+[Source attribution and licenses](../swift/NOTICE)

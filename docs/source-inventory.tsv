@@ -21,7 +21,7 @@ NOTICE	testing/firmware/NOTICE	Emulator workspace
 README.md	docs/reference/README.md	Selected original sections; omitted upstream-only or mixed-source material
 SECURITY.md	docs/reference/SECURITY.md	Original narrative or notice retained with source attribution and adjusted links
 THIRD_PARTY_NOTICES.md	testing/firmware/THIRD_PARTY_NOTICES.md	Emulator workspace
-android/README.md	bindings/android/README.md	local Gradle, Cargo and SDK inputs
+android/README.md	testing/kotlin/README.md	local Gradle, Cargo and SDK inputs
 android/VERIFICATION.md		historical example-app verification report
 android/app/build.gradle.kts		example application and its tests
 android/app/src/androidTest/kotlin/dev/h82/evenrealities/example/ConsolePanelUiTest.kt		example application and its tests
@@ -171,7 +171,7 @@ android/app/src/test/kotlin/dev/h82/evenrealities/example/ToolsValuesTest.kt		ex
 android/app/src/test/kotlin/dev/h82/evenrealities/example/TranscribeControlsTest.kt		example application and its tests
 android/app/src/test/kotlin/dev/h82/evenrealities/example/TranslateVoiceTest.kt		example application and its tests
 android/app/src/test/kotlin/dev/h82/evenrealities/example/WhitelistDraftTest.kt		example application and its tests
-android/build.gradle.kts	bindings/android/build.gradle.kts	remove example plugins and retain local package version default
+android/build.gradle.kts		No standalone Gradle or Maven distribution. The app crate generates Kotlin bindings.
 android/consumer/build.gradle.kts		example Android application and instrumentation tests
 android/consumer/gradle.properties		example Android application and instrumentation tests
 android/consumer/settings.gradle.kts		example Android application and instrumentation tests
@@ -189,62 +189,62 @@ android/evidence/notification-renode.png		historical evidence and captures
 android/evidence/offline-pairing-renode.png		historical evidence and captures
 android/evidence/renode-three-peers.png		historical evidence and captures
 android/evidence/transcribe-renode-queued.png		historical evidence and captures
-android/gradle.properties	bindings/android/gradle.properties	Source retained.
+android/gradle.properties		No standalone Gradle or Maven distribution. The app crate generates Kotlin bindings.
 android/gradle/wrapper/gradle-wrapper.jar		compiled Gradle bootstrap JAR
-android/gradle/wrapper/gradle-wrapper.properties	bindings/android/gradle/wrapper/gradle-wrapper.properties	Source retained.
+android/gradle/wrapper/gradle-wrapper.properties		No standalone Gradle or Maven distribution. The app crate generates Kotlin bindings.
 android/gradlew		launcher requires excluded Gradle bootstrap JAR
 android/gradlew.bat		launcher requires excluded Gradle bootstrap JAR
-android/host-consumer/build.gradle.kts	bindings/android/host-consumer/build.gradle.kts	Source retained.
-android/host-consumer/settings.gradle.kts	bindings/android/host-consumer/settings.gradle.kts	resolve SDK artifact exclusively from the local publication
-android/host-consumer/src/test/kotlin/dev/h82/evenrealities/consumer/ConsumerTest.kt	bindings/android/host-consumer/src/test/kotlin/dev/h82/evenrealities/consumer/ConsumerTest.kt	Source retained.
-android/host-testing/build.gradle.kts	bindings/android/host-testing/build.gradle.kts	resolve local generated bindings and libraries
-android/host-testing/src/main/kotlin/dev/h82/evenrealities/testing/EmulatorFixture.kt	bindings/android/host-testing/src/main/kotlin/dev/h82/evenrealities/testing/EmulatorFixture.kt	Source retained.
-android/host-testing/src/test/kotlin/dev/h82/evenrealities/testing/BridgeOptionsTest.kt	bindings/android/host-testing/src/test/kotlin/dev/h82/evenrealities/testing/BridgeOptionsTest.kt	Source retained.
-android/host-testing/src/test/kotlin/dev/h82/evenrealities/testing/EmulatorFixtureTest.kt	bindings/android/host-testing/src/test/kotlin/dev/h82/evenrealities/testing/EmulatorFixtureTest.kt	Source retained.
-android/parity/actions.tsv	bindings/android/parity/actions.tsv	Source retained.
-android/parity/ble-source.tsv	bindings/android/parity/ble-source.tsv	Source retained.
-android/parity/test-mapping.tsv	bindings/android/parity/test-mapping.tsv	Source retained.
-android/sdk/build.gradle.kts	bindings/android/sdk/build.gradle.kts	resolve local generated bindings and libraries
-android/sdk/src/main/AndroidManifest.xml	bindings/android/sdk/src/main/AndroidManifest.xml	Source retained.
-android/sdk/src/main/kotlin/dev/h82/evenrealities/AndroidBleGattTransport.kt	bindings/android/sdk/src/main/kotlin/dev/h82/evenrealities/AndroidBleGattTransport.kt	Source retained.
-android/sdk/src/main/kotlin/dev/h82/evenrealities/AndroidBleTransport.kt	bindings/android/sdk/src/main/kotlin/dev/h82/evenrealities/AndroidBleTransport.kt	Source retained.
-android/sdk/src/main/kotlin/dev/h82/evenrealities/AndroidBond.kt	bindings/android/sdk/src/main/kotlin/dev/h82/evenrealities/AndroidBond.kt	Source retained.
-android/sdk/src/main/kotlin/dev/h82/evenrealities/AndroidBondPlatform.kt	bindings/android/sdk/src/main/kotlin/dev/h82/evenrealities/AndroidBondPlatform.kt	Source retained.
-android/sdk/src/main/kotlin/dev/h82/evenrealities/BridgeRuntime.kt	bindings/android/sdk/src/main/kotlin/dev/h82/evenrealities/BridgeRuntime.kt	Source retained.
-android/sdk/src/main/kotlin/dev/h82/evenrealities/DeviceClock.kt	bindings/android/sdk/src/main/kotlin/dev/h82/evenrealities/DeviceClock.kt	Source retained.
-android/sdk/src/main/kotlin/dev/h82/evenrealities/EmulatorDiscovery.kt	bindings/android/sdk/src/main/kotlin/dev/h82/evenrealities/EmulatorDiscovery.kt	Source retained.
-android/sdk/src/main/kotlin/dev/h82/evenrealities/EmulatorGattTransport.kt	bindings/android/sdk/src/main/kotlin/dev/h82/evenrealities/EmulatorGattTransport.kt	Source retained.
-android/sdk/src/main/kotlin/dev/h82/evenrealities/EvenRealities.kt	bindings/android/sdk/src/main/kotlin/dev/h82/evenrealities/EvenRealities.kt	Source retained.
-android/sdk/src/main/kotlin/dev/h82/evenrealities/G2InstallationRecovery.kt	bindings/android/sdk/src/main/kotlin/dev/h82/evenrealities/G2InstallationRecovery.kt	Source retained.
-android/sdk/src/main/kotlin/dev/h82/evenrealities/GattTransport.kt	bindings/android/sdk/src/main/kotlin/dev/h82/evenrealities/GattTransport.kt	Source retained.
-android/sdk/src/main/kotlin/dev/h82/evenrealities/GlassFeatureState.kt	bindings/android/sdk/src/main/kotlin/dev/h82/evenrealities/GlassFeatureState.kt	Source retained.
-android/sdk/src/main/kotlin/dev/h82/evenrealities/R1FirmwareUpdater.kt	bindings/android/sdk/src/main/kotlin/dev/h82/evenrealities/R1FirmwareUpdater.kt	Source retained.
-android/sdk/src/test/kotlin/dev/h82/evenrealities/AndroidBleGattTransportTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/AndroidBleGattTransportTest.kt	Source retained.
-android/sdk/src/test/kotlin/dev/h82/evenrealities/AndroidBondAddressTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/AndroidBondAddressTest.kt	Source retained.
-android/sdk/src/test/kotlin/dev/h82/evenrealities/AuthDiagnosticTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/AuthDiagnosticTest.kt	Source retained.
-android/sdk/src/test/kotlin/dev/h82/evenrealities/ClockOffsetsTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/ClockOffsetsTest.kt	Source retained.
-android/sdk/src/test/kotlin/dev/h82/evenrealities/DeviceClockTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/DeviceClockTest.kt	Source retained.
-android/sdk/src/test/kotlin/dev/h82/evenrealities/EmulatorGattTransportTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/EmulatorGattTransportTest.kt	Source retained.
-android/sdk/src/test/kotlin/dev/h82/evenrealities/EvenRealitiesWiringTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/EvenRealitiesWiringTest.kt	Source retained.
-android/sdk/src/test/kotlin/dev/h82/evenrealities/G2InstallationRecoveryTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/G2InstallationRecoveryTest.kt	Source retained.
-android/sdk/src/test/kotlin/dev/h82/evenrealities/GattProfileFixtures.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/GattProfileFixtures.kt	Source retained.
-android/sdk/src/test/kotlin/dev/h82/evenrealities/GattWriteLimitsTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/GattWriteLimitsTest.kt	Source retained.
-android/sdk/src/test/kotlin/dev/h82/evenrealities/Lc3SourceProbeTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/Lc3SourceProbeTest.kt	use local shared LC3 fixtures
-android/sdk/src/test/kotlin/dev/h82/evenrealities/R1FirmwareInstallTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/R1FirmwareInstallTest.kt	Source retained.
-android/sdk/src/test/kotlin/dev/h82/evenrealities/R1FirmwareUpdaterTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/R1FirmwareUpdaterTest.kt	Source retained.
-android/sdk/src/test/kotlin/dev/h82/evenrealities/SessionGattQueueTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/SessionGattQueueTest.kt	Source retained.
-android/sdk/src/test/kotlin/dev/h82/evenrealities/SessionLogTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/SessionLogTest.kt	Source retained.
-android/sdk/src/test/kotlin/dev/h82/evenrealities/SettingTicketTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/SettingTicketTest.kt	Source retained.
-android/sdk/src/test/kotlin/dev/h82/evenrealities/SettingsRenodeIntegrationTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/SettingsRenodeIntegrationTest.kt	Source retained.
-android/sdk/src/test/kotlin/dev/h82/evenrealities/SnapshotPublicationTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/SnapshotPublicationTest.kt	Source retained.
-android/sdk/src/test/kotlin/dev/h82/evenrealities/SourceGattContractTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/SourceGattContractTest.kt	Source retained.
-android/sdk/src/test/kotlin/dev/h82/evenrealities/UnpairRenodeTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/UnpairRenodeTest.kt	Source retained.
-android/settings.gradle.kts	bindings/android/settings.gradle.kts	remove example module
-android/test-tools/bridge-relay.py	bindings/android/test-tools/bridge-relay.py	Source retained.
-android/test-tools/check-parity.py	bindings/android/test-tools/check-parity.py	resolve parity data from the ported package
-android/testing/build.gradle.kts	bindings/android/testing/build.gradle.kts	Source retained.
-android/testing/src/main/AndroidManifest.xml	bindings/android/testing/src/main/AndroidManifest.xml	Source retained.
-android/testing/src/main/kotlin/dev/h82/evenrealities/testing/EmulatorControl.kt	bindings/android/testing/src/main/kotlin/dev/h82/evenrealities/testing/EmulatorControl.kt	Source retained.
+android/host-consumer/build.gradle.kts		No standalone Gradle or Maven distribution. The app crate generates Kotlin bindings.
+android/host-consumer/settings.gradle.kts		No standalone Gradle or Maven distribution. The app crate generates Kotlin bindings.
+android/host-consumer/src/test/kotlin/dev/h82/evenrealities/consumer/ConsumerTest.kt	testing/kotlin/host-consumer/src/test/kotlin/dev/h82/evenrealities/consumer/ConsumerTest.kt	Source retained.
+android/host-testing/build.gradle.kts		No standalone Gradle or Maven distribution. The app crate generates Kotlin bindings.
+android/host-testing/src/main/kotlin/dev/h82/evenrealities/testing/EmulatorFixture.kt	testing/kotlin/host-testing/src/main/kotlin/dev/h82/evenrealities/testing/EmulatorFixture.kt	Source retained.
+android/host-testing/src/test/kotlin/dev/h82/evenrealities/testing/BridgeOptionsTest.kt	testing/kotlin/host-testing/src/test/kotlin/dev/h82/evenrealities/testing/BridgeOptionsTest.kt	Source retained.
+android/host-testing/src/test/kotlin/dev/h82/evenrealities/testing/EmulatorFixtureTest.kt	testing/kotlin/host-testing/src/test/kotlin/dev/h82/evenrealities/testing/EmulatorFixtureTest.kt	Source retained.
+android/parity/actions.tsv	testing/kotlin/parity/actions.tsv	Source retained.
+android/parity/ble-source.tsv	testing/kotlin/parity/ble-source.tsv	Source retained.
+android/parity/test-mapping.tsv	testing/kotlin/parity/test-mapping.tsv	Source retained.
+android/sdk/build.gradle.kts		No standalone Gradle or Maven distribution. The app crate generates Kotlin bindings.
+android/sdk/src/main/AndroidManifest.xml	testing/kotlin/sdk/src/main/AndroidManifest.xml	Source retained.
+android/sdk/src/main/kotlin/dev/h82/evenrealities/AndroidBleGattTransport.kt	testing/kotlin/sdk/src/main/kotlin/dev/h82/evenrealities/AndroidBleGattTransport.kt	Source retained.
+android/sdk/src/main/kotlin/dev/h82/evenrealities/AndroidBleTransport.kt	testing/kotlin/sdk/src/main/kotlin/dev/h82/evenrealities/AndroidBleTransport.kt	Source retained.
+android/sdk/src/main/kotlin/dev/h82/evenrealities/AndroidBond.kt	testing/kotlin/sdk/src/main/kotlin/dev/h82/evenrealities/AndroidBond.kt	Source retained.
+android/sdk/src/main/kotlin/dev/h82/evenrealities/AndroidBondPlatform.kt	testing/kotlin/sdk/src/main/kotlin/dev/h82/evenrealities/AndroidBondPlatform.kt	Source retained.
+android/sdk/src/main/kotlin/dev/h82/evenrealities/BridgeRuntime.kt	testing/kotlin/sdk/src/main/kotlin/dev/h82/evenrealities/BridgeRuntime.kt	Source retained.
+android/sdk/src/main/kotlin/dev/h82/evenrealities/DeviceClock.kt	testing/kotlin/sdk/src/main/kotlin/dev/h82/evenrealities/DeviceClock.kt	Source retained.
+android/sdk/src/main/kotlin/dev/h82/evenrealities/EmulatorDiscovery.kt	testing/kotlin/sdk/src/main/kotlin/dev/h82/evenrealities/EmulatorDiscovery.kt	Source retained.
+android/sdk/src/main/kotlin/dev/h82/evenrealities/EmulatorGattTransport.kt	testing/kotlin/sdk/src/main/kotlin/dev/h82/evenrealities/EmulatorGattTransport.kt	Source retained.
+android/sdk/src/main/kotlin/dev/h82/evenrealities/EvenRealities.kt	testing/kotlin/sdk/src/main/kotlin/dev/h82/evenrealities/EvenRealities.kt	Source retained.
+android/sdk/src/main/kotlin/dev/h82/evenrealities/G2InstallationRecovery.kt	testing/kotlin/sdk/src/main/kotlin/dev/h82/evenrealities/G2InstallationRecovery.kt	Source retained.
+android/sdk/src/main/kotlin/dev/h82/evenrealities/GattTransport.kt	testing/kotlin/sdk/src/main/kotlin/dev/h82/evenrealities/GattTransport.kt	Source retained.
+android/sdk/src/main/kotlin/dev/h82/evenrealities/GlassFeatureState.kt	testing/kotlin/sdk/src/main/kotlin/dev/h82/evenrealities/GlassFeatureState.kt	Source retained.
+android/sdk/src/main/kotlin/dev/h82/evenrealities/R1FirmwareUpdater.kt	testing/kotlin/sdk/src/main/kotlin/dev/h82/evenrealities/R1FirmwareUpdater.kt	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/AndroidBleGattTransportTest.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/AndroidBleGattTransportTest.kt	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/AndroidBondAddressTest.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/AndroidBondAddressTest.kt	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/AuthDiagnosticTest.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/AuthDiagnosticTest.kt	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/ClockOffsetsTest.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/ClockOffsetsTest.kt	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/DeviceClockTest.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/DeviceClockTest.kt	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/EmulatorGattTransportTest.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/EmulatorGattTransportTest.kt	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/EvenRealitiesWiringTest.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/EvenRealitiesWiringTest.kt	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/G2InstallationRecoveryTest.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/G2InstallationRecoveryTest.kt	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/GattProfileFixtures.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/GattProfileFixtures.kt	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/GattWriteLimitsTest.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/GattWriteLimitsTest.kt	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/Lc3SourceProbeTest.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/Lc3SourceProbeTest.kt	use local shared LC3 fixtures
+android/sdk/src/test/kotlin/dev/h82/evenrealities/R1FirmwareInstallTest.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/R1FirmwareInstallTest.kt	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/R1FirmwareUpdaterTest.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/R1FirmwareUpdaterTest.kt	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/SessionGattQueueTest.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/SessionGattQueueTest.kt	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/SessionLogTest.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/SessionLogTest.kt	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/SettingTicketTest.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/SettingTicketTest.kt	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/SettingsRenodeIntegrationTest.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/SettingsRenodeIntegrationTest.kt	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/SnapshotPublicationTest.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/SnapshotPublicationTest.kt	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/SourceGattContractTest.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/SourceGattContractTest.kt	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/UnpairRenodeTest.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/UnpairRenodeTest.kt	Source retained.
+android/settings.gradle.kts		No standalone Gradle or Maven distribution. The app crate generates Kotlin bindings.
+android/test-tools/bridge-relay.py	testing/kotlin/test-tools/bridge-relay.py	Source retained.
+android/test-tools/check-parity.py	testing/kotlin/test-tools/check-parity.py	resolve parity data from the ported package
+android/testing/build.gradle.kts		No standalone Gradle or Maven distribution. The app crate generates Kotlin bindings.
+android/testing/src/main/AndroidManifest.xml	testing/kotlin/testing/src/main/AndroidManifest.xml	Source retained.
+android/testing/src/main/kotlin/dev/h82/evenrealities/testing/EmulatorControl.kt	testing/kotlin/testing/src/main/kotlin/dev/h82/evenrealities/testing/EmulatorControl.kt	Source retained.
 apple/ACTION_COVERAGE.md		generated example-app coverage report
 apple/Consumer/Package.swift		example Swift executable
 apple/Consumer/Sources/Consumer/main.swift		example Swift executable
@@ -355,55 +355,55 @@ apple/ExampleData/Tests/EvenExampleDataTests/SessionSlotTests.swift		example app
 apple/ExampleData/Tests/EvenExampleDataTests/SpeechPCMTests.swift		example application support package and tests
 apple/ExampleData/Tests/EvenExampleDataTests/TelepromptTests.swift		example application support package and tests
 apple/ExampleData/Tests/EvenExampleDataTests/ToolsValuesTests.swift		example application support package and tests
-apple/HostTesting/Generated	bindings/apple/HostTesting/Generated	Source retained.
-apple/HostTesting/Package.swift	bindings/apple/HostTesting/Package.swift	Source retained.
-apple/HostTesting/Sources/EvenRealitiesHostTesting/EmulatorFixture.swift	bindings/apple/HostTesting/Sources/EvenRealitiesHostTesting/EmulatorFixture.swift	Source retained.
-apple/HostTesting/Tests/EvenRealitiesHostTestingTests/AsyncFixtureTests.swift	bindings/apple/HostTesting/Tests/EvenRealitiesHostTestingTests/AsyncFixtureTests.swift	Source retained.
-apple/HostTesting/Tests/EvenRealitiesHostTestingTests/BridgeOptionsTests.swift	bindings/apple/HostTesting/Tests/EvenRealitiesHostTestingTests/BridgeOptionsTests.swift	Source retained.
-apple/HostTesting/Tests/EvenRealitiesHostTestingTests/CoexistenceTests.swift	bindings/apple/HostTesting/Tests/EvenRealitiesHostTestingTests/CoexistenceTests.swift	Source retained.
-apple/HostTesting/Tests/EvenRealitiesHostTestingTests/EmulatorFixtureTests.swift	bindings/apple/HostTesting/Tests/EvenRealitiesHostTestingTests/EmulatorFixtureTests.swift	Source retained.
-apple/Package.swift	bindings/apple/Package.swift	Source retained.
-apple/README.md	bindings/apple/README.md	local Swift package and generation inputs
-apple/Sources/EvenRealities/AppleBond.swift	bindings/apple/Sources/EvenRealities/AppleBond.swift	Source retained.
-apple/Sources/EvenRealities/BluetoothLink.swift	bindings/apple/Sources/EvenRealities/BluetoothLink.swift	Source retained.
-apple/Sources/EvenRealities/BluetoothScan.swift	bindings/apple/Sources/EvenRealities/BluetoothScan.swift	Source retained.
-apple/Sources/EvenRealities/BluetoothTransport.swift	bindings/apple/Sources/EvenRealities/BluetoothTransport.swift	Source retained.
-apple/Sources/EvenRealities/BluetoothWriteQueue.swift	bindings/apple/Sources/EvenRealities/BluetoothWriteQueue.swift	Source retained.
-apple/Sources/EvenRealities/BridgeProbe.swift	bindings/apple/Sources/EvenRealities/BridgeProbe.swift	Source retained.
-apple/Sources/EvenRealities/DeviceClock.swift	bindings/apple/Sources/EvenRealities/DeviceClock.swift	Source retained.
-apple/Sources/EvenRealities/EmulatorDiscovery.swift	bindings/apple/Sources/EvenRealities/EmulatorDiscovery.swift	Source retained.
-apple/Sources/EvenRealities/EmulatorTransport.swift	bindings/apple/Sources/EvenRealities/EmulatorTransport.swift	Source retained.
-apple/Sources/EvenRealities/EvenRealitiesClient.swift	bindings/apple/Sources/EvenRealities/EvenRealitiesClient.swift	Source retained.
-apple/Sources/EvenRealities/R1FirmwareUpdater.swift	bindings/apple/Sources/EvenRealities/R1FirmwareUpdater.swift	Source retained.
-apple/Sources/EvenRealities/Transport.swift	bindings/apple/Sources/EvenRealities/Transport.swift	Source retained.
-apple/Sources/EvenRealitiesTesting/EmulatorControl.swift	bindings/apple/Sources/EvenRealitiesTesting/EmulatorControl.swift	Source retained.
+apple/HostTesting/Generated		Standalone native packaging omitted. Only Rust crates are distribution units.
+apple/HostTesting/Package.swift	testing/swift/HostTesting/Package.swift.in	Temporary firmware test harness manifest
+apple/HostTesting/Sources/EvenRealitiesHostTesting/EmulatorFixture.swift	testing/swift/HostTesting/Sources/EvenRealitiesHostTesting/EmulatorFixture.swift	Source retained.
+apple/HostTesting/Tests/EvenRealitiesHostTestingTests/AsyncFixtureTests.swift	testing/swift/HostTesting/Tests/EvenRealitiesHostTestingTests/AsyncFixtureTests.swift	Source retained.
+apple/HostTesting/Tests/EvenRealitiesHostTestingTests/BridgeOptionsTests.swift	testing/swift/HostTesting/Tests/EvenRealitiesHostTestingTests/BridgeOptionsTests.swift	Source retained.
+apple/HostTesting/Tests/EvenRealitiesHostTestingTests/CoexistenceTests.swift	testing/swift/HostTesting/Tests/EvenRealitiesHostTestingTests/CoexistenceTests.swift	Source retained.
+apple/HostTesting/Tests/EvenRealitiesHostTestingTests/EmulatorFixtureTests.swift	testing/swift/HostTesting/Tests/EvenRealitiesHostTestingTests/EmulatorFixtureTests.swift	Source retained.
+apple/Package.swift	testing/swift/Package.swift.in	Temporary firmware test harness manifest
+apple/README.md	testing/swift/README.md	local Swift package and generation inputs
+apple/Sources/EvenRealities/AppleBond.swift	testing/swift/Sources/EvenRealities/AppleBond.swift	Source retained.
+apple/Sources/EvenRealities/BluetoothLink.swift	testing/swift/Sources/EvenRealities/BluetoothLink.swift	Source retained.
+apple/Sources/EvenRealities/BluetoothScan.swift	testing/swift/Sources/EvenRealities/BluetoothScan.swift	Source retained.
+apple/Sources/EvenRealities/BluetoothTransport.swift	testing/swift/Sources/EvenRealities/BluetoothTransport.swift	Source retained.
+apple/Sources/EvenRealities/BluetoothWriteQueue.swift	testing/swift/Sources/EvenRealities/BluetoothWriteQueue.swift	Source retained.
+apple/Sources/EvenRealities/BridgeProbe.swift	testing/swift/Sources/EvenRealities/BridgeProbe.swift	Source retained.
+apple/Sources/EvenRealities/DeviceClock.swift	testing/swift/Sources/EvenRealities/DeviceClock.swift	Source retained.
+apple/Sources/EvenRealities/EmulatorDiscovery.swift	testing/swift/Sources/EvenRealities/EmulatorDiscovery.swift	Source retained.
+apple/Sources/EvenRealities/EmulatorTransport.swift	testing/swift/Sources/EvenRealities/EmulatorTransport.swift	Source retained.
+apple/Sources/EvenRealities/EvenRealitiesClient.swift	testing/swift/Sources/EvenRealities/EvenRealitiesClient.swift	Source retained.
+apple/Sources/EvenRealities/R1FirmwareUpdater.swift	testing/swift/Sources/EvenRealities/R1FirmwareUpdater.swift	Source retained.
+apple/Sources/EvenRealities/Transport.swift	testing/swift/Sources/EvenRealities/Transport.swift	Source retained.
+apple/Sources/EvenRealitiesTesting/EmulatorControl.swift	testing/swift/Sources/EvenRealitiesTesting/EmulatorControl.swift	Source retained.
 apple/Tests/DocumentParityHost/Package.swift		example parity tests require excluded EvenExampleData
 apple/Tests/DocumentParityHost/Tests/DocumentParityTests/DocumentParityTests.swift		example parity tests require excluded EvenExampleData
-apple/Tests/EvenRealitiesTests/AppleBondTests.swift	bindings/apple/Tests/EvenRealitiesTests/AppleBondTests.swift	Source retained.
-apple/Tests/EvenRealitiesTests/BleNativeTransportTests.swift	bindings/apple/Tests/EvenRealitiesTests/BleNativeTransportTests.swift	Source retained.
-apple/Tests/EvenRealitiesTests/BluetoothAccessTests.swift	bindings/apple/Tests/EvenRealitiesTests/BluetoothAccessTests.swift	Source retained.
-apple/Tests/EvenRealitiesTests/BluetoothEntryPointTests.swift	bindings/apple/Tests/EvenRealitiesTests/BluetoothEntryPointTests.swift	Source retained.
-apple/Tests/EvenRealitiesTests/BluetoothOperationTests.swift	bindings/apple/Tests/EvenRealitiesTests/BluetoothOperationTests.swift	Source retained.
-apple/Tests/EvenRealitiesTests/ConnectionPolicyTests.swift	bindings/apple/Tests/EvenRealitiesTests/ConnectionPolicyTests.swift	Source retained.
-apple/Tests/EvenRealitiesTests/DeviceClockTests.swift	bindings/apple/Tests/EvenRealitiesTests/DeviceClockTests.swift	Source retained.
-apple/Tests/EvenRealitiesTests/EmulatorDiscoveryTests.swift	bindings/apple/Tests/EvenRealitiesTests/EmulatorDiscoveryTests.swift	Source retained.
-apple/Tests/EvenRealitiesTests/EmulatorTransportLifecycleTests.swift	bindings/apple/Tests/EvenRealitiesTests/EmulatorTransportLifecycleTests.swift	Source retained.
-apple/Tests/EvenRealitiesTests/EvenRealitiesClientWiringTests.swift	bindings/apple/Tests/EvenRealitiesTests/EvenRealitiesClientWiringTests.swift	Source retained.
-apple/Tests/EvenRealitiesTests/FirmwareCapabilityTests.swift	bindings/apple/Tests/EvenRealitiesTests/FirmwareCapabilityTests.swift	Source retained.
-apple/Tests/EvenRealitiesTests/GoMoreInteropTests.swift	bindings/apple/Tests/EvenRealitiesTests/GoMoreInteropTests.swift	Source retained.
-apple/Tests/EvenRealitiesTests/Lc3SourceProbeTests.swift	bindings/apple/Tests/EvenRealitiesTests/Lc3SourceProbeTests.swift	use local shared LC3 fixtures
-apple/Tests/EvenRealitiesTests/LiveBridgeTransportTests.swift	bindings/apple/Tests/EvenRealitiesTests/LiveBridgeTransportTests.swift	Source retained.
-apple/Tests/EvenRealitiesTests/LiveR1FirmwareUpdaterTests.swift	bindings/apple/Tests/EvenRealitiesTests/LiveR1FirmwareUpdaterTests.swift	Source retained.
-apple/Tests/EvenRealitiesTests/R1FirmwareInstallTests.swift	bindings/apple/Tests/EvenRealitiesTests/R1FirmwareInstallTests.swift	Source retained.
-apple/Tests/EvenRealitiesTests/R1FirmwareUpdaterTests.swift	bindings/apple/Tests/EvenRealitiesTests/R1FirmwareUpdaterTests.swift	Source retained.
-apple/Tests/EvenRealitiesTests/SessionTimelineTests.swift	bindings/apple/Tests/EvenRealitiesTests/SessionTimelineTests.swift	Source retained.
-apple/Tests/EvenRealitiesTests/SettingTicketTests.swift	bindings/apple/Tests/EvenRealitiesTests/SettingTicketTests.swift	Source retained.
-apple/Tests/EvenRealitiesTests/SnapshotPublicationTests.swift	bindings/apple/Tests/EvenRealitiesTests/SnapshotPublicationTests.swift	Source retained.
-apple/Tests/EvenRealitiesTests/StorageInteropTests.swift	bindings/apple/Tests/EvenRealitiesTests/StorageInteropTests.swift	Source retained.
-apple/Tests/EvenRealitiesTests/TransportTests.swift	bindings/apple/Tests/EvenRealitiesTests/TransportTests.swift	Source retained.
+apple/Tests/EvenRealitiesTests/AppleBondTests.swift	testing/swift/Tests/EvenRealitiesTests/AppleBondTests.swift	Source retained.
+apple/Tests/EvenRealitiesTests/BleNativeTransportTests.swift	testing/swift/Tests/EvenRealitiesTests/BleNativeTransportTests.swift	Source retained.
+apple/Tests/EvenRealitiesTests/BluetoothAccessTests.swift	testing/swift/Tests/EvenRealitiesTests/BluetoothAccessTests.swift	Source retained.
+apple/Tests/EvenRealitiesTests/BluetoothEntryPointTests.swift	testing/swift/Tests/EvenRealitiesTests/BluetoothEntryPointTests.swift	Source retained.
+apple/Tests/EvenRealitiesTests/BluetoothOperationTests.swift	testing/swift/Tests/EvenRealitiesTests/BluetoothOperationTests.swift	Source retained.
+apple/Tests/EvenRealitiesTests/ConnectionPolicyTests.swift	testing/swift/Tests/EvenRealitiesTests/ConnectionPolicyTests.swift	Source retained.
+apple/Tests/EvenRealitiesTests/DeviceClockTests.swift	testing/swift/Tests/EvenRealitiesTests/DeviceClockTests.swift	Source retained.
+apple/Tests/EvenRealitiesTests/EmulatorDiscoveryTests.swift	testing/swift/Tests/EvenRealitiesTests/EmulatorDiscoveryTests.swift	Source retained.
+apple/Tests/EvenRealitiesTests/EmulatorTransportLifecycleTests.swift	testing/swift/Tests/EvenRealitiesTests/EmulatorTransportLifecycleTests.swift	Source retained.
+apple/Tests/EvenRealitiesTests/EvenRealitiesClientWiringTests.swift	testing/swift/Tests/EvenRealitiesTests/EvenRealitiesClientWiringTests.swift	Source retained.
+apple/Tests/EvenRealitiesTests/FirmwareCapabilityTests.swift	testing/swift/Tests/EvenRealitiesTests/FirmwareCapabilityTests.swift	Source retained.
+apple/Tests/EvenRealitiesTests/GoMoreInteropTests.swift	testing/swift/Tests/EvenRealitiesTests/GoMoreInteropTests.swift	Source retained.
+apple/Tests/EvenRealitiesTests/Lc3SourceProbeTests.swift	testing/swift/Tests/EvenRealitiesTests/Lc3SourceProbeTests.swift	use local shared LC3 fixtures
+apple/Tests/EvenRealitiesTests/LiveBridgeTransportTests.swift	testing/swift/Tests/EvenRealitiesTests/LiveBridgeTransportTests.swift	Source retained.
+apple/Tests/EvenRealitiesTests/LiveR1FirmwareUpdaterTests.swift	testing/swift/Tests/EvenRealitiesTests/LiveR1FirmwareUpdaterTests.swift	Source retained.
+apple/Tests/EvenRealitiesTests/R1FirmwareInstallTests.swift	testing/swift/Tests/EvenRealitiesTests/R1FirmwareInstallTests.swift	Source retained.
+apple/Tests/EvenRealitiesTests/R1FirmwareUpdaterTests.swift	testing/swift/Tests/EvenRealitiesTests/R1FirmwareUpdaterTests.swift	Source retained.
+apple/Tests/EvenRealitiesTests/SessionTimelineTests.swift	testing/swift/Tests/EvenRealitiesTests/SessionTimelineTests.swift	Source retained.
+apple/Tests/EvenRealitiesTests/SettingTicketTests.swift	testing/swift/Tests/EvenRealitiesTests/SettingTicketTests.swift	Source retained.
+apple/Tests/EvenRealitiesTests/SnapshotPublicationTests.swift	testing/swift/Tests/EvenRealitiesTests/SnapshotPublicationTests.swift	Source retained.
+apple/Tests/EvenRealitiesTests/StorageInteropTests.swift	testing/swift/Tests/EvenRealitiesTests/StorageInteropTests.swift	Source retained.
+apple/Tests/EvenRealitiesTests/TransportTests.swift	testing/swift/Tests/EvenRealitiesTests/TransportTests.swift	Source retained.
 apple/VERIFICATION.md		historical example-app verification report
-apple/action-coverage.py	bindings/apple/action-coverage.py	accept route/source/evidence inputs explicitly
-apple/ble-source.tsv	bindings/apple/ble-source.tsv	Source retained.
+apple/action-coverage.py	testing/swift/action-coverage.py	accept route/source/evidence inputs explicitly
+apple/ble-source.tsv	testing/swift/ble-source.tsv	Source retained.
 apple/evidence/bridge-fresh.json		historical evidence and captures
 apple/evidence/brightness.json		historical evidence and captures
 apple/evidence/control-advanced.png		historical evidence and captures
@@ -439,7 +439,7 @@ apple/evidence/settings-brightness.json		historical evidence and captures
 apple/evidence/settings-observed.png		historical evidence and captures
 apple/evidence/teleprompt-note-preview.png		historical evidence and captures
 apple/evidence/teleprompt-restored-preview.png		historical evidence and captures
-apple/test-mapping.tsv	bindings/apple/test-mapping.tsv	Source retained.
+apple/test-mapping.tsv	testing/swift/test-mapping.tsv	Source retained.
 assets/renode/README.md	testing/g2-firmware/assets/renode/README.md	Local source or adapted test
 assets/renode/g2/NOTICE.md	testing/g2-firmware/assets/renode/g2/NOTICE.md	Local source or adapted test
 assets/renode/g2/README.md	testing/g2-firmware/assets/renode/g2/README.md	Local source or adapted test
