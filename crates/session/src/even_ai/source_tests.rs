@@ -1137,18 +1137,17 @@ fn unsolicited_hub_ack_and_a_timed_out_page_do_not_arm_microphone() {
 }
 
 #[test]
-fn a_failed_native_decode_reports_no_pcm_and_the_next_packet_recovers() {
+fn a_rejected_microphone_packet_reports_no_pcm_and_the_next_packet_recovers() {
     let s = ready();
     with_left(&s);
     let expected: Value = audio_fixture("expected-decode.json");
-    s.inner.lock().unwrap().ai.microphone.fail_next_decode(6);
-    mic(&s, fixture(), 1);
+    mic(&s, vec![0xcc, 1], 1);
     let failed = microphone_stats(&s);
-    assert_eq!(failed["pcmError"], "decode_failed");
+    assert_eq!(failed["pcmError"], "invalid_length");
     assert_eq!(failed["pcmBytes"], 0);
     assert_eq!(failed["pcmSha256"], Value::Null);
     assert_eq!(failed["waveform"], json!([]));
-    assert_eq!(failed["decoder"], "open");
+    assert_eq!(failed["decoder"], "idle");
 
     mic(&s, fixture(), 110);
     let good = microphone_stats(&s);

@@ -100,11 +100,6 @@ impl EvenAiMicrophone {
         Ok(Some(result))
     }
 
-    #[cfg(test)]
-    pub(crate) fn fail_next_decode(&self, code: i32) {
-        self.decoder.fail_next_decode(code);
-    }
-
     pub fn stats(&self) -> Result<Value, AudioError> {
         let state = self.decoder.state()?;
         Ok(json!({
