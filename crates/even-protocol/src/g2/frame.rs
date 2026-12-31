@@ -518,7 +518,7 @@ struct Partial {
     notify: bool,
     result_code: u8,
     flags: u8,
-    updated_ms: Option<i64>,
+    updated_ms: i64,
 }
 
 #[derive(Debug, Clone)]
@@ -569,21 +569,14 @@ impl G2Reassembler {
     }
 
     pub fn expire(&mut self, now_ms: i64) -> usize {
-        let expired: Vec<(u8, u8, u8, u8)> = self
-            .pending
-            .iter()
-            .filter(|(_, p)| {
-                p.updated_ms
-                    .map(|u| now_ms - u >= self.timeout_ms)
-                    .unwrap_or(false)
-            })
-            .map(|(k, _)| *k)
-            .collect();
-        for key in &expired {
-            self.pending.remove(key);
-        }
-        self.expired_count += expired.len() as u64;
-        expired.len()
+        let before = self.pending.len();
+        self.pending.retain(|_, partial| {
+            let elapsed = i128::from(now_ms) - i128::from(partial.updated_ms);
+            elapsed < i128::from(self.timeout_ms)
+        });
+        let expired = before - self.pending.len();
+        self.expired_count += expired as u64;
+        expired
     }
 
     pub fn feed(&mut self, raw: &[u8], time_ms: Option<i64>) -> Option<Message> {
@@ -655,7 +648,7 @@ impl G2Reassembler {
             flags: frame.flags,
             ..Default::default()
         });
-        partial.updated_ms = Some(now);
+        partial.updated_ms = now;
         let slot = &mut partial.chunks[usize::from(frame.serial - 1)];
         if slot.is_some() {
             self.dropped_duplicate_frames += 1;
