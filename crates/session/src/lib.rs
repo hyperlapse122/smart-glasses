@@ -5,7 +5,7 @@ use even_protocol::{
     r1::frame as r1,
 };
 use std::{
-    collections::{HashMap, HashSet},
+    collections::{HashMap, HashSet, VecDeque},
     sync::Mutex,
 };
 
@@ -535,7 +535,7 @@ struct State {
     devices: Vec<DiscoveredDevice>,
     links: Vec<Link>,
     effects: Vec<TransportEffect>,
-    events: Vec<ProtocolEvent>,
+    events: VecDeque<ProtocolEvent>,
     session_diagnostics: session_diagnostics::SessionDiagnostics,
     glasses_status: glasses_status::GlassesStatus,
     gomore_setup: gomore_setup::GoMoreSetup,
@@ -594,7 +594,7 @@ impl Default for State {
                 .map(Link::new)
                 .collect(),
             effects: Vec::new(),
-            events: Vec::new(),
+            events: VecDeque::new(),
             session_diagnostics: Default::default(),
             glasses_status: Default::default(),
             gomore_setup: Default::default(),
@@ -645,6 +645,14 @@ impl Default for State {
     }
 }
 impl State {
+    fn push_event(&mut self, event: ProtocolEvent) {
+        const LIMIT: usize = 512;
+        if self.events.len() == LIMIT {
+            self.events.pop_front();
+        }
+        self.events.push_back(event);
+    }
+
     fn transport_failure(
         &self,
         detail: &str,
@@ -2135,10 +2143,7 @@ impl CompanionSession {
         s.observe_time(now_ms);
         if characteristic.eq_ignore_ascii_case(G2_OTA_NOTIFY) {
             if let Some(ack) = even_protocol::g2::ota::parse_ota_ack(&data) {
-                if s.events.len() >= 512 {
-                    s.events.remove(0);
-                }
-                s.events.push(ProtocolEvent {
+                s.push_event(ProtocolEvent {
                     role,
                     generation,
                     characteristic,
@@ -2168,15 +2173,13 @@ impl CompanionSession {
                     detail: e.to_string(),
                 }
             })?;
-            if s.events.len() >= 512 {
-                s.events.remove(0);
-            }
-            s.events.push(ProtocolEvent {
+            let received_bytes = data.len() as u64;
+            s.push_event(ProtocolEvent {
                 role,
                 generation,
-                characteristic: characteristic.clone(),
+                characteristic,
                 service: None,
-                payload: data.clone(),
+                payload: data,
                 received_at_ms: now_ms,
             });
             if s.hardware_bind_receive(&decoded, generation) {
@@ -2197,7 +2200,7 @@ impl CompanionSession {
                     5 => Some("R1_TIME_SYNC_RX"),
                     _ => None,
                 } {
-                    s.log_session_status(label, role, data.len() as u64, 1);
+                    s.log_session_status(label, role, received_bytes, 1);
                 }
                 if !decoded.ok() {
                     s.fail(
@@ -2331,10 +2334,7 @@ impl CompanionSession {
         } else {
             if role == DeviceRole::G2Left && characteristic.eq_ignore_ascii_case(G2_RENDER_NOTIFY) {
                 s.ai_microphone(&data, now_ms)?;
-                if s.events.len() >= 512 {
-                    s.events.remove(0);
-                }
-                s.events.push(ProtocolEvent {
+                s.push_event(ProtocolEvent {
                     role,
                     generation,
                     characteristic,
@@ -2428,10 +2428,7 @@ impl CompanionSession {
                 s.reject_g2(role, &message);
                 return Ok(());
             }
-            if s.events.len() >= 512 {
-                s.events.remove(0);
-            }
-            s.events.push(ProtocolEvent {
+            s.push_event(ProtocolEvent {
                 role,
                 generation,
                 characteristic,
@@ -3255,7 +3252,8 @@ impl CompanionSession {
         }
     }
     pub fn drain_events(&self) -> Vec<ProtocolEvent> {
-        std::mem::take(&mut self.inner.lock().unwrap().events)
+        let events = std::mem::take(&mut self.inner.lock().unwrap().events);
+        events.into()
     }
     pub fn drain_effects(&self) -> Vec<TransportEffect> {
         std::mem::take(&mut self.inner.lock().unwrap().effects)
