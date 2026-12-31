@@ -242,3 +242,40 @@ fn g2_app_traffic_redacts_user_text_and_all_fragments() {
     assert_eq!(frames.len(), 1);
     assert_redacted_frames(0xe0, false, &frames);
 }
+
+#[test]
+fn confirmed_time_sync_survives_late_write_timeout() {
+    use even_protocol::g2::frame::G2Reassembler;
+
+    let session = Session::ready();
+    session
+        .app
+        .perform_action("action.dashboard.g2-send-time-sync".into(), "{}".into())
+        .unwrap();
+    let writes = session.app.drain_effects();
+    let mut reassembler = G2Reassembler::default();
+    let mut magic = None;
+    for effect in &writes {
+        assert_eq!(effect.kind, EffectKind::Write);
+        if let Some(packet) = reassembler.feed(&effect.data, None) {
+            magic = Reader::new(&packet.payload).int(2);
+        }
+    }
+    session.inbound(0x80, package(128, magic.unwrap(), 128, &[]), 5);
+    let before = session.app.snapshot();
+    assert_eq!(before.links[0].phase, LinkPhase::Ready);
+    assert!(before.links[0].time_synced);
+    session
+        .app
+        .report_effect_result(
+            writes[0].effect_id,
+            session.generation,
+            Some("write timed out".into()),
+        )
+        .unwrap();
+    let after = session.app.snapshot();
+    assert_eq!(after.links[0].phase, LinkPhase::Ready);
+    assert!(after.links[0].time_synced);
+    assert!(after.links[0].error.is_none());
+    assert!(session.app.drain_effects().is_empty());
+}

@@ -437,6 +437,8 @@ struct State {
     gomore_setup: gomore_setup::GoMoreSetup,
     next_effect_id: u64,
     pending_writes: HashMap<u64, (DeviceRole, u64)>,
+    devcfg_writes: Vec<u64>,
+    confirmed_writes: HashSet<u64>,
     raw_unsubmitted: HashSet<u64>,
     raw_writes: HashSet<u64>,
     transport_errors: [Option<TransportErrorCode>; 3],
@@ -491,6 +493,8 @@ impl Default for State {
             gomore_setup: Default::default(),
             next_effect_id: 0,
             pending_writes: HashMap::new(),
+            devcfg_writes: Vec::new(),
+            confirmed_writes: HashSet::new(),
             raw_unsubmitted: HashSet::new(),
             raw_writes: HashSet::new(),
             transport_errors: [None; 3],
@@ -658,6 +662,11 @@ impl State {
 
     fn discard_role_work(&mut self, role: DeviceRole) {
         self.pending_writes.retain(|_, (r, _)| *r != role);
+        self.confirmed_writes
+            .retain(|id| self.pending_writes.contains_key(id));
+        if role == DeviceRole::G2Right {
+            self.devcfg_writes.clear();
+        }
         self.raw_unsubmitted
             .retain(|id| self.pending_writes.contains_key(id));
         self.raw_writes
@@ -917,7 +926,12 @@ impl State {
         self.links[0].pending = Some(Pending::G2 { command, magic });
         self.links[0].pending_since_ms = None;
         self.operations.set_g2(command, OperationStatus::Pending);
-        self.write_g2(DeviceRole::G2Right, 0x80, payload, true)
+        self.devcfg_writes.clear();
+        let first = self.effects.len();
+        self.write_g2(DeviceRole::G2Right, 0x80, payload, true)?;
+        self.devcfg_writes
+            .extend(self.effects[first..].iter().map(|e| e.effect_id));
+        Ok(())
     }
     fn setting_request(&mut self) -> Result<()> {
         let magic = self.next_magic()?;
@@ -1615,6 +1629,10 @@ impl CompanionSession {
         if let Some((role, expected_generation)) = s.pending_writes.get(&effect_id).copied()
             && expected_generation == generation
         {
+            if s.confirmed_writes.remove(&effect_id) {
+                s.pending_writes.remove(&effect_id);
+                return Ok(());
+            }
             let error = error.map(|detail| {
                 let (code, safe) = s.transport_failure(&detail, TransportErrorCode::WriteFailed);
                 if s.current(role, generation) {
@@ -2103,6 +2121,13 @@ impl CompanionSession {
                     return Ok(());
                 }
                 s.links[i].pending = None;
+                // Keep receipt order for adapters that report by role. A successful
+                // device reply already confirms delivery of every request fragment.
+                for id in std::mem::take(&mut s.devcfg_writes) {
+                    if s.pending_writes.contains_key(&id) {
+                        s.confirmed_writes.insert(id);
+                    }
+                }
                 s.operations.set_g2(command, OperationStatus::Ok);
                 match command {
                     4 => {
@@ -2671,6 +2696,8 @@ impl CompanionSession {
         }
         s.clear_efs();
         s.pending_writes.clear();
+        s.devcfg_writes.clear();
+        s.confirmed_writes.clear();
         s.raw_unsubmitted.clear();
         s.raw_writes.clear();
         s.dashboard.disconnect();
