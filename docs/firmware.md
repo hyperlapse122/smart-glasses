@@ -11,6 +11,14 @@ Rust, a JDK, Kotlin and the dependency caches listed by
 `scripts/native-reference.sh --help`. The local Rust workspace uses its own lockfile.
 The tests do not download release files.
 
+To check the bundled schema and scenarios without starting a board,
+run `testing/firmware/bin/even-emu doctor`. The launcher uses Cargo's
+target directory. Set `EVEN_EMU_BIN` to use an existing executable.
+The benchmark and remote host scripts honor `CARGO_TARGET_DIR`.
+Run the local host lifecycle tests with
+`python3 -m unittest discover -s testing/firmware/tools -v`.
+They use a stand-in process and require no device files.
+
 Set `EVEN_FIRMWARE_CACHE` to a private directory. The default is
 `$HOME/.cache/odd-realities/firmware`. Supply these files under that root.
 
