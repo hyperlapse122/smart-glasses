@@ -9,11 +9,12 @@ if [[ ${1:-all} != bindings ]]; then
 fi
 out="$CARGO_TARGET_DIR/proof"
 mkdir -p "$out"
-cargo build --locked -p glasses-app --features bindgen
+cargo test --locked --manifest-path testing/app/Cargo.toml
+cargo build --locked --manifest-path testing/app/Cargo.toml --features bindgen
 lib="$PWD/target/debug"
 extension=so
 if [[ $(uname) = Darwin ]]; then extension=dylib; fi
-target/debug/bindgen generate --library "$lib/libglasses_app.$extension" --language swift --language kotlin --out-dir "$out" --no-format
+(cd testing/app && "$lib/bindgen" generate --library "$lib/libglasses_app.$extension" --language swift --language kotlin --out-dir "$out" --no-format)
 if [[ -z ${JNA_JAR:-} ]]; then
   JNA_JAR=$(find "$HOME/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna" -name 'jna-5.18.1.jar' | grep -vE 'sources|javadoc' | sort | tail -1)
 fi
