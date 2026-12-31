@@ -1,5 +1,6 @@
 [package]
 name = "smart-glasses-even-session"
+description = "Platform-independent Even G2 and R1 host session"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

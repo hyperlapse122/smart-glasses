@@ -1,5 +1,6 @@
 [package]
 name = "smart-glasses-even"
+description = "Even G2 driver and session integration for smart-glasses"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

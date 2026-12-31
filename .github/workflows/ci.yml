@@ -117,6 +117,16 @@ jobs:
       - run: brew list kotlin || brew install kotlin
       - run: curl -fsSL https://repo.maven.apache.org/maven2/net/java/dev/jna/jna/5.18.1/jna-5.18.1.jar -o "$RUNNER_TEMP/jna.jar"
       - run: JNA_JAR="$RUNNER_TEMP/jna.jar" testing/run.sh bindings
+  packages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - *checkout
+      - *cache
+      - *enable-cache
+      - run: diff -r crates/audio/fixtures crates/session/fixtures
+      - run: cargo package --locked -p 'smart-glasses*'
+
   dependencies:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -147,7 +157,7 @@ jobs:
   # The one check that the branch rules require.
   passed:
     if: always()
-    needs: [lint, test, mobile, bindings, emulator-build, dependencies, repository]
+    needs: [lint, test, mobile, bindings, emulator-build, packages, dependencies, repository]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

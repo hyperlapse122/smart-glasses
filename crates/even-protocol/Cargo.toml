@@ -1,5 +1,6 @@
 [package]
 name = "smart-glasses-even-protocol"
+description = "Wire codecs for Even G2 glasses and R1 rings"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
