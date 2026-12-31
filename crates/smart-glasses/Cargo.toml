@@ -1,5 +1,6 @@
 [package]
 name = "smart-glasses"
+description = "Common Rust API and optional drivers for smart glasses"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

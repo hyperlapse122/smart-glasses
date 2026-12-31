@@ -1,5 +1,6 @@
 [package]
 name = "smart-glasses-core"
+description = "Device-independent display, input and transport traits for smart glasses"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

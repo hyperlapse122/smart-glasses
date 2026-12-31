@@ -9,7 +9,7 @@ fn snapshot(s: &CompanionSession) -> Value {
 
 fn audio_fixture(name: &str) -> Value {
     let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("../audio/fixtures")
+        .join("fixtures")
         .join(name);
     let file = std::fs::File::open(path).unwrap();
     serde_json::from_reader(file).unwrap()
