@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-dir="$PWD/target/ref"
-mkdir -p "$dir"
-mkdir "$dir/running" || exit 1
-trap 'rmdir "$dir/running"' EXIT
-export EVEN_REQUIRE_RENODE=1
+source scripts/firmware-lock.sh
+export EVEN_REQUIRE_RENODE=1 RUST_TEST_THREADS=1
 export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$PWD/target}"
+mkdir -p "$CARGO_TARGET_DIR/ref"
+CARGO_TARGET_DIR=$(cd "$CARGO_TARGET_DIR" && pwd)
+dir="$CARGO_TARGET_DIR/ref"
 cd testing/firmware
 capture_speech() {
   if [[ ! -f ${EVEN_G2_SPEECH_PCM:-} || ${EVEN_G2_SPEECH_PCM:-} != /* ]]; then
