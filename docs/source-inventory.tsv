@@ -22,7 +22,7 @@ README.md	docs/reference/README.md	Selected original sections; omitted upstream-
 SECURITY.md	docs/reference/SECURITY.md	Original narrative or notice retained with source attribution and adjusted links
 THIRD_PARTY_NOTICES.md	testing/firmware/THIRD_PARTY_NOTICES.md	Emulator workspace
 android/README.md	testing/kotlin/README.md	local Gradle, Cargo and SDK inputs
-android/VERIFICATION.md		historical example-app verification report
+android/VERIFICATION.md	docs/reference/bindings/android/VERIFICATION.md	Archived excerpts of the original verification report
 android/app/build.gradle.kts		example application and its tests
 android/app/src/androidTest/kotlin/dev/h82/evenrealities/example/ConsolePanelUiTest.kt		example application and its tests
 android/app/src/androidTest/kotlin/dev/h82/evenrealities/example/EmulatorIntegrationTest.kt		example application and its tests
@@ -401,7 +401,7 @@ apple/Tests/EvenRealitiesTests/SettingTicketTests.swift	testing/swift/Tests/Even
 apple/Tests/EvenRealitiesTests/SnapshotPublicationTests.swift	testing/swift/Tests/EvenRealitiesTests/SnapshotPublicationTests.swift	Source retained.
 apple/Tests/EvenRealitiesTests/StorageInteropTests.swift	testing/swift/Tests/EvenRealitiesTests/StorageInteropTests.swift	Source retained.
 apple/Tests/EvenRealitiesTests/TransportTests.swift	testing/swift/Tests/EvenRealitiesTests/TransportTests.swift	Source retained.
-apple/VERIFICATION.md		historical example-app verification report
+apple/VERIFICATION.md	docs/reference/bindings/apple/VERIFICATION.md	Archived excerpts of the original verification report
 apple/action-coverage.py	testing/swift/action-coverage.py	accept route/source/evidence inputs explicitly
 apple/ble-source.tsv	testing/swift/ble-source.tsv	Source retained.
 apple/evidence/bridge-fresh.json		historical evidence and captures
@@ -972,7 +972,7 @@ docs/migration/historical/packages/react-native/even-discovery.md		Historical Ty
 docs/migration/historical/packages/react-native/metadata.json		Historical TypeScript/Node workspace material or retired upstream build instructions
 docs/migration/local-hub.md	docs/reference/migration/local-hub.md	Original narrative or notice retained with source attribution and adjusted links
 docs/migration/notifications.md	docs/reference/migration/notifications.md	Original narrative or notice retained with source attribution and adjusted links
-docs/migration/parity/actions.json		Machine-readable upstream parity contract or generated outcomes
+docs/migration/parity/actions.json	testing/kotlin/parity/source-actions.json	Action IDs and metadata for the native inventory check
 docs/migration/parity/android/README.md		Upstream app navigation evidence ledger
 docs/migration/parity/android/checks.tsv		Machine-readable upstream parity contract or generated outcomes
 docs/migration/parity/android/full-matrix.tsv		Machine-readable upstream parity contract or generated outcomes
@@ -1107,7 +1107,7 @@ scripts/wire-table.py		Retired source validation, release or example tooling
 t3.json		Upstream editor configuration
 tools/bench-sdk.py		Upstream packaging and device orchestration replaced by local scripts
 tools/binding_inputs.py		Upstream packaging and device orchestration replaced by local scripts
-tools/bindings.py		Upstream packaging and device orchestration replaced by local scripts
+tools/bindings.py	testing/kotlin/generate-kotlin.py	Local Kotlin binding generation from a built library
 tools/check-apks.sh		Upstream packaging and device orchestration replaced by local scripts
 tools/consumer-smoke.py		Upstream packaging and device orchestration replaced by local scripts
 tools/consumer-smoke.swift		Upstream packaging and device orchestration replaced by local scripts

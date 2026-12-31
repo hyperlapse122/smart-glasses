@@ -5,7 +5,7 @@
 
 An **unofficial** Rust SDK, firmware emulator and native examples for Even Realities G2 glasses and the R1 ring. This interoperability research project is not affiliated with Even Realities. No license to third-party materials is granted. See [third-party notices](THIRD_PARTY_NOTICES.md).
 
-The [verification record](migration/verification.md) describes the source project’s test results. Physical compatibility is unverified. See [hardware validation](https://github.com/hyperlapse122/even-realities/issues/1).
+The [verification record](migration/verification.md) describes the source project’s test results. Physical compatibility is unverified. See [hardware validation](migration/physical-ble.md).
 
 ## Application identifiers
 

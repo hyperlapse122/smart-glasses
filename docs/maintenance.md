@@ -32,3 +32,15 @@ trusted publishing for the release workflow and the GitHub App secrets
 CLIENT_ID and APP_PRIVATE_KEY. The App needs write access to contents and
 pull requests for proposals. The publish job uses GitHub OIDC. Never put
 credentials in this repository.
+
+## Source inventory
+
+Run `python3 scripts/check-import.py` with Python 3.11 or later. The check
+uses the Git index and local files. It verifies the original list of paths
+at `09bc6bb`, the primary destinations, and the native, firmware, and
+documentation maps. Each map can describe a different use of the same
+source file. Each retained file needs a destination in the primary inventory.
+
+Update the destination when you move a file. Keep the source column stable.
+The inventory records provenance. Tests cover the local implementation,
+so changes to an imported module no longer need a new source digest.

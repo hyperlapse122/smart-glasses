@@ -1,30 +1,105 @@
-"""Check local source ownership without fetching the retired repository."""
+"""Check the retired source tree's inventory and all local build inputs."""
 import csv
 import hashlib
-import os
 import re
 import subprocess
+import tomllib
 from pathlib import Path
 
-root = Path(__file__).resolve().parents[1]
-files = subprocess.check_output(["git", "ls-files", "-z"], cwd=root).decode().split("\0")
-for name in files:
-    if Path(name).name in {"Cargo.toml", "Cargo.lock"} and "even-realities" in (root / name).read_text():
-        raise SystemExit(f"External SDK dependency in {name}")
-    if name.startswith(("scripts/", ".github/workflows/")) and name != "scripts/check-import.py":
-        if re.search(r"EVEN_SOURCE|\.\./(?:even-realities|recorders)/?|git[^\n]*\barchive\b", (root / name).read_text()):
+ROOT = Path(__file__).resolve().parents[1]
+FILES = set(subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode().split("\0")) - {""}
+# SHA-256 of the sorted, newline-terminated source paths at 09bc6bb.
+SOURCE_PATHS = "82b69e29a500963f7cfa510aeaa74de667d98c1a3cf7eff08f70cf60baa1d42f"
+CHECKOUT = re.compile(
+    r"EVEN_SOURCE|(?:/|:)hyperlapse122/(?:even-realities|recorders)\b|"
+    r"\.\./(?:even-realities|recorders)\b|\bgit\b[^\n]*\barchive\b", re.I
+)
+
+
+def rows(name):
+    with (ROOT / name).open(newline="") as file:
+        yield from csv.DictReader(file, delimiter="\t")
+
+
+def require_file(name):
+    path = ROOT / name
+    if name not in FILES or not path.exists() or not path.resolve().is_relative_to(ROOT):
+        raise SystemExit(f"Missing or external destination: {name}")
+
+
+def check_links(path):
+    for href in re.findall(r"\]\(([^) ]+)\)", path.read_text()):
+        target = href.partition("#")[0]
+        if not target or "://" in target or target.startswith("mailto:"):
+            continue
+        linked = (path.parent / target).resolve()
+        if not linked.exists() or not linked.is_relative_to(ROOT):
+            raise SystemExit(f"Broken local link in {path.relative_to(ROOT)}: {target}")
+
+
+def check_inventory():
+    entries = list(rows("docs/source-inventory.tsv"))
+    paths = "".join(sorted(row["source"] + "\n" for row in entries))
+    if hashlib.sha256(paths.encode()).hexdigest() != SOURCE_PATHS:
+        raise SystemExit("Source paths differ from the inventory at 09bc6bb")
+    sources = {}
+    for row in entries:
+        if not row["disposition"].strip():
+            raise SystemExit(f"Missing disposition for {row['source']}")
+        if row["destination"]:
+            require_file(row["destination"])
+        sources[row["source"]] = row["destination"]
+
+    for name, destination, status, excluded in [
+        ("docs/native-source-map.tsv", "destination_path", "status", "excluded"),
+        ("docs/reference/import-map.tsv", "destination", "disposition", "exclude"),
+    ]:
+        for row in rows(name):
+            source = row["source_path"]
+            retained = row[status] != excluded
+            if source not in sources or bool(row[destination]) != retained:
+                raise SystemExit(f"Invalid mapping in {name}: {source}")
+            if row[destination]:
+                require_file(row[destination])
+                if not sources[source]:
+                    raise SystemExit(f"Primary inventory excludes a retained file: {source}")
+
+    for row in rows("testing/firmware/mapping.tsv"):
+        dest = "testing/firmware/" + row["destination"]
+        require_file(dest)
+        if row["source"]:
+            source = row["source"].removeprefix("even-realities@09bc6bb:")
+            if sources.get(source) != dest:
+                raise SystemExit(f"Firmware mapping differs from primary inventory: {source}")
+    print(f"{len(sources)} source paths, {sum(map(bool, sources.values()))} retained")
+
+
+def check_cargo(name, value):
+    if isinstance(value, dict):
+        if "git" in value or str(value.get("source", "")).startswith("git+"):
+            raise SystemExit(f"Git dependency in {name}")
+        if "path" in value:
+            path = Path(value["path"])
+            resolved = ((ROOT / name).parent / path).resolve()
+            if path.is_absolute() or not resolved.is_relative_to(ROOT):
+                raise SystemExit(f"External Cargo path in {name}: {path}")
+        for child in value.values():
+            check_cargo(name, child)
+    elif isinstance(value, list):
+        for child in value:
+            check_cargo(name, child)
+
+
+for name in sorted(FILES):
+    path = ROOT / name
+    if path.name in {"Cargo.toml", "Cargo.lock"}:
+        check_cargo(name, tomllib.loads(path.read_text()))
+    elif path.suffix == ".md":
+        check_links(path)
+    elif path != Path(__file__).resolve() and (
+        path.suffix in {".py", ".sh", ".rs", ".swift", ".kt"}
+        or name.startswith((".github/workflows/", "testing/firmware/bin/"))
+    ):
+        if CHECKOUT.search(path.read_text()):
             raise SystemExit(f"External checkout in {name}")
-with (root / "docs/source-inventory.tsv").open() as source:
-    rows = list(csv.DictReader(source, delimiter="\t"))
-if len(rows) != 1165 or len({row["source"] for row in rows}) != len(rows):
-    raise SystemExit("Incomplete or duplicated source inventory")
-for row in rows:
-    path = row["destination"]
-    if not row["disposition"] or (path and (path not in files or not os.path.lexists(root / path))):
-        raise SystemExit(f"Missing destination or exclusion for {row['source']}")
-pins = (root / "testing/session-tests/verbatim.txt").read_text().splitlines()
-for row in pins:
-    digest, name = row.split()
-    if hashlib.sha256((root / "crates/session/src" / name).read_bytes()).hexdigest() != digest:
-        raise SystemExit(f"Changed pinned module: {name}")
-print(f"{len(pins)} SDK module digests match 09bc6bb. All Cargo sources are independent of the retired repository.")
+check_inventory()

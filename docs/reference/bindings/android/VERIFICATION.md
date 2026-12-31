@@ -19,5 +19,5 @@ run used the example app, the shared Rust session and the original firmware in R
 | Unit tests with Java 17, as in CI | The SDK and app suites passed without firmware. |
 
 Physical Bluetooth is not covered. It is tracked in
-[issue 1](https://github.com/hyperlapse122/even-realities/issues/1). AI, speech and health inference
+[the hardware validation record](../../migration/physical-ble.md). AI, speech and health inference
 use local demo providers in these runs, not a real external service.
