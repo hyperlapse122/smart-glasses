@@ -33,3 +33,5 @@ EvenRealities at `09bc6bb882c6cb784ed14bacde525220381fe07a`. An empty
 destination records an exclusion. The [historical reference](docs/reference/README.md)
 preserves research notes and source attribution. Use the instructions in
 this README and the firmware guide for current builds.
+
+See [workspace and CI](docs/structure.md) for the recorders comparison.
