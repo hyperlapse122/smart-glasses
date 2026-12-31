@@ -1,5 +1,6 @@
 """Run the SDK's opt-in JUnit methods with one private test host per method."""
 
+import fcntl
 import json
 import os
 import select
@@ -7,6 +8,8 @@ import signal
 import subprocess
 import sys
 from contextlib import contextmanager
+from pathlib import Path
+from time import monotonic
 
 FIELDS = {
     "EVEN_TEST_PRIVATE_BRIDGE_URL": "url",
@@ -14,6 +17,35 @@ FIELDS = {
     "EVEN_TEST_PRIVATE_CONTROL_URL": "controlUrl",
     "EVEN_TEST_PRIVATE_CONTROL_TOKEN": "controlToken",
 }
+
+
+def require_firmware_lock():
+    # The native runner passes the same open file description to this process.
+    try:
+        if os.path.samefile(9, Path.home() / ".cache/smart-glasses/firmware.lock"):
+            fcntl.flock(9, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            return
+    except OSError:
+        pass
+    sys.exit(
+        "Use bash scripts/native-reference.sh run android-live to hold the firmware lock."
+    )
+
+
+def read_startup(stream, timeout):
+    deadline = monotonic() + timeout
+    line = bytearray()
+    while True:
+        remaining = deadline - monotonic()
+        if remaining <= 0 or not select.select([stream], [], [], remaining)[0]:
+            sys.exit("Timed out waiting for the private test host startup line.")
+        chunk = os.read(stream.fileno(), 8192)
+        if not chunk:
+            sys.exit("The private test host closed before finishing its startup line.")
+        part, newline, _ = chunk.partition(b"\n")
+        line.extend(part)
+        if newline:
+            return line
 
 
 @contextmanager
@@ -24,13 +56,10 @@ def private_host(executable, env):
         stdin=subprocess.PIPE,
         stdout=subprocess.PIPE,
         start_new_session=True,
-        text=True,
     ) as host:
         try:
-            if not select.select([host.stdout], [], [], 180)[0]:
-                sys.exit("The private test host did not start within three minutes.")
             try:
-                startup = json.loads(host.stdout.readline())
+                startup = json.loads(read_startup(host.stdout, timeout=180))
                 connection = {key: startup[field] for key, field in FIELDS.items()}
             except (ValueError, KeyError, TypeError):
                 sys.exit("The private test host did not return its connection details.")
@@ -64,6 +93,7 @@ def reference_suite(mode, command, env):
     if mode == "list":
         print(*methods, sep="\n")
         return
+    require_firmware_lock()
     executable = os.environ.get("EVEN_TEST_HOST")
     if not executable:
         sys.exit(
