@@ -325,3 +325,40 @@ firmware-tests/crates/even-sdk/tests/glass_owner_parity.rs:365	ported	testing/se
 firmware-tests/crates/even-sdk/tests/glass_owner_parity.rs:460	ported	testing/session-tests/tests/glass_owner_parity.rs	testing/session-tests/tests/glass_owner_parity.rs	unclaimed_setting_replies_do_not_create_app_diagnostics
 firmware-tests/crates/even-sdk/tests/glass_owner_parity.rs:476	ported	testing/session-tests/tests/glass_owner_parity.rs	testing/session-tests/tests/glass_owner_parity.rs	audio_report_queue_rejects_a_fourth_request_and_drops_waiters_on_disconnect
 firmware-tests/crates/even-sdk/tests/glass_owner_parity.rs:527	ported	testing/session-tests/tests/glass_owner_parity.rs	testing/session-tests/tests/glass_owner_parity.rs	note_draft_is_saved_and_refresh_frames_and_diagnostics_are_redacted
+firmware-tests/crates/even-sdk/tests/g2_device_auth.rs:9	ported	drivers/control/tests/g2_device_auth.rs	drivers/control/tests/g2_device_auth.rs	raw_request_matches_pinned_dev_cfg_bytes_and_uses_the_requested_sequence
+firmware-tests/crates/even-sdk/tests/g2_device_auth.rs:22	ported	drivers/control/tests/g2_device_auth.rs	drivers/control/tests/g2_device_auth.rs	echo_sec_auth_and_rejection_keep_their_own_results
+firmware-tests/crates/even-sdk/tests/g2_device_auth.rs:45	ported	drivers/control/tests/g2_device_auth.rs	drivers/control/tests/g2_device_auth.rs	corrupt_truncated_mixed_and_non_auth_notifications_never_indicate_success
+firmware-tests/crates/even-sdk/tests/connection.rs:21	ported	drivers/connection/tests/connection.rs	drivers/connection/tests/connection.rs	build_override_locks_selection_over_the_saved_target
+firmware-tests/crates/even-sdk/tests/connection.rs:38	ported	drivers/connection/tests/connection.rs	drivers/connection/tests/connection.rs	partial_build_override_locks_to_a_visible_error
+firmware-tests/crates/even-sdk/tests/connection.rs:51	ported	drivers/connection/tests/connection.rs	drivers/connection/tests/connection.rs	saved_target_is_selected_without_a_build_override
+firmware-tests/crates/even-sdk/tests/connection.rs:58	ported	drivers/connection/tests/connection.rs	drivers/connection/tests/connection.rs	absent_or_unreadable_saved_value_defaults_to_hardware
+firmware-tests/crates/even-sdk/tests/connection.rs:67	ported	drivers/connection/tests/connection.rs	drivers/connection/tests/connection.rs	saved_hardware_and_emulator_round_trip
+firmware-tests/crates/even-sdk/tests/connection.rs:75	ported	drivers/connection/tests/connection.rs	drivers/connection/tests/connection.rs	rejects_invalid_saved_targets
+firmware-tests/crates/even-sdk/tests/connection.rs:102	ported	drivers/connection/tests/connection.rs	drivers/connection/tests/connection.rs	normalizes_human_input_to_a_crockford_code
+firmware-tests/crates/even-sdk/tests/connection.rs:109	ported	drivers/connection/tests/connection.rs	drivers/connection/tests/connection.rs	rejects_invalid_pairing_codes
+firmware-tests/crates/even-sdk/tests/connection.rs:116	ported	drivers/connection/tests/connection.rs	drivers/connection/tests/connection.rs	bridge_address_builds_a_websocket_url
+firmware-tests/crates/even-sdk/tests/connection.rs:131	ported	drivers/connection/tests/connection.rs	drivers/connection/tests/connection.rs	bridge_address_rejects_other_schemes_paths_and_invalid_ports
+firmware-tests/crates/even-sdk/tests/connection.rs:145	ported	drivers/connection/tests/connection.rs	drivers/connection/tests/connection.rs	accepts_a_complete_emulator_override
+firmware-tests/crates/even-sdk/tests/connection.rs:158	ported	drivers/connection/tests/connection.rs	drivers/connection/tests/connection.rs	invalid_emulator_override_reports_an_error
+firmware-tests/crates/even-sdk/tests/connection.rs:209	ported	drivers/connection/tests/connection.rs	drivers/connection/tests/connection.rs	discovery_lists_a_bridge_using_the_advertised_endpoint
+firmware-tests/crates/even-sdk/tests/connection.rs:222	ported	drivers/connection/tests/connection.rs	drivers/connection/tests/connection.rs	discovery_replaces_in_place_and_removes_lost_rows
+firmware-tests/crates/even-sdk/tests/connection.rs:248	ported	drivers/connection/tests/connection.rs	drivers/connection/tests/connection.rs	discovery_ignores_invalid_resolved_services
+firmware-tests/crates/even-sdk/tests/connection.rs:272	ported	drivers/connection/tests/connection.rs	drivers/connection/tests/connection.rs	discovery_clears_errors_when_ready_or_after_a_resolution
+firmware-tests/crates/even-sdk/tests/connection.rs:290	ported	drivers/connection/tests/connection.rs	drivers/connection/tests/connection.rs	discovery_reports_errors_and_stops_once
+firmware-tests/crates/even-sdk/tests/connection.rs:303	ported	drivers/connection/tests/connection.rs	drivers/connection/tests/connection.rs	discovery_without_platform_support_reports_unavailable
+firmware-tests/crates/even-sdk/tests/connection.rs:376	ported	drivers/connection/tests/connection.rs	drivers/connection/tests/connection.rs	probe_accepts_firmware_and_closes_after_scan_stop
+firmware-tests/crates/even-sdk/tests/connection.rs:386	ported	drivers/connection/tests/connection.rs	drivers/connection/tests/connection.rs	probe_rejects_other_backends_or_nonexecuting_firmware
+firmware-tests/crates/even-sdk/tests/connection.rs:397	ported	drivers/connection/tests/connection.rs	drivers/connection/tests/connection.rs	probe_reports_rejected_codes_and_rate_limits
+firmware-tests/crates/even-sdk/tests/connection.rs:416	ported	drivers/connection/tests/connection.rs	drivers/connection/tests/connection.rs	probe_fails_without_advertisements
+firmware-tests/crates/even-sdk/tests/connection.rs:426	ported	drivers/connection/tests/connection.rs	drivers/connection/tests/connection.rs	aborting_while_opening_closes_without_sending_commands
+firmware-tests/crates/even-sdk/tests/connection.rs:437	ported	drivers/connection/tests/connection.rs	drivers/connection/tests/connection.rs	probe_ignores_unrelated_replies_and_closes_if_scan_stop_times_out
+sdk/g2_device_auth.rs:6	ported	drivers/control/src/g2_device_auth.rs	drivers/control/tests/g2_device_auth.rs	cargo test -p glasses-control
+sdk/g2_device_auth.rs:13	ported	drivers/control/src/g2_device_auth.rs	drivers/control/tests/g2_device_auth.rs	cargo test -p glasses-control
+sdk/g2_device_auth.rs:43	ported	drivers/control/src/g2_device_auth.rs	drivers/control/tests/g2_device_auth.rs	cargo test -p glasses-control
+sdk/redaction.rs:33	ported	drivers/control/src/redaction.rs	drivers/control/src/redaction.rs	cargo test -p glasses-control
+sdk/redaction.rs:51	ported	drivers/control/src/redaction.rs	drivers/control/src/redaction.rs	cargo test -p glasses-control
+sdk/redaction.rs:85	ported	drivers/control/src/redaction.rs	drivers/control/src/redaction.rs	cargo test -p glasses-control
+sdk/traffic.rs:6	ported	drivers/control/src/traffic.rs	drivers/control/tests/traffic.rs	cargo test -p glasses-control
+sdk/traffic.rs:91	ported	drivers/control/src/traffic.rs	drivers/control/tests/traffic.rs	cargo test -p glasses-control
+sdk/traffic.rs:114	ported	drivers/control/src/traffic.rs	drivers/control/tests/traffic.rs	cargo test -p glasses-control
+sdk/traffic.rs:151	ported	drivers/control/src/traffic.rs	drivers/control/tests/traffic.rs	cargo test -p glasses-control
