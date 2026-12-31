@@ -394,9 +394,7 @@ class EvenRealities(private val transport: GattTransport, initialOwnership: dev.
     suspend fun submitAction(actionId: String, payloadJson: String = "{}"): Unit = submit { session.enqueueAction(actionId, payloadJson) }
     /** Await this setting's firmware acknowledgement. Cancellation cannot recall an in-flight GATT write. */
     suspend fun applySetting(actionId: String, payloadJson: String = "{}"): SettingAcknowledgement {
-        val ticket = submit(onUndelivered = { abandoned: SettingTicket ->
-            runCatching { abandoned.cancel() }; runCatching { abandoned.close() }
-        }) { session.submitSetting(actionId, payloadJson) }
+        val ticket = submit(onUndelivered = ::abandonSetting) { session.submitSetting(actionId, payloadJson) }
         return awaitSettingTicket(ticket)
     }
     /** The SDK validates the pinned bundle before any firmware update is started. */
@@ -495,14 +493,16 @@ class EvenRealities(private val transport: GattTransport, initialOwnership: dev.
                 if (!continuation.isActive) return@execute
                 if (closed.get()) { fail(continuation, GattOperationException("transport_disposed", "Session is closed")); return@execute }
                 try {
-                    advance(); clock(); val result = block(); settle()
+                    advance()
+                    clock()
+                    val result = settleForDelivery(block(), onUndelivered, ::settle)
                     tell {
                         if (continuation.isActive) continuation.resume(result) { _, undelivered, _ -> onUndelivered(undelivered) }
                         else onUndelivered(result)
                     }
                 } catch (e: Exception) {
                     tell { _error.value = e.message ?: "Session failed" }
-                    runCatching(::settle)
+                    bestEffortCleanup(::settle)
                     fail(continuation, e)
                 }
             }
@@ -805,11 +805,34 @@ private fun isWriteTimeout(error: String): Boolean = error == "Write timed out" 
 internal fun clockOffsets(now: Instant, zone: ZoneId): Pair<Int, Int> =
     zone.rules.getOffset(now).totalSeconds / 60 to zone.rules.getOffset(now.minusSeconds(8 * 60 * 60L)).totalSeconds / 60
 
+internal inline fun <T> settleForDelivery(result: T, onUndelivered: (T) -> Unit, settle: () -> Unit): T {
+    try {
+        settle()
+    } catch (error: Exception) {
+        onUndelivered(result)
+        throw error
+    }
+    return result
+}
+
+internal inline fun bestEffortCleanup(release: () -> Unit) {
+    try {
+        release()
+    } catch (_: Exception) {
+        // A failed release must allow the remaining handles to close.
+    }
+}
+
+internal fun abandonSetting(ticket: SettingTicket) {
+    bestEffortCleanup { ticket.cancel() }
+    bestEffortCleanup { ticket.close() }
+}
+
 internal suspend fun awaitSettingTicket(ticket: SettingTicket): SettingAcknowledgement = try {
     ticket.awaitResult()
 } catch (e: CancellationException) {
-    runCatching { ticket.cancel() }
+    bestEffortCleanup { ticket.cancel() }
     throw e
 } finally {
-    runCatching { ticket.close() }
+    bestEffortCleanup { ticket.close() }
 }

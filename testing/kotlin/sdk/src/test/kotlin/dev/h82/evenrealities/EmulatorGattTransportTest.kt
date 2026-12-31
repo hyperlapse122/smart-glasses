@@ -248,7 +248,7 @@ class EmulatorGattTransportTest {
         val recovered = async(start = CoroutineStart.UNDISPATCHED) { first.write(characteristic, byteArrayOf(99)) }
         socket.answer(socket.request("write"), JSONObject()); recovered.await()
         transport.close()
-        tasks.forEach { runCatching { it.await() } }
+        tasks.joinAll()
     }
     @Test fun disconnectSettlesActiveAndQueuedHandleWritesWithDisconnected() = runBlocking {
         val runtime = TestRuntime(); val transport = EmulatorGattTransport("ws://localhost:1234", "t", runtime)

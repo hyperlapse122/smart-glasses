@@ -90,6 +90,7 @@ def build_sdk(stage, compiler, runtime):
             "-cp",
             classpath(compiler + runtime),
             "org.jetbrains.kotlin.cli.jvm.K2JVMCompiler",
+            "-Werror",
             "-no-stdlib",
             "-no-reflect",
             "-jvm-target",
