@@ -69,14 +69,10 @@ impl Ble for Hardware {
     fn write(&mut self, peer: u8, ch: u16, bytes: &[u8]) -> Result<(), Error> {
         assert_eq!((peer, ch), (1, 0x5401));
         let before = run(&self.host, "screenshot_4bpp", json!({}));
-        let page = run(
-            &self.host,
-            "g2.createTextPage",
-            json!({"text":"Hello","magic":3}),
-        );
-        assert_eq!(
-            page["payload_hex"],
-            bytes.iter().map(|b| format!("{b:02x}")).collect::<String>()
+        self.phone.request(
+            json!({"type":"write","connectionId":self.phone.connections[&Role::G2Right].0,
+            "characteristic":"00002760-08c2-11e1-9073-0e8ac72e5401",
+            "data":STANDARD.encode(bytes),"withResponse":false}),
         );
         run(&self.host, "advance", json!({"ms":1000}));
         let after = run(&self.host, "screenshot_4bpp", json!({}));

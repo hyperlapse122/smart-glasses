@@ -3,9 +3,12 @@ import re
 import subprocess
 import time
 
-for source in Path("smart-glasses/src").rglob("*.rs"):
-    if re.search(r"even|g2|r1|lens|ring|hub|left|right|widget|0x54",source.read_text(),re.I):
-        raise SystemExit(f"Device detail in {source}")
+source = Path("smart-glasses/src/lib.rs").read_text()
+if source != Path("docs/common-api.rs").read_text():
+    raise SystemExit("Common API changed. Review the public declarations against docs/common-api.rs")
+words = re.sub(r"([a-z])([A-Z])", r"\1 \2", source).replace("_", " ")
+if re.search(r"\b(even|g2|r1|lens|ring|hub|left|right|widget)\b|0x[0-9a-f]+", words, re.I):
+    raise SystemExit("Device detail in common API")
 print("Common API clean",flush=True)
 cmd=["cargo","test","--workspace","--locked"]
 subprocess.run(cmd+["--no-run"],check=True)

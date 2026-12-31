@@ -7,12 +7,14 @@ publish = false
 [dependencies]
 smart-glasses.workspace = true
 g2-driver.workspace = true
-g2-simulator.workspace = true
+g2-simulator = { workspace = true, optional = true }
 uniffi = "=0.33.0"
 thiserror = "2"
 [lib]
 crate-type = ["lib", "cdylib"]
 [features]
+default = ["simulator"]
+simulator = ["dep:g2-simulator"]
 bindgen = ["uniffi/cli"]
 [[bin]]
 name = "bindgen"

@@ -2,7 +2,7 @@
 
 This is the companion to [the SDK feature inventory](inventory-sdk.md). The historical native-app registry and the Rust dispatcher have different entry points. A row with only a parity-registry owner documents a native action. A Rust source path identifies a literal action reference or a dispatcher branch. Action availability still depends on its role, connection, input and firmware. See source paths under `crates/even-sdk/src` at `09bc6bb882c6cb784ed14bacde525220381fe07a`.
 
-The prototype scans and connects to G2, opens one text page, receives one tap, then disconnects. A close action is available if needed to release that page. Tap delivery is an incoming event, so it has no outgoing action ID. The broader design keeps device-specific capabilities under G2 and R1.
+The firmware adapter scans and connects to G2, opens one text page, receives one tap, then disconnects. Tap delivery is an incoming event, so it has no outgoing action ID. The broader design keeps device-specific capabilities under G2 and R1.
 
 The table contains 179 distinct rows. It includes all 154 parity IDs and 25 additional source IDs. The design classes are 4 Common, 109 G2, 32 R1 and 34 Excluded.
 

@@ -6,6 +6,7 @@ pub struct Board {
     due: Option<u64>,
     visible: bool,
     auto: bool,
+    clicked: bool,
 }
 impl Board {
     pub fn tutorial() -> Self {
@@ -21,13 +22,14 @@ impl Board {
         self.visible
     }
     pub fn advance(&mut self, ms: u64) {
-        self.now += ms;
+        self.now = self.now.saturating_add(ms);
     }
     pub fn click(&mut self) -> Result<(), Error> {
-        if !self.visible || self.due.is_some() {
+        if !self.visible || self.clicked {
             return Err(Error::Unsupported);
         }
-        self.due = Some(self.now + 500);
+        self.clicked = true;
+        self.due = Some(self.now.saturating_add(500));
         Ok(())
     }
 }
@@ -50,8 +52,9 @@ impl Ble for Board {
             || (peer, ch) != (1, 0x5401)
             || bytes
                 != [
-                    8, 0, 16, 3, 26, 33, 8, 1, 26, 26, 8, 12, 16, 12, 24, 152, 2, 32, 80, 72, 1,
-                    82, 4, 109, 97, 105, 110, 88, 1, 98, 5, 72, 101, 108, 108, 111, 40, 144, 78,
+                    170, 33, 42, 41, 1, 1, 224, 32, 8, 0, 16, 3, 26, 33, 8, 1, 26, 26, 8, 12, 16,
+                    12, 24, 152, 2, 32, 80, 72, 1, 82, 4, 109, 97, 105, 110, 88, 1, 98, 5, 72, 101,
+                    108, 108, 111, 40, 144, 78, 18, 42,
                 ]
         {
             return Err(Error::Unsupported);
@@ -69,17 +72,25 @@ impl Ble for Board {
         }
         if self.due.is_some_and(|t| t <= self.now) {
             self.due = None;
-            return Ok(Some(vec![8, 2, 106, 4, 26, 2, 16, 1]));
+            return Ok(Some(TAP.to_vec()));
         }
         Ok(None)
     }
     fn disconnect(&mut self, peer: u8) -> Result<(), Error> {
+        if peer > 1 || !self.links[peer as usize] {
+            return Err(Error::Unsupported);
+        }
         *self
             .links
             .get_mut(peer as usize)
             .ok_or(Error::Unsupported)? = false;
         self.visible = false;
+        self.clicked = false;
         self.due = None;
         Ok(())
     }
 }
+
+const TAP: &[u8] = &[
+    170, 18, 164, 10, 1, 1, 224, 1, 8, 2, 106, 4, 26, 2, 16, 1, 37, 17,
+];

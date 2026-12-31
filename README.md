@@ -12,3 +12,12 @@ It does not pair with physical glasses.
 The app owns both language bindings. Only the composition root selects a driver.
 The optional firmware check needs a local firmware cache and Renode.
 Original work is MIT licensed. Imported material retains its own notices.
+
+The tutorial uses the default `simulator` feature. Both examples script a tap.
+The G2 fixture accepts exactly one `Hello` page per session. Other pages fail
+explicitly. The one-link fixture has a 320 × 160 display and no microphone.
+Use `glasses_app::from_driver` to inject another Rust implementation.
+`glasses_app::with_transport` accepts a Rust BLE adapter that returns ready
+links. Pairing and session negotiation remain the adapter's responsibility.
+
+See [SDK coverage](docs/inventory-sdk.md) and [firmware checks](docs/design.md#reproduce).

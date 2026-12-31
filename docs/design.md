@@ -17,11 +17,10 @@ The app crate wraps one trait object for UniFFI. No vendor SDK types cross it.
 
 ## What the prototype proves
 
-The driver and both fixtures exchange decoded control payloads. The u16 values
+The driver and both fixtures exchange complete control frames. The u16 values
 are characteristic suffixes in the fixture, not complete Bluetooth addresses.
 The firmware adapter uses the upstream CompanionSession for setup and teardown.
-It creates a page through the emulator command and compares the generated payload
-with the driver's bytes. A framebuffer digest pins the inspected Hello page.
+It forwards the driver frame to the control characteristic without re-encoding it. A framebuffer digest pins the inspected Hello page.
 The adapter reads a right-side notification after an injected click.
 The simulator matches one request and returns one observed payload. It does
 not emulate the handshake, radio timing or OS bonding. The 500 ms advance is

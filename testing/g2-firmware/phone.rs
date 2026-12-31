@@ -19,9 +19,6 @@ struct Phone {
     start: Instant,
     deadline: Instant,
     server_clock: bool,
-    corrupt_blocks: usize,
-    batch_writes: usize,
-    negotiate_ota: bool,
 }
 
 impl Phone {
@@ -72,7 +69,7 @@ impl Phone {
                 {
                     let data = STANDARD.decode(msg["data"].as_str().unwrap()).unwrap();
                     if *role == Role::G2Right && data.len() == 18 && data[6..8] == [0xe0, 1] {
-                        self.tap = Some(data[8..16].to_vec());
+                        self.tap = Some(data.clone());
                     }
                     eprintln!("notify {role:?} seq={} {} bytes", msg["seq"], data.len());
                     self.session
@@ -150,12 +147,6 @@ impl Phone {
                                 mtu["mtu"].as_u64().unwrap() as u16,
                             )
                             .unwrap();
-                        if self.negotiate_ota && role != Role::R1 {
-                            assert_eq!(result["otaBlock"], true);
-                            self.session
-                                .report_g2_ota_capability(role, e.generation, true, true)
-                                .unwrap();
-                        }
                     }
                     EffectKind::Subscribe => {
                         let role = e.role.unwrap();
@@ -167,23 +158,7 @@ impl Phone {
                     EffectKind::Write => {
                         let role = e.role.unwrap();
                         eprintln!("write {role:?} {} bytes", e.data.len());
-                        let mut bytes = e.data;
-                        if self.corrupt_blocks > 0
-                            && e.characteristic.ends_with("0001")
-                            && bytes.len() > 8
-                            && bytes[6] == even_emulator_core::g2::ota::OTA_SID_BLOCK
-                            && bytes[5] == 1
-                        {
-                            self.corrupt_blocks -= 1;
-                            bytes[8] ^= 0x40;
-                        }
-                        let mut command = json!({"type":"write","connectionId":self.connections[&role].0,"characteristic":e.characteristic,"data":STANDARD.encode(&bytes),"withResponse":e.with_response});
-                        if e.ota_block {
-                            assert!(even_sdk::validate_g2_ota_block(bytes, 247));
-                            assert!(!e.with_response);
-                            command["otaBlock"] = json!(true);
-                            self.batch_writes += 1;
-                        }
+                        let command = json!({"type":"write","connectionId":self.connections[&role].0,"characteristic":e.characteristic,"data":STANDARD.encode(&e.data),"withResponse":e.with_response});
                         self.request(command);
                         self.session
                             .report_effect_result(e.effect_id, e.generation, None)
@@ -208,13 +183,7 @@ impl Phone {
 }
 
 fn live_phone() -> (Emulator, Phone) {
-    live_phone_with_ota(false)
-}
-fn live_phone_with_ota(reboot: bool) -> (Emulator, Phone) {
-    configured_phone(json!({"g2DualFirmware":true,"g2OtaReboot":reboot}))
-}
-
-fn configured_phone(config: Value) -> (Emulator, Phone) {
+    let config = json!({"g2DualFirmware":true});
     let host = Emulator::new(config.to_string()).unwrap();
     let setup: Value = serde_json::from_str(&host.start_bridge().unwrap()).unwrap();
     let url = format!(
@@ -236,9 +205,6 @@ fn configured_phone(config: Value) -> (Emulator, Phone) {
         id: 0,
         start: Instant::now(),
         server_clock: false,
-        corrupt_blocks: 0,
-        batch_writes: 0,
-        negotiate_ota: false,
         deadline: Instant::now() + Duration::from_secs(300),
     };
     phone.session.set_clock(1781900000, 540).unwrap();
