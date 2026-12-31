@@ -1,5 +1,3 @@
-#![cfg(feature = "simulator")]
-
 #[test]
 fn both_factories() {
     for device in [glasses_app::single(), glasses_app::dual()] {

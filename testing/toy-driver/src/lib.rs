@@ -1,14 +1,24 @@
-use smart_glasses::{Capabilities, Error, Glasses, Input};
-#[derive(Default)]
-pub struct Single {
-    link: Option<Display>,
+use smart_glasses_core::{Ble, Capabilities, Error, Glasses, Input};
+
+pub struct Single<B> {
+    transport: B,
+    connected: bool,
 }
-#[derive(Default)]
-struct Display {
-    text: String,
-    pending_tap: bool,
+
+impl<B> Single<B> {
+    pub fn new(transport: B) -> Self {
+        Self {
+            transport,
+            connected: false,
+        }
+    }
+
+    fn ready(&self) -> Result<(), Error> {
+        self.connected.then_some(()).ok_or(Error::InvalidState)
+    }
 }
-impl Glasses for Single {
+
+impl<B: Ble> Glasses for Single<B> {
     fn capabilities(&self) -> Capabilities {
         Capabilities {
             width: 320,
@@ -16,25 +26,35 @@ impl Glasses for Single {
             microphone: false,
         }
     }
+
     fn connect(&mut self) -> Result<(), Error> {
-        if self.link.is_some() {
+        if self.connected {
             return Err(Error::InvalidState);
         }
-        self.link = Some(Display::default());
+        self.transport.connect(0, false, 2)?;
+        self.connected = true;
         Ok(())
     }
+
     fn show(&mut self, text: &str) -> Result<(), Error> {
-        let display = self.link.as_mut().ok_or(Error::InvalidState)?;
-        display.text = text.to_owned();
-        display.pending_tap = true;
-        Ok(())
+        self.ready()?;
+        self.transport.write(0, 1, text.as_bytes())
     }
+
     fn poll(&mut self) -> Result<Option<Input>, Error> {
-        let display = self.link.as_mut().ok_or(Error::InvalidState)?;
-        Ok(std::mem::take(&mut display.pending_tap).then_some(Input::Tap))
+        self.ready()?;
+        match self.transport.receive(0, 2)?.as_deref() {
+            None => Ok(None),
+            Some([1]) => Ok(Some(Input::Tap)),
+            _ => Err(Error::Unsupported),
+        }
     }
+
     fn disconnect(&mut self) -> Result<(), Error> {
-        self.link = None;
+        if self.connected {
+            self.transport.disconnect(0)?;
+            self.connected = false;
+        }
         Ok(())
     }
 }

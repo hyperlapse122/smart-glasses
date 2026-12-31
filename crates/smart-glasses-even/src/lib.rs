@@ -1,4 +1,5 @@
-use smart_glasses::{Ble, Capabilities, Error, Glasses, Input};
+pub use even_sdk as session;
+use smart_glasses_core::{Ble, Capabilities, Error, Glasses, Input};
 
 pub struct Driver<B> {
     pub board: B,

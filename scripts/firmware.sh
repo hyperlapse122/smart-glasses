@@ -14,7 +14,7 @@ case ${1:-contract} in
   ring) cargo test --locked -p even-emulator-core --test renode_r1_board --test renode_r1_touch --test renode_r1_sensors -- --test-threads=1 ;;
   harness) cargo test --locked -p even-emulator-core --lib harness:: ;;
   fixtures)
-    cargo test --locked --manifest-path ../../Cargo.toml -p even-protocol --test source_g2_firmware_pin --test source_r1_firmware_pin -- --include-ignored --test-threads=1
+    cargo test --locked --manifest-path ../../Cargo.toml -p smart-glasses-even-protocol --test source_g2_firmware_pin --test source_r1_firmware_pin -- --include-ignored --test-threads=1
     cargo test --locked -p even-emulator-core --test core -- --test-threads=1
     cargo test --locked -p even-emulator-core --test g2_protocol -- ota_bundle_parse ota_shipped ota_latest a_test_report_names --test-threads=1 ;;
   host)

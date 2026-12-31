@@ -1,9 +1,10 @@
 [package]
-name = "glasses-session"
-version = "0.1.0"
-edition = "2024"
+name = "smart-glasses-even-session"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
 license = "Apache-2.0"
-publish = false
 
 [lib]
 name = "even_sdk"
@@ -11,10 +12,10 @@ crate-type = ["lib", "cdylib", "staticlib"]
 
 [dependencies]
 base64 = "0.23"
-even-protocol = { path = "../even-protocol" }
+even-protocol = { package = "smart-glasses-even-protocol", version = "0.2.0", path = "../even-protocol" }
 flate2 = "1"
 futures-channel = "0.3"
-g2-audio = { path = "../audio" }
+g2-audio = { package = "smart-glasses-even-audio", version = "0.2.0", path = "../audio" }
 png = "0.18"
 regex-lite = "0.1"
 serde = { version = "1", features = ["derive"] }

@@ -1,8 +1,12 @@
-use smart_glasses::{Error, Glasses, Input};
+use smart_glasses::{Ble, Capabilities, Error, Glasses, Input, even::Driver};
 use std::sync::{Arc, Mutex};
-uniffi::setup_scaffolding!();
-
 use toy_driver::Single;
+use toy_simulator::Display;
+
+uniffi::setup_scaffolding!();
+smart_glasses::export_bindings!();
+unrelated::uniffi_reexport_scaffolding!();
+
 #[derive(uniffi::Object)]
 pub struct Device(Mutex<Box<dyn Glasses>>);
 #[derive(Debug, thiserror::Error, uniffi::Error)]
@@ -24,14 +28,17 @@ impl Device {
 }
 #[uniffi::export]
 impl Device {
+    pub fn capabilities(&self) -> Result<Capabilities, Failure> {
+        Ok(self.lock()?.capabilities())
+    }
     pub fn width(&self) -> Result<u16, Failure> {
-        Ok(self.lock()?.capabilities().width)
+        Ok(self.capabilities()?.width)
     }
     pub fn height(&self) -> Result<u16, Failure> {
-        Ok(self.lock()?.capabilities().height)
+        Ok(self.capabilities()?.height)
     }
     pub fn microphone(&self) -> Result<bool, Failure> {
-        Ok(self.lock()?.capabilities().microphone)
+        Ok(self.capabilities()?.microphone)
     }
     pub fn connect(&self) -> Result<(), Failure> {
         Ok(self.lock()?.connect()?)
@@ -48,15 +55,14 @@ impl Device {
 }
 #[uniffi::export]
 pub fn single() -> Arc<Device> {
-    from_driver(Single::default())
+    from_driver(Single::new(Display::default()))
 }
 pub fn from_driver(driver: impl Glasses + 'static) -> Arc<Device> {
     Arc::new(Device(Mutex::new(Box::new(driver))))
 }
-pub fn with_transport(transport: impl smart_glasses::Ble + 'static) -> Arc<Device> {
-    from_driver(g2_driver::Driver::new(transport))
+pub fn with_transport(transport: impl Ble + 'static) -> Arc<Device> {
+    from_driver(Driver::new(transport))
 }
-#[cfg(feature = "simulator")]
 #[uniffi::export]
 pub fn dual() -> Arc<Device> {
     with_transport(g2_simulator::Board::tutorial())

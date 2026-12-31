@@ -1,0 +1,8 @@
+[bindings.swift.rename]
+Capabilities = "SmartGlassesCapabilities"
+Input = "SmartGlassesInput"
+Error = "SmartGlassesError"
+[bindings.kotlin.rename]
+Capabilities = "SmartGlassesCapabilities"
+Input = "SmartGlassesInput"
+Error = "SmartGlassesError"

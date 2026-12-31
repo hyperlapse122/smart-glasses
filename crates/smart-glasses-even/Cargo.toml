@@ -1,0 +1,13 @@
+[package]
+name = "smart-glasses-even"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license.workspace = true
+[dependencies]
+smart-glasses-core.workspace = true
+even-sdk = { package = "smart-glasses-even-session", version = "0.2.0", path = "../session" }
+
+[features]
+uniffi = ["even-sdk/uniffi"]

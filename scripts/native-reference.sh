@@ -72,7 +72,7 @@ prepare() {
 
 build_native() {
   export CARGO_TARGET_DIR="$root/target" MACOSX_DEPLOYMENT_TARGET=13.0
-  cargo build --locked -p glasses-session --features uniffi >&2
+  cargo build --locked -p smart-glasses-even-session --features uniffi >&2
   cargo build --locked --manifest-path testing/firmware/Cargo.toml -p even-bindgen -p even-testing >&2
   touch "$dir/native.ready"
 }

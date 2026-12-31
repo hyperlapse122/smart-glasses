@@ -15,7 +15,7 @@ jobs:
       - run: bash scripts/firmware.sh
       - run: bash scripts/firmware.sh displays
       - run: bash scripts/firmware.sh ring
-      - run: EVEN_FIRMWARE_CACHE="${EVEN_FIRMWARE_CACHE:-$HOME/.cache/odd-realities/firmware}" cargo test --locked -p glasses-session -p session-tests -- --ignored --test-threads=1
+      - run: EVEN_FIRMWARE_CACHE="${EVEN_FIRMWARE_CACHE:-$HOME/.cache/odd-realities/firmware}" cargo test --locked -p smart-glasses-even-session -p session-tests -- --ignored --test-threads=1
       - run: bash scripts/firmware.sh host
       - run: bash scripts/firmware.sh fixtures
       - run: bash scripts/firmware.sh boards
