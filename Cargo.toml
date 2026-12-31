@@ -2,6 +2,7 @@
 resolver = "3"
 members = [
     "crates/*",
+    "testing/even-testkit",
     "testing/g2-simulator",
     "testing/toy-driver",
     "testing/toy-simulator",

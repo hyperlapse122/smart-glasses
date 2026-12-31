@@ -26,6 +26,10 @@ The host runtime handles discovery reports, separate link generations, GATT
 effects, settings, local pages, audio and optional ring operations. The
 common tutorial uses a smaller fixture and does not expose the entire host SDK.
 
+To test a host session without Renode, use the [Rust test kit](testing/even-testkit/README.md).
+Each test gets two virtual lenses, a ring and its own clock. Run
+`cargo test --locked -p even-testkit` to try it.
+
 See [migration decisions](docs/decisions.md), [coverage](docs/migration.tsv)
 and [firmware verification](docs/firmware.md).
 

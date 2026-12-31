@@ -14,6 +14,10 @@ Adjust the relative path from your manifest. The package is unpublished.
 The Swift and Kotlin tutorials expose the common interaction. The additional
 session types are available to Rust callers of the device-specific crate.
 
+Use the [in-memory test kit](../testing/even-testkit/README.md) to exercise
+the session before you wire up Bluetooth. The [reconnect tests](../testing/session-tests/tests/virtual_peers.rs)
+show how to retry one device and simulate a late callback.
+
 ## Start the event loop
 
 The following example emits a scan request. The platform supplies the time

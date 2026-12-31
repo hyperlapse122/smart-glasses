@@ -1,22 +1,69 @@
-from pathlib import Path
+"""Require the software contracts to catch specific fixture regressions."""
+
+import os
+import shutil
 import subprocess
 import tempfile
-import shutil
+import tomllib
+from pathlib import Path
 
-with tempfile.TemporaryDirectory(dir="target") as directory:
-    root=Path(directory)
-    for name in ["Cargo.toml","Cargo.lock","testing/contract.rs"]:
-        (root/name).parent.mkdir(parents=True,exist_ok=True)
-        shutil.copy(name,root/name)
-    for name in ["crates","testing/toy-driver","testing/toy-simulator","testing/g2-simulator","testing/protocol-tests", "testing/session-tests"]:
-        shutil.copytree(name,root/name)
-    source=root/"testing/g2-simulator/src/lib.rs"
-    text=source.read_text()
-    changed=text.replace("self.due = Some(self.now.saturating_add(500));","self.due = None;")
-    if text==changed:
-        raise SystemExit("Missing mutation site")
-    source.write_text(changed)
-    run=subprocess.run(["cargo","test","--locked","-p","g2-simulator","--test","contract","dual_lens_contract","--","--exact"],cwd=root,capture_output=True,text=True)
+
+def reject(root, source, before, after, package, target, test, symptoms):
+    path = root / "testing/g2-simulator/src" / source
+    text = path.read_text()
+    if text.count(before) != 1:
+        raise SystemExit(f"Expected one mutation site in {source}")
+    path.write_text(text.replace(before, after))
+    try:
+        run = subprocess.run(
+            [
+                "cargo",
+                "test",
+                "--locked",
+                "-p",
+                package,
+                "--test",
+                target,
+                test,
+                "--",
+                "--exact",
+            ],
+            cwd=root,
+            env={**os.environ, "CARGO_TARGET_DIR": str((root / "target").resolve())},
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+    finally:
+        path.write_text(text)
     print(run.stdout)
-    if run.returncode!=101 or "left: None" not in run.stdout or "right: Some(Tap)" not in run.stdout:
-        raise SystemExit(run.stderr or "Mutation escaped the contract")
+    if run.returncode != 101 or any(message not in run.stdout for message in symptoms):
+        raise SystemExit(
+            run.stderr + f"\nExpected {test} to reject the {source} mutation"
+        )
+
+
+Path("target").mkdir(exist_ok=True)
+with tempfile.TemporaryDirectory(dir="target") as directory:
+    root = Path(directory)
+    for name in ["Cargo.toml", "Cargo.lock", "testing/contract.rs"]:
+        (root / name).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(name, root / name)
+    members = tomllib.loads(Path("Cargo.toml").read_text())["workspace"]["members"]
+    for pattern in members:
+        for member in Path().glob(pattern):
+            if (member / "Cargo.toml").is_file():
+                shutil.copytree(
+                    member, root / member, ignore=shutil.ignore_patterns("target")
+                )
+
+    reject(
+        root,
+        "lib.rs",
+        "self.due = Some(self.now.saturating_add(500));",
+        "self.due = None;",
+        "g2-simulator",
+        "contract",
+        "dual_lens_contract",
+        ["left: None", "right: Some(Tap)"],
+    )
