@@ -19,10 +19,10 @@ The app crate wraps one trait object for UniFFI. No vendor SDK types cross it.
 
 The driver and both fixtures exchange complete control frames. The u16 values
 are characteristic suffixes in the fixture, not complete Bluetooth addresses.
-The firmware adapter uses the upstream CompanionSession for setup and teardown.
+The firmware adapter uses the local CompanionSession for setup and teardown.
 It forwards the driver frame to the control characteristic without re-encoding it. A framebuffer digest pins the inspected Hello page.
 The adapter reads a right-side notification after an injected click.
-The simulator matches one request and returns one observed payload. It does
+The simulator accepts one page request and two sequential clicks. It does
 not emulate the handshake, radio timing or OS bonding. The 500 ms advance is
 a test window, not a measured latency. Other text fails with Unsupported.
 
