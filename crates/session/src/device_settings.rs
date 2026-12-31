@@ -6,7 +6,8 @@ use std::sync::Arc;
 use ticket::PendingSetting;
 pub use ticket::SettingTicket;
 
-#[derive(Debug, Clone, PartialEq, Eq, uniffi::Record)]
+#[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct SettingOption {
     pub code: u64,
     pub label: String,
@@ -14,7 +15,7 @@ pub struct SettingOption {
 
 /// Choices from the original native settings editor. Unknown firmware codes
 /// remain valid readback values even when they are not listed here.
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn setting_options(name: String) -> Vec<SettingOption> {
     let options: &[(u64, &str)] = match name.as_str() {
         "language" => &[
@@ -52,7 +53,7 @@ pub fn setting_options(name: String) -> Vec<SettingOption> {
 }
 
 /// Parse the settings editor's strict 1–3 ASCII decimal digit input.
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn parse_language_code(text: String) -> Option<u64> {
     if !(1..=3).contains(&text.len()) || !text.bytes().all(|byte| byte.is_ascii_digit()) {
         return None;
@@ -89,7 +90,8 @@ const RIGHT: DeviceRole = DeviceRole::G2Right;
 const SETTINGS: u8 = 9;
 const MODULE_CONFIG: u8 = 0x20;
 
-#[derive(Clone, Debug, Default, PartialEq, uniffi::Record)]
+#[derive(Clone, Debug, Default, PartialEq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct DeviceSettings {
     pub brightness: Option<u64>,
     pub auto_brightness: Option<bool>,
@@ -129,7 +131,8 @@ pub struct DeviceSettings {
     pub last_refresh: Option<SettingsRefresh>,
 }
 
-#[derive(Clone, Debug, PartialEq, uniffi::Record)]
+#[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct SettingAcknowledgement {
     pub label: String,
     pub ok: bool,
@@ -137,14 +140,16 @@ pub struct SettingAcknowledgement {
     pub error: Option<String>,
 }
 
-#[derive(Clone, Debug, PartialEq, uniffi::Record)]
+#[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct SettingsRefresh {
     pub console: bool,
     pub ok: bool,
     pub error: Option<String>,
 }
 
-#[derive(Clone, Debug, Default, PartialEq, uniffi::Record)]
+#[derive(Clone, Debug, Default, PartialEq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct ConsoleRawStatus {
     pub last_tx_role: Option<DeviceRole>,
     pub last_tx_bytes: Option<u64>,
@@ -179,7 +184,7 @@ pub(crate) struct DeviceSettingsState {
     raw_effect: Option<(u64, DeviceRole, u64)>,
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 impl CompanionSession {
     /// Queue G2 settings writes and refreshes in submission order. A rejection,
     /// timeout or disconnect stops that batch. Check device_settings().pending

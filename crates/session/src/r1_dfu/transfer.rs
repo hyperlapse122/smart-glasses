@@ -6,7 +6,8 @@ use crate::{Result, SdkError};
 use even_protocol::g2::ota::sha256_hex;
 use std::sync::Mutex;
 
-#[derive(Debug, Copy, Clone, PartialEq, Eq, uniffi::Enum)]
+#[derive(Debug, Copy, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Enum))]
 pub enum R1DfuPhase {
     Configure,
     Select,
@@ -16,7 +17,8 @@ pub enum R1DfuPhase {
     Cancelled,
 }
 
-#[derive(Debug, uniffi::Record)]
+#[derive(Debug)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct R1DfuProgress {
     pub phase: R1DfuPhase,
     pub application: bool,
@@ -31,12 +33,14 @@ pub struct R1DfuProgress {
 }
 
 /// Events emitted by the firmware transfer coordinator.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, uniffi::Enum)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Enum))]
 pub enum R1DfuEventKind {
     ObjectRetry,
 }
 
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct R1DfuEvent {
     pub kind: R1DfuEventKind,
     /// Stable original SDK event label.
@@ -48,7 +52,8 @@ pub struct R1DfuEvent {
 }
 
 /// Informational resume diagnostics, separate from failure/retry events.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, uniffi::Enum)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Enum))]
 pub enum R1DfuNoticeKind {
     InitResume,
     Resume,
@@ -57,7 +62,8 @@ pub enum R1DfuNoticeKind {
     Failed,
 }
 
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct R1DfuNotice {
     pub kind: R1DfuNoticeKind,
     pub label: String,
@@ -65,7 +71,8 @@ pub struct R1DfuNotice {
     pub at_ms: u64,
 }
 
-#[derive(Debug, uniffi::Record)]
+#[derive(Debug)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct R1DfuWrite {
     pub ticket: u64,
     pub characteristic: String,
@@ -456,7 +463,7 @@ impl Upload {
     }
 }
 
-#[derive(uniffi::Object)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Object))]
 pub struct R1FirmwareTransfer(Mutex<Upload>);
 
 impl R1FirmwareTransfer {
@@ -467,9 +474,9 @@ impl R1FirmwareTransfer {
     }
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 impl R1FirmwareTransfer {
-    #[uniffi::constructor]
+    #[cfg_attr(feature = "uniffi", uniffi::constructor)]
     pub fn new(version: String, init_packet: Vec<u8>, application: Vec<u8>) -> Result<Self> {
         let invalid = || SdkError::InvalidInput {
             detail: "Expected a matching pinned R1 application and signed init packet".into(),

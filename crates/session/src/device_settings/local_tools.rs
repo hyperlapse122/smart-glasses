@@ -8,7 +8,8 @@ use crate::{
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, uniffi::Record)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 #[serde(rename_all = "camelCase")]
 pub struct ToolsTranslation {
     pub input: String,
@@ -16,7 +17,8 @@ pub struct ToolsTranslation {
     pub target: String,
 }
 
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, uniffi::Record)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 #[serde(rename_all = "camelCase")]
 pub struct ToolsWeather {
     pub city: String,
@@ -25,14 +27,16 @@ pub struct ToolsWeather {
     pub icon: i32,
 }
 
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, uniffi::Record)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct ToolsCalendarEvent {
     pub title: String,
     pub time: String,
     pub location: String,
 }
 
-#[derive(Debug, uniffi::Record)]
+#[derive(Debug)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct LocalToolsSnapshot {
     pub notes: Vec<LocalHubNote>,
     pub quicklist: Vec<LocalHubTask>,
@@ -129,7 +133,7 @@ impl LocalTools {
     }
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 impl CompanionSession {
     pub fn local_tools_snapshot(&self) -> Result<LocalToolsSnapshot> {
         self.inner

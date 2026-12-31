@@ -7,7 +7,8 @@ use crate::{
 use even_protocol::{bytes::sha256_hex, mobile::decode_mobile_utf8};
 use serde::Deserialize;
 
-#[derive(Debug, Clone, Deserialize, uniffi::Record)]
+#[derive(Debug, Clone, Deserialize)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 #[serde(default, rename_all = "camelCase", deny_unknown_fields)]
 pub struct WatchfaceLayout {
     pub clock_type: u32,
@@ -32,7 +33,8 @@ impl Default for WatchfaceLayout {
     }
 }
 
-#[derive(Debug, Clone, Deserialize, uniffi::Record)]
+#[derive(Debug, Clone, Deserialize)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 #[serde(default, rename_all = "camelCase", deny_unknown_fields)]
 pub struct DashboardWidget {
     pub name: String,
@@ -65,7 +67,8 @@ impl Default for DashboardWidget {
     }
 }
 
-#[derive(Debug, Clone, Deserialize, uniffi::Record)]
+#[derive(Debug, Clone, Deserialize)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 #[serde(default, rename_all = "camelCase", deny_unknown_fields)]
 pub struct DashboardLayout {
     pub pb_file_version: String,
@@ -87,13 +90,15 @@ impl Default for DashboardLayout {
         }
     }
 }
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct DashboardFile {
     pub bytes: Vec<u8>,
     pub hash: String,
     pub rejection: Option<String>,
 }
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct DashboardFileInfo {
     pub version: String,
     pub hash: String,
@@ -203,19 +208,19 @@ impl DashboardLayout {
     }
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn default_dashboard_layout() -> DashboardLayout {
     DashboardLayout::default()
 }
 
 /// Generates the actual bytes for inspection even when a device would reject
 /// them. Session uploads enforce the rejection before the first write.
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn encode_dashboard_layout(file: DashboardLayout) -> DashboardFile {
     file.encode()
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn parse_dashboard_layout(bytes: Vec<u8>) -> Result<DashboardFileInfo> {
     let fields = parse_fields(&bytes)?;
     let text =
@@ -246,7 +251,7 @@ pub fn parse_dashboard_layout(bytes: Vec<u8>) -> Result<DashboardFileInfo> {
     Ok(result)
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn dashboard_fragments(data: Vec<u8>, size: Option<i32>) -> Result<Vec<Vec<u8>>> {
     if data.is_empty() {
         return Ok(vec![]);

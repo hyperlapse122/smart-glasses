@@ -20,21 +20,24 @@ const TASK_LIMIT: usize = 200;
 const ROW_LIMIT: usize = 200;
 const TOTAL_UTF16_LIMIT: usize = 512 * 1024;
 
-#[derive(Debug, Clone, PartialEq, Eq, uniffi::Record)]
+#[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct LocalHubNote {
     pub id: i64,
     pub title: String,
     pub body: String,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, uniffi::Record)]
+#[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct LocalHubTask {
     pub id: i64,
     pub text: String,
     pub done: bool,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, uniffi::Record)]
+#[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct LocalHubNoteEntry {
     pub note_id: String,
     pub title: String,
@@ -43,14 +46,16 @@ pub struct LocalHubNoteEntry {
     pub pinned: bool,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, uniffi::Record)]
+#[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct LocalHubScript {
     pub id: String,
     pub title: String,
     pub body: String,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, uniffi::Record)]
+#[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct LocalHubPage {
     pub key: String,
     pub page_id: u32,
@@ -61,7 +66,7 @@ pub struct LocalHubPage {
     pub text: String,
 }
 
-#[derive(uniffi::Record)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct LocalHubSnapshot {
     pub now_ms: i64,
     pub unix_seconds: i64,
@@ -75,7 +80,7 @@ pub struct LocalHubSnapshot {
     pub persistence_error: Option<String>,
 }
 
-#[derive(uniffi::Record)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct LocalHubWeather {
     pub city: String,
     pub condition: String,
@@ -83,26 +88,27 @@ pub struct LocalHubWeather {
     pub icon: u32,
 }
 
-#[derive(uniffi::Record)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct LocalHubCalendarEvent {
     pub title: String,
     pub time: String,
     pub location: String,
 }
 
-#[derive(uniffi::Record)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct LocalHubTranslation {
     pub src: String,
     pub dst: String,
 }
 
-#[derive(uniffi::Record)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct LocalHubConversation {
     pub lines: Vec<String>,
     pub tags: Vec<String>,
 }
 
-#[derive(Debug, PartialEq, Eq, uniffi::Record)]
+#[derive(Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct LocalHubHealthMetric {
     pub data_type: u32,
     pub goal: u32,
@@ -112,13 +118,14 @@ pub struct LocalHubHealthMetric {
     pub max_value: u32,
 }
 
-#[derive(Debug, PartialEq, Eq, uniffi::Record)]
+#[derive(Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct LocalHubSleepSegment {
     pub state: u32,
     pub duration_sec: u32,
 }
 
-#[derive(uniffi::Record)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct LocalHubSleep {
     pub grade_text: String,
     pub start_at: i64,
@@ -126,7 +133,7 @@ pub struct LocalHubSleep {
     pub segments: Vec<LocalHubSleepSegment>,
 }
 
-#[derive(uniffi::Record)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct LocalHubMenuItem {
     pub item_type: u32,
     pub icon_num: u32,
@@ -134,7 +141,7 @@ pub struct LocalHubMenuItem {
     pub app_id: u8,
 }
 
-#[derive(uniffi::Object)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Object))]
 pub struct LocalHubEngine {
     data: Mutex<LocalData>,
     locale: String,
@@ -149,9 +156,9 @@ struct LocalData {
     persistence_error: Option<String>,
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 impl LocalHubEngine {
-    #[uniffi::constructor]
+    #[cfg_attr(feature = "uniffi", uniffi::constructor)]
     pub fn new(
         locale: Option<String>,
         seed: Option<String>,
@@ -492,7 +499,7 @@ impl LocalHubEngine {
     }
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 impl CompanionSession {
     /// Publish the local note snapshot to the existing glasses note service.
     pub fn sync_local_hub_notes(&self, engine: std::sync::Arc<LocalHubEngine>) -> Result<()> {
@@ -507,14 +514,14 @@ impl CompanionSession {
     }
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn local_hub_note_id_bytes(id: i64) -> Vec<u8> {
     let mut bytes = vec![0; 8];
     bytes.extend_from_slice(&id.to_be_bytes());
     bytes
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn parse_local_hub_note_id(bytes: Vec<u8>) -> Option<i64> {
     let [0, 0, 0, 0, 0, 0, 0, 0, rest @ ..] = bytes.as_slice() else {
         return None;
@@ -522,7 +529,7 @@ pub fn parse_local_hub_note_id(bytes: Vec<u8>) -> Option<i64> {
     Some(i64::from_be_bytes(rest.try_into().ok()?))
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn local_hub_note_pages(note: LocalHubNote, lines_per_page: u32) -> Result<Vec<LocalHubPage>> {
     if lines_per_page == 0 {
         return Err(invalid("lines per page must be positive"));
@@ -534,7 +541,7 @@ pub fn local_hub_note_pages(note: LocalHubNote, lines_per_page: u32) -> Result<V
     ))
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn sanitize_local_hub_text(text: String, max_chars: u32) -> String {
     normalize_lines(&text)
         .chars()
@@ -545,7 +552,7 @@ pub fn sanitize_local_hub_text(text: String, max_chars: u32) -> String {
         .collect()
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn local_hub_text_chunks(text: String, size: u32) -> Result<Vec<String>> {
     if size == 0 {
         return Err(invalid("chunk size must be positive"));
@@ -560,7 +567,7 @@ pub fn local_hub_text_chunks(text: String, size: u32) -> Result<Vec<String>> {
         .collect())
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn parse_local_hub_integer(text: String, fallback: i64, min: i64, max: i64) -> i64 {
     const JS_SAFE: i64 = (1 << 53) - 1;
     text.trim()
@@ -570,13 +577,13 @@ pub fn parse_local_hub_integer(text: String, fallback: i64, min: i64, max: i64) 
         .map_or(fallback, |n| n.max(min).min(max))
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn local_hub_translate(text: String, target_lang: String) -> LocalHubTranslation {
     let dst = mock::mock_translate(text.clone(), target_lang);
     LocalHubTranslation { src: text, dst }
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn local_hub_translation_samples(pair: String) -> Vec<LocalHubTranslation> {
     let lang = pair
         .split(['-', '_', '>'])
@@ -594,7 +601,7 @@ pub fn local_hub_translation_samples(pair: String) -> Vec<LocalHubTranslation> {
     .collect()
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn local_hub_transcription_chunks(draft: bool) -> Vec<String> {
     let (utterance, size) = if draft {
         (
@@ -610,7 +617,7 @@ pub fn local_hub_transcription_chunks(draft: bool) -> Vec<String> {
     local_hub_text_chunks(mock::mock_transcribe_text(utterance.into()), size).unwrap()
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn local_hub_conversation_samples() -> LocalHubConversation {
     LocalHubConversation {
         lines: [
@@ -625,7 +632,7 @@ pub fn local_hub_conversation_samples() -> LocalHubConversation {
     }
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn local_hub_health_metrics() -> Vec<LocalHubHealthMetric> {
     [
         (2, 8000, 4321, 5200, 1200, 9000),
@@ -646,7 +653,7 @@ pub fn local_hub_health_metrics() -> Vec<LocalHubHealthMetric> {
     .collect()
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn local_hub_sleep(now_ms: i64) -> LocalHubSleep {
     let end_at = now_ms / 1000;
     LocalHubSleep {
@@ -666,7 +673,7 @@ pub fn local_hub_sleep(now_ms: i64) -> LocalHubSleep {
     }
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn local_hub_menu_items() -> Vec<LocalHubMenuItem> {
     [
         ("Even AI", 0x07),
@@ -690,7 +697,7 @@ pub fn local_hub_menu_items() -> Vec<LocalHubMenuItem> {
     .collect()
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn local_hub_ai_answer(question: String, now_ms: i64, offset_minutes: i32) -> String {
     let question = if question.trim().is_empty() {
         "What is on my schedule today?".into()

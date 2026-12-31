@@ -11,7 +11,7 @@ const MAX_PIXELS: u64 = 4096 * 4096;
 const MAX_IMAGE_INPUT: usize = 2 * 1024 * 1024;
 const SIGNATURE: &[u8; 8] = b"\x89PNG\r\n\x1a\n";
 
-#[derive(uniffi::Enum)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Enum))]
 pub enum LocalHubImageInput {
     Argb {
         width: u32,
@@ -36,7 +36,8 @@ pub enum LocalHubImageInput {
     },
 }
 
-#[derive(Debug, PartialEq, Eq, uniffi::Record)]
+#[derive(Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct LocalHubDecodedPng {
     pub width: u32,
     pub height: u32,
@@ -44,7 +45,8 @@ pub struct LocalHubDecodedPng {
     pub rgba: Vec<u8>,
 }
 
-#[derive(Debug, PartialEq, Eq, uniffi::Record)]
+#[derive(Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct LocalHubRawImage {
     pub width: u32,
     pub height: u32,
@@ -52,7 +54,7 @@ pub struct LocalHubRawImage {
     pub rgba: Vec<u8>,
 }
 
-#[derive(uniffi::Record)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct LocalHubPreparedImage {
     pub title: String,
     pub width: u32,
@@ -62,7 +64,7 @@ pub struct LocalHubPreparedImage {
     pub tiles: Vec<G2ImageTile>,
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn decode_local_hub_png(bytes: Vec<u8>) -> Result<LocalHubDecodedPng> {
     let mut options = DecodeOptions::default();
     options.set_ignore_text_chunk(true);
@@ -220,24 +222,24 @@ fn verify_png_stream(mut bytes: &[u8], expected: usize) -> Result<()> {
     }
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn encode_local_hub_png_rgba(width: u32, height: u32, rgba: Vec<u8>) -> Result<Vec<u8>> {
     encode(width, height, ColorType::Rgba, &rgba)
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn encode_local_hub_png_argb(width: u32, height: u32, pixels: Vec<u32>) -> Result<Vec<u8>> {
     let image = from_argb(width, height, pixels)?;
     encode(width, height, ColorType::Rgba, &image.rgba)
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn encode_local_hub_tile_png(tile: G2ImageTile) -> Result<Vec<u8>> {
     let rgba = decode_bmp(&tile.bmp, tile.width, tile.height)?;
     encode(tile.width, tile.height, ColorType::Rgba, &rgba)
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn local_hub_png_data_uri(png: Vec<u8>) -> String {
     format!("data:image/png;base64,{}", STANDARD.encode(png))
 }
@@ -258,7 +260,7 @@ fn encode(width: u32, height: u32, color: ColorType, bytes: &[u8]) -> Result<Vec
     Ok(png)
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn normalize_local_hub_image(input: LocalHubImageInput) -> Result<LocalHubRawImage> {
     match input {
         LocalHubImageInput::Argb {
@@ -370,7 +372,7 @@ fn decode_bmp(bmp: &[u8], width: u32, height: u32) -> Result<Vec<u8>> {
     Ok(rgba)
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn scale_local_hub_image(
     input: LocalHubImageInput,
     max_width: u32,
@@ -401,7 +403,7 @@ fn fit(image: LocalHubRawImage, max_width: u32, max_height: u32) -> Result<Local
     from_argb(width, height, pixels)
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn prepare_local_hub_image(
     input: LocalHubImageInput,
     title: String,
@@ -410,7 +412,7 @@ pub fn prepare_local_hub_image(
     preview(&image, title)
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn prepare_local_hub_sample_image() -> Result<LocalHubPreparedImage> {
     let (width, height) = image::Grid::PAGE.lens;
     prepare_local_hub_image(
@@ -441,7 +443,7 @@ fn prepare_pixels(input: LocalHubImageInput, input_limit: usize) -> Result<Local
 }
 
 /// Render the image using the lens's four-bit grayscale levels.
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn local_hub_grayscale_preview(input: LocalHubImageInput) -> Result<Vec<u8>> {
     grayscale_preview(&normalize_local_hub_image(input)?)
 }
@@ -488,7 +490,7 @@ fn preview(image: &LocalHubRawImage, title: String) -> Result<LocalHubPreparedIm
     })
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 impl CompanionSession {
     /// Prepare a gallery image and queue it through the ordinary EvenHub transfer.
     pub fn show_local_hub_image(

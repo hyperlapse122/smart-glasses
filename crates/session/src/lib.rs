@@ -24,6 +24,7 @@ pub mod gomore;
 pub mod health_history;
 pub mod hub;
 mod lc3;
+pub use lc3::Lc3Decoder;
 pub mod mock;
 pub mod navigation;
 mod notes;
@@ -56,11 +57,12 @@ pub use ring::{
     OfflinePairingPhase, OfflinePairingProgress, R1ActionErrorCode, R1ActionPhase, R1ActionStatus,
     R1ProvisioningStatus, RingOwnership,
 };
+#[cfg(feature = "uniffi")]
 uniffi::setup_scaffolding!();
 
 /// Resolve a full GATT UUID in this device's schema before touching the
 /// transport. An invalid console input must not tear down a healthy link.
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn validate_raw_characteristic(role: DeviceRole, characteristic: String) -> Result<String> {
     use even_protocol::gatt::{PeerId, resolve_peer_characteristic};
     let peer = match role {
@@ -77,7 +79,7 @@ pub fn validate_raw_characteristic(role: DeviceRole, characteristic: String) -> 
 
 /// A write request carries an ordered group of complete frames, each of
 /// which must fit the MTU negotiated on the underlying GATT link.
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn validate_g2_ota_block(data: Vec<u8>, mtu: u16) -> bool {
     even_protocol::g2::ota::ota_block_frame_size(&data)
         .is_some_and(|size| size + 3 <= usize::from(mtu))
@@ -92,13 +94,15 @@ const G2_RENDER_NOTIFY: &str = "00002760-08c2-11e1-9073-0e8ac72e6402";
 const R1_WRITE: &str = "bae80012-4f05-4503-8e65-3af1f7329d1f";
 const R1_NOTIFY: &str = "bae80013-4f05-4503-8e65-3af1f7329d1f";
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, uniffi::Enum)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Enum))]
 pub enum DeviceRole {
     G2Right,
     G2Left,
     R1,
 }
-#[derive(Debug, Clone, Copy, PartialEq, Eq, uniffi::Enum)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Enum))]
 pub enum EffectKind {
     StartScan,
     StopScan,
@@ -109,7 +113,8 @@ pub enum EffectKind {
     Bond,
     Unbond,
 }
-#[derive(Debug, Clone, Copy, PartialEq, Eq, uniffi::Enum)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Enum))]
 pub enum LinkPhase {
     Idle,
     Connecting,
@@ -121,7 +126,8 @@ pub enum LinkPhase {
     Ready,
     Failed,
 }
-#[derive(Debug, Clone, Copy, PartialEq, Eq, uniffi::Enum)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Enum))]
 pub enum BondState {
     Skipped,
     Pending,
@@ -131,7 +137,8 @@ pub enum BondState {
 }
 /// Transport failure categories. The accompanying error text keeps the adapter's
 /// cause, bounded and with credentials removed.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, uniffi::Enum)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Enum))]
 pub enum TransportErrorCode {
     WriteFailed,
     Timeout,
@@ -183,7 +190,8 @@ impl TransportErrorCode {
         }
     }
 }
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct TransportEffect {
     pub effect_id: u64,
     pub kind: EffectKind,
@@ -199,14 +207,16 @@ pub struct TransportEffect {
     pub firmware_profile: bool,
     pub generation: u64,
 }
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct DiscoveredDevice {
     pub role: DeviceRole,
     pub device_id: String,
     pub name: String,
     pub rssi: i32,
 }
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct LinkSnapshot {
     pub role: DeviceRole,
     pub device_id: String,
@@ -219,7 +229,8 @@ pub struct LinkSnapshot {
     pub bond_state: BondState,
     pub bond_detail: Option<String>,
 }
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct SessionSnapshot {
     /// Keep the session clock ticking while the bridge is temporarily unreachable.
     pub reconnect_pending: bool,
@@ -260,7 +271,8 @@ pub struct SessionSnapshot {
     pub g2_ota_error: Option<String>,
     pub error: Option<String>,
 }
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct ProtocolEvent {
     pub role: DeviceRole,
     pub generation: u64,
@@ -269,7 +281,8 @@ pub struct ProtocolEvent {
     pub payload: Vec<u8>,
     pub received_at_ms: i64,
 }
-#[derive(Debug, thiserror::Error, uniffi::Error)]
+#[derive(Debug, thiserror::Error)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Error))]
 pub enum SdkError {
     #[error("session is closed")]
     Closed,
@@ -1413,7 +1426,7 @@ impl State {
         self.write_r1(1, 0, 5, clock.r1_payload().to_vec(), 2, true)
     }
 }
-#[derive(uniffi::Object)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Object))]
 pub struct CompanionSession {
     inner: Mutex<State>,
 }
@@ -1422,7 +1435,7 @@ impl Default for CompanionSession {
         Self::new()
     }
 }
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 impl CompanionSession {
     /// Values removed from every adapter failure before the session keeps it,
     /// such as an emulator token. Replaces the previous list.
@@ -1436,7 +1449,7 @@ impl CompanionSession {
     pub fn transport_error_code(&self, role: DeviceRole) -> Option<TransportErrorCode> {
         self.inner.lock().unwrap().transport_errors[State::index(role)]
     }
-    #[uniffi::constructor]
+    #[cfg_attr(feature = "uniffi", uniffi::constructor)]
     pub fn new() -> Self {
         Self {
             inner: Mutex::new(State::default()),
@@ -3283,13 +3296,13 @@ impl CompanionSession {
     }
 }
 
-#[derive(uniffi::Record)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct R1HealthSummary {
     pub metric: String,
     pub summary: String,
     pub values: std::collections::HashMap<String, u64>,
 }
-#[derive(uniffi::Record)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct R1SystemInfo {
     pub hardware: Option<String>,
     pub software: Option<String>,
@@ -3298,7 +3311,7 @@ pub struct R1SystemInfo {
 }
 
 /// Accept a decoded V2 payload, or a complete legacy firmware/serial packet.
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn decode_r1_system_info(data: Vec<u8>, legacy: bool) -> Result<R1SystemInfo> {
     use even_protocol::r1::phone;
     let info = if legacy {
@@ -3319,12 +3332,12 @@ pub fn decode_r1_system_info(data: Vec<u8>, legacy: bool) -> Result<R1SystemInfo
     })
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn decode_r1_activity_tail(data: Vec<u8>) -> Vec<u16> {
     even_protocol::r1::phone::activity_tail(&data)
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn decode_r1_health(frame: Vec<u8>, allow_heuristics: bool) -> Result<R1HealthSummary> {
     let result = even_protocol::r1::health::parse(&frame, allow_heuristics).map_err(|e| {
         SdkError::Protocol {
@@ -3337,7 +3350,7 @@ pub fn decode_r1_health(frame: Vec<u8>, allow_heuristics: bool) -> Result<R1Heal
         values: result.values,
     })
 }
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn efs_start_payload(file_type: u32, data: Vec<u8>, path: String) -> Result<Vec<u8>> {
     even_protocol::g2::efs::start_payload(file_type, &data, &path).map_err(|e| {
         SdkError::InvalidInput {
@@ -3345,13 +3358,13 @@ pub fn efs_start_payload(file_type: u32, data: Vec<u8>, path: String) -> Result<
         }
     })
 }
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn efs_chunks(data: Vec<u8>, size: u32) -> Result<Vec<Vec<u8>>> {
     even_protocol::g2::efs::chunks(&data, size as usize).map_err(|e| SdkError::InvalidInput {
         detail: e.to_string(),
     })
 }
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn encode_even_ai_event(magic: u8, session_id: u32, event: u8) -> Vec<u8> {
     let mut body = Vec::new();
     put_int(&mut body, 1, event as u64);
@@ -3359,7 +3372,7 @@ pub fn encode_even_ai_event(magic: u8, session_id: u32, event: u8) -> Vec<u8> {
     put_int(&mut payload, 14, session_id as u64);
     payload
 }
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn encode_even_ai_ask(magic: u8, session_id: u32, text: String) -> Vec<u8> {
     let mut body = Vec::new();
     put_int(&mut body, 1, 0);
@@ -3370,7 +3383,7 @@ pub fn encode_even_ai_ask(magic: u8, session_id: u32, text: String) -> Vec<u8> {
     put_int(&mut payload, 14, session_id as u64);
     payload
 }
-#[derive(uniffi::Record)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct G2ImageTile {
     pub id: String,
     pub x: u32,
@@ -3379,7 +3392,7 @@ pub struct G2ImageTile {
     pub height: u32,
     pub bmp: Vec<u8>,
 }
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn g2_page_tiles(argb: Vec<u32>, width: u32, height: u32) -> Result<Vec<G2ImageTile>> {
     let tiles = even_protocol::g2::image::page_tiles(&argb, width, height).map_err(|e| {
         SdkError::InvalidInput {
@@ -3399,13 +3412,13 @@ pub fn g2_page_tiles(argb: Vec<u32>, width: u32, height: u32) -> Result<Vec<G2Im
         .collect())
 }
 /// Decode a complete, reassembled G2 service packet into the shared protocol projection.
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn decode_g2_packet(service: u8, payload: Vec<u8>) -> Result<String> {
     parse_fields(&payload)?;
     Ok(even_protocol::g2::services::parse_package(service, &payload).to_string())
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn encode_g2_message(message: String, fields_json: String) -> Result<Vec<u8>> {
     let fields = serde_json::from_str(&fields_json).map_err(|e| SdkError::InvalidInput {
         detail: e.to_string(),
@@ -3419,7 +3432,7 @@ pub fn encode_g2_message(message: String, fields_json: String) -> Result<Vec<u8>
         }
     })
 }
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn decode_g2_message(message: String, payload: Vec<u8>) -> Result<String> {
     let schema = even_protocol::proto::Schema::parse().map_err(|e| SdkError::Protocol {
         detail: e.to_string(),
@@ -3432,7 +3445,7 @@ pub fn decode_g2_message(message: String, payload: Vec<u8>) -> Result<String> {
         detail: e.to_string(),
     })
 }
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn r1_command_frame(
     module: u8,
     command: u8,
@@ -3448,7 +3461,7 @@ pub fn r1_command_frame(
         detail: e.to_string(),
     })
 }
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn classify_device(name: String) -> Option<DeviceRole> {
     use even_protocol::device::{Family, Side, classify};
     match classify(&name) {

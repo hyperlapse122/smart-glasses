@@ -7,7 +7,8 @@ use crate::{CompanionSession, DeviceRole, Pending, State, get_varint, parse_fiel
 use even_protocol::g2::{mobile_services as mobile, services};
 use serde_json::Value;
 
-#[derive(Debug, Default, Clone, PartialEq, uniffi::Record)]
+#[derive(Debug, Default, Clone, PartialEq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct GlassesCaseReport {
     pub battery: Option<i64>,
     pub charge_status: Option<i64>,
@@ -17,7 +18,8 @@ pub struct GlassesCaseReport {
     pub at_ms: i64,
 }
 
-#[derive(Debug, Clone, PartialEq, uniffi::Record)]
+#[derive(Debug, Clone, PartialEq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct GlassesHealthMetric {
     pub label: String,
     pub value: String,
@@ -25,13 +27,15 @@ pub struct GlassesHealthMetric {
     pub goal: Option<i64>,
 }
 
-#[derive(Debug, Clone, PartialEq, uniffi::Record)]
+#[derive(Debug, Clone, PartialEq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct GlassesSleepSegment {
     pub label: String,
     pub duration_sec: i64,
 }
 
-#[derive(Debug, Default, Clone, PartialEq, uniffi::Record)]
+#[derive(Debug, Default, Clone, PartialEq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct GlassesHealthReport {
     pub single: Option<GlassesHealthMetric>,
     pub multiple: Vec<GlassesHealthMetric>,
@@ -43,7 +47,8 @@ pub struct GlassesHealthReport {
     pub at_ms: Option<i64>,
 }
 
-#[derive(Debug, Default, Clone, PartialEq, uniffi::Record)]
+#[derive(Debug, Default, Clone, PartialEq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct GlassesQuicklistReport {
     pub status: Option<String>,
     pub last_event: Option<String>,
@@ -52,7 +57,8 @@ pub struct GlassesQuicklistReport {
     pub error: Option<String>,
 }
 
-#[derive(Debug, Default, Clone, PartialEq, uniffi::Record)]
+#[derive(Debug, Default, Clone, PartialEq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct GlassesStatusSnapshot {
     pub dashboard_state: Option<String>,
     pub dashboard_at_ms: Option<i64>,
@@ -327,7 +333,7 @@ impl State {
     }
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 impl CompanionSession {
     pub fn glasses_status(&self) -> GlassesStatusSnapshot {
         self.inner.lock().unwrap().glasses_status.view.clone()

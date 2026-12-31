@@ -12,7 +12,8 @@ use serde_json::Value;
 const EXT: u8 = 31;
 const FRAGMENT: usize = 4094;
 
-#[derive(Clone, Debug, uniffi::Record)]
+#[derive(Clone, Debug)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct DashboardSnapshot {
     pub pos: u8,
     pub widgets: Vec<u8>,

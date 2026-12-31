@@ -1,6 +1,7 @@
 use std::sync::Mutex;
 
-#[derive(Debug, thiserror::Error, uniffi::Error)]
+#[derive(Debug, thiserror::Error)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Error))]
 pub enum AudioError {
     #[error("LC3 decoder error {code}")]
     Codec { code: i32 },
@@ -8,7 +9,7 @@ pub enum AudioError {
     Unavailable,
 }
 
-#[derive(uniffi::Record)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct MicrophonePacket {
     pub pcm: Vec<u8>,
     pub raw: Vec<u8>,
@@ -22,12 +23,12 @@ pub struct MicrophonePacket {
     pub resync: bool,
 }
 
-#[derive(uniffi::Object)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Object))]
 pub struct Lc3Decoder(Mutex<g2_audio::codec::Decoder>);
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 impl Lc3Decoder {
-    #[uniffi::constructor]
+    #[cfg_attr(feature = "uniffi", uniffi::constructor)]
     pub fn new() -> Result<Self, AudioError> {
         Ok(Self(Mutex::new(
             g2_audio::codec::Decoder::new().map_err(|code| AudioError::Codec { code })?,
@@ -54,7 +55,8 @@ impl Lc3Decoder {
     }
 }
 
-#[derive(Debug, uniffi::Record)]
+#[derive(Debug)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct MicrophoneStreamState {
     pub decoder: String,
     pub last_sequence: Option<u8>,
@@ -62,7 +64,7 @@ pub struct MicrophoneStreamState {
     pub resets: u64,
 }
 
-#[derive(uniffi::Record)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct MicrophoneStreamResult {
     pub marker: u8,
     pub sequence: Option<u8>,
@@ -85,7 +87,8 @@ struct Stream {
 
 /// A single lazily opened decoder. The owned input is copied by UniFFI before
 /// the call, and close, reset and packet processing share one lock.
-#[derive(Default, uniffi::Object)]
+#[derive(Default)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Object))]
 pub struct G2MicrophoneStream(Mutex<Stream>);
 impl G2MicrophoneStream {
     fn lock(&self) -> Result<std::sync::MutexGuard<'_, Stream>, AudioError> {
@@ -98,9 +101,9 @@ impl G2MicrophoneStream {
         self.lock().unwrap().injected_failure = Some(code);
     }
 }
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 impl G2MicrophoneStream {
-    #[uniffi::constructor]
+    #[cfg_attr(feature = "uniffi", uniffi::constructor)]
     pub fn new() -> Self {
         Self::default()
     }

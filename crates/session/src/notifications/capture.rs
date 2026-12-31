@@ -391,7 +391,7 @@ impl State {
     }
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 impl CompanionSession {
     /// Capture hosts own OS permissions and retain acknowledged native events across SDK sessions.
     /// Begin returns an owner token. Live and drained batches use that token and a native sequence.

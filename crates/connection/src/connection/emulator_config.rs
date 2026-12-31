@@ -4,7 +4,7 @@ use super::target::{BuildEmulatorOverride, ConnectionSelection, select_connectio
 /// `EVEN_EMULATOR_WS_URL` and `EVEN_EMULATOR_TOKEN` and the saved target.
 /// Empty environment values count as unset. If either value is set, the
 /// override takes precedence and incomplete or invalid inputs lock selection.
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn select_connection_from_environment(
     url: Option<String>,
     token: Option<String>,
