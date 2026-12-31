@@ -352,6 +352,7 @@ impl Upload {
             };
         if valid {
             t.offset = offset;
+            t.crc = selected.crc;
             t.stage = if offset == end {
                 Stage::Execute
             } else {
@@ -434,7 +435,15 @@ impl Upload {
                 let start = t.end;
                 let end = start.saturating_add(self.max_size).min(t.image.len());
                 let image = std::mem::take(&mut t.image);
-                match ObjectTransfer::new(image, self.kind(), start, end, self.prn() as usize) {
+                let prefix = t.crc;
+                match ObjectTransfer::with_prefix_crc(
+                    image,
+                    self.kind(),
+                    start,
+                    end,
+                    self.prn() as usize,
+                    Some(prefix),
+                ) {
                     Ok(next) => self.object = Some(next),
                     Err(e) => self.stop(e),
                 }
@@ -606,6 +615,58 @@ mod tests {
                 }
             }
         }
+    }
+    #[test]
+    fn resumed_and_retried_objects_check_the_complete_prefix() {
+        let image: Vec<u8> = (0..539).map(|i| (i * 37) as u8).collect();
+        let mut upload = Upload::new(vec![8; 141], image.clone());
+        upload.application = true;
+        let resume = 251;
+        upload.select(
+            selected(256, resume, dfu::dfu_crc32(&image, Some(resume as usize))),
+            0,
+        );
+
+        let mut offset = resume as usize;
+        let mut retried = false;
+        let mut executed = Vec::new();
+        for now in (1000..100_000).step_by(1000) {
+            let write = upload.take_write(now).unwrap();
+            assert!(upload.completed(write.ticket, None, now));
+            let op = if write.characteristic == dfu::DFU_PACKET_UUID {
+                assert_eq!(write.data, image[offset..offset + write.data.len()]);
+                offset += write.data.len();
+                if offset != 496 {
+                    continue;
+                }
+                dfu::OP_CALC_CRC
+            } else {
+                write.data[0]
+            };
+            let mut payload = Vec::new();
+            match op {
+                dfu::OP_CREATE => assert_eq!(offset, upload.progress().offset as usize),
+                dfu::OP_CALC_CRC => {
+                    let bad = offset == 496 && !retried;
+                    let crc = dfu::dfu_crc32(&image, Some(offset)) ^ u32::from(bad);
+                    payload.extend_from_slice(&(offset as u32).to_le_bytes());
+                    payload.extend_from_slice(&crc.to_le_bytes());
+                    if bad {
+                        retried = true;
+                        offset = 256;
+                    }
+                }
+                dfu::OP_EXECUTE => executed.push(offset),
+                _ => panic!("unexpected control packet {op}"),
+            }
+            assert!(upload.response(dfu::encode_response(op, 1, &payload), now));
+            if upload.phase == R1DfuPhase::Complete {
+                break;
+            }
+        }
+        assert!(retried);
+        assert_eq!(executed, [256, 512, 539]);
+        assert_eq!(upload.phase, R1DfuPhase::Complete);
     }
     #[test]
     fn fallback_and_receipt_failure_keep_settle_delays() {
