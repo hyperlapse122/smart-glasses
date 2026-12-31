@@ -259,3 +259,16 @@ Run 13 synthetic R1 cases and the G2 envelope checks in the ordinary
 suite. The reference runner also exercises pinned binaries and both
 native update flows. The ledger identifies runnable paths. A row marked
 ported does not itself establish a successful firmware run.
+
+## 025. Handle transfer callbacks in either delivery order
+
+A final settings response confirms the setup writes even when the
+platform posts a timeout later. If a lens closes the connection after
+a matching final END acknowledgement, use the reboot deadline without
+waiting for a write receipt on the closed link. Ordinary data blocks
+still require write receipts. Tests exercise both disconnect callbacks.
+
+Keep a navigation route and a shared right-lens update mutually exclusive.
+The adapter must still serialize subscriptions on a connection. Its
+callback identifies only the role and generation, so a late subscription
+result from an earlier attempt on that connection is ambiguous.
