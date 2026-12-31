@@ -3,9 +3,31 @@
 Run `testing/run.sh bindings` to generate Kotlin and Swift from the same
 Rust app crate and exercise both device configurations.
 
-The Android sources here preserve platform adapters and regression cases.
-The optional [firmware tests](../../docs/firmware.md) compile the host
-fixture and its consumer directly into temporary JARs under `target`.
+## Test the Android adapters on the JVM
+
+Use JDK 21, Python 3.11 or later, Rust and Android SDK Platform 36.
+Set `ANDROID_HOME` to the SDK directory. From the repository root, run
+
+```sh
+python3 testing/kotlin/test-tools/run-jvm.py
+```
+
+This builds the local session library, generates Kotlin, compiles the
+retained SDK, control client and tests, then runs JUnit. The runner checks
+Maven Central downloads against [jvm.lock](test-tools/jvm.lock) and caches
+them under Cargo's target directory. Use `--offline` after the first build.
+The Android platform JAR supplies compile-time types. These host tests
+do not exercise Bluetooth on an Android device.
+
+By default the runner ignores private test inputs. To include the file-based
+update tests, point `EVEN_TEST_G2_BUNDLE` to the 2.5.1.12 bundle and
+`EVEN_TEST_R1_INIT` and `EVEN_TEST_R1_APPLICATION` to the 2.5.1.0007 DAT
+and BIN files. Pass `--fixtures` to require those files. Tests that need
+a live bridge still report a skip. The optional
+[firmware tests](../../docs/firmware.md) compile the host fixture and its
+consumer into temporary JARs.
+
+## Use the retained adapters
 
 A consumer supplies the requested Bluetooth permissions before scanning and owns the session:
 
@@ -21,9 +43,9 @@ To connect the firmware emulator, use `EvenRealities(EmulatorGattTransport(url, 
 The bridge requires a token or pairing code and reports only a Renode firmware backend.
 Supply the token at runtime.
 
-`dev.h82.evenrealities:evenrealitieshosttesting:0.2.0` bundles a universal macOS native
-library. Renode and the firmware images are external inputs. The fixture closes both emulator
-and bridge when its scope ends:
+The [host fixture](host-testing) loads the local native library for the
+current host. Supply Renode and the firmware images separately. Leaving
+the fixture scope closes the emulator and bridge.
 
 ```kotlin
 EmulatorFixture("{\"g2DualFirmware\":true}").use { fixture ->
@@ -33,8 +55,8 @@ EmulatorFixture("{\"g2DualFirmware\":true}").use { fixture ->
 }
 ```
 
-The Android artifact `dev.h82.evenrealities:evenrealitiestesting:0.2.0` provides
-`EmulatorControl` for a host fixture's control URL and token. Its blocking `command` method
+The [control client](testing) provides `EmulatorControl` for a host
+fixture's control URL and token. Its blocking `command` method
 returns JSON text and must run off the main thread.
 
 Settings actions submitted through `performAction` or `submitAction` are queued in order.

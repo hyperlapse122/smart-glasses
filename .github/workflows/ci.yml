@@ -85,6 +85,17 @@ jobs:
       - run: cargo test --locked --manifest-path testing/firmware/Cargo.toml --workspace --no-run
       - run: testing/firmware/bin/even-emu doctor
       - run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s testing/firmware/tools -v
+      - &java
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Run the Kotlin SDK tests against the local session library
+        run: |
+          if [[ ! -f "$ANDROID_HOME/platforms/android-36/android.jar" ]]; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-36'
+          fi
+          python3 testing/kotlin/test-tools/run-jvm.py
   mobile:
     strategy:
       fail-fast: false
@@ -114,10 +125,7 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          distribution: temurin
-          java-version: '21'
+      - *java
       - run: brew list kotlin || brew install kotlin
       - run: curl -fsSL https://repo.maven.apache.org/maven2/net/java/dev/jna/jna/5.18.1/jna-5.18.1.jar -o "$RUNNER_TEMP/jna.jar"
       - run: JNA_JAR="$RUNNER_TEMP/jna.jar" testing/run.sh bindings
