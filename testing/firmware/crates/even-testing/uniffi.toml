@@ -1,0 +1,7 @@
+[bindings.kotlin]
+package_name = "dev.h82.evenrealities.testing.bindings"
+cdylib_name = "even_testing"
+
+[bindings.swift]
+module_name = "EvenTesting"
+ffi_module_name = "EvenTestingFFI"

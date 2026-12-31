@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""Use a firmware test host on another computer as if it were target/debug/even-test-host.
+
+Takes the arguments of even-test-host and prints the same startup line. The bridge and control addresses are
+on this computer's loopback and lead to tools/host_server.py. The host stops when this program does.
+
+    EVEN_HOST_SERVER=100.64.0.1:47820 EVEN_HOST_KEY=... tools/remote-test-host
+"""
+
+import asyncio
+import json
+import os
+import signal
+import socket
+import sys
+import tempfile
+import urllib.request
+from pathlib import Path
+from urllib.parse import urlsplit
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from host_server import FORWARDED_ENV, LINE, PORT, splice
+
+
+def take_evidence_file(args):
+    """The evidence belongs on this computer, so the remote host does not get this option."""
+    rest, path = [], None
+    source = iter(args)
+    for arg in source:
+        if arg == "--evidence-file":
+            path = Path(next(source))
+        elif arg.startswith("--evidence-file="):
+            path = Path(arg.partition("=")[2])
+        else:
+            rest.append(arg)
+    return rest, path
+
+
+def save(startup, path):
+    def read(method, params):
+        request = urllib.request.Request(
+            startup["controlUrl"] + "/command", json.dumps({"method": method, "params": params}).encode(),
+            {"Authorization": "Bearer " + startup["controlToken"], "Content-Type": "application/json"})
+        with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(request, timeout=60) as response:
+            return json.load(response)
+
+    record = json.dumps({"status": read("status", {}), "snapshot": read("snapshot", {}),
+                         "events": read("events", {"limit": 100000}), "commands": read("bridge_commands", {})})
+    if startup["token"] in record or startup["controlToken"] in record:
+        raise ValueError("refusing to write a bridge credential")
+    with tempfile.NamedTemporaryFile("w", dir=path.parent, delete=False) as file:
+        file.write(record)
+    os.replace(file.name, path)
+
+
+async def dial(server, message):
+    reader, writer = await asyncio.open_connection(*server, limit=LINE)
+    writer.get_extra_info("socket").setsockopt(socket.SOL_SOCKET, socket.SO_KEEPALIVE, 1)
+    writer.write(json.dumps({"key": os.environ["EVEN_HOST_KEY"], **message}).encode() + b"\n")
+    await writer.drain()
+    answer = json.loads(await reader.readline() or b'{"error": "the server closed the connection"}')
+    if "error" in answer:
+        writer.close()
+        raise ConnectionError(answer["error"])
+    return reader, writer, answer
+
+
+async def run(args):
+    host, _, port = os.environ["EVEN_HOST_SERVER"].rpartition(":")
+    server = (host, int(port)) if host else (port, PORT)
+    args, evidence = take_evidence_file(args)
+    stop = asyncio.Event()
+    for number in (signal.SIGTERM, signal.SIGINT):
+        asyncio.get_running_loop().add_signal_handler(number, stop.set)
+    opening = asyncio.create_task(dial(server, {
+        "open": "host", "args": args, "env": {k: os.environ[k] for k in FORWARDED_ENV if k in os.environ}}))
+    stopping = asyncio.create_task(stop.wait())
+    await asyncio.wait({opening, stopping}, return_when=asyncio.FIRST_COMPLETED)
+    if not opening.done():
+        opening.cancel()
+        return 1
+    lease, _writer, answer = await opening
+    startup = answer["startup"]
+
+    async def forward(kind):
+        async def accept(reader, writer):
+            try:
+                far_reader, far_writer, _ = await dial(server, {"open": kind, "id": answer["id"]})
+                await splice(reader, writer, far_reader, far_writer)
+            except OSError as error:
+                print(f"{kind}: {error}", file=sys.stderr, flush=True)
+            finally:
+                writer.close()
+
+        listener = await asyncio.start_server(accept, "127.0.0.1", 0)
+        return listener, f"127.0.0.1:{listener.sockets[0].getsockname()[1]}"
+
+    listeners = []
+    for field, kind in (("url", "bridge"), ("controlUrl", "control")):
+        listener, address = await forward(kind)
+        listeners.append(listener)
+        startup[field] = urlsplit(startup[field])._replace(netloc=address).geturl()
+    if "port" in startup:
+        startup["port"] = urlsplit(startup["url"]).port
+    if evidence:
+        await asyncio.to_thread(save, startup, evidence)
+    print(json.dumps(startup), flush=True)
+    lost = asyncio.create_task(lease.read(1))
+    await asyncio.wait({lost, stopping}, return_when=asyncio.FIRST_COMPLETED)
+    if not stop.is_set():
+        print("The host server ended this host", file=sys.stderr, flush=True)
+        return 1
+    if evidence:
+        await asyncio.to_thread(save, startup, evidence)
+    return 0
+
+
+if __name__ == "__main__":
+    if {"-h", "--help"} & set(sys.argv):
+        sys.exit(print(__doc__))
+    for name in ("EVEN_HOST_SERVER", "EVEN_HOST_KEY"):
+        if not os.environ.get(name):
+            sys.exit(f"Set {name}")
+    try:
+        code = asyncio.run(run(sys.argv[1:]))
+    except OSError as error:
+        sys.exit(f"Cannot use the host server: {error}")
+    sys.stdout.flush()
+    os._exit(code)

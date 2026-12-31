@@ -41,12 +41,10 @@ Run `python3 scripts/check.py` and then `python3 scripts/mutation.py`.
 The second command removes a tap in a temporary copy and expects a specific
 assertion failure. It never edits the checkout.
 
-Run `bash scripts/firmware.sh` on the Renode runner with a local
-EVEN_SOURCE checkout (default ../even-realities) and the original firmware
-cache for both devices. The upstream discovery helper expects an R1 advertisement.
-Only the two glasses links connect. The runner extracts the Apache-2.0 host,
-SDK, protocol and liblc3 from 09bc6bb into target, then builds against the local
-board models. This avoids redistributing source fixtures and app-derived data.
+Run `bash scripts/firmware.sh` with Renode and the private firmware cache.
+The local workspace in `testing/firmware` builds the host and board models
+against the same protocol and session crates as the simulator tests.
+Discovery uses an R1 advertisement. Only the two glasses links connect.
 The private runner needs the renode label. Never upload its temporary files.
 
 See the [SDK](inventory-sdk.md), [actions](inventory-actions.md) and
