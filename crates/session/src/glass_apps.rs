@@ -1638,7 +1638,7 @@ mod tests {
     fn ready() -> CompanionSession {
         let app = CompanionSession::new();
         let mut s = app.inner.lock().unwrap();
-        s.links[0].snapshot.phase = LinkPhase::Ready;
+        s.links[0].ready_for_test();
         s.links[0].snapshot.generation = 1;
         s.links[0].snapshot.mtu = 247;
         drop(s);
@@ -1961,7 +1961,7 @@ mod tests {
         app.drain_effects();
         {
             let mut state = app.inner.lock().unwrap();
-            state.links[0].snapshot.phase = LinkPhase::Ready;
+            state.links[0].ready_for_test();
             // Exercise the old generation with the exact magic of the new request.
             state.magic = 1;
         }

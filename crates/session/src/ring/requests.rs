@@ -187,7 +187,7 @@ impl State {
 
 #[cfg(test)]
 mod tests {
-    use crate::{ActionPhase, CompanionSession, DeviceRole, LinkPhase, R1_NOTIFY};
+    use crate::{ActionPhase, CompanionSession, DeviceRole, R1_NOTIFY};
     use even_protocol::r1::frame::{R1Frame, decode_frame_struct, encode_v2};
 
     const HEART_RATE: &str = "action.glassapps.r1-health-heart-rate-test";
@@ -200,10 +200,9 @@ mod tests {
         session.set_clock(1_765_000_000, 0).unwrap();
         {
             let mut s = session.inner.lock().unwrap();
-            s.links[2].snapshot.phase = LinkPhase::Ready;
+            s.links[2].ready_for_test();
             s.links[2].snapshot.time_synced = true;
             s.links[2].snapshot.generation = 5;
-            s.links[2].transport_open = true;
             s.ring_state.firmware = Some((5, "9.0.0.0001".into()));
         }
         session.tick(0).unwrap();
@@ -330,7 +329,7 @@ mod tests {
             action.error.as_deref(),
             Some("Ring R1 is not paired and ready")
         );
-        s.inner.lock().unwrap().links[2].snapshot.phase = LinkPhase::Ready;
+        s.inner.lock().unwrap().links[2].ready_for_test();
         s.tick(5).unwrap();
         assert!(s.drain_effects().is_empty());
     }

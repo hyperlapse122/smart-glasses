@@ -1956,7 +1956,7 @@ mod tests {
         {
             let mut s = session.inner.lock().unwrap();
             for l in &mut s.links {
-                l.snapshot.phase = LinkPhase::Ready;
+                l.ready_for_test();
                 l.snapshot.generation = 5;
                 l.snapshot.mtu = 247;
             }
@@ -2269,7 +2269,7 @@ mod tests {
         {
             let mut state = s.inner.lock().unwrap();
             for link in &mut state.links {
-                link.snapshot.phase = LinkPhase::Ready;
+                link.ready_for_test();
                 link.snapshot.mtu = 247;
             }
             state.links[2].snapshot.bond_state = crate::BondState::Bonded;
@@ -2376,7 +2376,7 @@ mod tests {
         {
             let mut state = s.inner.lock().unwrap();
             for link in &mut state.links {
-                link.snapshot.phase = LinkPhase::Ready;
+                link.ready_for_test();
                 link.snapshot.mtu = 247;
             }
         }
@@ -2586,7 +2586,6 @@ mod tests {
     #[test]
     fn failed_pair_reports_the_ring_status_and_blocks_explicit_time_sync() {
         let s = ready();
-        s.inner.lock().unwrap().links[2].transport_open = true;
         s.retry_r1_pair(5).unwrap();
         let request = ring_frame(&s.drain_effects().pop().unwrap());
         assert_eq!((request.module, request.cmd, request.sub), (1, 0, 8));

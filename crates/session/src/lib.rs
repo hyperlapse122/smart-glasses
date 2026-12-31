@@ -408,6 +408,12 @@ impl Link {
         self.discovered_gatt = None;
     }
 
+    #[cfg(test)]
+    fn ready_for_test(&mut self) {
+        self.transport_open = true;
+        self.mark_ready();
+    }
+
     fn mark_ready(&mut self) {
         self.snapshot.phase = LinkPhase::Ready;
         self.recovery = None;
@@ -2121,12 +2127,12 @@ impl CompanionSession {
     ) -> Result<()> {
         let mut s = self.inner.lock().unwrap();
         s.ensure_open()?;
-        if !s.current(role, generation) {
+        let i = State::index(role);
+        if !s.current(role, generation) || !s.links[i].transport_open {
             s.ignore_late_notification(role, generation, data.len() as u64);
             return Ok(());
         }
         s.observe_time(now_ms);
-        let i = State::index(role);
         if characteristic.eq_ignore_ascii_case(G2_OTA_NOTIFY) {
             if let Some(ack) = even_protocol::g2::ota::parse_ota_ack(&data) {
                 if s.events.len() >= 512 {
@@ -4335,7 +4341,7 @@ mod tests {
             state.ring_state.progress.r1_ready = true;
             state.ring_state.progress.r1_bonded = true;
             state.links[0].snapshot.phase = LinkPhase::Authenticating;
-            state.links[2].snapshot.phase = LinkPhase::Ready;
+            state.links[2].ready_for_test();
             state.links[2].snapshot.bond_state = BondState::Unbonded;
         }
         let progress = session.snapshot().offline_pairing;
@@ -4346,7 +4352,7 @@ mod tests {
         assert!(!progress.r1_bonded);
         {
             let mut state = session.inner.lock().unwrap();
-            state.links[0].snapshot.phase = LinkPhase::Ready;
+            state.links[0].ready_for_test();
             state.links[2].snapshot.phase = LinkPhase::Failed;
             state.links[2].snapshot.bond_state = BondState::Bonded;
         }
@@ -4368,7 +4374,7 @@ mod tests {
         let left = State::index(DeviceRole::G2Left);
         {
             let mut s = session.inner.lock().unwrap();
-            s.links[left].snapshot.phase = LinkPhase::Ready;
+            s.links[left].ready_for_test();
             s.links[left].snapshot.mtu = 247;
             s.links[left].snapshot.device_id = "physical-identifier".into();
         }
@@ -4399,10 +4405,10 @@ mod tests {
         let session = CompanionSession::new();
         {
             let mut s = session.inner.lock().unwrap();
-            let left = &mut s.links[State::index(DeviceRole::G2Left)].snapshot;
-            left.phase = LinkPhase::Ready;
-            left.device_id = "g2_l".into();
-            assert_eq!(left.mtu, 23);
+            let left = &mut s.links[State::index(DeviceRole::G2Left)];
+            left.ready_for_test();
+            left.snapshot.device_id = "g2_l".into();
+            assert_eq!(left.snapshot.mtu, 23);
         }
         session.tick(0).unwrap();
         let frames = session.drain_effects();
