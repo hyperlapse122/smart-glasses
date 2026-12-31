@@ -69,18 +69,17 @@ impl State {
         payload: &[u8],
         frames: &[Vec<u8>],
     ) {
-        let fields = crate::parse_fields(payload).ok();
-        let command = fields
-            .as_ref()
-            .and_then(|fields| crate::get_varint(fields, 1));
-        let nested_int = |field, tag| {
-            fields
-                .as_ref()
-                .and_then(|fields| crate::get_bytes(fields, field))
-                .and_then(|body| crate::parse_fields(body).ok())
-                .and_then(|body| crate::get_varint(&body, tag))
+        if !matches!(sid, 0x80 | 9 | 12 | 5 | 19 | 18) {
+            return;
+        }
+        let Ok(fields) = crate::parse_fields(payload) else {
+            return;
         };
-        let control = nested_int(3, 1);
+        let command = crate::get_varint(&fields, 1);
+        let nested_int = |field, tag| {
+            let body = crate::parse_fields(crate::get_bytes(&fields, field)?).ok()?;
+            crate::get_varint(&body, tag)
+        };
         let label = match (sid, command) {
             (0x80, Some(4)) => Some("G2_AUTH_TX"),
             (0x80, Some(5)) => Some("G2_PIPE_ROLE_TX"),
@@ -88,15 +87,18 @@ impl State {
             (9, Some(2)) => Some("G2_CFG_REQUEST_TX"),
             (12, Some(2)) if nested_int(4, 1) == Some(2) => Some("QUICK_ADD"),
             (12, Some(2)) => Some("QUICK_SYNC"),
-            (5, Some(1)) => match control {
+            (5, Some(1)) => match nested_int(3, 1) {
                 Some(1) => Some("TRANS_OPEN"),
                 Some(2) => Some("TRANS_CLOSE"),
                 Some(3) => Some("TRANS_PAUSE"),
                 Some(4) => Some("TRANS_RESUME"),
                 _ => None,
             },
-            (19, Some(1)) if control == Some(1) => Some("AUDIO_START"),
-            (19, Some(1)) if control == Some(2) => Some("AUDIO_STOP"),
+            (19, Some(1)) => match nested_int(3, 1) {
+                Some(1) => Some("AUDIO_START"),
+                Some(2) => Some("AUDIO_STOP"),
+                _ => None,
+            },
             (18, Some(166)) if nested_int(12, 1) == Some(167) => Some("NOTE_DRAFT_ACK"),
             (18, Some(1)) if nested_int(3, 2) == Some(2) => Some("NOTE_MODIFY"),
             _ => None,
@@ -207,6 +209,39 @@ impl CompanionSession {
 mod tests {
     use super::*;
     use crate::{BondState, LinkPhase};
+
+    #[test]
+    fn outbound_labels_depend_on_the_service_and_its_control_fields() {
+        let session = CompanionSession::new();
+        let role = DeviceRole::G2Right;
+        for (sid, cmd, field, tag, value, label) in [
+            (0x80, 4, 3, 1, 1, "G2_AUTH_TX"),
+            (0x80, 5, 4, 1, 1, "G2_PIPE_ROLE_TX"),
+            (0x80, 128, 128, 1, 1, "G2_TIME_SYNC_TX"),
+            (9, 2, 4, 1, 1, "G2_CFG_REQUEST_TX"),
+            (12, 2, 4, 1, 2, "QUICK_ADD"),
+            (12, 2, 4, 1, 1, "QUICK_SYNC"),
+            (5, 1, 3, 1, 1, "TRANS_OPEN"),
+            (5, 1, 3, 1, 2, "TRANS_CLOSE"),
+            (5, 1, 3, 1, 3, "TRANS_PAUSE"),
+            (5, 1, 3, 1, 4, "TRANS_RESUME"),
+            (19, 1, 3, 1, 1, "AUDIO_START"),
+            (19, 1, 3, 1, 2, "AUDIO_STOP"),
+            (18, 166, 12, 1, 167, "NOTE_DRAFT_ACK"),
+            (18, 1, 3, 2, 2, "NOTE_MODIFY"),
+        ] {
+            let mut body = Vec::new();
+            crate::put_int(&mut body, tag, value);
+            let payload = crate::package(cmd, 1, field, &body);
+            let mut state = session.inner.lock().unwrap();
+            state.session_diagnostics.clear();
+            state.log_g2_tx(role, 8, &payload, &[]);
+            state.log_g2_tx(role, sid, &payload, &[]);
+            let entries = &state.session_diagnostics.entries;
+            assert_eq!(entries.len(), 1);
+            assert_eq!(entries[0].label, label);
+        }
+    }
 
     #[test]
     fn auth_logs_redact_all_fragments_without_retaining_payload() {
