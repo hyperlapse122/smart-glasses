@@ -8,6 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: cargo fmt --all --check
+      - run: python3 scripts/migration.py
       - run: python3 scripts/check.py
       - run: python3 scripts/mutation.py
       - run: cargo run -p glasses-app --example hello
