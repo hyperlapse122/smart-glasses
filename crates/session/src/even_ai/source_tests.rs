@@ -52,7 +52,7 @@ fn mic(s: &CompanionSession, packet: Vec<u8>, now: i64) {
 
 fn with_left(s: &CompanionSession) {
     let mut state = s.inner.lock().unwrap();
-    state.links[1].snapshot.phase = LinkPhase::Ready;
+    state.links[1].ready_for_test();
     state.links[1].snapshot.generation = 2;
 }
 
@@ -114,7 +114,7 @@ fn wake_configuration_is_per_generation_and_exit_is_idempotent() {
     assert_eq!(exit[0]["sessionId"], 3_045_033_448_u64);
     s.disconnect(DeviceRole::G2Right).unwrap();
     let mut state = s.inner.lock().unwrap();
-    state.links[0].snapshot.phase = LinkPhase::Ready;
+    state.links[0].ready_for_test();
     state.links[0].snapshot.generation = 4;
     drop(state);
     action(&s, "initialize", json!({})).unwrap();
@@ -582,7 +582,7 @@ fn left_reconnect_reopens_decoder_and_keeps_pcm_totals() {
 
     let generation = {
         let mut state = s.inner.lock().unwrap();
-        state.links[1].snapshot.phase = LinkPhase::Ready;
+        state.links[1].ready_for_test();
         state.links[1].snapshot.generation
     };
     s.receive_notification(
@@ -631,7 +631,7 @@ fn right_disconnect_and_shutdown_cancel_pending_agent_and_history_work() {
     assert!(writes(&s, 7).is_empty());
     {
         let mut state = s.inner.lock().unwrap();
-        state.links[0].snapshot.phase = LinkPhase::Ready;
+        state.links[0].ready_for_test();
     }
     notify(
         &s,

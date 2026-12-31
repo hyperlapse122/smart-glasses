@@ -343,7 +343,7 @@ impl CompanionSession {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{G2_NOTIFY, LinkPhase, g2};
+    use crate::{G2_NOTIFY, g2};
     use serde_json::json;
 
     fn session() -> CompanionSession {
@@ -351,7 +351,7 @@ mod tests {
         {
             let mut s = app.inner.lock().unwrap();
             for link in &mut s.links[..2] {
-                link.snapshot.phase = LinkPhase::Ready;
+                link.ready_for_test();
                 link.snapshot.generation = 1;
                 link.snapshot.mtu = 247;
             }

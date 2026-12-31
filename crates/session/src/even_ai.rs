@@ -1229,7 +1229,7 @@ mod tests {
     pub(super) fn ready() -> CompanionSession {
         let session = CompanionSession::new();
         let mut s = session.inner.lock().unwrap();
-        s.links[0].snapshot.phase = LinkPhase::Ready;
+        s.links[0].ready_for_test();
         s.links[0].snapshot.mtu = 247;
         s.links[0].snapshot.generation = 3;
         drop(s);

@@ -524,7 +524,7 @@ mod tests {
         let session = CompanionSession::new();
         {
             let mut s = session.inner.lock().unwrap();
-            s.links[2].snapshot.phase = LinkPhase::Ready;
+            s.links[2].ready_for_test();
             s.links[2].snapshot.generation = 5;
         }
         session.set_gomore_auto_setup_enabled(true).unwrap();
@@ -594,7 +594,7 @@ mod tests {
         s.tick(5).unwrap();
         {
             let mut state = s.inner.lock().unwrap();
-            state.links[2].snapshot.phase = LinkPhase::Ready;
+            state.links[2].ready_for_test();
         }
         s.tick(6).unwrap();
         assert_eq!(s.gomore_setup().phase, GoMoreSetupPhase::Complete);
@@ -932,7 +932,7 @@ mod tests {
                 assert_eq!(s.gomore_setup().phase, GoMoreSetupPhase::Idle);
                 {
                     let mut state = s.inner.lock().unwrap();
-                    state.links[2].snapshot.phase = LinkPhase::Ready;
+                    state.links[2].ready_for_test();
                     state.links[2].snapshot.generation = 6;
                 }
                 read_settings_at(&s, 3);

@@ -215,9 +215,11 @@ mod tests {
         let secret = b"diagnostic-sensitive-fixture".repeat(12);
         {
             let mut state = session.inner.lock().unwrap();
+            state.links[0].transport_open = true;
             state.links[0].snapshot.phase = LinkPhase::Authenticating;
             state.links[0].snapshot.generation = 7;
             state.links[0].snapshot.mtu = 23;
+            state.links[2].transport_open = true;
             state.links[2].snapshot.phase = LinkPhase::Authenticating;
             state.links[2].snapshot.generation = 9;
             state.links[2].snapshot.bond_state = BondState::Skipped;
@@ -263,7 +265,7 @@ mod tests {
         let session = CompanionSession::new();
         {
             let mut state = session.inner.lock().unwrap();
-            state.links[2].snapshot.phase = LinkPhase::Ready;
+            state.links[2].ready_for_test();
             for generation in 1..=130 {
                 state.links[2].snapshot.generation = generation;
                 state.write_r1(1, 0, 8, vec![1, 2, 3], 0, false).unwrap();
@@ -287,6 +289,7 @@ mod tests {
         session.set_clock(1_797_504_000, 540).unwrap();
         {
             let mut state = session.inner.lock().unwrap();
+            state.links[0].transport_open = true;
             state.links[0].snapshot.phase = LinkPhase::Authenticating;
             state.links[0].snapshot.generation = 3;
             state.links[0].snapshot.mtu = 247;
@@ -330,6 +333,7 @@ mod tests {
         }
         {
             let mut state = session.inner.lock().unwrap();
+            state.links[2].transport_open = true;
             state.links[2].snapshot.phase = LinkPhase::Authenticating;
             state.links[2].snapshot.generation = 5;
             state.write_r1(1, 0, 8, vec![1], 0, true).unwrap();

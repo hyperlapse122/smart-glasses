@@ -218,7 +218,7 @@ mod tests {
     fn ready() -> CompanionSession {
         let app = CompanionSession::new();
         let mut s = app.inner.lock().unwrap();
-        s.links[0].snapshot.phase = LinkPhase::Ready;
+        s.links[0].ready_for_test();
         s.links[0].snapshot.generation = 1;
         s.links[0].snapshot.mtu = 247;
         drop(s);
