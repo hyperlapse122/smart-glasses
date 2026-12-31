@@ -265,7 +265,8 @@ internal class R1FirmwareUpdater(
                 }
             }
         } catch (e: CancellationException) {
-            runCatching { entry?.cancel() }; runCatching { transfer?.cancel() }
+            bestEffortCleanup { entry?.cancel() }
+            bestEffortCleanup { transfer?.cancel() }
             terminal = synchronized(this) { if (job === owner) latest else R1UpdateStatus() }.copy(stage = "Cancelled", progress = transfer?.progress(), error = null)
         } catch (e: Exception) {
             val detail = e.message ?: "Firmware update failed"
@@ -275,7 +276,10 @@ internal class R1FirmwareUpdater(
                 .copy(stage = "Failed", progress = transfer?.progress(), error = if (code in PAIRING_CODES && !guided) "$detail: $PAIRING_GUIDANCE" else detail, errorCode = code, entryEvents = entryEvents.toList())
         }
         finally {
-            runCatching { currentPeer?.let(transport::disconnect) }; runCatching { entry?.close() }; runCatching { transfer?.close() }; events.close()
+            bestEffortCleanup { currentPeer?.let(transport::disconnect) }
+            bestEffortCleanup { entry?.close() }
+            bestEffortCleanup { transfer?.close() }
+            events.close()
             while (true) { val left = events.tryReceive().getOrNull() ?: break; if (left is Event.Settled) left.then() }
             synchronized(this) {
                 val current = job === owner

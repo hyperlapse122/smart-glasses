@@ -339,7 +339,7 @@ class EmulatorGattTransport internal constructor(url: String, internal val token
                     (link.characteristics != null && characteristic.lowercase() !in link.characteristics!!)) {
                     link.listener.diagnostic("Invalid bridge notification data"); return
                 }
-                val sequence = (seq as? Number)?.toLong()?.toULong()
+                val sequence = seq?.toLong()?.toULong()
                 link.notifications.tryEmit(EmulatorGattNotification(characteristic, bytes.copyOf(), message.getLong("timeMs"), sequence))
                 link.listener.notification(link.peer, link.generation, characteristic, bytes, sequence)
             }
@@ -516,7 +516,7 @@ class EmulatorGattTransport internal constructor(url: String, internal val token
                     }
                 }.getOrNull() }
                 val validServices = services != null && link.characteristics != null
-                fun hasService(uuid: String): Boolean = validServices && (0 until services!!.length()).any { services.optJSONObject(it)?.optString("uuid")?.equals(uuid, true) == true }
+                fun hasService(uuid: String): Boolean = validServices && (0 until services.length()).any { services.optJSONObject(it)?.optString("uuid")?.equals(uuid, true) == true }
                 if (!firmware && id == "r1" && validServices && !hasService("bae80001-4f05-4503-8e65-3af1f7329d1f")) {
                     synchronized(lock) { if (links[id] === link) links.remove(id) }
                     request("disconnect", JSONObject().put("connectionId", connection))
@@ -524,7 +524,7 @@ class EmulatorGattTransport internal constructor(url: String, internal val token
                 }
                 fun hasProfile(service: String, vararg required: String): Boolean {
                     if (!validServices) return false
-                    val entry = (0 until services!!.length()).mapNotNull { services.optJSONObject(it) }.firstOrNull { it.optString("uuid").equals(service, true) } ?: return false
+                    val entry = (0 until services.length()).mapNotNull { services.optJSONObject(it) }.firstOrNull { it.optString("uuid").equals(service, true) } ?: return false
                     val chars = entry.optJSONArray("characteristics") ?: return false
                     return required.all { uuid -> (0 until chars.length()).any { chars.optJSONObject(it)?.optString("uuid")?.equals(uuid, true) == true } }
                 }

@@ -195,28 +195,28 @@ android/sdk/src/main/kotlin/dev/h82/evenrealities/AndroidBondPlatform.kt	testing
 android/sdk/src/main/kotlin/dev/h82/evenrealities/BridgeRuntime.kt	testing/kotlin/sdk/src/main/kotlin/dev/h82/evenrealities/BridgeRuntime.kt	ported	Source retained.
 android/sdk/src/main/kotlin/dev/h82/evenrealities/DeviceClock.kt	testing/kotlin/sdk/src/main/kotlin/dev/h82/evenrealities/DeviceClock.kt	ported	Source retained.
 android/sdk/src/main/kotlin/dev/h82/evenrealities/EmulatorDiscovery.kt	testing/kotlin/sdk/src/main/kotlin/dev/h82/evenrealities/EmulatorDiscovery.kt	ported	Source retained.
-android/sdk/src/main/kotlin/dev/h82/evenrealities/EmulatorGattTransport.kt	testing/kotlin/sdk/src/main/kotlin/dev/h82/evenrealities/EmulatorGattTransport.kt	ported	Source retained.
-android/sdk/src/main/kotlin/dev/h82/evenrealities/EvenRealities.kt	testing/kotlin/sdk/src/main/kotlin/dev/h82/evenrealities/EvenRealities.kt	ported	Source retained.
+android/sdk/src/main/kotlin/dev/h82/evenrealities/EmulatorGattTransport.kt	testing/kotlin/sdk/src/main/kotlin/dev/h82/evenrealities/EmulatorGattTransport.kt	adapted	Use the validated sequence and service types directly.
+android/sdk/src/main/kotlin/dev/h82/evenrealities/EvenRealities.kt	testing/kotlin/sdk/src/main/kotlin/dev/h82/evenrealities/EvenRealities.kt	adapted	Cancel and release an undelivered ticket even if dispatch fails.
 android/sdk/src/main/kotlin/dev/h82/evenrealities/G2InstallationRecovery.kt	testing/kotlin/sdk/src/main/kotlin/dev/h82/evenrealities/G2InstallationRecovery.kt	ported	Source retained.
 android/sdk/src/main/kotlin/dev/h82/evenrealities/GattTransport.kt	testing/kotlin/sdk/src/main/kotlin/dev/h82/evenrealities/GattTransport.kt	ported	Source retained.
 android/sdk/src/main/kotlin/dev/h82/evenrealities/GlassFeatureState.kt	testing/kotlin/sdk/src/main/kotlin/dev/h82/evenrealities/GlassFeatureState.kt	ported	Source retained.
-android/sdk/src/main/kotlin/dev/h82/evenrealities/R1FirmwareUpdater.kt	testing/kotlin/sdk/src/main/kotlin/dev/h82/evenrealities/R1FirmwareUpdater.kt	ported	Source retained.
+android/sdk/src/main/kotlin/dev/h82/evenrealities/R1FirmwareUpdater.kt	testing/kotlin/sdk/src/main/kotlin/dev/h82/evenrealities/R1FirmwareUpdater.kt	adapted	Keep resource cleanup independent if a previous release failed.
 android/sdk/src/test/kotlin/dev/h82/evenrealities/AndroidBleGattTransportTest.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/AndroidBleGattTransportTest.kt	ported	Source retained.
 android/sdk/src/test/kotlin/dev/h82/evenrealities/AndroidBondAddressTest.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/AndroidBondAddressTest.kt	ported	Source retained.
 android/sdk/src/test/kotlin/dev/h82/evenrealities/AuthDiagnosticTest.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/AuthDiagnosticTest.kt	ported	Source retained.
 android/sdk/src/test/kotlin/dev/h82/evenrealities/ClockOffsetsTest.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/ClockOffsetsTest.kt	ported	Source retained.
 android/sdk/src/test/kotlin/dev/h82/evenrealities/DeviceClockTest.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/DeviceClockTest.kt	ported	Source retained.
-android/sdk/src/test/kotlin/dev/h82/evenrealities/EmulatorGattTransportTest.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/EmulatorGattTransportTest.kt	adapted	Whitespace normalized
+android/sdk/src/test/kotlin/dev/h82/evenrealities/EmulatorGattTransportTest.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/EmulatorGattTransportTest.kt	adapted	Join completed and cancelled writes without catching test failures.
 android/sdk/src/test/kotlin/dev/h82/evenrealities/EvenRealitiesWiringTest.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/EvenRealitiesWiringTest.kt	ported	Source retained.
 android/sdk/src/test/kotlin/dev/h82/evenrealities/G2InstallationRecoveryTest.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/G2InstallationRecoveryTest.kt	ported	Source retained.
 android/sdk/src/test/kotlin/dev/h82/evenrealities/GattProfileFixtures.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/GattProfileFixtures.kt	ported	Source retained.
 android/sdk/src/test/kotlin/dev/h82/evenrealities/GattWriteLimitsTest.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/GattWriteLimitsTest.kt	ported	Source retained.
 android/sdk/src/test/kotlin/dev/h82/evenrealities/Lc3SourceProbeTest.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/Lc3SourceProbeTest.kt	adapted	use local shared LC3 fixtures
-android/sdk/src/test/kotlin/dev/h82/evenrealities/R1FirmwareInstallTest.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/R1FirmwareInstallTest.kt	ported	Source retained.
-android/sdk/src/test/kotlin/dev/h82/evenrealities/R1FirmwareUpdaterTest.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/R1FirmwareUpdaterTest.kt	ported	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/R1FirmwareInstallTest.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/R1FirmwareInstallTest.kt	adapted	Check both fields on the same progress record.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/R1FirmwareUpdaterTest.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/R1FirmwareUpdaterTest.kt	adapted	Reuse the checked error value.
 android/sdk/src/test/kotlin/dev/h82/evenrealities/SessionGattQueueTest.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/SessionGattQueueTest.kt	ported	Source retained.
 android/sdk/src/test/kotlin/dev/h82/evenrealities/SessionLogTest.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/SessionLogTest.kt	ported	Source retained.
-android/sdk/src/test/kotlin/dev/h82/evenrealities/SettingTicketTest.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/SettingTicketTest.kt	ported	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/SettingTicketTest.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/SettingTicketTest.kt	adapted	Cover both transfer of ownership and cleanup before ticket delivery.
 android/sdk/src/test/kotlin/dev/h82/evenrealities/SettingsRenodeIntegrationTest.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/SettingsRenodeIntegrationTest.kt	ported	Source retained.
 android/sdk/src/test/kotlin/dev/h82/evenrealities/SnapshotPublicationTest.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/SnapshotPublicationTest.kt	ported	Source retained.
 android/sdk/src/test/kotlin/dev/h82/evenrealities/SourceGattContractTest.kt	testing/kotlin/sdk/src/test/kotlin/dev/h82/evenrealities/SourceGattContractTest.kt	ported	Source retained.
