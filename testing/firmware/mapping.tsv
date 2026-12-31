@@ -18,7 +18,7 @@ crates/even-emulator-bridge/src/server.rs	even-realities@09bc6bb:crates/even-emu
 crates/even-emulator-bridge/src/state.rs	even-realities@09bc6bb:crates/even-emulator-bridge/src/state.rs	copied	Unmodified source.
 crates/even-emulator-bridge/tests/gatt_source_guards.rs	even-realities@09bc6bb:crates/even-emulator-bridge/tests/gatt_source_guards.rs	copied	Unmodified source.
 crates/even-emulator-bridge/tests/gatt_source_parity.rs	even-realities@09bc6bb:crates/even-emulator-bridge/tests/gatt_source_parity.rs	copied	Unmodified source.
-crates/even-emulator-bridge/tests/server.rs	even-realities@09bc6bb:crates/even-emulator-bridge/tests/server.rs	copied	Unmodified source.
+crates/even-emulator-bridge/tests/server.rs	even-realities@09bc6bb:crates/even-emulator-bridge/tests/server.rs	adapted	Fail required reference tests when the runner lacks a LAN address
 crates/even-emulator-bridge/tests/source_client_guards.rs	even-realities@09bc6bb:crates/even-emulator-bridge/tests/source_client_guards.rs	copied	Unmodified source.
 crates/even-emulator-cli/Cargo.toml	even-realities@09bc6bb:crates/even-emulator-cli/Cargo.toml	copied	Unmodified source.
 crates/even-emulator-cli/src/bridge_cmd.rs	even-realities@09bc6bb:crates/even-emulator-cli/src/bridge_cmd.rs	copied	Unmodified source.
