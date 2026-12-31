@@ -1,6 +1,5 @@
 """Run the SDK's opt-in JUnit methods with one private test host per method."""
 
-import fcntl
 import json
 import os
 import select
@@ -20,6 +19,11 @@ FIELDS = {
 
 
 def require_firmware_lock():
+    try:
+        import fcntl
+    except ImportError:
+        sys.exit("Live Android SDK tests require a host with fcntl file locking.")
+
     # The native runner passes the same open file description to this process.
     try:
         if os.path.samefile(9, Path.home() / ".cache/smart-glasses/firmware.lock"):
