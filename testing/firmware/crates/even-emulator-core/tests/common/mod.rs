@@ -39,6 +39,10 @@ pub fn cache_root() -> PathBuf {
     home.join(".cache").join("odd-realities").join("firmware")
 }
 
+pub fn read_fixture(path: &std::path::Path) -> Vec<u8> {
+    std::fs::read(path).unwrap_or_else(|error| panic!("Cannot read {}: {error}", path.display()))
+}
+
 pub fn g2_bundle() -> PathBuf {
     cache_root().join("g2").join(G2_VERSION).join("bundle.bin")
 }

@@ -380,17 +380,11 @@ fn gating_and_bad_init() {
 }
 
 #[test]
+#[ignore = "requires the official R1 2.5.0.0005 files"]
 fn shipped_asset_init_packet_parse_and_validate() {
-    let Some(app_path) = common::r1_app_fixture("shipped_asset_init_packet_parse_and_validate")
-    else {
-        return;
-    };
-    let Some(dat_path) = common::r1_dat_fixture("shipped_asset_init_packet_parse_and_validate")
-    else {
-        return;
-    };
-    let dat = std::fs::read(dat_path).unwrap();
-    let bin = std::fs::read(app_path).unwrap();
+    let root = common::cache_root().join("r1").join(common::R1_VERSION);
+    let dat = common::read_fixture(&root.join("application.dat"));
+    let bin = common::read_fixture(&root.join("application.bin"));
     assert_eq!(dat.len(), 141);
     assert_eq!(bin.len(), 619252);
     let pkt = dfu::parse_init_packet(&dat).unwrap();
@@ -474,18 +468,11 @@ fn replacing_expected_firmware_clears_a_previous_simulated_version_label() {
 }
 
 #[test]
+#[ignore = "requires the official R1 2.5.1.0007 files"]
 fn known_firmware_identity_takes_priority_over_a_simulated_label() {
     let root = common::cache_root().join("r1/2.5.1.0007");
-    let (app, init) = match (
-        std::fs::read(root.join("application.bin")),
-        std::fs::read(root.join("application.dat")),
-    ) {
-        (Ok(app), Ok(init)) => (app, init),
-        _ => {
-            common::skip_or_fail("R1 2.5.1.0007 fixtures unavailable");
-            return;
-        }
-    };
+    let app = common::read_fixture(&root.join("application.bin"));
+    let init = common::read_fixture(&root.join("application.dat"));
     let mut target = dfu::DfuTarget::new_with(
         Some(app.clone()),
         Some(init.clone()),

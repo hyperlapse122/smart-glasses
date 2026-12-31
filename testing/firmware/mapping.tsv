@@ -68,9 +68,9 @@ crates/even-emulator-core/tests/case_lifecycle.rs	even-realities@09bc6bb:crates/
 crates/even-emulator-core/tests/common/mod.rs	even-realities@09bc6bb:crates/even-emulator-core/tests/common/mod.rs	replacement	Local-only firmware fixture and scoped session helper
 crates/even-emulator-core/tests/core.rs	even-realities@09bc6bb:crates/even-emulator-core/tests/core.rs	adapted	Omit the app-derived catalog assertion and keep the doctor schema check
 crates/even-emulator-core/tests/fixtures/report-contract.json	even-realities@09bc6bb:crates/even-emulator-core/tests/fixtures/report-contract.json	copied	Unmodified source.
-crates/even-emulator-core/tests/g2_protocol.rs	even-realities@09bc6bb:crates/even-emulator-core/tests/g2_protocol.rs	adapted	Omit the app-derived catalog assertion and report missing pinned OTA fixtures
+crates/even-emulator-core/tests/g2_protocol.rs	even-realities@09bc6bb:crates/even-emulator-core/tests/g2_protocol.rs	adapted	Omit the app-derived catalog assertion and require private bundles only for explicit fixture tests
 crates/even-emulator-core/tests/independent_schema.rs	even-realities@09bc6bb:crates/even-emulator-core/tests/independent_schema.rs	copied	Unmodified source.
-crates/even-emulator-core/tests/r1_dfu.rs	even-realities@09bc6bb:crates/even-emulator-core/tests/r1_dfu.rs	copied	Unmodified source.
+crates/even-emulator-core/tests/r1_dfu.rs	even-realities@09bc6bb:crates/even-emulator-core/tests/r1_dfu.rs	adapted	Separate the shipped init packet from synthetic tests and require its exact version
 crates/even-emulator-core/tests/r1_frame.rs	even-realities@09bc6bb:crates/even-emulator-core/tests/r1_frame.rs	copied	Unmodified source.
 crates/even-emulator-core/tests/renode.rs	even-realities@09bc6bb:crates/even-emulator-core/tests/renode.rs	copied	Unmodified source.
 crates/even-emulator-core/tests/renode_g2.rs	even-realities@09bc6bb:crates/even-emulator-core/tests/renode_g2.rs	copied	Unmodified source.
