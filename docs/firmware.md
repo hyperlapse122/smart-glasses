@@ -53,4 +53,4 @@ reference client. The Rust host tests use the local session.
 
 Run the tests that need private release files without starting Renode
 by setting `EVEN_FIRMWARE_CACHE` to the absolute cache path and running
-`cargo test --locked -p board-cache -p glasses-session -p session-tests -- --ignored --test-threads=1`.
+`cargo test --locked -p glasses-session -p session-tests -- --ignored --test-threads=1`.

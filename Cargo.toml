@@ -5,7 +5,6 @@ members = [
     "testing/app",
     "testing/g2-simulator",
     "testing/toy-driver",
-    "testing/board-cache",
     "testing/protocol-tests",
     "testing/session-tests",
 ]
