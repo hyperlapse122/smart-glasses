@@ -11,6 +11,6 @@ crates/even-emulator-cli/tests/cli.rs#doctor_reports_schema_and_scenarios	requir
 crates/even-emulator-core/src/backend/renode/readings.rs#ring_readings_come_from_firmware_reports_and_logs	inline captured R1 payloads	Replaced with synthetic R1 parser inputs
 scripts/emulator/verify.sh	uses the research downloader and GPUI	Run scripts/firmware.sh for local checks
 tools/firmware_tests.py; tools/test_firmware_tests.py	cross-platform gate targets excluded packages and mobile apps	Run the Rust suites through scripts/firmware.sh
-Cargo.lock; .cargo/**; rust-toolchain.toml	upstream workspace configuration	Resolve dependencies and use toolchain configuration during integration
+.cargo/**; rust-toolchain.toml	upstream workspace configuration	Resolve dependencies and use toolchain configuration during integration
 apple/**; android/**; other scripts and tools outside mapping.tsv	outside Rust firmware scope	Mobile applications, packaging, unrelated tooling and evidence stay outside the port
 firmware binaries; app packages and extracts; lens captures; keys; TypeScript	excluded artifact types	External firmware is read locally at runtime and credentials are supplied or generated at runtime
