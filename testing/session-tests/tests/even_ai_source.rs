@@ -16,6 +16,32 @@ fn fixture() -> Vec<u8> {
 }
 
 #[test]
+fn pcm_only_and_full_decodes_advance_one_sequence_and_reset_together() {
+    let decoder = even_sdk::Lc3Decoder::new().unwrap();
+    let reference = g2_audio::Lc3Decoder::new().unwrap();
+    let mut raw = fixture();
+    raw.push(254);
+    let first = decoder.decode(raw.clone()).unwrap();
+    assert_eq!(first, reference.decode_packet(raw.clone()).unwrap().pcm);
+    assert!(matches!(
+        decoder.decode(vec![0; 203]),
+        Err(even_sdk::AudioError::Codec { code: 4 })
+    ));
+    raw[204] = 1;
+    let packet = decoder.decode_packet(raw.clone()).unwrap();
+    assert_eq!(packet.sequence, Some(1));
+    assert_eq!(packet.dropped, 2);
+    assert_eq!(packet.raw, raw);
+    assert_eq!(packet.stream, raw[..200]);
+    assert_eq!(packet.metadata, raw[200..]);
+    assert_eq!(packet.pcm, reference.decode(raw.clone()).unwrap());
+    decoder.reset().unwrap();
+    let fresh = decoder.decode_packet(raw).unwrap();
+    assert_eq!(fresh.pcm, first);
+    assert_eq!(fresh.dropped, 0);
+}
+
+#[test]
 fn retains_newest_pcm_and_raw_packets_with_independent_codec_hash() {
     let packet = fixture();
     let expected: Value = serde_json::from_str(DECODE).unwrap();
