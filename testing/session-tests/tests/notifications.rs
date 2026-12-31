@@ -544,6 +544,40 @@ fn drained_and_live_capture_merge_before_advancing_the_native_cursor() {
 }
 
 #[test]
+fn capture_compares_the_original_title_and_message_as_separate_fields() {
+    let app = CompanionSession::new();
+    let owner = host(&app, "begin", json!({}))["owner"].clone();
+    action(
+        &app,
+        PREFS,
+        json!({"forwardIncoming":true,"autoDisplay":false}),
+    );
+    let post = |sequence, title: &str, message| {
+        let mut event = capture(sequence, "same-key", message);
+        event["title"] = json!(title);
+        let operation = if sequence == 1 { "drained" } else { "live" };
+        host(&app, operation, json!({"owner":owner,"events":[event]}));
+        app.tick(sequence as i64).unwrap();
+        let state = snapshot(&app);
+        assert_eq!(state["recentNotifications"].as_array().unwrap().len(), 1);
+        state["recentNotifications"][0].clone()
+    };
+    let first = post(1, "A|B", "C");
+    let edit = post(2, "A", "B|C");
+    assert_eq!(edit["title"], "A");
+    assert_eq!(edit["message"], "B|C");
+    assert_ne!(first["id"], edit["id"]);
+    assert_eq!(post(3, "A", "B|C"), edit);
+
+    let long = "a".repeat(100);
+    let first = post(4, &format!("{long}1"), "Body");
+    let edit = post(5, &format!("{long}2"), "Body");
+    assert_eq!(first["title"], edit["title"]);
+    assert_ne!(first["id"], edit["id"]);
+    assert_eq!(post(6, &format!("{long}2"), "Body"), edit);
+}
+
+#[test]
 fn capture_burst_bounds_pending_and_retains_latest_twelve_records() {
     let app = CompanionSession::new();
     let owner = host(&app, "begin", json!({}))["owner"].clone();

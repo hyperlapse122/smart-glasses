@@ -93,6 +93,13 @@ enum CaptureKind {
     Removed,
 }
 
+#[derive(Debug)]
+struct CapturedText {
+    key: String,
+    title: String,
+    message: String,
+}
+
 #[derive(Debug, Deserialize, Serialize)]
 #[serde(rename_all = "camelCase")]
 struct Recent {
@@ -102,7 +109,7 @@ struct Recent {
     title: String,
     message: String,
     #[serde(skip)]
-    capture: Option<(String, String)>,
+    capture: Option<CapturedText>,
     #[serde(skip)]
     retry_allowed: bool,
 }
@@ -323,7 +330,7 @@ impl State {
             record
                 .capture
                 .as_ref()
-                .is_some_and(|(key, _)| *key == event.key)
+                .is_some_and(|text| text.key == event.key)
         });
         let old_id = old.map(|record| record.id);
         if matches!(event.kind, CaptureKind::Removed) {
@@ -353,12 +360,11 @@ impl State {
             self.delivery.feedback = Some("timeMs must be a valid epoch timestamp".into());
             return Ok(());
         };
-        let signature = format!("{}|{}", event.title, event.message);
         if let Some(old) = old
             && old
                 .capture
                 .as_ref()
-                .is_some_and(|(_, previous)| *previous == signature)
+                .is_some_and(|text| text.title == event.title && text.message == event.message)
             && !old.retry_allowed
         {
             return Ok(());
@@ -381,8 +387,12 @@ impl State {
             "title":event.title,"subtitle":event.subtitle,"message":event.message});
         self.notification_action("action.tools.send-sample-notification", &input)?;
         let policy = &mut self.delivery.policy;
-        if policy.recent.front().is_some_and(|record| record.id == id) {
-            policy.recent.front_mut().unwrap().capture = Some((event.key, signature));
+        if let Some(record) = policy.recent.front_mut().filter(|record| record.id == id) {
+            record.capture = Some(CapturedText {
+                key: event.key,
+                title: event.title,
+                message: event.message,
+            });
             if let Some(old_id) = old_id {
                 policy.dismiss(Some(old_id));
             }
