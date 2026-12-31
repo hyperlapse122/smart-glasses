@@ -250,3 +250,4 @@ sdk/lc3.rs:125	ported	drivers/audio/src/lib.rs	drivers/audio/src/lib.rs	cargo te
 sdk/lc3.rs:131	ported	drivers/audio/src/lib.rs	drivers/audio/src/lib.rs	cargo test -p g2-audio
 sdk/lc3.rs:138	ported	drivers/audio/src/lib.rs	drivers/audio/src/lib.rs	cargo test -p g2-audio
 sdk/lc3.rs:145	ported	drivers/audio/src/lib.rs	drivers/audio/src/lib.rs	cargo test -p g2-audio
+firmware-tests/scenarios/g2_evenhub_page.json	ported	testing/g2-firmware/contract.rs	testing/contract.rs	Dual-lens contract verifies the rendered page digest, UART clicks and BLE tap delivery on both passes.

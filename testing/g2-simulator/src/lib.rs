@@ -6,7 +6,7 @@ pub struct Board {
     due: Option<u64>,
     visible: bool,
     auto: bool,
-    clicked: bool,
+    clicks: u8,
 }
 impl Board {
     pub fn tutorial() -> Self {
@@ -25,10 +25,10 @@ impl Board {
         self.now = self.now.saturating_add(ms);
     }
     pub fn click(&mut self) -> Result<(), Error> {
-        if !self.visible || self.clicked {
+        if !self.visible || self.due.is_some() || self.clicks >= 2 {
             return Err(Error::Unsupported);
         }
-        self.clicked = true;
+        self.clicks += 1;
         self.due = Some(self.now.saturating_add(500));
         Ok(())
     }
@@ -85,7 +85,7 @@ impl Ble for Board {
             .get_mut(peer as usize)
             .ok_or(Error::Unsupported)? = false;
         self.visible = false;
-        self.clicked = false;
+        self.clicks = 0;
         self.due = None;
         Ok(())
     }
