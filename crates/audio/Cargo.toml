@@ -1,5 +1,6 @@
 [package]
 name = "smart-glasses-even-audio"
+description = "LC3 microphone packet decoder for Even glasses"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
