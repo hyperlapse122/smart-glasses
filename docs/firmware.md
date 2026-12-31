@@ -3,8 +3,8 @@
 Run one test session at a time. A session can start a separate Renode
 process for each participating device. Do not launch another session
 until all of those processes have stopped. Both test scripts use the
-same lock within a checkout. The workflow serializes scheduled and
-manual runs. Use one checkout on the runner for local runs.
+same lock across checkouts under one account. The workflow serializes
+scheduled and manual runs. Use a single runner account on each machine.
 
 Use one dedicated macOS runner with Renode, Xcode, Python 3.11 or later,
 Rust, JDK 21, Kotlin and the dependency caches listed by
@@ -78,9 +78,11 @@ bash scripts/native-reference.sh run android-host
 bash scripts/native-reference.sh run android-consumer
 ```
 
-The two firmware scripts share a lock in `target/ref/running`. Never run
-another checkout concurrently on the same machine. Keep private test
-outputs under the target directory and out of CI artifacts.
+The scripts hold an advisory lock on `~/.cache/smart-glasses/firmware.lock`
+until the session exits. The file can remain after a run. Do not delete
+it to start a second session. Direct Cargo invocations do not acquire
+the lock. Keep private test outputs under the target directory and out of
+CI artifacts.
 
 For updates, install uv and make littlefs-python 0.19.2 available to
 the pinned storage verifier. The board runner enables capture in the
