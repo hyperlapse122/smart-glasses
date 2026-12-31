@@ -53,6 +53,8 @@ pub struct ObjectTransfer {
     start: usize,
     end: usize,
     offset: usize,
+    start_crc: u32,
+    crc: u32,
     prn: usize,
     packet_count: usize,
     attempt: u8,
@@ -71,18 +73,32 @@ impl ObjectTransfer {
         end: usize,
         prn: usize,
     ) -> Result<Self, String> {
+        Self::with_prefix_crc(image, object_type, start, end, prn, None)
+    }
+
+    fn with_prefix_crc(
+        image: Vec<u8>,
+        object_type: u8,
+        start: usize,
+        end: usize,
+        prn: usize,
+        prefix: Option<u32>,
+    ) -> Result<Self, String> {
         if start >= end || end > image.len() || end - start > u32::MAX as usize {
             return Err("invalid DFU object range".into());
         }
         if ![dfu::OBJECT_TYPE_COMMAND, dfu::OBJECT_TYPE_DATA].contains(&object_type) {
             return Err("invalid DFU object type".into());
         }
+        let start_crc = prefix.unwrap_or_else(|| dfu::dfu_crc32(&image, Some(start)));
         Ok(Self {
             image,
             object_type,
             start,
             end,
             offset: start,
+            start_crc,
+            crc: start_crc,
             prn,
             packet_count: 0,
             attempt: 1,
@@ -129,6 +145,7 @@ impl ObjectTransfer {
         } else {
             self.attempt += 1;
             self.offset = self.start;
+            self.crc = self.start_crc;
             self.packet_count = 0;
             self.stage = Stage::Create;
             self.write_inflight = false;
@@ -172,7 +189,11 @@ impl ObjectTransfer {
         }
         self.written = true;
         if self.stage == Stage::Data {
-            self.offset = (self.offset + dfu::PACKET_SIZE).min(self.end);
+            let end = (self.offset + dfu::PACKET_SIZE).min(self.end);
+            // Undo the final XOR before extending the checksum with this confirmed packet.
+            self.crc =
+                even_protocol::crc::crc32_ieee(&self.image[self.offset..end], !self.crc, u32::MAX);
+            self.offset = end;
             self.packet_count += 1;
             self.write_inflight = false;
             if self.prn > 0 && self.packet_count.is_multiple_of(self.prn) {
@@ -228,8 +249,7 @@ impl ObjectTransfer {
                     self.retry_crc();
                     return true;
                 };
-                let expected_crc = dfu::dfu_crc32(&self.image, Some(self.offset));
-                if offset as usize != self.offset || crc != expected_crc {
+                if offset as usize != self.offset || crc != self.crc {
                     self.retry_crc();
                 } else if self.stage == Stage::Receipt {
                     self.stage = if self.offset < self.end {
@@ -303,6 +323,18 @@ mod tests {
         t.response(&receipt(&image, 240, false));
         assert_eq!(t.stage(), Stage::Calculate);
         assert_eq!(t.next_write().unwrap().data, [3]);
+    }
+    #[test]
+    fn standalone_object_includes_prior_bytes_in_early_receipts() {
+        let image = (0..57).collect::<Vec<u8>>();
+        let mut transfer = ObjectTransfer::new(image.clone(), 2, 40, 57, 1).unwrap();
+        transfer.next_write().unwrap();
+        transfer.write_completed(None);
+        assert!(transfer.response(&response(dfu::OP_CREATE, &[])));
+        assert_eq!(transfer.next_write().unwrap().data, image[40..]);
+        assert!(transfer.response(&receipt(&image, 57, false)));
+        transfer.write_completed(None);
+        assert_eq!(transfer.stage(), Stage::Calculate);
     }
     #[test]
     fn bad_crc_restarts_object_and_stops_after_three_attempts() {
