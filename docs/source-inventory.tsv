@@ -1105,7 +1105,7 @@ scripts/test_migration.py		Retired source validation, release or example tooling
 scripts/test_public_check.py		Retired source validation, release or example tooling
 scripts/wire-table.py		Retired source validation, release or example tooling
 t3.json		Upstream editor configuration
-tools/bench-sdk.py		Upstream packaging and device orchestration replaced by local scripts
+tools/bench-sdk.py	scripts/bench-sdk.py	Alternate local Rust codec workers and verify their workloads
 tools/binding_inputs.py		Upstream packaging and device orchestration replaced by local scripts
 tools/bindings.py	testing/kotlin/generate-kotlin.py	Local Kotlin binding generation from a built library
 tools/check-apks.sh		Upstream packaging and device orchestration replaced by local scripts
