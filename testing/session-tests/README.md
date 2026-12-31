@@ -14,3 +14,5 @@ It is never linked into the device simulator.
 | --- | --- |
 | session_parity | Discovery, generation tracking, pairing, clocks and diagnostics |
 | g2_link | MTU limits, pending requests, correlation and redaction |
+| device_settings | Validation, writes, acknowledgements, timeouts and ring identity |
+| notifications | Preferences, ingestion, overlays and file transfer |
