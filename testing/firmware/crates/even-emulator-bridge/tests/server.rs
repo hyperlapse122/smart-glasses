@@ -196,7 +196,7 @@ fn a_lan_address_is_locked_out_even_with_the_right_token() {
 /// The first IPv4 LAN address of a LAN bridge, or `None` (and a skip note) on a host without one.
 fn lan_host(startup: &even_emulator_bridge::Startup) -> Option<String> {
     let Some(url) = startup.lan_urls.first() else {
-        eprintln!("skipped: no LAN address on this host");
+        common::skip_or_fail("no LAN address on this host");
         return None;
     };
     Some(
@@ -258,7 +258,7 @@ fn a_lan_bridge_will_not_share_a_port_with_a_listener_on_a_lan_address() {
         .find(|i| i.is_oper_up() && !i.is_loopback() && !i.is_link_local() && i.ip().is_ipv4())
         .map(|i| i.ip())
     else {
-        eprintln!("skipped: no LAN address on this host");
+        common::skip_or_fail("no LAN address on this host");
         return;
     };
     let Some(session) = session() else {
