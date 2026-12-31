@@ -10,6 +10,8 @@ from subprocess import run
 from tempfile import TemporaryDirectory
 from urllib.request import urlopen
 
+from live import reference_suite
+
 TOOLS = Path(__file__).resolve().parent
 KOTLIN = TOOLS.parent
 ROOT = KOTLIN.parents[1]
@@ -126,8 +128,16 @@ def main():
     parser.add_argument(
         "--offline", action="store_true", help="use cached Cargo and JVM dependencies"
     )
-    parser.add_argument(
-        "--fixtures", action="store_true", help="include tests that read official firmware files"
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--reference",
+        choices=["build", "list", "run"],
+        help="use the android-live suite through scripts/native-reference.sh",
+    )
+    mode.add_argument(
+        "--fixtures",
+        action="store_true",
+        help="include tests that read official firmware files",
     )
     args = parser.parse_args()
     os.environ["CARGO_TARGET_DIR"] = str(TARGET)
@@ -137,19 +147,18 @@ def main():
     compiler, runtime = jars(args.offline)
     with TemporaryDirectory(dir=TARGET, prefix="kotlin-") as temp:
         tests = build_sdk(Path(temp), compiler, runtime)
-        run(
-            [
-                "java",
-                f"-Djna.library.path={DEBUG}",
-                "-cp",
-                classpath([tests, *runtime]),
-                TOOLS / "JUnitSuite.java",
-                tests,
-            ],
-            cwd=ROOT,
-            env=env,
-            check=True,
-        )
+        command = [
+            "java",
+            f"-Djna.library.path={DEBUG}",
+            "-cp",
+            classpath([tests, *runtime]),
+            TOOLS / "JUnitSuite.java",
+            tests,
+        ]
+        if args.reference:
+            reference_suite(args.reference, command, env)
+        else:
+            run(command, cwd=ROOT, env=env, check=True)
 
 
 if __name__ == "__main__":
