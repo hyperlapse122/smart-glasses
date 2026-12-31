@@ -104,3 +104,11 @@ The updater exclusion covers device installation, bootloader entry,
 transfer retry logic and reporting installation outcomes. It does not
 cover reading a version, provisioning a board for a test, general file
 transfer, or validating the local cache. Track those independently.
+
+## 012. Check recovery with one board
+
+The original recovery test starts two sessions on two threads inside one
+test. Serial libtest execution cannot prevent that. The first run was
+stopped and does not count. The local replacement checks two resets and
+UART capture clearing on one board. Cross-session isolation and the
+parallel benchmark remain unverified.
