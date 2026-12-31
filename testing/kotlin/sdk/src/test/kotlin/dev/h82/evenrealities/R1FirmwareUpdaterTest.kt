@@ -267,7 +267,7 @@ class R1FirmwareUpdaterTest {
                 assertTrue(failed.error, failed.error!!.contains("Pair or bond this device in Android Bluetooth settings"))
                 assertEquals(1, transport.connects); assertTrue(transport.disconnects > 0)
                 assertFalse("write:$CONTROL" in transport.calls)
-                assertReported(listOf(R1FirmwareResult.Failed(code, failed.error!!)), results)
+                assertReported(listOf(R1FirmwareResult.Failed(code, failed.error)), results)
             } finally { update.close() }
         }
         assertTrue("write:$BUTTONLESS" in refusedWrite.calls); assertFalse("write:$BUTTONLESS" in refusedLink.calls)

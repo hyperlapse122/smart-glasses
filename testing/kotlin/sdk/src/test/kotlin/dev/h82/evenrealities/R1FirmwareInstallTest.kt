@@ -206,7 +206,9 @@ class R1FirmwareInstallTest {
             val status = sdk.finished()
             assertEquals(status.error, "Complete", status.stage)
             assertNull(status.error); assertNull(status.errorCode)
-            assertEquals(image.size.toUInt(), status.progress!!.offset); assertEquals(image.size.toUInt(), status.progress!!.total)
+            val progress = requireNotNull(status.progress)
+            assertEquals(image.size.toUInt(), progress.offset)
+            assertEquals(image.size.toUInt(), progress.total)
             assertEquals(listOf("session:r1", "disconnect:r1", "firmware:r1", "subscribe:$BUTTONLESS", "enter",
                 "firmware:r1", "subscribe:$CONTROL", "disconnect:r1"), ring.events.toList())
             assertEquals(listOf(FirmwareProfile.R1_DFU_BUTTONLESS, FirmwareProfile.R1_DFU_BOOTLOADER), ring.profiles.toList())
