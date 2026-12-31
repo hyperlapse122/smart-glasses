@@ -1,0 +1,6 @@
+The protocol benchmark runner (bench-sdk.py) adapts tools/bench-sdk.py from
+EvenRealities at 09bc6bb882c6cb784ed14bacde525220381fe07a. The local version
+checks that the compared workloads process the same number of bytes.
+
+See ../docs/reference/NOTICE for the original attribution and
+../docs/reference/LICENSE for the Apache-2.0 license.
