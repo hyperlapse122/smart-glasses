@@ -27,6 +27,7 @@ jobs:
       - run: bash scripts/native-reference.sh run apple-host
       - run: bash scripts/native-reference.sh run android-host
       - run: bash scripts/native-reference.sh run android-consumer
+      - run: bash scripts/native-reference.sh run android-live
   updates:
     needs: reference
     if: ${{ !cancelled() }}

@@ -13,8 +13,10 @@ Modes
 Suites
   apple-sdk   Run the Swift SDK suite without firmware or Renode.
   apple-live  Include the Swift SDK suite, private files and live installs.
+  android-live  Run the SDK tests that need private G2 and R1 boards.
   apple-host, android-host, android-consumer
   all (default) runs the host, consumer and apple-live suites.
+  Run android-live separately with Android SDK Platform 36 and JDK 21.
 
 Firmware runs share the board lock and use
 EVEN_FIRMWARE_CACHE (default ~/.cache/odd-realities/firmware).
@@ -37,14 +39,14 @@ case ${1:-} in
 esac
 suite=${2:-all}
 case $suite in
-  all|apple-sdk|apple-host|apple-live|android-host|android-consumer) ;;
+  all|apple-sdk|apple-host|apple-live|android-host|android-consumer|android-live) ;;
   *) usage >&2; exit 2 ;;
 esac
 [[ $# -le 2 ]] || { usage >&2; exit 2; }
 case $(uname -s):$suite in
   Darwin:*) extension=dylib ;;
   Linux:android-*) extension=so ;;
-  *) fail 'Choose android-host or android-consumer on Linux. Apple suites require macOS.' ;;
+  *) fail 'Choose android-host, android-consumer or android-live on Linux. Apple suites require macOS.' ;;
 esac
 
 script="$(cd "$(dirname "$0")" && pwd)/native-reference.sh"
@@ -214,6 +216,11 @@ if [[ $mode = run ]]; then
       [[ -f $file ]] || fail "Missing required firmware file at $file."
     done
   fi
+fi
+
+if [[ $suite = android-live ]]; then
+  python3 -B testing/kotlin/test-tools/run-jvm.py --reference "$mode"
+  exit 0
 fi
 
 for selected in apple-host apple-live android-host android-consumer; do
