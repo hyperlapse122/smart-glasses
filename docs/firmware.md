@@ -9,7 +9,9 @@ scheduled and manual runs. Use a single runner account on each machine.
 Use one dedicated macOS runner with Renode, Xcode, Python 3.11 or later,
 Rust, JDK 21, Kotlin and the dependency caches listed by
 `scripts/native-reference.sh --help`. The local Rust workspace uses its own lockfile.
-The tests do not download release files.
+The tests do not download release files. The bridge suite needs a local
+network interface with a non-loopback IPv4 address. The reference job
+fails when that prerequisite is missing.
 
 To check the bundled schema and scenarios without starting a board,
 run `testing/firmware/bin/even-emu doctor`. The launcher uses Cargo's
