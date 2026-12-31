@@ -236,3 +236,25 @@ pub fn wait_for_g2_reply(
     }
     panic!("timed out waiting for {label}");
 }
+
+pub struct ScopedSession(EmulatorSession);
+
+impl std::ops::Deref for ScopedSession {
+    type Target = EmulatorSession;
+    fn deref(&self) -> &Self::Target {
+        &self.0
+    }
+}
+
+impl Drop for ScopedSession {
+    fn drop(&mut self) {
+        self.0.stop();
+    }
+}
+
+pub fn isolated(
+    _: &'static Shared,
+    config: impl FnOnce() -> Option<EmulatorConfig>,
+) -> Option<ScopedSession> {
+    config().map(|cfg| ScopedSession(started(cfg)))
+}

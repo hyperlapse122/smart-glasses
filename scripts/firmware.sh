@@ -17,6 +17,16 @@ cd "$dir"
 export EVEN_REQUIRE_RENODE=1
 python3 - <<'PY'
 from pathlib import Path
+for name in ("session", "wire_events"):
+    test = Path(f"crates/even-emulator-core/tests/{name}.rs")
+    source = test.read_text().replace("use std::sync::MutexGuard;", "")
+    source = source.replace("MutexGuard<'static, EmulatorSession>", "common::ScopedSession")
+    source = source.replace("{Shared, shared}", "{Shared, isolated as shared}")
+    if "common::ScopedSession" not in source or "isolated as shared" not in source:
+        raise SystemExit(f"Cannot isolate {test}")
+    if name == "wire_events":
+        source = source.replace("use even_emulator_core::session::EmulatorSession;", "")
+    test.write_text(source)
 p=Path("Cargo.toml")
 p.write_text(p.read_text().replace('"crates/*"',','.join('"crates/even-'+x+'"' for x in ['testing','sdk','lc3','protocol','emulator-core','emulator-bridge'])).replace('gpui-kit = "1"',''))
 p=Path('crates/even-testing/Cargo.toml')
@@ -31,5 +41,11 @@ case ${1:-contract} in
   contract) cargo test -p even-testing --test board -- dual_lens_contract --exact ;;
   displays) cargo test -p even-emulator-core --test renode_g2_display --test renode_g2_evenhub --test renode_g2_lens_input -- --test-threads=1 ;;
   ring) cargo test -p even-emulator-core --test renode_r1_board --test renode_r1_touch --test renode_r1_sensors -- --test-threads=1 ;;
+  boards)
+    failed=0
+    while read -r suite; do
+      cargo test -p even-emulator-core --test "$suite" -- --test-threads=1 || failed=1
+    done < ../../testing/board-suites.txt
+    exit "$failed" ;;
   *) echo "Unknown firmware suite: $1" >&2; exit 2 ;;
 esac
