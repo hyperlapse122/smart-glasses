@@ -1,0 +1,274 @@
+{
+  "messages": {
+    "OnboardingDataPackage": [
+      [1,"commandId","int",false],
+      [2,"magicRandom","int",false],
+      [3,"config","OnboardingConfig",false],
+      [4,"heartbeat","OnboardingHeartbeat",false],
+      [5,"event","OnboardingEvent",false]
+    ],
+    "OnboardingConfig": [
+      [1,"processId","int",false],
+      [3,"touchProcess","OnboardingTouchProcess",false]
+    ],
+    "OnboardingTouchProcess": [
+      [1,"subProcessId","int",false]
+    ],
+    "OnboardingHeartbeat": [
+      [1,"errorCode","int",false]
+    ],
+    "OnboardingEvent": [
+      [1,"event","int",false],
+      [2,"eventParam","int",false],
+      [3,"errorCode","int",false]
+    ],
+    "logger_main_msg_ctx": [
+      [1,"cmd","int",false],
+      [2,"magicRandom","int",false],
+      [3,"enable","int",false],
+      [4,"levelMsg","ble_trans_level_msg",false],
+      [6,"listMsg","request_filelist_msg",false],
+      [7,"delMsg","delete_file_msg",false]
+    ],
+    "ble_trans_level_msg": [
+      [1,"bleTransLevel","int",false]
+    ],
+    "request_filelist_msg": [],
+    "delete_file_msg": [
+      [1,"fileName","string",false]
+    ],
+    "tracepoint_main_msg_ctx": [
+      [1,"cmd","int",false],
+      [2,"magicRandom","int",false],
+      [3,"listMsg","tracepoint_filelist_msg",false],
+      [4,"delMsg","tracepoint_delete_file_msg",false],
+      [5,"respMsg","tracepoint_common_rsp_msg",false]
+    ],
+    "tracepoint_filelist_msg": [],
+    "tracepoint_delete_file_msg": [
+      [1,"fileName","string",false]
+    ],
+    "tracepoint_common_rsp_msg": [
+      [1,"result","int",false]
+    ],
+    "AudioReportDataPackage": [
+      [1,"commandId","int",false],
+      [2,"magicRandom","int",false],
+      [3,"ctrl","AudioReportControl",false],
+      [4,"statusNotify","AudioReportStatusNotify",false],
+      [5,"commResp","AudioReportCommResp",false]
+    ],
+    "AudioReportControl": [
+      [1,"cmd","int",false],
+      [2,"promptText","string",false]
+    ],
+    "AudioReportStatusNotify": [
+      [1,"result","int",false]
+    ],
+    "AudioReportCommResp": [
+      [1,"errCode","int",false]
+    ],
+    "module_configure_main_msg_ctx": [
+      [1,"cmd","int",false],
+      [2,"magicRandom","int",false],
+      [3,"SysGeneralSetting","send_system_general_setting",false],
+      [4,"DashboardGeneralSetting","dashboard_general_setting",false]
+    ],
+    "send_system_general_setting": [
+      [1,"languageIndex","int",false]
+    ],
+    "dashboard_general_setting": [
+      [1,"autoCloseValue","int",false]
+    ],
+    "sync_info_main_msg_ctx": [
+      [1,"cmdList","int",false],
+      [2,"magicRandom","int",false],
+      [3,"dataMsg","sync_info_data_msg",false]
+    ],
+    "sync_info_data_msg": [
+      [1,"backgroundAppID","int",false],
+      [2,"foregroundAppID","int",false]
+    ],
+    "GlassesCaseDataPackage": [
+      [1,"commandId","int",false],
+      [2,"magicRandom","int",false],
+      [3,"caseInfo","GlassesCaseInfo",false]
+    ],
+    "GlassesCaseInfo": [
+      [1,"soc","int",false],
+      [2,"chargeStatus","int",false],
+      [3,"lidStatus","int",false],
+      [4,"inCaseStatus","int",false],
+      [5,"errorCode","int",false]
+    ],
+    "RingDataPackage": [
+      [1,"commandId","int",false],
+      [2,"magicRandom","int",false],
+      [3,"event","RingEvent",false],
+      [4,"rawData","RingRawData",false]
+    ],
+    "RingEvent": [
+      [1,"ringMac","bytes",false],
+      [2,"eventId","int",false],
+      [3,"eventParam","int",false],
+      [4,"errorCode","int",false]
+    ],
+    "RingRawData": [
+      [1,"battery","int",false],
+      [2,"chargeStates","int",false],
+      [3,"hr","int",false],
+      [4,"hrTimestamp","int",false],
+      [5,"spo2","int",false],
+      [6,"spo2Timestamp","int",false],
+      [7,"hrv","int",false],
+      [8,"hrvTimestamp","int",false],
+      [9,"temp","int",false],
+      [10,"tempTimestamp","int",false],
+      [11,"actKcal","int",false],
+      [12,"actKcalTimestamp","int",false],
+      [13,"allKcal","int",false],
+      [14,"allKcalTimestamp","int",false],
+      [15,"steps","int",false],
+      [16,"stepsTimestamp","int",false],
+      [17,"errorCode","int",false]
+    ],
+    "TerminalDataPackage": [
+      [1,"commandId","int",false],
+      [2,"magicRandom","int",false],
+      [3,"open","TerminalOpenContext",false],
+      [4,"close","TerminalClose",false],
+      [5,"asrResult","TerminalAsrResult",false],
+      [6,"sessionStateUpdate","TerminalSessionStateUpdate",false],
+      [7,"contentUpsert","TerminalContentUpsert",false],
+      [8,"query","TerminalQuery",false],
+      [10,"sessionListUpdate","TerminalSessionList",false],
+      [11,"operationResult","TerminalOperationResult",false],
+      [12,"sessionChange","TerminalSessionChange",false],
+      [13,"sessionResult","TerminalOperationResult",false],
+      [14,"contentSync","TerminalContentSync",false],
+      [15,"errorMsg","TerminalErrorMsg",false],
+      [16,"newSessionStart","TerminalNewSessionStart",false],
+      [20,"startRequest","bytes",false],
+      [21,"exitNotify","bytes",false],
+      [22,"voiceInput","TerminalVoiceInput",false],
+      [23,"queryReply","TerminalQueryReply",false],
+      [24,"agentInterrupt","TerminalAgentInterrupt",false],
+      [25,"sessionSwitchRequest","TerminalSessionSwitchRequest",false],
+      [26,"newSessionRequest","TerminalNewSessionRequest",false],
+      [27,"newSessionCancel","bytes",false],
+      [28,"displayState","TerminalDisplayState",false],
+      [29,"agentFilter","TerminalAgentFilterSync",false],
+      [30,"listFocus","TerminalListFocus",false],
+      [31,"overlayFocus","TerminalOverlayFocus",false],
+      [32,"awaitUserDismiss","TerminalAwaitUserDismiss",false],
+      [33,"thinkingWordSync","TerminalThinkingWordSync",false],
+      [40,"commResp","TerminalCommResp",false],
+      [41,"heartbeat","bytes",false]
+    ],
+    "TerminalSessionList": [
+      [1,"currentSessionId","int",false],
+      [2,"sessions","TerminalSession",true]
+    ],
+    "TerminalSession": [
+      [1,"sessionId","int",false],
+      [2,"title","string",false],
+      [3,"agentId","int",false],
+      [4,"state","int",false]
+    ],
+    "TerminalAgent": [
+      [1,"agentId","int",false],
+      [2,"displayName","string",false]
+    ],
+    "TerminalOpenContext": [
+      [1,"agents","TerminalAgent",true],
+      [2,"sessionList","TerminalSessionList",false]
+    ],
+    "TerminalClose": [
+      [1,"errCode","int",false]
+    ],
+    "TerminalAsrResult": [
+      [1,"text","string",false],
+      [2,"sentenceFinal","int",false],
+      [3,"allFinal","int",false]
+    ],
+    "TerminalSessionStateUpdate": [
+      [1,"sessionId","int",false],
+      [2,"state","int",false]
+    ],
+    "TerminalContentUpsert": [
+      [1,"sessionId","int",false],
+      [2,"contentId","int",false],
+      [3,"kind","int",false],
+      [4,"text","string",false]
+    ],
+    "TerminalQuery": [
+      [1,"queryId","int",false],
+      [2,"question","string",false],
+      [3,"options","TerminalOption",true],
+      [4,"sessionId","int",false]
+    ],
+    "TerminalOption": [
+      [1,"id","int",false],
+      [2,"text","string",false]
+    ],
+    "TerminalErrorMsg": [
+      [1,"errCode","int",false]
+    ],
+    "TerminalOperationResult": [
+      [1,"result","int",false]
+    ],
+    "TerminalSessionChange": [
+      [1,"sessionId","int",false]
+    ],
+    "TerminalContentSync": [
+      [1,"sessionId","int",false],
+      [2,"phase","int",false]
+    ],
+    "TerminalNewSessionStart": [
+      [1,"agentId","int",false]
+    ],
+    "TerminalVoiceInput": [
+      [1,"cmd","int",false]
+    ],
+    "TerminalQueryReply": [
+      [1,"queryId","int",false],
+      [2,"optionId","int",false]
+    ],
+    "TerminalAgentInterrupt": [
+      [1,"sessionId","int",false]
+    ],
+    "TerminalSessionSwitchRequest": [
+      [1,"sessionId","int",false],
+      [2,"fromNotification","int",false]
+    ],
+    "TerminalNewSessionRequest": [
+      [1,"agentId","int",false]
+    ],
+    "TerminalDisplayState": [
+      [1,"state","int",false],
+      [2,"sessionId","int",false],
+      [3,"overlay","int",false]
+    ],
+    "TerminalAgentFilterSync": [
+      [1,"agentId","int",false]
+    ],
+    "TerminalListFocus": [
+      [1,"focusedIndex","int",false]
+    ],
+    "TerminalOverlayFocus": [
+      [1,"overlay","int",false],
+      [2,"focusedIndex","int",false]
+    ],
+    "TerminalAwaitUserDismiss": [
+      [1,"sessionId","int",false]
+    ],
+    "TerminalThinkingWordSync": [
+      [1,"sessionId","int",false],
+      [2,"thinkingWord","string",false]
+    ],
+    "TerminalCommResp": [
+      [1,"errCode","int",false]
+    ]
+  },
+  "enums": {}
+}

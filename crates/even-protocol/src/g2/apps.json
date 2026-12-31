@@ -1,0 +1,341 @@
+{
+  "messages": {
+    "AppEmpty": [],
+    "LanguageItem": [
+      [1,"key","string",false],
+      [2,"text","string",false]
+    ],
+    "TranslateDataPackage": [
+      [1,"commandId","int",false],
+      [2,"magicRandom","int",false],
+      [3,"ctrl","TranslateControl",false],
+      [4,"result","TranslateResult",false],
+      [5,"notify","TranslateNotify",false],
+      [6,"modeSwitch","TranslateModeSwitch",false],
+      [7,"resp","TranslateResp",false],
+      [8,"heartbeat","AppEmpty",false],
+      [9,"langSwitchReq","TranslateLangSwitchRequest",false],
+      [10,"langSwitchRsp","TranslateLangSwitchResponse",false]
+    ],
+    "TranslateControl": [
+      [1,"cmd","int",false],
+      [2,"languagePair","string",false],
+      [3,"useAudio","int",false],
+      [4,"errorCode","int",false],
+      [5,"langList","LanguageItem",true],
+      [6,"srcKey","string",false],
+      [7,"dstKey","string",false]
+    ],
+    "TranslateResult": [
+      [1,"srcText","string",false],
+      [2,"dstText","string",false],
+      [3,"errorCode","int",false],
+      [4,"endFlag","int",false],
+      [5,"speaker","string",false]
+    ],
+    "TranslateNotify": [
+      [1,"cmd","int",false],
+      [2,"errorCode","int",false]
+    ],
+    "TranslateModeSwitch": [
+      [1,"mode","int",false]
+    ],
+    "TranslateResp": [
+      [1,"errorCode","int",false]
+    ],
+    "TranslateLangSwitchRequest": [
+      [1,"langKey","string",false]
+    ],
+    "TranslateLangSwitchResponse": [
+      [1,"errorCode","int",false]
+    ],
+    "TelepromptDataPackage": [
+      [1,"commandId","int",false],
+      [2,"magicRandom","int",false],
+      [3,"ctrl","TelepromptControl",false],
+      [4,"fileList","TelepromptFileList",false],
+      [5,"pageData","TelepromptPageData",false],
+      [6,"aiSync","TelepromptAISync",false],
+      [7,"statusNotify","TelepromptStatusNotify",false],
+      [8,"fileListReq","AppEmpty",false],
+      [9,"fileSelect","TelepromptFileSelect",false],
+      [10,"pageDataReq","TelepromptPageDataRequest",false],
+      [11,"scrollSync","TelepromptScrollSync",false],
+      [12,"commResp","TelepromptCommResp",false],
+      [13,"heartBeat","TelepromptHeartBeat",false],
+      [14,"loadDone","TelepromptPageLoadDone",false],
+      [15,"modeSwitchReq","TelepromptModeSwitchRequest",false],
+      [16,"modeSwitchRsp","TelepromptModeSwitchResponse",false],
+      [17,"endSessionReq","AppEmpty",false],
+      [18,"globalModeUpdate","TelepromptGlobalModeUpdate",false]
+    ],
+    "TelepromptSetting": [
+      [1,"mode","int",false],
+      [2,"startPageId","int",false],
+      [3,"startLineId","int",false],
+      [4,"totalPages","int",false],
+      [5,"totalLines","int",false],
+      [6,"displayWidth","int",false],
+      [7,"scrollIntervalMs","int",false],
+      [8,"countdownSeconds","int",false],
+      [9,"displayLines","int",false],
+      [10,"scrollMode","int",false]
+    ],
+    "TelepromptControl": [
+      [1,"cmd","int",false],
+      [2,"startSettings","TelepromptSetting",false],
+      [3,"errCode","int",false]
+    ],
+    "TelepromptFile": [
+      [1,"fileId","bytes",false],
+      [2,"filename","bytes",false]
+    ],
+    "TelepromptFileList": [
+      [1,"files","TelepromptFile",true],
+      [2,"menuConfig","TelepromptMenuConfig",false]
+    ],
+    "TelepromptMenuConfig": [
+      [1,"menuMode","int",false]
+    ],
+    "TelepromptPageData": [
+      [1,"pageId","int",false],
+      [2,"pageLineCount","int",false],
+      [3,"pageText","string",false]
+    ],
+    "TelepromptAISync": [
+      [1,"pageId","int",false],
+      [2,"lineId","int",false],
+      [3,"charId","int",false]
+    ],
+    "TelepromptStatusNotify": [
+      [1,"cmd","int",false],
+      [2,"errCode","int",false]
+    ],
+    "TelepromptFileSelect": [
+      [1,"fileId","string",false]
+    ],
+    "TelepromptPageDataRequest": [
+      [1,"pageId","int",false]
+    ],
+    "TelepromptScrollSync": [
+      [1,"pageId","int",false],
+      [2,"lineId","int",false]
+    ],
+    "TelepromptCommResp": [
+      [1,"errCode","int",false]
+    ],
+    "TelepromptHeartBeat": [
+      [1,"appPageId","int",false],
+      [2,"appLineId","int",false],
+      [3,"osPageId","int",false],
+      [4,"osLineId","int",false]
+    ],
+    "TelepromptPageLoadDone": [
+      [1,"startPageId","int",false],
+      [2,"endPageId","int",false]
+    ],
+    "TelepromptModeSwitchRequest": [
+      [1,"mode","int",false]
+    ],
+    "TelepromptModeSwitchResponse": [
+      [1,"errCode","int",false]
+    ],
+    "TelepromptGlobalModeUpdate": [
+      [1,"mode","int",false]
+    ],
+    "navigation_main_msg_ctx": [
+      [1,"cmd","int",false],
+      [2,"magicRandom","int",false],
+      [3,"extendInfo","extend_info_msg",false],
+      [4,"list","LocationList_msg",false],
+      [5,"info","basic_info_msg",false],
+      [6,"miniMap","mini_map_msg",false],
+      [7,"maxMap","max_map_msg",false],
+      [8,"selectLocation","os_select_location_msg",false],
+      [9,"viewInfo","view_info_msg",false],
+      [10,"compassInfo","compass_info_msg",false],
+      [11,"switchTransportMethodInfo","switch_transport_method_info_msg",false],
+      [12,"responseInfoMsg","switch_transport_method_response_info_msg",false]
+    ],
+    "extend_info_msg": [
+      [1,"errorCode","int",false],
+      [2,"message","string",false],
+      [3,"errorIndex","int",false]
+    ],
+    "LocationList_msg": [
+      [1,"locationCount","int",false],
+      [2,"locationName","string",true],
+      [3,"locationIcon","int",true],
+      [4,"errorCode","int",false]
+    ],
+    "basic_info_msg": [
+      [1,"directionSignIndex","int",false],
+      [2,"distance","string",false],
+      [3,"roadName","string",false],
+      [4,"spendTime","string",false],
+      [5,"remainDistance","string",false],
+      [6,"etaTime","string",false],
+      [7,"speed","string",false],
+      [8,"navigateWorkMethod","int",false],
+      [9,"errorCode","int",false],
+      [10,"basicInfoIndex","int",false]
+    ],
+    "mini_map_msg": [
+      [1,"mapSize","int",false],
+      [2,"compressMode","int",false],
+      [3,"data","bytes",false],
+      [4,"errorCode","int",false],
+      [7,"sessionId","int",false],
+      [8,"fragmentIndex","int",false],
+      [9,"packetSize","int",false]
+    ],
+    "max_map_msg": [
+      [1,"sessionId","int",false],
+      [2,"totalSize","int",false],
+      [3,"compressMode","int",false],
+      [4,"fragmentIndex","int",false],
+      [5,"packetSize","int",false],
+      [6,"data","bytes",false]
+    ],
+    "os_select_location_msg": [
+      [1,"locationName","string",false],
+      [2,"errorCode","int",false],
+      [3,"index","int",false],
+      [4,"navigateMethod","int",false]
+    ],
+    "view_info_msg": [
+      [1,"viewIndex","int",false]
+    ],
+    "compass_info_msg": [
+      [1,"compassIndex","int",false]
+    ],
+    "switch_transport_method_info_msg": [
+      [1,"method","int",false]
+    ],
+    "switch_transport_method_response_info_msg": [
+      [1,"status","int",false]
+    ],
+    "TranscribeDataPackage": [
+      [1,"commandId","int",false],
+      [2,"magicRandom","int",false],
+      [3,"ctrl","TranscribeControl",false],
+      [4,"result","TranscribeResult",false],
+      [5,"notify","TranscribeNotify",false],
+      [6,"resp","TranscribeResp",false],
+      [7,"heartbeat","TranscribeHeartBeat",false]
+    ],
+    "TranscribeControl": [
+      [1,"cmd","int",false],
+      [2,"noteIdx","int",false],
+      [3,"errorCode","int",false]
+    ],
+    "TranscribeResult": [
+      [1,"text","string",false],
+      [2,"errorCode","int",false],
+      [3,"endFlag","int",false],
+      [4,"speaker","string",false]
+    ],
+    "TranscribeNotify": [
+      [1,"cmd","int",false],
+      [2,"errorCode","int",false]
+    ],
+    "TranscribeResp": [
+      [1,"errorCode","int",false]
+    ],
+    "TranscribeHeartBeat": [
+      [1,"errorCode","int",false]
+    ],
+    "ConversateDataPackage": [
+      [1,"commandId","int",false],
+      [2,"magicRandom","int",false],
+      [3,"ctrl","ConversateControl",false],
+      [4,"prepNoteListRequest","AppEmpty",false],
+      [5,"prepNoteList","ConversatePrepNoteList",false],
+      [6,"prepNoteSelect","ConversatePrepNoteSelect",false],
+      [7,"tagData","ConversateTagData",false],
+      [8,"transcribeData","ConversateTranscribeData",false],
+      [9,"statusNotify","ConversateStatusNotify",false],
+      [10,"commResp","ConversateCommResp",false],
+      [11,"heartBeat","AppEmpty",false],
+      [13,"prepNotePacket","ConversatePrepNotePacket",false],
+      [14,"interfaceSwitchReq","ConversateInterfaceSwitchRequest",false],
+      [15,"interfaceSwitchRsp","ConversateInterfaceSwitchResponse",false],
+      [16,"langSwitchReq","ConversateLangSwitchRequest",false],
+      [17,"langSwitchRsp","ConversateLangSwitchResponse",false],
+      [18,"endSessionReq","AppEmpty",false]
+    ],
+    "ConversateSettings": [
+      [1,"aiCue","int",false],
+      [2,"transcribe","int",false],
+      [3,"autoPopEn","int",false],
+      [4,"useAudio","int",false],
+      [5,"cueDuration","int",false]
+    ],
+    "ConversateControl": [
+      [1,"cmd","int",false],
+      [2,"settings","ConversateSettings",false],
+      [3,"noteInfo","ConversatePrepNote",false],
+      [4,"errorCode","int",false],
+      [7,"proStatus","int",false]
+    ],
+    "ConversatePrepNote": [
+      [1,"title","bytes",false],
+      [2,"totalPackets","int",false]
+    ],
+    "ConversateCommResp": [
+      [1,"errorCode","int",false]
+    ],
+    "ConversateStatusNotify": [
+      [1,"cmd","int",false],
+      [2,"errorCode","int",false]
+    ],
+    "ConversateTagData": [
+      [1,"tagType","int",false],
+      [2,"tagText","string",false],
+      [4,"tagId","int",false]
+    ],
+    "ConversateTranscribeData": [
+      [1,"transcribeText","string",false],
+      [2,"transcribeEndFlag","int",false]
+    ],
+    "ConversatePrepNoteList": [
+      [1,"list","ConversateNote",true],
+      [2,"selectId","int",false],
+      [3,"menuConfig","ConversateMenuConfig",false]
+    ],
+    "ConversateNote": [
+      [1,"id","int",false],
+      [2,"title","bytes",false]
+    ],
+    "ConversateMenuConfig": [
+      [1,"transcribe","int",false],
+      [2,"aiCue","int",false],
+      [3,"langList","LanguageItem",true],
+      [4,"curLangKey","bytes",false]
+    ],
+    "ConversatePrepNoteSelect": [
+      [1,"isSkip","int",false],
+      [2,"selectId","int",false]
+    ],
+    "ConversatePrepNotePacket": [
+      [1,"packetIndex","int",false],
+      [2,"text","string",false]
+    ],
+    "ConversateInterfaceSwitchRequest": [
+      [1,"transcribe","int",false],
+      [2,"aiCue","int",false]
+    ],
+    "ConversateInterfaceSwitchResponse": [
+      [1,"errCode","int",false],
+      [2,"transcribe","int",false],
+      [3,"aiCue","int",false]
+    ],
+    "ConversateLangSwitchRequest": [
+      [1,"langKey","string",false]
+    ],
+    "ConversateLangSwitchResponse": [
+      [1,"errCode","int",false]
+    ]
+  },
+  "enums": {}
+}

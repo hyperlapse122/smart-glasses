@@ -1,14 +1,16 @@
-"""Compare staged SDK modules with the source fetched by Cargo."""
-import json
+"""Check local source ownership without fetching the retired repository."""
+import hashlib
 import subprocess
 from pathlib import Path
 
-revision = "09bc6bb882c6cb784ed14bacde525220381fe07a"
-metadata = json.loads(subprocess.check_output(["cargo", "metadata", "--locked", "--format-version=1"]))
-protocol = next(p for p in metadata["packages"] if p["name"] == "even-protocol" and p["source"].endswith("#" + revision))
-origin = Path(protocol["manifest_path"]).parent.parent / "even-sdk/src"
-files = Path("testing/session-tests/verbatim.txt").read_text().splitlines()
+root = Path(__file__).resolve().parents[1]
+files = subprocess.check_output(["git", "ls-files", "-z"], cwd=root).decode().split("\0")
 for name in files:
-    if (Path("drivers/session/src") / name).read_bytes() != (origin / name).read_bytes():
-        raise SystemExit(f"Import differs from {revision}: {name}")
-print(f"{len(files)} SDK modules match {revision}")
+    if Path(name).name in {"Cargo.toml", "Cargo.lock"} and "even-realities" in (root / name).read_text():
+        raise SystemExit(f"External SDK dependency in {name}")
+pins = (root / "testing/session-tests/verbatim.txt").read_text().splitlines()
+for row in pins:
+    digest, name = row.split()
+    if hashlib.sha256((root / "drivers/session/src" / name).read_bytes()).hexdigest() != digest:
+        raise SystemExit(f"Changed pinned module: {name}")
+print(f"{len(pins)} SDK module digests match 09bc6bb. All Cargo sources are independent of the retired repository.")

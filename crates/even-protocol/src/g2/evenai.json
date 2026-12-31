@@ -1,0 +1,253 @@
+{
+  "messages": {
+    "EvenAIDataPackage": [
+      [4,"vadInfo","EvenAIVADInfo",false],
+      [5,"askInfo","EvenAIAskInfo",false],
+      [6,"analyseInfo","EvenAIAnalyseInfo",false],
+      [7,"replyInfo","EvenAIReplyInfo",false],
+      [8,"skillInfo","EvenAISkillInfo",false],
+      [9,"promptInfo","EvenAIPromptInfo",false],
+      [10,"event","EvenAIEvent",false],
+      [11,"heartbeat","EvenAIHeartbeat",false],
+      [12,"resp","EvenAICommRsp",false],
+      [15,"homeInfo","EvenAIHomeInfo",false],
+      [16,"history","EvenAIHistory",false],
+      [17,"agentMenu","EvenAIAgentMenu",false],
+      [18,"agentMenuReq","EvenAIAgentMenuReq",false],
+      [19,"agentSwitchReq","EvenAIAgentSwitchRequest",false],
+      [20,"agentSwitchRsp","EvenAIAgentSwitchResponse",false],
+      [21,"agentSwitchInfo","EvenAIAgentSwitchInfo",false]
+    ],
+    "EvenAIConfig": [
+      [3,"errorCode","int",false]
+    ],
+    "EvenAIVADInfo": [
+      [1,"vadStatus","int",false],
+      [2,"errorCode","int",false]
+    ],
+    "EvenAIAskInfo": [
+      [1,"cmdCnt","int",false],
+      [2,"streamEnable","int",false],
+      [3,"textMode","int",false],
+      [4,"text","string",false],
+      [5,"errorCode","int",false],
+      [6,"replaceFrom","int",false],
+      [7,"turnId","int",false],
+      [8,"id","int",false]
+    ],
+    "EvenAIReplyInfo": [
+      [1,"cmdCnt","int",false],
+      [2,"streamEnable","int",false],
+      [3,"textMode","int",false],
+      [4,"text","string",false],
+      [5,"errorCode","int",false],
+      [6,"fTextEnd","int",false],
+      [8,"turnId","int",false],
+      [9,"id","int",false]
+    ],
+    "EvenAIAnalyseInfo": [
+      [1,"errorCode","int",false]
+    ],
+    "EvenAIPromptInfo": [
+      [1,"promptType","int",false],
+      [2,"errorCode","int",false],
+      [3,"turnId","int",false],
+      [4,"id","int",false],
+      [5,"text","string",false]
+    ],
+    "EvenAISkillInfo": [
+      [1,"streamEnable","int",false],
+      [2,"skillId","int",false],
+      [3,"skillParam","int",false],
+      [4,"text","string",false],
+      [5,"errorCode","int",false],
+      [6,"fTextEnd","int",false],
+      [7,"skillInstanceId","int",false],
+      [8,"actionUi","EvenAISkillActionUI",false],
+      [9,"itemListUi","EvenAISkillItemListUI",false],
+      [10,"valueUi","EvenAISkillValueUI",false],
+      [11,"featureUi","EvenAISkillFeatureUI",false],
+      [13,"turnId","int",false],
+      [14,"id","int",false]
+    ],
+    "EvenAISkillActionUI": [
+      [1,"primaryText","string",false],
+      [2,"secondaryText","string",false],
+      [3,"actions","EvenAISkillActionItem",true],
+      [4,"focusedActionId","int",false],
+      [5,"selectionMode","int",false],
+      [6,"selectedActionIds","int",true],
+      [7,"minSelectionCount","int",false],
+      [8,"maxSelectionCount","int",false]
+    ],
+    "EvenAISkillActionItem": [
+      [1,"actionId","int",false],
+      [2,"text","string",false]
+    ],
+    "EvenAISkillItemListUI": [
+      [1,"resultText","string",false],
+      [2,"textList","EvenAISkillTextList",false],
+      [3,"todoList","EvenAISkillTodoList",false],
+      [4,"calendarList","EvenAISkillCalendarList",false]
+    ],
+    "EvenAISkillTextList": [
+      [1,"items","string",true],
+      [2,"secondaryTexts","string",true]
+    ],
+    "EvenAISkillTodoList": [
+      [1,"items","EvenAITodoItem",true]
+    ],
+    "EvenAITodoItem": [
+      [1,"title","string",false],
+      [2,"dueTimeText","string",false],
+      [3,"completed","bool",false]
+    ],
+    "EvenAISkillCalendarList": [
+      [1,"items","EvenAICalendarItem",true]
+    ],
+    "EvenAICalendarItem": [
+      [1,"title","string",false],
+      [2,"timeText","string",false],
+      [3,"locationText","string",false]
+    ],
+    "EvenAISkillValueUI": [
+      [1,"brightnessPercent","int",false],
+      [2,"distance","int",false],
+      [3,"heightLevel","int",false],
+      [4,"resultText","string",false]
+    ],
+    "EvenAISkillFeatureUI": [
+      [1,"feature","int",false],
+      [2,"primaryText","string",false],
+      [3,"secondaryText","string",false]
+    ],
+    "EvenAIEvent": [
+      [1,"event","int",false],
+      [2,"errorCode","int",false],
+      [3,"longPressInfo","EvenAILongPressInfo",false],
+      [4,"skillActionInfo","EvenAISkillActionInfo",false],
+      [5,"skillActionConfirmTimeoutInfo","EvenAISkillActionConfirmTimeoutInfo",false],
+      [6,"skillActionCancelInfo","EvenAISkillActionCancelInfo",false],
+      [7,"suggestionConfirmInfo","EvenAISuggestionConfirmInfo",false]
+    ],
+    "EvenAILongPressInfo": [
+      [1,"durationType","int",false]
+    ],
+    "EvenAISkillActionInfo": [
+      [1,"skillInstanceId","int",false],
+      [2,"selectedActionIds","int",true]
+    ],
+    "EvenAISkillActionConfirmTimeoutInfo": [
+      [1,"skillInstanceId","int",false]
+    ],
+    "EvenAISkillActionCancelInfo": [
+      [1,"skillInstanceId","int",false]
+    ],
+    "EvenAISuggestionConfirmInfo": [
+      [1,"suggestionId","int",false]
+    ],
+    "EvenAIHeartbeat": [
+      [1,"hbCnt","int",false],
+      [2,"errorCode","int",false]
+    ],
+    "EvenAICommRsp": [
+      [1,"errorCode","int",false]
+    ],
+    "EvenAIHomeInfo": [
+      [1,"greeting","string",false],
+      [2,"suggestions","EvenAISuggestion",true],
+      [3,"errorCode","int",false]
+    ],
+    "EvenAISuggestion": [
+      [1,"suggestionId","int",false],
+      [2,"text","string",false]
+    ],
+    "EvenAIHistory": [
+      [1,"packetType","int",false],
+      [2,"pageRequest","EvenAIHistoryPageRequest",false],
+      [3,"pageItem","EvenAIHistoryPageItem",false],
+      [4,"pageEnd","EvenAIHistoryPageEnd",false],
+      [5,"topic","EvenAIHistoryTopic",false],
+      [6,"deleteRecord","EvenAIDeleteRecord",false],
+      [7,"errorCode","int",false],
+      [8,"deleteTopic","EvenAIDeleteTopic",false]
+    ],
+    "EvenAIHistoryPageRequest": [
+      [1,"requestId","int",false],
+      [2,"direction","int",false],
+      [3,"anchorId","int",false],
+      [4,"maxRecords","int",false]
+    ],
+    "EvenAIHistoryPageItem": [
+      [1,"requestId","int",false],
+      [2,"direction","int",false],
+      [3,"itemIndex","int",false],
+      [4,"topic","EvenAIHistoryTopic",false],
+      [5,"record","EvenAIHistoryRecord",false]
+    ],
+    "EvenAIHistoryPageEnd": [
+      [1,"requestId","int",false],
+      [2,"direction","int",false],
+      [3,"status","int",false],
+      [4,"itemCount","int",false],
+      [5,"hasOlder","bool",false],
+      [6,"hasNewer","bool",false]
+    ],
+    "EvenAIHistoryTopic": [
+      [1,"topicId","int",false],
+      [2,"anchorId","int",false],
+      [3,"title","string",false],
+      [4,"startAtUtcS","int",false],
+      [5,"endAtUtcS","int",false],
+      [6,"recordCount","int",false],
+      [7,"timeText","string",false]
+    ],
+    "EvenAIHistoryRecord": [
+      [1,"createdAtUtcS","int",false],
+      [2,"ask","EvenAIAskInfo",false],
+      [3,"reply","EvenAIReplyInfo",false],
+      [4,"skill","EvenAISkillInfo",false],
+      [5,"prompt","EvenAIPromptInfo",false],
+      [6,"agentSwitchInfo","EvenAIAgentSwitchInfo",false]
+    ],
+    "EvenAIDeleteRecord": [
+      [1,"id","int",false],
+      [2,"createdAtUtcS","int",false]
+    ],
+    "EvenAIDeleteTopic": [
+      [1,"topicId","int",false],
+      [2,"anchorId","int",false],
+      [3,"startAtUtcS","int",false],
+      [4,"endAtUtcS","int",false],
+      [5,"recordCount","int",false]
+    ],
+    "EvenAIAgentMenu": [
+      [1,"revision","int",false],
+      [2,"currentAgentId","int",false],
+      [3,"items","EvenAIAgentItem",true]
+    ],
+    "EvenAIAgentItem": [
+      [1,"agentId","int",false],
+      [2,"name","string",false]
+    ],
+    "EvenAIAgentMenuReq": [],
+    "EvenAIAgentSwitchRequest": [
+      [1,"requestId","int",false],
+      [2,"revision","int",false],
+      [3,"agentId","int",false]
+    ],
+    "EvenAIAgentSwitchResponse": [
+      [1,"requestId","int",false],
+      [2,"result","int",false],
+      [3,"revision","int",false],
+      [4,"currentAgentId","int",false]
+    ],
+    "EvenAIAgentSwitchInfo": [
+      [1,"id","int",false],
+      [2,"primaryText","string",false],
+      [3,"secondaryText","string",false],
+      [4,"anchorId","int",false]
+    ]
+  },
+  "enums": {}
+}
