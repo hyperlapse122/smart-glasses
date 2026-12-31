@@ -18,3 +18,10 @@ session_report.rs
 tests/lifecycle.rs
 tests/session_hardening.rs
 traffic.rs
+device_settings/local_tools.rs
+device_settings/ticket.rs
+even_ai.rs
+even_ai/requests.rs
+even_ai/voice.rs
+notifications/capture.rs
+notifications/settings.rs
