@@ -1,5 +1,7 @@
 use smart_glasses::{Ble, Error};
 
+pub mod peers;
+
 #[derive(Clone, Copy, Default, PartialEq, Eq)]
 enum Link {
     #[default]
