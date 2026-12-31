@@ -6,8 +6,19 @@ The app, root workspace and firmware harness each have a lockfile.
 After a dependency change, check all three with `cargo metadata --locked
 --format-version=1` from their respective directories.
 
-Before a release, run `cargo package --locked -p 'smart-glasses*'`.
-Cargo verifies the six archives using a temporary local registry.
+Before a release, check the archives and their consumers from the repository root.
+
+```sh
+cargo fetch --locked
+cargo package --locked -p 'smart-glasses*'
+python3 scripts/check-packages.py
+```
+
+Cargo verifies the six archives using a temporary local registry. The script
+checks references in the packaged notices and builds a separate Rust library
+offline with each combination of `even` and `uniffi`. It calls the binding
+export macro when enabled and checks the resulting dependency trees.
+
 Keep the three session test vectors identical to the audio fixtures so
 the unpacked crates can run their tests independently. Verify the full
 history with `scripts/check-public.py --history` on a complete clone.
