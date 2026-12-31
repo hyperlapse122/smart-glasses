@@ -36,3 +36,18 @@ preserves research notes and source attribution. Use the instructions in
 this README and the firmware guide for current builds.
 
 See [workspace and CI](docs/structure.md) for the recorders comparison.
+
+## Choose a driver
+
+The default `smart-glasses` build re-exports the traits from
+`smart-glasses-core`. Enable `even` for `smart_glasses::even::Driver`
+and its `session` module. Rust callers do not need UniFFI.
+
+To generate native bindings, enable `uniffi` and call
+`uniffi::setup_scaffolding!()` followed by `smart_glasses::export_bindings!()`
+in your app library. See the [consumer manifest](testing/app/consumer/Cargo.toml)
+and [examples](examples/README.md). Swift and Kotlin use the same app library.
+Only the Rust crates participate in the [release workflow](docs/maintenance.md).
+
+See [repository layout](docs/structure.md), [contributing](CONTRIBUTING.md)
+and [security reporting](SECURITY.md).
