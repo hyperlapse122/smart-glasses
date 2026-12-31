@@ -127,6 +127,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "board-cache"
+version = "0.1.0"
+dependencies = [
+ "even-protocol",
+ "flate2",
+ "futures-channel",
+ "glasses-session",
+ "serde_json",
+ "tempfile",
+ "thiserror",
+]
+
+[[package]]
 name = "bytes"
 version = "1.12.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"

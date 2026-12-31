@@ -1179,3 +1179,129 @@ actions/action.tools.set-weather	ported	drivers/session/src/device_settings/loca
 actions/action.tools.start-ble-bridge	excluded			Native example action without an SDK handler. Platform UI and service ownership stay with the app.
 actions/action.tools.stop-ble-bridge	excluded			Native example action without an SDK handler. Platform UI and service ownership stay with the app.
 actions/action.tools.update-notification-prefs	ported	drivers/session/src/lib.rs	testing/session-tests/tests/offline_actions.rs	Host dispatch, empty input before connection matches 09bc6bb
+firmware-tests/crates/even-sdk/tests/firmware_cache.rs:69	ported	testing/board-cache/tests/firmware_cache.rs	testing/board-cache/tests/firmware_cache.rs	release_metadata_matches_repository_manifests
+firmware-tests/crates/even-sdk/tests/firmware_cache.rs:115	ported	testing/board-cache/tests/firmware_cache.rs	testing/board-cache/tests/firmware_cache.rs	spec_rejects_unsafe_paths_bad_sizes_digests_and_duplicate_artifacts
+firmware-tests/crates/even-sdk/tests/firmware_cache.rs:172	ported	testing/board-cache/tests/firmware_cache.rs	testing/board-cache/tests/firmware_cache.rs	https_metadata_redacts_credentials_query_and_fragment
+firmware-tests/crates/even-sdk/tests/firmware_cache.rs:195	ported	testing/board-cache/tests/firmware_cache.rs	testing/board-cache/tests/firmware_cache.rs	offline_cache_distinguishes_miss_corruption_and_repair
+firmware-tests/crates/even-sdk/tests/firmware_cache.rs:228	ported	testing/board-cache/tests/firmware_cache.rs	testing/board-cache/tests/firmware_cache.rs	reads_legacy_artifacts_by_name_and_rejects_incomplete_versions
+firmware-tests/crates/even-sdk/tests/firmware_cache.rs:256	ported	testing/board-cache/tests/firmware_cache.rs	testing/board-cache/tests/firmware_cache.rs	failed_and_cancelled_imports_preserve_cached_bytes
+firmware-tests/crates/even-sdk/tests/firmware_cache.rs:304	ported	testing/board-cache/tests/firmware_cache.rs	testing/board-cache/tests/firmware_cache.rs	failed_publish_cleans_staging_and_keeps_legacy_cache_readable
+firmware-tests/crates/even-sdk/tests/firmware_cache.rs:322	ported	testing/board-cache/tests/firmware_cache.rs	testing/board-cache/tests/firmware_cache.rs	simultaneous_imports_publish_complete_snapshots
+firmware-tests/crates/even-sdk/tests/firmware_cache.rs:347	ported	testing/board-cache/tests/firmware_cache.rs	testing/board-cache/tests/firmware_cache.rs	cache_rejects_symlinked_version_members_and_output_directories
+firmware-tests/crates/even-sdk/tests/firmware_cache.rs:466	ported	testing/board-cache/tests/firmware_cache.rs	testing/board-cache/tests/firmware_cache.rs	zip_extracts_requested_members_only_with_comment_and_trailer
+firmware-tests/crates/even-sdk/tests/firmware_cache.rs:495	ported	testing/board-cache/tests/firmware_cache.rs	testing/board-cache/tests/firmware_cache.rs	zip_validates_all_entries_even_with_a_forged_count
+firmware-tests/crates/even-sdk/tests/firmware_cache.rs:559	ported	testing/board-cache/tests/firmware_cache.rs	testing/board-cache/tests/firmware_cache.rs	zip_rejects_duplicate_missing_and_mismatched_local_headers
+firmware-tests/crates/even-sdk/tests/firmware_cache.rs:584	ported	testing/board-cache/tests/firmware_cache.rs	testing/board-cache/tests/firmware_cache.rs	zip_checks_method_crc_pin_and_deflate_output_limits
+firmware-tests/crates/even-sdk/tests/firmware_cache.rs:629	ported	testing/board-cache/tests/firmware_cache.rs	testing/board-cache/tests/firmware_cache.rs	r1_import_pins_both_archive_and_member_before_replacing_cache
+firmware-tests/crates/even-sdk/tests/firmware_cache.rs:720	ported	testing/board-cache/tests/firmware_cache.rs	testing/board-cache/tests/firmware_cache.rs	explicit_g2_pins_verify_bundle_and_main_before_inspection
+firmware-tests/crates/even-sdk/tests/firmware_cache.rs:775	ported	testing/board-cache/tests/firmware_cache.rs	testing/board-cache/tests/firmware_cache.rs	explicit_r1_pins_require_consistent_nordic_hash_and_metadata
+firmware-tests/crates/even-sdk/tests/firmware_cache.rs:1064	ported	testing/board-cache/tests/firmware_cache.rs	testing/board-cache/tests/firmware_cache.rs	locally_supplied_r1_archives_roundtrip_through_offline_cache
+firmware-tests/crates/even-sdk/tests/firmware_cache.rs:1159	ported	testing/board-cache/tests/firmware_cache.rs	testing/board-cache/tests/firmware_cache.rs	sdk_request_rejects_wrong_role_unknown_source_and_corrupt_entries
+firmware-tests/crates/even-sdk/tests/firmware_cache.rs:1208	ported	testing/board-cache/tests/firmware_cache.rs	testing/board-cache/tests/firmware_cache.rs	sdk_requests_revalidate_cached_g2_and_r1_without_a_transport
+firmware-tests/crates/even-sdk/tests/firmware_source_cases.rs:50	ported	testing/board-cache/tests/firmware_source_cases.rs	testing/board-cache/tests/firmware_source_cases.rs	cache_io_errors_survive_preparation_and_prevent_download_fallback
+firmware-tests/crates/even-sdk/tests/firmware_source_cases.rs:89	ported	testing/board-cache/tests/firmware_source_cases.rs	testing/board-cache/tests/firmware_source_cases.rs	ensure_failure_is_preserved_without_a_hidden_second_read
+firmware-tests/crates/even-sdk/tests/firmware_source_cases.rs:113	ported	testing/board-cache/tests/firmware_source_cases.rs	testing/board-cache/tests/firmware_source_cases.rs	r1_acquisition_rejects_cache_with_a_valid_image_but_no_init_packet
+firmware-tests/crates/even-sdk/tests/firmware_source_cases.rs:151	ported	testing/board-cache/tests/firmware_source_cases.rs	testing/board-cache/tests/firmware_source_cases.rs	official_r1_archives_validate_by_release_and_reject_crossed_init_packets
+sdk/firmware.rs:8	ported	testing/board-cache/src/firmware.rs	testing/board-cache/src/firmware.rs	cache (board cache)
+sdk/firmware.rs:12	ported	testing/board-cache/src/firmware.rs	testing/board-cache/src/firmware.rs	request (board cache)
+sdk/firmware/cache.rs:23	ported	testing/board-cache/src/firmware/cache.rs	testing/board-cache/src/firmware/cache.rs	Artifacts (board cache)
+sdk/firmware/cache.rs:24	ported	testing/board-cache/src/firmware/cache.rs	testing/board-cache/src/firmware/cache.rs	Result (board cache)
+sdk/firmware/cache.rs:27	ported	testing/board-cache/src/firmware/cache.rs	testing/board-cache/src/firmware/cache.rs	CacheError (board cache)
+sdk/firmware/cache.rs:72	ported	testing/board-cache/src/firmware/cache.rs	testing/board-cache/src/firmware/cache.rs	FirmwareCache (board cache)
+sdk/firmware/cache.rs:77	ported	testing/board-cache/src/firmware/cache.rs	testing/board-cache/src/firmware/cache.rs	new (board cache)
+sdk/firmware/cache.rs:90	ported	testing/board-cache/src/firmware/cache.rs	testing/board-cache/src/firmware/cache.rs	read (board cache)
+sdk/firmware/cache.rs:132	ported	testing/board-cache/src/firmware/cache.rs	testing/board-cache/src/firmware/cache.rs	import (board cache)
+sdk/firmware/cache.rs:302	ported	testing/board-cache/src/firmware/cache.rs	testing/board-cache/src/firmware/cache.rs	verify_g2_bundle (board cache)
+sdk/firmware/cache.rs:327	ported	testing/board-cache/src/firmware/cache.rs	testing/board-cache/src/firmware/cache.rs	verify_r1_package (board cache)
+sdk/firmware/cache/spec.rs:8	ported	testing/board-cache/src/firmware/cache/spec.rs	testing/board-cache/src/firmware/cache/spec.rs	Format (board cache)
+sdk/firmware/cache/spec.rs:14	ported	testing/board-cache/src/firmware/cache/spec.rs	testing/board-cache/src/firmware/cache/spec.rs	BytePin (board cache)
+sdk/firmware/cache/spec.rs:48	ported	testing/board-cache/src/firmware/cache/spec.rs	testing/board-cache/src/firmware/cache/spec.rs	Artifact (board cache)
+sdk/firmware/cache/spec.rs:57	ported	testing/board-cache/src/firmware/cache/spec.rs	testing/board-cache/src/firmware/cache/spec.rs	SourceUrl (board cache)
+sdk/firmware/cache/spec.rs:60	ported	testing/board-cache/src/firmware/cache/spec.rs	testing/board-cache/src/firmware/cache/spec.rs	parse (board cache)
+sdk/firmware/cache/spec.rs:72	ported	testing/board-cache/src/firmware/cache/spec.rs	testing/board-cache/src/firmware/cache/spec.rs	as_str (board cache)
+sdk/firmware/cache/spec.rs:135	ported	testing/board-cache/src/firmware/cache/spec.rs	testing/board-cache/src/firmware/cache/spec.rs	Spec (board cache)
+sdk/firmware/cache/spec.rs:144	ported	testing/board-cache/src/firmware/cache/spec.rs	testing/board-cache/src/firmware/cache/spec.rs	device (board cache)
+sdk/firmware/cache/spec.rs:151	ported	testing/board-cache/src/firmware/cache/spec.rs	testing/board-cache/src/firmware/cache/spec.rs	validate (board cache)
+sdk/firmware/cache/spec.rs:215	ported	testing/board-cache/src/firmware/cache/spec.rs	testing/board-cache/src/firmware/cache/spec.rs	OfficialRelease (board cache)
+sdk/firmware/cache/spec.rs:236	ported	testing/board-cache/src/firmware/cache/spec.rs	testing/board-cache/src/firmware/cache/spec.rs	spec (board cache)
+sdk/firmware/cache/verified_files.rs:13	ported	testing/board-cache/src/firmware/cache/verified_files.rs	testing/board-cache/src/firmware/cache/verified_files.rs	VerifiedFirmwareFile (board cache)
+sdk/firmware/cache/verified_files.rs:21	ported	testing/board-cache/src/firmware/cache/verified_files.rs	testing/board-cache/src/firmware/cache/verified_files.rs	VerifiedFirmwareDirectory (board cache)
+sdk/firmware/cache/zip.rs:190	ported	testing/board-cache/src/firmware/cache/zip.rs	testing/board-cache/src/firmware/cache/zip.rs	extract_zip_members (board cache)
+sdk/firmware/request.rs:12	ported	testing/board-cache/src/firmware/request.rs	testing/board-cache/src/firmware/request.rs	FirmwareRequestError (board cache)
+sdk/firmware/request.rs:52	ported	testing/board-cache/src/firmware/request.rs	testing/board-cache/src/firmware/request.rs	FirmwareProvisionError (board cache)
+sdk/firmware/request.rs:62	ported	testing/board-cache/src/firmware/request.rs	testing/board-cache/src/firmware/request.rs	code (board cache)
+sdk/firmware/request.rs:87	ported	testing/board-cache/src/firmware/request.rs	testing/board-cache/src/firmware/request.rs	FirmwareFiles (board cache)
+sdk/firmware/request.rs:97	ported	testing/board-cache/src/firmware/request.rs	testing/board-cache/src/firmware/request.rs	FirmwareRequest (board cache)
+sdk/firmware/request.rs:132	ported	testing/board-cache/src/firmware/request.rs	testing/board-cache/src/firmware/request.rs	prepare_ensured (board cache)
+sdk/firmware/request.rs:151	ported	testing/board-cache/src/firmware/request.rs	testing/board-cache/src/firmware/request.rs	new (board cache)
+sdk/firmware/request.rs:174	ported	testing/board-cache/src/firmware/request.rs	testing/board-cache/src/firmware/request.rs	source_url (board cache)
+sdk/firmware/request.rs:177	ported	testing/board-cache/src/firmware/request.rs	testing/board-cache/src/firmware/request.rs	source_size (board cache)
+sdk/firmware/request.rs:180	ported	testing/board-cache/src/firmware/request.rs	testing/board-cache/src/firmware/request.rs	source_sha256 (board cache)
+sdk/firmware/request.rs:185	ported	testing/board-cache/src/firmware/request.rs	testing/board-cache/src/firmware/request.rs	read_cache (board cache)
+sdk/firmware/request.rs:195	ported	testing/board-cache/src/firmware/request.rs	testing/board-cache/src/firmware/request.rs	read_offline (board cache)
+sdk/firmware/request.rs:208	ported	testing/board-cache/src/firmware/request.rs	testing/board-cache/src/firmware/request.rs	verified_files (board cache)
+sdk/firmware/request.rs:217	ported	testing/board-cache/src/firmware/request.rs	testing/board-cache/src/firmware/request.rs	prepare_offline (board cache)
+sdk/firmware/request.rs:223	ported	testing/board-cache/src/firmware/request.rs	testing/board-cache/src/firmware/request.rs	reopen_verified_files (board cache)
+sdk/firmware/request.rs:236	ported	testing/board-cache/src/firmware/request.rs	testing/board-cache/src/firmware/request.rs	import_source (board cache)
+sdk/firmware/request.rs:245	ported	testing/board-cache/src/firmware/request.rs	testing/board-cache/src/firmware/request.rs	begin_acquisition (board cache)
+sdk/firmware/request.rs:260	ported	testing/board-cache/src/firmware/request.rs	testing/board-cache/src/firmware/request.rs	cancel (board cache)
+sdk/firmware/request/acquisition.rs:12	ported	testing/board-cache/src/firmware/request/acquisition.rs	testing/board-cache/src/firmware/request/acquisition.rs	AcquiredFirmware (board cache)
+sdk/firmware/request/acquisition.rs:101	ported	testing/board-cache/src/firmware/request/acquisition.rs	testing/board-cache/src/firmware/request/acquisition.rs	FirmwareAcquisition (board cache)
+sdk/firmware/request/acquisition.rs:158	ported	testing/board-cache/src/firmware/request/acquisition.rs	testing/board-cache/src/firmware/request/acquisition.rs	take_loader (board cache)
+sdk/firmware/request/acquisition.rs:172	ported	testing/board-cache/src/firmware/request/acquisition.rs	testing/board-cache/src/firmware/request/acquisition.rs	cancel (board cache)
+sdk/firmware/request/acquisition.rs:176	ported	testing/board-cache/src/firmware/request/acquisition.rs	testing/board-cache/src/firmware/request/acquisition.rs	await_result (board cache)
+sdk/firmware/request/acquisition.rs:191	ported	testing/board-cache/src/firmware/request/acquisition.rs	testing/board-cache/src/firmware/request/acquisition.rs	FirmwareLoader (board cache)
+sdk/firmware/request/acquisition.rs:246	ported	testing/board-cache/src/firmware/request/acquisition.rs	testing/board-cache/src/firmware/request/acquisition.rs	check_cache (board cache)
+sdk/firmware/request/acquisition.rs:265	ported	testing/board-cache/src/firmware/request/acquisition.rs	testing/board-cache/src/firmware/request/acquisition.rs	provide (board cache)
+sdk/firmware/request/acquisition.rs:270	ported	testing/board-cache/src/firmware/request/acquisition.rs	testing/board-cache/src/firmware/request/acquisition.rs	fail (board cache)
+sdk/firmware/request/acquisition.rs:278	ported	testing/board-cache/src/firmware/request/acquisition.rs	testing/board-cache/src/firmware/request/acquisition.rs	report_http_status (board cache)
+sdk/firmware/request/acquisition.rs:289	ported	testing/board-cache/src/firmware/request/acquisition.rs	testing/board-cache/src/firmware/request/acquisition.rs	report_size_mismatch (board cache)
+sdk/firmware/request/acquisition.rs:303	ported	testing/board-cache/src/firmware/request/acquisition.rs	testing/board-cache/src/firmware/request/acquisition.rs	await_stop (board cache)
+sdk/lib.rs:20	ported	testing/board-cache/src/lib.rs	testing/board-cache/src/lib.rs	firmware (board cache)
+firmware-tests/crates/even-sdk/src/firmware/cache/verified_files.rs:170	ported	testing/board-cache/src/firmware/cache/verified_files.rs	testing/board-cache/src/firmware/cache/verified_files.rs	percent_encodes_file_paths_without_changing_directory_boundaries (board cache)
+firmware-tests/crates/even-sdk/src/firmware/fixture.rs:112	ported	testing/board-cache/src/firmware/fixture.rs	testing/board-cache/src/firmware/fixture.rs	fixtures_roundtrip_but_fail_release_pins (board cache)
+firmware-tests/crates/even-sdk/src/firmware/request/acquisition/tests.rs:62	ported	testing/board-cache/src/firmware/request/acquisition/tests.rs	testing/board-cache/src/firmware/request/acquisition/tests.rs	duplicate_handles_get_one_loader_then_use_the_verified_cache (board cache)
+firmware-tests/crates/even-sdk/src/firmware/request/acquisition/tests.rs:84	ported	testing/board-cache/src/firmware/request/acquisition/tests.rs	testing/board-cache/src/firmware/request/acquisition/tests.rs	leaving_first_keeps_the_shared_request_alive_for_other_subscribers (board cache)
+firmware-tests/crates/even-sdk/src/firmware/request/acquisition/tests.rs:100	ported	testing/board-cache/src/firmware/request/acquisition/tests.rs	testing/board-cache/src/firmware/request/acquisition/tests.rs	a_dropped_awaiter_cancels_the_only_transfer_and_a_late_callback_cannot_publish (board cache)
+firmware-tests/crates/even-sdk/src/firmware/request/acquisition/tests.rs:126	ported	testing/board-cache/src/firmware/request/acquisition/tests.rs	testing/board-cache/src/firmware/request/acquisition/tests.rs	late_cancellation_during_publication_cannot_change_the_commit_result (board cache)
+firmware-tests/crates/even-sdk/src/firmware/request/acquisition/tests.rs:137	ported	testing/board-cache/src/firmware/request/acquisition/tests.rs	testing/board-cache/src/firmware/request/acquisition/tests.rs	a_new_subscriber_joins_the_commit_even_after_a_network_timeout (board cache)
+firmware-tests/crates/even-sdk/src/firmware/request/acquisition/tests.rs:155	ported	testing/board-cache/src/firmware/request/acquisition/tests.rs	testing/board-cache/src/firmware/request/acquisition/tests.rs	failed_transport_timeout_bad_hash_and_dropped_loader_allow_retry (board cache)
+firmware-tests/crates/even-sdk/src/firmware/request/acquisition/tests.rs:183	ported	testing/board-cache/src/firmware/request/acquisition/tests.rs	testing/board-cache/src/firmware/request/acquisition/tests.rs	both_lenses_share_but_different_versions_and_private_roots_do_not (board cache)
+firmware-tests/crates/even-sdk/src/firmware/request/acquisition/tests.rs:211	ported	testing/board-cache/src/firmware/request/acquisition/tests.rs	testing/board-cache/src/firmware/request/acquisition/tests.rs	corrupt_download_requires_offline_error_and_verified_online_repair (board cache)
+firmware-tests/crates/even-sdk/src/firmware/request/acquisition/tests.rs:241	ported	testing/board-cache/src/firmware/request/acquisition/tests.rs	testing/board-cache/src/firmware/request/acquisition/tests.rs	http_errors_are_typed_shared_and_do_not_stage_a_file (board cache)
+firmware-tests/crates/even-sdk/src/firmware/request/acquisition/tests.rs:268	ported	testing/board-cache/src/firmware/request/acquisition/tests.rs	testing/board-cache/src/firmware/request/acquisition/tests.rs	oversized_or_truncated_source_is_rejected_before_creating_files (board cache)
+sdk/firmware/cache.rs:173	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
+sdk/firmware/cache.rs:184	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
+sdk/firmware/cache/owner.rs:5	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
+sdk/firmware/cache/owner.rs:12	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
+sdk/firmware/cache/owner.rs:32	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
+sdk/firmware/cache/owner.rs:44	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
+sdk/firmware/cache/owner.rs:113	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
+sdk/firmware/cache/owner.rs:94	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
+sdk/firmware/cache/owner.rs:102	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
+sdk/firmware/fixture.rs:83	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
+firmware-tests/crates/even-sdk/src/firmware.rs:345	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
+firmware-tests/crates/even-sdk/src/firmware.rs:391	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
+firmware-tests/crates/even-sdk/src/firmware.rs:410	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
+firmware-tests/crates/even-sdk/src/firmware.rs:447	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
+firmware-tests/crates/even-sdk/src/lib.rs:4788	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
+firmware-tests/crates/even-sdk/tests/firmware_cache.rs:897	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
+firmware-tests/crates/even-sdk/tests/firmware_cache.rs:937	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
+firmware-tests/crates/even-sdk/tests/firmware_cache.rs:1022	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
+firmware-tests/crates/even-sdk/tests/firmware_cache.rs:1085	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
+firmware-tests/crates/even-sdk/tests/firmware_owner_reports.rs:60	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
+firmware-tests/crates/even-sdk/tests/firmware_owner_reports.rs:79	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
+firmware-tests/crates/even-sdk/tests/firmware_owner_reports.rs:103	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
+firmware-tests/crates/even-sdk/tests/firmware_owner_reports.rs:122	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
+firmware-tests/crates/even-sdk/tests/firmware_owner_reports.rs:153	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
+firmware-tests/crates/even-sdk/tests/firmware_owner_reports.rs:197	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
+firmware-tests/crates/even-sdk/tests/firmware_owners_cache.rs:28	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
+firmware-tests/crates/even-sdk/tests/firmware_owners_parity.rs:203	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
+firmware-tests/crates/even-sdk/tests/firmware_owners_parity.rs:247	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
+firmware-tests/crates/even-sdk/tests/firmware_owners_parity.rs:306	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
+firmware-tests/crates/even-sdk/tests/firmware_owners_parity.rs:336	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
+firmware-tests/crates/even-sdk/tests/firmware_owners_parity.rs:379	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
+firmware-tests/crates/even-sdk/tests/firmware_owners_parity.rs:419	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
+firmware-tests/crates/even-sdk/tests/firmware_owners_parity.rs:478	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
+firmware-tests/crates/even-sdk/tests/firmware_owners_parity.rs:601	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
+firmware-tests/crates/even-sdk/tests/firmware_owners_parity.rs:722	ported	testing/board-cache/src/firmware/request.rs	testing/board-cache/tests/firmware_source_cases.rs	cancelling_each_download_request_signals_its_stalled_loader

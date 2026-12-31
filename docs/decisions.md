@@ -168,3 +168,12 @@ routing and validation before connection. An expected rejection is not
 evidence of successful connected operation. Six app-only entries have
 no Rust action handler. Keep their platform responsibilities outside
 the library.
+
+## 018. Separate release files from the offline cache library
+
+The cache validates caller-supplied bytes and handles cancellation.
+No network client or device installer ships with it. The scheduled
+runner requires original source.zip archives for both R1 versions in
+addition to extracted application files. The local run checked each
+archive size and SHA-256 against pinned metadata in temporary storage.
+Only release metadata and synthetic fixtures belong in Git.
