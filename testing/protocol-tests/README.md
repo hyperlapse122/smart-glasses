@@ -46,3 +46,9 @@ synthetic data and runs without a device or emulator.
   and the R1 fixed and legacy frame examples use synthetic input values.
   R1 fixed-frame coverage includes acknowledgment handling with a synthetic
   payload.
+
+The monitor tests use loopback TCP and no Renode process. The interrupted
+read regression runs on Linux only. It suspends its own test process
+briefly to reproduce a Linux socket timeout interrupted by SIGCONT.
+The implementation comes from the pinned core with its error import
+redirected to even-protocol.

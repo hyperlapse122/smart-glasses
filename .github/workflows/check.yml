@@ -11,6 +11,7 @@ jobs:
       - run: python3 scripts/migration.py
       - run: python3 scripts/check-import.py
       - run: python3 scripts/check.py
+      - run: cargo test --locked -p protocol-tests --test monitor -- --ignored --exact tests::an_interrupted_read_keeps_waiting_for_the_prompt
       - run: python3 scripts/mutation.py
       - run: cargo run -p glasses-app --example hello
   bindings:
