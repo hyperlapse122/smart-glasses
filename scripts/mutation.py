@@ -67,3 +67,47 @@ with tempfile.TemporaryDirectory(dir="target") as directory:
         "dual_lens_contract",
         ["left: None", "right: Some(Tap)"],
     )
+    reject(
+        root,
+        "peers.rs",
+        "put(&mut body, 2, Scalar::Int(level));",
+        "put(&mut body, 1, Scalar::Int(1)); put(&mut body, 2, Scalar::Int(level));",
+        "even-testkit",
+        "parity",
+        "three_peer_parity",
+        [
+            "brightness firmware echo",
+            "left: [10, 4, 8, 1, 16, 81]",
+            "right: [10, 2, 16, 81]",
+        ],
+    )
+    reject(
+        root,
+        "peers.rs",
+        "self.link = None;",
+        "self.link = None; self.settings = Settings::default();",
+        "even-testkit",
+        "parity",
+        "three_peer_parity",
+        ["reported brightness", "left: Some(50)", "right: Some(80)"],
+    )
+    reject(
+        root,
+        "peers.rs",
+        "self.brightness = level / 2 * 2;",
+        "self.brightness = level;",
+        "even-testkit",
+        "parity",
+        "three_peer_parity",
+        ["reported brightness", "left: Some(3)", "right: Some(2)"],
+    )
+    reject(
+        root,
+        "peers.rs",
+        "replies.push(notification(status));",
+        "replies.push(notification(status)); replies.truncate(1);",
+        "even-testkit",
+        "parity",
+        "three_peer_parity",
+        ["R1 pair status count", "left: 0", "right: 1"],
+    )
