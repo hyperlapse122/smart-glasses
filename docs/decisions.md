@@ -62,3 +62,12 @@ touch. The board tests use the standalone ring image. A boot-mode assertion
 checks register behavior. It does not install a firmware image. Keep this
 suite in the same serialized workflow as the glasses. The original tests
 come from even-emulator-core at 09bc6bb under the adjacent Apache license.
+
+## 007. Store ring history independently
+
+Use r1-health to parse observed frames and persist bounded history in an
+app-owned directory. Supply pairing and clock state through R1LinkSnapshot.
+No glasses connection or firmware process is required. The health store
+handles HealthReady. The other app documents remain open in the ledger.
+Synthetic examples carry an explicit demo label. No captured health records
+or device keys are inputs to these tests.

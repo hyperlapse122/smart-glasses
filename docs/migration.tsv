@@ -265,3 +265,30 @@ firmware-tests/crates/even-emulator-core/tests/renode_r1_board.rs:347	ported	tes
 firmware-tests/crates/even-emulator-core/tests/renode_r1_board.rs:381	ported	testing/r1-firmware/tests/renode_r1_board.rs	testing/r1-firmware/tests/renode_r1_board.rs	r1_firmware_reset_with_the_dfu_gpregret_enters_dfu
 firmware-tests/crates/even-emulator-core/tests/renode_r1_sensors.rs:89	ported	testing/r1-firmware/tests/renode_r1_sensors.rs	testing/r1-firmware/tests/renode_r1_sensors.rs	r1_sensors_hardware_and_vitals_injection
 firmware-tests/crates/even-emulator-core/tests/renode_r1_touch.rs:308	ported	testing/r1-firmware/tests/renode_r1_touch.rs	testing/r1-firmware/tests/renode_r1_touch.rs	r1_touch_suite
+sdk/gomore.rs:5	ported	drivers/r1/src/gomore.rs	drivers/r1/tests/gomore_source_raw.rs	cargo test -p r1-health
+sdk/gomore.rs:7	ported	drivers/r1/src/gomore.rs	drivers/r1/tests/gomore_source_raw.rs	cargo test -p r1-health
+sdk/gomore.rs:12	ported	drivers/r1/src/gomore.rs	drivers/r1/tests/gomore_source_raw.rs	cargo test -p r1-health
+sdk/gomore.rs:28	ported	drivers/r1/src/gomore.rs	drivers/r1/tests/gomore_source_raw.rs	cargo test -p r1-health
+sdk/gomore.rs:50	ported	drivers/r1/src/gomore.rs	drivers/r1/tests/gomore_source_raw.rs	cargo test -p r1-health
+sdk/gomore.rs:114	ported	drivers/r1/src/gomore.rs	drivers/r1/tests/gomore_source_raw.rs	cargo test -p r1-health
+sdk/gomore.rs:125	ported	drivers/r1/src/gomore.rs	drivers/r1/tests/gomore_source_raw.rs	cargo test -p r1-health
+sdk/gomore.rs:131	ported	drivers/r1/src/gomore.rs	drivers/r1/tests/gomore_source_raw.rs	cargo test -p r1-health
+sdk/gomore.rs:157	ported	drivers/r1/src/gomore.rs	drivers/r1/tests/gomore_source_raw.rs	cargo test -p r1-health
+sdk/gomore.rs:168	ported	drivers/r1/src/gomore.rs	drivers/r1/tests/gomore_source_raw.rs	cargo test -p r1-health
+sdk/gomore.rs:179	ported	drivers/r1/src/gomore.rs	drivers/r1/tests/gomore_source_raw.rs	cargo test -p r1-health
+sdk/gomore.rs:182	ported	drivers/r1/src/gomore.rs	drivers/r1/tests/gomore_source_raw.rs	cargo test -p r1-health
+sdk/gomore.rs:185	ported	drivers/r1/src/gomore.rs	drivers/r1/tests/gomore_source_raw.rs	cargo test -p r1-health
+sdk/gomore.rs:198	ported	drivers/r1/src/gomore.rs	drivers/r1/tests/gomore_source_raw.rs	cargo test -p r1-health
+sdk/health_history.rs:8	ported	drivers/r1/src/health_history.rs	drivers/r1/tests/health_history.rs	cargo test -p r1-health
+sdk/health_history.rs:60	ported	drivers/r1/src/health_history.rs	drivers/r1/tests/health_history.rs	cargo test -p r1-health
+sdk/storage.rs:20	ported	drivers/r1/src/storage.rs	drivers/r1/tests/storage.rs	cargo test -p r1-health
+sdk/storage.rs:60	ported	drivers/r1/src/storage.rs	drivers/r1/tests/storage.rs	cargo test -p r1-health
+sdk/storage.rs:68	ported	drivers/r1/src/storage.rs	drivers/r1/tests/storage.rs	cargo test -p r1-health
+sdk/storage.rs:136	ported	drivers/r1/src/storage.rs	drivers/r1/tests/storage.rs	cargo test -p r1-health
+sdk/storage.rs:160	ported	drivers/r1/src/storage.rs	drivers/r1/tests/storage.rs	cargo test -p r1-health
+sdk/storage.rs:200	ported	drivers/r1/src/storage.rs	drivers/r1/tests/storage.rs	cargo test -p r1-health
+sdk/storage.rs:206	ported	drivers/r1/src/storage.rs	drivers/r1/tests/storage.rs	cargo test -p r1-health
+sdk/storage.rs:212	ported	drivers/r1/src/storage.rs	drivers/r1/tests/storage.rs	cargo test -p r1-health
+sdk/storage.rs:217	ported	drivers/r1/src/storage.rs	drivers/r1/tests/storage.rs	cargo test -p r1-health
+sdk/storage.rs:221	ported	drivers/r1/src/storage.rs	drivers/r1/tests/storage.rs	cargo test -p r1-health
+sdk/storage.rs:227	ported	drivers/r1/src/storage.rs	drivers/r1/tests/storage.rs	cargo test -p r1-health
