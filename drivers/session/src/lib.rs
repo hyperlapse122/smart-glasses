@@ -823,6 +823,28 @@ impl State {
             }
         }
     }
+    // A reboot can close the bearer before the OS reports the final write.
+    // Only a matched END that actually enters Restarting explains that loss.
+    fn check_reboot_ack(&mut self, role: DeviceRole) {
+        let Some(ota) = self.ota.as_mut() else { return };
+        if ota.role != role || ota.transfer.stage() != firmware::Stage::End {
+            return;
+        }
+        for (ack, at) in std::mem::take(&mut ota.buffered) {
+            ota.acknowledge(&ack, at);
+            if ota.transfer.stage() == firmware::Stage::Restarting {
+                ota.write_deadline = None;
+                ota.writes.clear();
+                if let Some(tracker) = &mut self.installation {
+                    tracker.accepted_at(self.links[0].snapshot.generation);
+                }
+                break;
+            }
+            if ota.transfer.stage() != firmware::Stage::End {
+                break;
+            }
+        }
+    }
     fn ota_restarting(&self, role: DeviceRole) -> bool {
         self.ota
             .as_ref()
@@ -861,6 +883,11 @@ impl State {
 
     fn start_ota(&mut self, role: DeviceRole, transfer: firmware::G2OtaTransfer) -> Result<()> {
         self.check_g2_update_idle()?;
+        if role == DeviceRole::G2Right && self.navigation_deadline().is_some() {
+            return Err(SdkError::InvalidState {
+                detail: "finish navigation before updating the right lens".into(),
+            });
+        }
         if role == DeviceRole::R1
             || self.links[Self::index(role)].snapshot.phase != LinkPhase::Ready
         {
@@ -1215,16 +1242,30 @@ impl State {
             .extend(self.effects[first..].iter().map(|e| e.effect_id));
         Ok(())
     }
+    fn confirm_setup_writes(&mut self) {
+        // Keep receipt order for adapters that report by role. A successful
+        // device reply already confirms delivery of every request fragment.
+        for id in std::mem::take(&mut self.devcfg_writes) {
+            if self.pending_writes.contains_key(&id) {
+                self.confirmed_writes.insert(id);
+            }
+        }
+    }
     fn setting_request(&mut self) -> Result<()> {
         let magic = self.next_magic()?;
         self.links[0].pending = Some(Pending::Setting { magic });
         self.links[0].pending_since_ms = None;
+        self.devcfg_writes.clear();
+        let first = self.effects.len();
         self.write_g2(
             DeviceRole::G2Right,
             0x09,
             package(2, magic, 4, &[8, 1]),
             true,
-        )
+        )?;
+        self.devcfg_writes
+            .extend(self.effects[first..].iter().map(|effect| effect.effect_id));
+        Ok(())
     }
 
     fn reject_g2(&mut self, role: DeviceRole, message: &g2::Message) {
@@ -1872,6 +1913,7 @@ impl CompanionSession {
         s.transport_errors[State::index(role)] = Some(code);
         let i = State::index(role);
         s.links[i].transport_open = false;
+        s.check_reboot_ack(role);
         let restarting = s.ota_restarting(role);
         let phase = s.links[i].snapshot.phase;
         if matches!(phase, LinkPhase::Idle | LinkPhase::Failed) {
@@ -1939,6 +1981,7 @@ impl CompanionSession {
         });
         let index = State::index(role);
         s.links[index].transport_open = false;
+        s.check_reboot_ack(role);
         // A reboot after the final END closes the bearer itself. Retire it
         // here while the installation timer continues, so completion does
         // not issue a second disconnect against a stale connection ID.
@@ -2509,13 +2552,7 @@ impl CompanionSession {
                     return Ok(());
                 }
                 s.links[i].pending = None;
-                // Keep receipt order for adapters that report by role. A successful
-                // device reply already confirms delivery of every request fragment.
-                for id in std::mem::take(&mut s.devcfg_writes) {
-                    if s.pending_writes.contains_key(&id) {
-                        s.confirmed_writes.insert(id);
-                    }
-                }
+                s.confirm_setup_writes();
                 s.operations.set_g2(command, OperationStatus::Ok);
                 match command {
                     4 => {
@@ -4104,6 +4141,14 @@ impl State {
                 }
             }
             id if id.starts_with("action.glassapps.g2-navigation-") => {
+                if s.ota
+                    .as_ref()
+                    .is_some_and(|ota| ota.role == DeviceRole::G2Right)
+                {
+                    return Err(SdkError::InvalidState {
+                        detail: "right lens update in progress".into(),
+                    });
+                }
                 s.navigation_action(id, value)?;
                 if s.nav.view.active || s.nav.view.arrived {
                     s.stop_other_g2_streams(8);

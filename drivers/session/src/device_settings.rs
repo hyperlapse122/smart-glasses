@@ -891,6 +891,7 @@ impl State {
                     self.device_settings.finish(None, None);
                     self.finish_device_settings(None);
                     self.links[0].mark_ready();
+                    self.confirm_setup_writes();
                     self.record_installation(left.as_deref(), right.as_deref());
                 }
                 return Ok(true);

@@ -868,6 +868,7 @@ fn right_report(
     let report = info.finish();
     for (sid, cmd, field) in [(0x80, 4, 3), (0x80, 5, 4), (0x80, 128, 128), (9, 2, 4)] {
         let mut stream = frame::G2Reassembler::default();
+        let mut delayed = Vec::new();
         let mut requests = vec![];
         for effect in session
             .drain_effects()
@@ -876,6 +877,10 @@ fn right_report(
         {
             if let Some(packet) = stream.feed(&effect.data, None) {
                 requests.push(packet);
+            }
+            if sid == 9 {
+                delayed.push(effect.effect_id);
+                continue;
             }
             session
                 .report_effect_result(effect.effect_id, effect.generation, None)
@@ -899,6 +904,11 @@ fn right_report(
         for raw in frame::encode_frame(&reply.finish(), sid, 0, 247, 8, 2, 1) {
             session
                 .receive_notification(G2Right, generation, crate::G2_NOTIFY.into(), raw, START + 2)
+                .unwrap();
+        }
+        for id in delayed {
+            session
+                .report_effect_result(id, generation, Some("late timeout".into()))
                 .unwrap();
         }
     }
@@ -1221,13 +1231,11 @@ mod dedicated {
                 lens.accept(1, now);
                 lens.accept(2, now);
                 let end = lens.request(3);
-                lens.sent(&end);
+                if i != 5 || status == 8 {
+                    lens.sent(&end);
+                }
                 lens.ack(&end, if i == 5 { status } else { 0 }, now);
             }
-            assert_eq!(
-                lens.session.snapshot().g2_ota_phase.as_deref(),
-                Some("Restarting")
-            );
             if lost {
                 lens.session
                     .report_transport_lost(ROLE, lens.generation, "socket lost".into(), true)
@@ -1237,6 +1245,10 @@ mod dedicated {
                     .report_disconnected(ROLE, lens.generation, Some("peer_disconnected".into()))
                     .unwrap();
             }
+            assert_eq!(
+                lens.session.snapshot().g2_ota_phase.as_deref(),
+                Some("Restarting")
+            );
             assert_eq!(lens.link_phase(), LinkPhase::Idle);
             lens.session.tick(now + 9999).unwrap();
             assert!(lens.session.drain_effects().is_empty());
@@ -1589,6 +1601,37 @@ mod dedicated {
             subscribe(&lens, START);
             lens.accept(0, START + 2500);
             finish(&lens, START + 2500, 0);
+        }
+    }
+}
+
+#[test]
+fn navigation_and_shared_updates_cannot_compete_for_the_right_lens() {
+    for navigation_first in [true, false] {
+        let session = CompanionSession::new();
+        let generation = right_report(&session, "Even G2_S21_R_0201", "right", None, None);
+        session
+            .report_g2_ota_capability(DeviceRole::G2Right, generation, true, true)
+            .unwrap();
+        let navigate = || {
+            session.perform_action(
+                "action.glassapps.g2-navigation-start".into(),
+                r#"{"destination":"Office"}"#.into(),
+            )
+        };
+        let update = || {
+            session
+                .inner
+                .lock()
+                .unwrap()
+                .start_ota(DeviceRole::G2Right, transfer(8))
+        };
+        if navigation_first {
+            navigate().unwrap();
+            assert!(update().is_err());
+        } else {
+            update().unwrap();
+            assert!(navigate().is_err());
         }
     }
 }
