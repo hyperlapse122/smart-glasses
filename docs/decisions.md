@@ -158,3 +158,13 @@ protocol checks. Omit the two research schema tests before compiling
 the reference sources. The independent schema remains available.
 Rows labeled pinned reference suite describe executable reference tests,
 not simulator implementations.
+
+## 017. Compare disconnected dispatch separately from device outcomes
+
+For each Rust action, create a fresh reference session at 09bc6bb, set
+the clock to 1700000000 UTC, pass an empty JSON object and record the
+result and effect count. Replay those inputs locally. The snapshot checks
+routing and validation before connection. An expected rejection is not
+evidence of successful connected operation. Six app-only entries have
+no Rust action handler. Keep their platform responsibilities outside
+the library.
