@@ -177,3 +177,12 @@ runner requires original source.zip archives for both R1 versions in
 addition to extracted application files. The local run checked each
 archive size and SHA-256 against pinned metadata in temporary storage.
 Only release metadata and synthetic fixtures belong in Git.
+
+## 019. Run native host recovery against the local session
+
+The live command rewrites only the temporary test workspace. Its
+even-testing dev dependency resolves to the local glasses-session
+package. Remove the three transfer-only cases and their phone hooks
+from the temporary test source. Keep an explicit manifest and run
+each target serially. The aggregate returns failure after any failed
+target. Provision the original bundles separately on the runner.

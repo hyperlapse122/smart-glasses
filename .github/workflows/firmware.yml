@@ -21,3 +21,4 @@ jobs:
       - run: bash scripts/firmware.sh boards
       - run: bash scripts/firmware.sh bridge
       - run: bash scripts/firmware.sh gatt
+      - run: bash scripts/firmware.sh live
