@@ -20,3 +20,7 @@ It is never linked into the device simulator.
 | g2_app_source_packets | Packet fields, image tiling and health payloads |
 | g2_app_source_regressions | Acknowledgements, retries, persistence and failures |
 | glass_owner_parity | Microphone setup, conversation, image reconnect and redaction |
+| local_hub | Local data, image preparation and publication |
+| terminal | Session switching, reply ordering and lifecycle |
+| health_history | Measurements, presentation and storage with synthetic frames |
+| port_extras | Identity, activity decoding and bounded history |
