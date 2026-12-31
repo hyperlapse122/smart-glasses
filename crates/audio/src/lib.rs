@@ -135,6 +135,14 @@ impl G2MicrophoneStream {
         &self,
         raw: Vec<u8>,
     ) -> Result<Option<MicrophoneStreamResult>, AudioError> {
+        self.process_with(raw, codec::Decoder::decode)
+    }
+
+    fn process_with(
+        &self,
+        raw: Vec<u8>,
+        decode: impl FnOnce(&mut codec::Decoder, &[u8]) -> Result<codec::Packet, i32>,
+    ) -> Result<Option<MicrophoneStreamResult>, AudioError> {
         let mut s = self.lock()?;
         if s.closed || raw.len() < 2 {
             return Ok(None);
@@ -163,7 +171,7 @@ impl G2MicrophoneStream {
                 }
             }
         }
-        match s.codec.as_mut().unwrap().decode(&raw) {
+        match decode(s.codec.as_mut().unwrap(), &raw) {
             Ok(packet) => {
                 s.failed = false;
                 let mut decoded = decoded_packet(packet, raw);
@@ -212,6 +220,38 @@ fn decoded_packet(p: codec::Packet, raw: Vec<u8>) -> MicrophonePacket {
 mod stream_tests {
     use super::*;
     use std::sync::Arc;
+
+    #[test]
+    fn native_failure_keeps_the_decoder_open_and_the_next_frame_intact() {
+        use base64::Engine;
+        use sha2::{Digest, Sha256};
+
+        let fixture: serde_json::Value =
+            serde_json::from_str(include_str!("../fixtures/valid-packet-204.json")).unwrap();
+        let expected: serde_json::Value =
+            serde_json::from_str(include_str!("../fixtures/expected-decode.json")).unwrap();
+        let raw = base64::engine::general_purpose::STANDARD
+            .decode(fixture["packetBase64"].as_str().unwrap())
+            .unwrap();
+        let mic = G2MicrophoneStream::new();
+        let failed = mic
+            .process_with(raw.clone(), |_, _| Err(6))
+            .unwrap()
+            .unwrap();
+        assert_eq!(failed.error.as_deref(), Some("decode_failed"));
+        assert!(failed.decoded.is_none());
+        assert_eq!(mic.state().unwrap().decoder, "open");
+
+        let packet = mic.process_packet(raw).unwrap().unwrap().decoded.unwrap();
+        assert_eq!(packet.pcm.len(), 1600);
+        assert_eq!(
+            Sha256::digest(packet.pcm)
+                .iter()
+                .map(|b| format!("{b:02x}"))
+                .collect::<String>(),
+            expected["pcmSha256"]
+        );
+    }
 
     #[test]
     fn stream_lifecycle_serializes_shared_codec() {
