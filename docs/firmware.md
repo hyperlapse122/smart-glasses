@@ -19,6 +19,17 @@ Run the local host lifecycle tests with
 `python3 -m unittest discover -s testing/firmware/tools -v`.
 They use a stand-in process and require no device files.
 
+The ordinary CI job also runs the emulator's codecs, independent schema,
+image reconstruction and synthetic update tests. Run the same tests with
+
+```sh
+cargo test --locked --manifest-path testing/firmware/Cargo.toml -p even-emulator-core \
+    --test core --test independent_schema --test g2_protocol --test r1_frame --test r1_dfu
+```
+
+The four official-file cases report as ignored here. The `fixtures` suite
+requires the files and runs those cases.
+
 Set `EVEN_FIRMWARE_CACHE` to a private directory. The default is
 `$HOME/.cache/odd-realities/firmware`. Supply these files under that root.
 

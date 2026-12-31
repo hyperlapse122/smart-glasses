@@ -549,12 +549,9 @@ fn ota_efs_start_and_chunks() {
 }
 
 #[test]
+#[ignore = "requires the official G2 2.5.0.14 bundle"]
 fn ota_shipped_bundle_inspect_and_extract_main() {
-    let Some(path) = common::g2_bundle_fixture("ota_shipped_bundle_inspect_and_extract_main")
-    else {
-        return;
-    };
-    let data = std::fs::read(&path).unwrap();
+    let data = common::read_fixture(&common::g2_bundle());
     let bundle = ota::parse_bundle(&data).unwrap();
     assert_eq!(bundle["version"], "2.5.0.14");
     assert_eq!(bundle["image_name"], "s200_v2.5.0.14");
@@ -598,14 +595,12 @@ fn ota_shipped_bundle_inspect_and_extract_main() {
 }
 
 #[test]
+#[ignore = "requires both pinned G2 bundles"]
 fn ota_latest_and_previous_bundle_pins_are_version_specific() {
     let cache = common::cache_root();
     for version in [ota::PREVIOUS_VERSION, ota::VERSION] {
         let path = cache.join("g2").join(version).join("bundle.bin");
-        if !path.is_file() {
-            panic!("Missing firmware fixture {}", path.display());
-        }
-        let bundle = ota::parse_bundle_typed(&std::fs::read(path).unwrap()).unwrap();
+        let bundle = ota::parse_bundle_typed(&common::read_fixture(&path)).unwrap();
         ota::assert_pinned(&bundle, version).unwrap();
         let other = if version == ota::VERSION {
             ota::PREVIOUS_VERSION

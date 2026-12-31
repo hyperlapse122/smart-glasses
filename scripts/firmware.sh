@@ -26,8 +26,7 @@ case ${1:-contract} in
   harness) cargo test --locked -p even-emulator-core --lib harness:: ;;
   fixtures)
     cargo test --locked --manifest-path ../../Cargo.toml -p smart-glasses-even-protocol --test source_g2_firmware_pin --test source_r1_firmware_pin -- --include-ignored --test-threads=1
-    cargo test --locked -p even-emulator-core --test core -- --test-threads=1
-    cargo test --locked -p even-emulator-core --test g2_protocol -- ota_bundle_parse ota_shipped ota_latest a_test_report_names --test-threads=1 ;;
+    cargo test --locked -p even-emulator-core --test core --test g2_protocol --test r1_dfu -- --include-ignored --test-threads=1 ;;
   host)
     cargo test --locked -p even-emulator-core --lib -- --test-threads=1
     cargo test --locked -p even-emulator-bridge --lib --test gatt_source_guards --test source_client_guards -- --test-threads=1 ;;
@@ -35,7 +34,6 @@ case ${1:-contract} in
   tools)
     cargo test --locked -p even-testing --test gomore_demo_source
     cargo test --locked -p even-emulator-cli --test cli -- --test-threads=1
-    cargo test --locked -p even-emulator-core --test g2_protocol -- ota_efs_start_and_chunks --exact
     speech=$(mktemp -d "$dir/speech.XXXXXX")
     export EVEN_G2_SPEECH_PCM="$speech/synthetic.pcm"
     export EVEN_G2_SPEECH_PACKETS="$speech/mic.packets"
@@ -50,8 +48,6 @@ PY
   updates)
     export EVEN_FIRMWARE_CACHE="${EVEN_FIRMWARE_CACHE:-$HOME/.cache/odd-realities/firmware}"
     export EVEN_G2_CAPTURE_INSTALL=1
-    cargo test --locked -p even-emulator-core --test r1_dfu -- --include-ignored --test-threads=1
-    cargo test --locked -p even-emulator-core --test g2_protocol -- ota_golden_envelopes_and_ack --exact
     cargo test --locked -p even-emulator-bridge --test gatt_source_parity -- full_dfu_uuids_route_wire_and_notifications --include-ignored --exact
     cargo test --locked -p even-emulator-bridge --test server -- renode_ota_routes_both_lenses_over_websocket --include-ignored --exact
     cargo test --locked -p even-testing --test session -- fixture_ota_ --include-ignored --test-threads=1
