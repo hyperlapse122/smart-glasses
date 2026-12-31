@@ -1,10 +1,11 @@
 # Running the firmware reference tests
 
-Run one test session at a time. A session can start a separate Renode
-process for each participating device. Do not launch another session
-until all of those processes have stopped. Both test scripts use the
-same lock across checkouts under one account. The workflow serializes
-scheduled and manual runs. Use a single runner account on each machine.
+Different hosts can run Renode tests in parallel. On each host, run one
+session at a time and wait for all of its device processes to exit before
+starting the next session there. A session can start one Renode process
+per device. Use a single runner account on each machine so both scripts
+share the same lock across checkouts. The GitHub workflow still serializes
+scheduled and manual runs.
 
 Use one dedicated macOS runner with Renode, Xcode, Python 3.11 or later,
 Rust, JDK 21, Kotlin, Android SDK Platform 36 and the dependency caches listed by
