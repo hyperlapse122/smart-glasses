@@ -22,6 +22,7 @@ extension=so
 if [[ $(uname) = Darwin ]]; then extension=dylib; fi
 
 out=$(mktemp -d "$CARGO_TARGET_DIR/binding-proof.XXXXXX")
+trap 'rm -rf "$out"' EXIT
 mkdir "$out/tmp"
 export TMPDIR="$out/tmp"
 (cd testing/app && "$lib/uniffi-bindgen" generate "$lib/libglasses_app.$extension" \
@@ -41,7 +42,11 @@ snippet kotlin | sed -e 's/fun main() {/fun documentedExample(makeDevice: () -> 
 modules=()
 for map in "$generated"/*.modulemap; do modules+=(-Xcc "-fmodule-map-file=$map"); done
 swift_flags=("${modules[@]}" -I "$generated")
-swiftc "${swift_flags[@]}" "$generated"/*.swift "$out/DocumentedExample.swift" testing/swift/main.swift \
+swiftc "${swift_flags[@]}" -parse-as-library -module-name EvenRealitiesCore \
+  -emit-module -emit-module-path "$out/EvenRealitiesCore.swiftmodule" \
+  -emit-object "$generated/EvenRealitiesCore.swift" -o "$out/EvenRealitiesCore.o"
+swiftc "${swift_flags[@]}" -I "$out" "$out/EvenRealitiesCore.o" \
+  "$generated"/{smart_glasses_core,unrelated,glasses_app}.swift "$out/DocumentedExample.swift" testing/swift/main.swift \
   -L "$lib" -lglasses_app -o "$out/swift-demo"
 LD_LIBRARY_PATH="$lib" DYLD_LIBRARY_PATH="$lib" "$out/swift-demo"
 

@@ -5,6 +5,7 @@ import uniffi.unrelated.Capabilities
 import uniffi.unrelated.unrelatedCapabilities
 
 fun main() {
+    check(dev.h82.evenrealities.bindings.parseLanguageCode("42") == 42uL)
     val greeting: Capabilities = unrelatedCapabilities()
     check(greeting.text == "unrelated crate says hello")
 
