@@ -16,8 +16,10 @@ cp testing/g2-firmware/tests/common.rs "$dir/crates/even-emulator-core/tests/com
 cp testing/{g2,r1}-firmware/tests/renode_*.rs "$dir/crates/even-emulator-core/tests/"
 cd "$dir"
 export EVEN_REQUIRE_RENODE=1
-python3 - <<'PY'
+python3 - "${1:-contract}" <<'PY'
+import sys
 from pathlib import Path
+suite = sys.argv[1]
 for name in ("session", "wire_events"):
     test = Path(f"crates/even-emulator-core/tests/{name}.rs")
     source = test.read_text().replace("use std::sync::MutexGuard;", "")
@@ -54,6 +56,23 @@ with p.open('a') as f:
  for name,path in [('smart-glasses','smart-glasses'),('g2-driver','drivers/g2')]:
   print(name+' = { path = "' + str(Path('../..').resolve()/path) + '" }',file=f)
  print('sha2.workspace = true',file=f)
+if suite == 'live':
+    p = Path('crates/even-testing/Cargo.toml')
+    local = Path('../../drivers/session').resolve()
+    old = 'even-sdk = { path = "../even-sdk", features = ["renode-test-fixtures"] }'
+    assert old in p.read_text()
+    p.write_text(p.read_text().replace(old, 'even-sdk = { package = "glasses-session", path = "' + str(local) + '" }'))
+    # Drop only the pinned updater tests and their phone-side transfer hooks.
+    p = Path('crates/even-testing/tests/session.rs')
+    source = p.read_text().split('/// Original Vitest transfer fixtures')[0]
+    for begin, end in [('                        if e.firmware_profile', '\n                    }\n                }'),
+                       ('        if self.negotiate_ota', '\n                    }\n                    EffectKind::Subscribe'),
+                       ('                        if self.corrupt_blocks', '                        let mut command'),
+                       ('                        if e.ota_block', '                        self.request(command);')]:
+        i = source.index(begin)
+        source = source[:i] + source[source.index(end, i):]
+    source = source.replace('let mut bytes = e.data;', 'let bytes = e.data;').replace('let mut command = json!({"type":"write"', 'let command = json!({"type":"write"')
+    p.write_text(''.join(line for line in source.splitlines(True) if not line.strip().startswith(('negotiate_ota:', 'corrupt_blocks:', 'batch_writes:'))))
 PY
 cp ../../testing/g2-firmware/phone.rs crates/even-testing/tests/board.rs
 echo 'include!("../../../board.rs");' >> crates/even-testing/tests/board.rs
@@ -69,6 +88,14 @@ case ${1:-contract} in
   host)
     cargo test -p even-emulator-core --lib -- --test-threads=1
     cargo test -p even-emulator-bridge --lib --test gatt_source_guards --test source_client_guards -- --test-threads=1 ;;
+  live)
+    export EVEN_FIRMWARE_CACHE="${EVEN_FIRMWARE_CACHE:-$HOME/.cache/odd-realities/firmware}"
+    cargo test -p even-testing --lib -- --test-threads=1
+    failed=0
+    while read -r suite; do
+      cargo test -p even-testing --test "$suite" -- --include-ignored --test-threads=1 || failed=1
+    done < ../../testing/live-suites.txt
+    exit "$failed" ;;
   bridge)
     # The reference binary caches two different boards. Run each case in a fresh process.
     tests=$(cargo test -p even-emulator-bridge --test server -- --list --skip renode_ota_routes_both_lenses_over_websocket)
