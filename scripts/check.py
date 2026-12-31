@@ -15,7 +15,7 @@ subprocess.run(cmd+["--no-run"],check=True)
 times=[]
 for i in range(20):
     start=time.monotonic()
-    run=subprocess.run(cmd,capture_output=True,text=True)
+    run=subprocess.run(cmd,capture_output=True,text=True,timeout=60)
     if run.returncode:
         raise SystemExit(run.stdout+run.stderr)
     times.append(time.monotonic()-start)

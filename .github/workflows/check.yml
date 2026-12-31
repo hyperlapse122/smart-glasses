@@ -8,7 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: cargo fmt --all --check
-      - run: python3 scripts/migration.py
+      - run: python3 scripts/migration.py --complete
       - run: python3 scripts/check-import.py
       - run: python3 scripts/check.py
       - run: cargo test --locked -p protocol-tests --test monitor -- --ignored --exact tests::an_interrupted_read_keeps_waiting_for_the_prompt

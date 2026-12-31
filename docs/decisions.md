@@ -208,3 +208,26 @@ simultaneous processes. During migration two other upstream tests started
 overlapping boards. We stopped those runs, serialized their board lifetimes
 and reran the cases. The run lock alone cannot serialize boards opened
 inside a single test.
+
+## 022. Require a disposition for every baseline entry
+
+| Inventory | Ported | Excluded | Pending |
+| --- | ---: | ---: | ---: |
+| SDK declarations | 434 | 81 | 0 |
+| Actions | 168 | 11 | 0 |
+| Test cases and scenarios | 562 | 241 | 0 |
+
+Run `python3 scripts/migration.py --complete` to check all 1,497 keys.
+The [ledger](migration.tsv) names the implementation, test and evidence
+for each port. Each exclusion has its own reason. The totals count
+inventory entries, not distinct test functions. Several declarations
+share one integration test. The native reference runner executes tests
+from the pinned checkout. Action dispatch checks include rejected input
+and do not establish successful device execution for every action.
+
+Keep the ordinary test gate independent of firmware. Compile first,
+then enforce a 60-second timeout on each of 20 workspace runs. Run
+firmware suites serially. One session may use a process for each device
+but two sessions may never overlap. The shared contract covers a single
+page and two successive taps. Additional host operations do not imply
+a simulated response.
