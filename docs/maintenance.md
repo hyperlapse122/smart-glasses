@@ -44,3 +44,23 @@ source file. Each retained file needs a destination in the primary inventory.
 Update the destination when you move a file. Keep the source column stable.
 The inventory records provenance. Tests cover the local implementation,
 so changes to an imported module no longer need a new source digest.
+
+## Compare protocol changes
+
+Build the worker in release mode and save the executable before editing
+the codecs. Both builds must use the same toolchain and optimization flags.
+
+```sh
+cargo build --release --locked -p smart-glasses-even-protocol --example bench-sdk
+cp target/release/examples/bench-sdk target/bench-sdk-baseline
+# Make the protocol change, then rebuild.
+cargo build --release --locked -p smart-glasses-even-protocol --example bench-sdk
+python3 scripts/bench-sdk.py --baseline target/bench-sdk-baseline \
+    --current target/release/examples/bench-sdk >target/codec-results.json
+```
+
+The runner alternates execution order for five rounds. Each round has
+500 warmups and 1,000 timed operations per workload. It checks the workload
+names, sample counts, and bytes processed. The Rust worker checks the
+decoded values. The JSON file contains raw durations in nanoseconds.
+These measurements cover local codecs. They exclude BLE and device latency.
