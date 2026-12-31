@@ -174,6 +174,43 @@ impl Default for Policy {
 }
 
 impl Policy {
+    fn replace_apps(&mut self, apps: Value) {
+        self.apps = apps;
+        self.pending_apps = None;
+    }
+
+    fn app_lists(&mut self) -> impl Iterator<Item = &mut Vec<Value>> {
+        std::iter::once(&mut self.apps)
+            .chain(&mut self.pending_apps)
+            .map(|apps| apps.as_array_mut().expect("normalized app list"))
+    }
+
+    fn add_app(&mut self, id: &str, name: &str) -> Result<bool> {
+        let missing = |apps: &[Value]| !apps.iter().any(|app| app["id"] == id);
+        if self
+            .app_lists()
+            .any(|apps| apps.len() >= 60 && missing(apps))
+        {
+            return Err(invalid("Whitelist limit of 60 reached"));
+        }
+        let mut changed = false;
+        for apps in self.app_lists().filter(|apps| missing(apps)) {
+            apps.push(json!({"id": id, "name": if name.is_empty() { id } else { name }}));
+            changed = true;
+        }
+        Ok(changed)
+    }
+
+    fn remove_app(&mut self, id: &str) -> bool {
+        let mut changed = false;
+        for apps in self.app_lists() {
+            let before = apps.len();
+            apps.retain(|app| app["id"] != id);
+            changed |= before != apps.len();
+        }
+        changed
+    }
+
     pub(super) fn record(
         &mut self,
         id: i64,
@@ -261,10 +298,9 @@ impl State {
             self.delivery.feedback = Some("Notification settings saved".into());
             policy.settings_dirty.unwrap_or(settings::PushMode::Changed)
         } else {
-            let apps = policy.apps.as_array_mut().unwrap();
             match action {
                 "action.tools.g2-reset-whitelist-apps" => {
-                    policy.apps = default_apps();
+                    policy.replace_apps(default_apps());
                     self.delivery.feedback = Some("Whitelist reset to defaults".into());
                 }
                 "action.tools.g2-remove-whitelist-app" | "action.tools.g2-add-whitelist-app" => {
@@ -273,21 +309,15 @@ impl State {
                         return Err(invalid("Enter an app ID"));
                     }
                     if action == "action.tools.g2-remove-whitelist-app" {
-                        let before = apps.len();
-                        apps.retain(|app| app["id"] != id);
-                        if before == apps.len() {
+                        if !policy.remove_app(id) {
                             return Ok(());
                         }
                         self.delivery.feedback = Some(format!("Whitelist app removed: {id}"));
                     } else {
-                        if apps.iter().any(|app| app["id"] == id) {
+                        let name = input["appName"].as_str().unwrap_or("").trim();
+                        if !policy.add_app(id, name)? {
                             return Ok(());
                         }
-                        if apps.len() == 60 {
-                            return Err(invalid("Whitelist limit of 60 reached"));
-                        }
-                        let name = input["appName"].as_str().unwrap_or("").trim();
-                        apps.push(json!({"id":id,"name":if name.is_empty() { id } else { name }}));
                         self.delivery.feedback = Some(format!("Whitelist app added: {id}"));
                     }
                 }
@@ -485,7 +515,7 @@ impl CompanionSession {
                 policy.prefs = prefs;
             }
             if let Some(apps) = apps {
-                policy.apps = apps;
+                policy.replace_apps(apps);
             }
             policy.owner = policy.owner.wrapping_add(1).max(1);
             policy.listening = true;
