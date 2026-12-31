@@ -4,12 +4,12 @@ The original SDK used Expo, React Native, React and react-native-ble-plx.
 The local LC3 decoder includes Google liblc3.
 Preserve applicable copyright, license and attribution notices in redistributions.
 
-- [G2 audio decoder](../audio/NOTICE.md) contains Google liblc3
+- [G2 audio decoder](https://github.com/hyperlapse122/smart-glasses/blob/main/crates/audio/NOTICE.md) contains Google liblc3
   sources under Apache-2.0. The 31 vendored source files match the revision identified in the decoder notices.
-- [Emulator notices](../../testing/firmware/docs/emulator/NOTICE.md) cover Renode, g2emu and Rust components.
+- [Emulator notices](https://github.com/hyperlapse122/smart-glasses/blob/main/testing/firmware/docs/emulator/NOTICE.md) cover Renode, g2emu and Rust components.
   Review font conversion and the OFL files in the
-  [font directory](../../testing/firmware/crates/even-emulator-core/fonts) before distribution.
-- [Research provenance](../../docs/reference/knowledge/analysis/provenance.md) describes external inputs.
+  [font directory](https://github.com/hyperlapse122/smart-glasses/tree/main/testing/firmware/crates/even-emulator-core/fonts) before distribution.
+- [Research provenance](https://github.com/hyperlapse122/smart-glasses/blob/main/docs/reference/knowledge/analysis/provenance.md) describes external inputs.
   Manufacturer names and marks belong to their respective owners.
   No rights to firmware, app packages, extracts or trademarks are granted.
 

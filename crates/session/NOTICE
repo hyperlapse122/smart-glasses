@@ -1,8 +1,8 @@
 The session runtime is adapted from crates/even-sdk in EvenRealities at
 09bc6bb882c6cb784ed14bacde525220381fe07a.
 https://github.com/hyperlapse122/even-realities
-This import removes firmware update support and uses the native codec in
-the sibling g2-audio crate. See THIRD_PARTY_NOTICES.md for upstream notices.
+This adaptation uses the smart-glasses-even-audio decoder and includes
+the G2 and R1 update flows. See THIRD_PARTY_NOTICES.md for upstream notices.
 
 EvenRealities
 Adapted from Odd Realities (15e8ddfdfd4d1980e1d8b70ac7f482dd0fd9afce).
