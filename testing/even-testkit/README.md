@@ -108,3 +108,13 @@ timing, updates and microphone data need separate tests.
 
 Run `cargo test --locked -p even-testkit -p g2-simulator` to test both
 fixtures and these examples.
+
+## Check the mock against firmware
+
+`cargo test --locked -p even-testkit --test parity` checks fixed expectations
+offline. `bash scripts/firmware.sh contract` also exercises the same scenario
+on the [pinned firmware](../../docs/firmware.md). It checks each link in
+isolation, all 99 supported brightness echoes and readbacks, both switch
+values and the setting replies. The comparison covers those operations
+and observations. The kit omits periodic device telemetry and uses
+deterministic packet identifiers. It does not certify the entire firmware.

@@ -20,6 +20,8 @@ tiny_http = "0.12"
 tempfile = "3"
 
 [dev-dependencies]
+even-testkit = { path = "../../../even-testkit" }
+even-protocol.workspace = true
 even-sdk = { workspace = true, features = ["renode-test-fixtures"] }
 tungstenite = "0.30"
 
