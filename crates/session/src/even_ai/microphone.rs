@@ -157,23 +157,30 @@ impl EvenAiMicrophone {
 }
 
 pub fn pcm_waveform(pcm: &[u8], buckets: usize) -> Vec<f64> {
-    let samples = pcm.len() / 2;
-    if samples == 0 || buckets == 0 {
+    let (mut samples, _) = pcm.as_chunks::<2>();
+    let buckets = buckets.min(samples.len());
+    if buckets == 0 {
         return Vec::new();
     }
-    let per_bucket = (samples / buckets).max(1);
-    pcm[..samples * 2]
-        .chunks(per_bucket * 2)
-        .take(buckets)
-        .map(|bucket| {
-            let peak = bucket
-                .as_chunks::<2>()
-                .0
-                .iter()
-                .map(|bytes| i16::from_le_bytes([bytes[0], bytes[1]]).unsigned_abs())
-                .max()
-                .unwrap_or(0);
-            (f64::from(peak) * 1000.0 / 32768.0).round() / 1000.0
-        })
-        .collect()
+    let width = samples.len() / buckets;
+    let remainder = samples.len() % buckets;
+    let mut carry = 0;
+    let mut peaks = Vec::with_capacity(buckets);
+    for _ in 0..buckets {
+        // Distribute partial buckets without multiplying large sample indices.
+        carry += remainder;
+        let extra = carry >= buckets;
+        if extra {
+            carry -= buckets;
+        }
+        let (bucket, rest) = samples.split_at(width + usize::from(extra));
+        samples = rest;
+        let peak = bucket
+            .iter()
+            .map(|&bytes| i16::from_le_bytes(bytes).unsigned_abs())
+            .max()
+            .unwrap_or(0);
+        peaks.push((f64::from(peak) * 1000.0 / 32768.0).round() / 1000.0);
+    }
+    peaks
 }
