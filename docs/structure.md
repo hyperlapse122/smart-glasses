@@ -5,7 +5,7 @@ The layout follows recorders at `f71e626`.
 | Area | smart-glasses | Reason for differences |
 | --- | --- | --- |
 | crates | Common API, drivers, protocol, audio and session | One G2 session coordinates multiple bonded links. |
-| testing | Tutorial app crate, simulators, contract and host tests | The firmware workspace has its own lockfile so ordinary tests never start Renode. |
+| testing | Tutorial app crate, simulators, contract and host tests | The app and firmware harness each own a lockfile. The app cannot enable binding generator features in the library workspace. |
 | examples | Rust entry point and the [Swift](swift.md) and [Kotlin](kotlin.md) tutorial programs | CI extracts both native programs directly from the tutorials. Sample app screens are outside scope. |
 | testing/swift and testing/kotlin | Native test clients | `testing/run.sh bindings` generates both languages from one app crate. Only Rust crates are distribution units. |
 | docs | Guides, migration ledger and [historical reference](reference/README.md) | The reference retains separate licenses and original results. |

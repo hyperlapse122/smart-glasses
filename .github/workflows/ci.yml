@@ -21,6 +21,7 @@ jobs:
         with:
           persist-credentials: false
       - run: cargo fmt --all --check
+      - run: cargo fmt --manifest-path testing/app/Cargo.toml --all --check
       - run: cargo clippy --locked --workspace --all-targets
       - run: cargo doc --locked --workspace --all-features --no-deps
   repository:
@@ -36,11 +37,12 @@ jobs:
     steps:
       - *checkout
       - run: GIT_ALLOW_PROTOCOL=file cargo fetch --locked
+      - run: GIT_ALLOW_PROTOCOL=file cargo fetch --locked --manifest-path testing/app/Cargo.toml
       - run: echo "CARGO_NET_OFFLINE=true" >> "$GITHUB_ENV"
       - run: python3 scripts/check.py
       - run: cargo test --locked -p protocol-tests --test monitor -- --ignored --exact tests::an_interrupted_read_keeps_waiting_for_the_prompt
       - run: python3 scripts/mutation.py
-      - run: cargo run --locked -p glasses-app --example hello
+      - run: cargo run --locked --manifest-path testing/app/Cargo.toml --example hello
   emulator-build:
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -68,7 +70,8 @@ jobs:
             echo "AR_aarch64_linux_android=$bin/llvm-ar"
             echo "CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER=$bin/aarch64-linux-android26-clang"
           } >> "$GITHUB_ENV"
-      - run: cargo build --locked -p glasses-app -p glasses-session --target ${{ matrix.target }}
+      - run: cargo build --locked -p glasses-session --target ${{ matrix.target }}
+      - run: cargo build --locked --manifest-path testing/app/Cargo.toml --target ${{ matrix.target }}
   bindings:
     runs-on: macos-latest
     steps:

@@ -31,15 +31,6 @@ fn unsupported_and_isolated() {
     assert_eq!(a.poll().unwrap(), Some(Input::Tap));
     assert!(!b.board.visible());
 }
-#[test]
-fn both_factories() {
-    for device in [glasses_app::single(), glasses_app::dual()] {
-        device.connect().unwrap();
-        device.show("Hello".into()).unwrap();
-        assert!(device.poll_tap().unwrap());
-        device.disconnect().unwrap();
-    }
-}
 
 use smart_glasses::Error;
 struct Fault {
@@ -91,22 +82,6 @@ fn retry_only_unreleased_links() {
         assert_eq!(
             d.board.closed,
             if rollback { vec![0, 0] } else { vec![1, 0, 1] }
-        );
-    }
-}
-#[test]
-fn device_capabilities() {
-    for (d, expected) in [
-        (glasses_app::single(), (320, 160, false)),
-        (glasses_app::dual(), (576, 288, true)),
-    ] {
-        assert_eq!(
-            (
-                d.width().unwrap(),
-                d.height().unwrap(),
-                d.microphone().unwrap()
-            ),
-            expected
         );
     }
 }
