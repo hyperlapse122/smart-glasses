@@ -11,7 +11,10 @@ git -C "$src" archive "$rev" crates/{even-emulator-core,even-emulator-bridge,eve
 cp -R testing/g2-firmware/assets "$dir/"
 cp testing/contract.rs "$dir/contract_shared.rs"
 cp testing/g2-firmware/contract.rs "$dir/board.rs"
+cp testing/g2-firmware/tests/common.rs "$dir/crates/even-emulator-core/tests/common/mod.rs"
+cp testing/g2-firmware/tests/renode_*.rs "$dir/crates/even-emulator-core/tests/"
 cd "$dir"
+export EVEN_REQUIRE_RENODE=1
 python3 - <<'PY'
 from pathlib import Path
 p=Path("Cargo.toml")
@@ -24,4 +27,8 @@ with p.open('a') as f:
 PY
 cp ../../testing/g2-firmware/phone.rs crates/even-testing/tests/board.rs
 echo 'include!("../../../board.rs");' >> crates/even-testing/tests/board.rs
-cargo test -p even-testing --test board -- dual_lens_contract --exact
+case ${1:-contract} in
+  contract) cargo test -p even-testing --test board -- dual_lens_contract --exact ;;
+  displays) cargo test -p even-emulator-core --test renode_g2_display --test renode_g2_evenhub --test renode_g2_lens_input -- --test-threads=1 ;;
+  *) echo "Unknown firmware suite: $1" >&2; exit 2 ;;
+esac
