@@ -20,3 +20,7 @@ fn greet(device: &glasses_app::Device) -> Result<(), glasses_app::Failure> {
     Ok(())
 }
 ```
+
+The [sample app](../testing/app/consumer/src/lib.rs) retries a transport
+failure during cleanup once. The driver only retries links that remain open.
+If cleanup still fails, keep the device and finish closing it before reconnecting.

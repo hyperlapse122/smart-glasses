@@ -50,7 +50,11 @@ impl Device {
         Ok(self.lock()?.poll()? == Some(Input::Tap))
     }
     pub fn disconnect(&self) -> Result<(), Failure> {
-        Ok(self.lock()?.disconnect()?)
+        let mut driver = self.lock()?;
+        match driver.disconnect() {
+            Err(Error::Transport) => driver.disconnect().map_err(Into::into),
+            result => result.map_err(Into::into),
+        }
     }
 }
 #[uniffi::export]

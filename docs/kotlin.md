@@ -20,6 +20,10 @@ fun main() {
 }
 ```
 
+The [sample app](../testing/app/consumer/src/lib.rs) retries a transport
+failure during cleanup once. The driver only retries links that remain open.
+If cleanup still fails, keep the device and finish closing it before reconnecting.
+
 Pass [bindgen.toml](../testing/app/bindgen.toml) to the generator with
 `--config`. Set `cdylib_name` under `[crates.even_sdk.bindings.kotlin]`
 to the app library name without a prefix or extension. This directs the
