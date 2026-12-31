@@ -1,3 +1,8 @@
+import EvenRealitiesCore
+
+private struct SettingOption {}
+precondition(EvenRealitiesCore.parseLanguageCode(text: "42") == 42)
+
 let greeting: Capabilities = unrelatedCapabilities()
 precondition(greeting.text == "unrelated crate says hello")
 
