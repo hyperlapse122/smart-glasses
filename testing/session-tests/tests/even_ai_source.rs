@@ -54,6 +54,30 @@ fn retains_newest_pcm_and_raw_packets_with_independent_codec_hash() {
 }
 
 #[test]
+fn waveform_includes_the_last_complete_sample_in_partial_buckets() {
+    let pcm = [0, 0, 0, 64, 0, 128, 255];
+    assert_eq!(pcm_waveform(&pcm, 2), [0.0, 1.0]);
+    assert_eq!(pcm_waveform(&pcm, usize::MAX), [0.0, 0.5, 1.0]);
+    assert_eq!(pcm_waveform(&pcm, 1), [1.0]);
+    assert!(pcm_waveform(&pcm, 0).is_empty());
+    assert!(pcm_waveform(&[255], 1).is_empty());
+
+    for count in 1..32 {
+        for buckets in 1..=count {
+            for index in 0..count {
+                let mut pcm = vec![0; 2 * count];
+                pcm[2 * index + 1] = 128;
+                let waveform = pcm_waveform(&pcm, buckets);
+                assert_eq!(waveform.len(), buckets);
+                assert_eq!(waveform.iter().sum::<f64>(), 1.0);
+                let bucket = ((index + 1) * buckets - 1) / count;
+                assert_eq!(waveform[bucket], 1.0);
+            }
+        }
+    }
+}
+
+#[test]
 fn malformed_packets_update_sequence_without_reusing_last_packet_pcm() {
     let mut mic = EvenAiMicrophone::default();
     for (index, (marker, sequence, dropped, resets)) in [
