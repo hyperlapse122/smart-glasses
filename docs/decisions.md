@@ -186,3 +186,13 @@ package. Remove the three transfer-only cases and their phone hooks
 from the temporary test source. Keep an explicit manifest and run
 each target serially. The aggregate returns failure after any failed
 target. Provision the original bundles separately on the runner.
+
+## 020. Keep the native reference clients isolated
+
+The temporary Apple and Kotlin clients test the original platform
+transports against the pinned board. They require the original SDK's
+generated types. These checks do not prove that a consumer of the new
+common API exposes every vendor-specific operation. Build them only on
+a provisioned Mac. Run the Swift client suite serially, including the
+snapshot and MTU checks that require the full native client. The
+Kotlin consumer loads a temporary JAR without publishing it.
