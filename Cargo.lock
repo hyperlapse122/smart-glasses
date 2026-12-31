@@ -315,6 +315,7 @@ version = "0.2.0"
 dependencies = [
  "smart-glasses-core",
  "smart-glasses-even",
+ "smart-glasses-even-protocol",
 ]
 
 [[package]]

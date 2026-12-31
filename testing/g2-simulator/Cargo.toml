@@ -5,6 +5,7 @@ edition.workspace = true
 license.workspace = true
 publish = false
 [dependencies]
+even-protocol.workspace = true
 smart-glasses = { package = "smart-glasses-core", path = "../../crates/smart-glasses-core" }
 
 [dev-dependencies]
