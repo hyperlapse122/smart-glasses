@@ -9,3 +9,12 @@ health_history.rs
 ring.rs
 ring/health_vectors.rs
 ring/requests.rs
+action_progress.rs
+console_transport.rs
+g2_device_auth.rs
+glasses_status.rs
+session_diagnostics.rs
+session_report.rs
+tests/lifecycle.rs
+tests/session_hardening.rs
+traffic.rs
