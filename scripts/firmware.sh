@@ -50,17 +50,15 @@ for name, case in [("core", "schema_has_all_messages_and_auth_vector"),
                             'panic!("Missing firmware fixture {}", path.display());')
     test.write_text(source)
 p=Path("Cargo.toml")
-p.write_text(p.read_text().replace('"crates/*"',','.join('"crates/even-'+x+'"' for x in ['testing','sdk','lc3','protocol','emulator-core','emulator-bridge','emulator-cli'])).replace('gpui-kit = "1"',''))
+p.write_text(p.read_text().replace('"crates/*"',','.join('"crates/even-'+x+'"' for x in ['testing','sdk','lc3','emulator-core','emulator-bridge','emulator-cli'])).replace('gpui-kit = "1"',''))
 p=Path('crates/even-testing/Cargo.toml')
 with p.open('a') as f:
  for name,path in [('smart-glasses','smart-glasses'),('g2-driver','drivers/g2')]:
   print(name+' = { path = "' + str(Path('../..').resolve()/path) + '" }',file=f)
  print('sha2.workspace = true',file=f)
-if suite == 'updates':
-    # Use one type identity for OtaAck in the board and local host.
-    with Path('Cargo.toml').open('a') as manifest:
-        print('\n[patch."https://github.com/hyperlapse122/even-realities.git"]', file=manifest)
-        print('even-protocol = { path = "crates/even-protocol" }', file=manifest)
+for crate in ('even-emulator-core', 'even-emulator-bridge', 'even-sdk'):
+    manifest = Path('crates') / crate / 'Cargo.toml'
+    manifest.write_text(manifest.read_text().replace('../even-protocol', '../../../../crates/even-protocol'))
 if suite in ('live', 'tools', 'contract', 'updates'):
     p = Path('crates/even-testing/Cargo.toml')
     local = Path('../../drivers/session').resolve()

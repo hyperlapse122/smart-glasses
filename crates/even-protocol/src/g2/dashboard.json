@@ -1,0 +1,469 @@
+{
+  "messages": {
+    "QuicklistDataPackage": [
+      [1,"commandId","int",false],
+      [2,"magicRandom","int",false],
+      [3,"item","QuicklistItem",false],
+      [4,"multItems","QuicklistMultItems",false],
+      [5,"event","QuicklistEvent",false],
+      [6,"foregroundControl","QuicklistForegroundControl",false],
+      [7,"foregroundAsrResult","QuicklistForegroundAsrResult",false],
+      [8,"foregroundResult","QuicklistForegroundResult",false],
+      [9,"commResp","QuicklistCommResp",false]
+    ],
+    "QuicklistItem": [
+      [1,"uid","int",false],
+      [2,"index","int",false],
+      [3,"isCompleted","int",false],
+      [4,"timestamp","int",false],
+      [5,"title","string",false],
+      [6,"errorCode","int",false],
+      [7,"tsType","int",false]
+    ],
+    "QuicklistMultItems": [
+      [1,"dataType","int",false],
+      [2,"count","int",false],
+      [3,"items","QuicklistItem",true],
+      [4,"errorCode","int",false]
+    ],
+    "QuicklistEvent": [
+      [1,"event","int",false],
+      [2,"uid","int",false],
+      [3,"errorCode","int",false]
+    ],
+    "QuicklistCommResp": [
+      [1,"ackedCommand","int",false],
+      [2,"errorCode","int",false]
+    ],
+    "QuicklistForegroundControl": [
+      [1,"action","int",false]
+    ],
+    "QuicklistForegroundAsrResult": [
+      [1,"replaceFrom","int",false],
+      [2,"text","string",false],
+      [3,"isFinal","int",false],
+      [4,"errorCode","int",false]
+    ],
+    "QuicklistForegroundResult": [
+      [1,"createdCount","int",false],
+      [2,"outcome","int",false],
+      [3,"previewItems","QuicklistPreview",true],
+      [4,"resultText","string",false],
+      [5,"errorCode","int",false]
+    ],
+    "QuicklistPreview": [
+      [1,"title","string",false],
+      [2,"dueTimeText","string",false],
+      [3,"completed","int",false]
+    ],
+    "HealthDataPackage": [
+      [1,"commandId","int",false],
+      [2,"magicRandom","int",false],
+      [3,"singleData","HealthSingleData",false],
+      [4,"multData","HealthMultData",false],
+      [5,"singleHighlight","HealthSingleHighlight",false],
+      [6,"multHighlight","HealthMultHighlight",false],
+      [7,"sleepDetail","HealthSleepDetail",false]
+    ],
+    "HealthSingleData": [
+      [1,"dataType","int",false],
+      [2,"goal","int",false],
+      [3,"value","float",false],
+      [4,"avgValue","float",false],
+      [5,"duration","int",false],
+      [6,"errorCode","int",false],
+      [7,"trend","int",false],
+      [8,"minValue","float",false],
+      [9,"maxValue","float",false]
+    ],
+    "HealthMultData": [
+      [1,"dataType","int",false],
+      [2,"dataSet","HealthSingleData",true],
+      [3,"errorCode","int",false],
+      [4,"updatedAt","int",false],
+      [5,"historyDataState","int",false]
+    ],
+    "HealthSingleHighlight": [
+      [1,"dataType","int",false],
+      [2,"text","string",false],
+      [3,"errorCode","int",false]
+    ],
+    "HealthMultHighlight": [
+      [1,"highlights","HealthSingleHighlight",true],
+      [2,"errorCode","int",false],
+      [3,"status","int",false]
+    ],
+    "HealthSleepDetail": [
+      [1,"gradeText","string",false],
+      [2,"startAt","int",false],
+      [3,"endAt","int",false],
+      [4,"segments","SleepSegment",true],
+      [5,"errorCode","int",false],
+      [6,"utcOffsetMinutes","int",false]
+    ],
+    "SleepSegment": [
+      [1,"state","int",false],
+      [2,"durationSec","int",false]
+    ],
+    "NoteDataPackage": [
+      [1,"commandId","int",false],
+      [2,"magicRandom","int",false],
+      [3,"listItem","NoteListItem",false],
+      [4,"detailMeta","NoteDetailMeta",false],
+      [5,"detailPage","NoteDetailPage",false],
+      [6,"ctrl","NoteControl",false],
+      [7,"listReq","NoteListRequest",false],
+      [8,"detailReq","NoteDetailRequest",false],
+      [9,"pageReq","NoteDetailPageRequest",false],
+      [10,"loadDone","NotePageLoadDone",false],
+      [11,"statusNotify","NoteStatusNotify",false],
+      [12,"commResp","NoteCommResp",false],
+      [13,"draftAsrResult","NoteDraftAsrResult",false],
+      [14,"draftControl","NoteDraftControl",false],
+      [15,"draftVoiceControl","NoteDraftVoiceControl",false],
+      [16,"networkStatus","NoteNetworkStatus",false]
+    ],
+    "NoteItem": [
+      [1,"noteId","bytes",false],
+      [2,"displayTime","string",false],
+      [3,"isPinned","int",false],
+      [4,"title","string",false],
+      [5,"summary","string",false]
+    ],
+    "NoteListItem": [
+      [1,"sessionId","int",false],
+      [2,"updateType","int",false],
+      [3,"direction","int",false],
+      [4,"batchStatus","int",false],
+      [7,"items","NoteItem",true],
+      [8,"errorCode","int",false],
+      [9,"noteId","bytes",false],
+      [10,"requestId","int",false]
+    ],
+    "NoteDetailMeta": [
+      [1,"noteId","bytes",false],
+      [2,"title","string",false],
+      [3,"displayTime","string",false],
+      [4,"isPinned","int",false],
+      [5,"totalPages","int",false],
+      [6,"totalLines","int",false],
+      [7,"errorCode","int",false],
+      [8,"requestId","int",false]
+    ],
+    "NoteDetailPage": [
+      [1,"noteId","bytes",false],
+      [2,"pageId","int",false],
+      [3,"pageLineCount","int",false],
+      [4,"pageText","string",false],
+      [5,"startLine","int",false],
+      [6,"requestId","int",false],
+      [7,"errorCode","int",false]
+    ],
+    "NoteControl": [
+      [1,"cmd","int",false],
+      [2,"status","int",false],
+      [3,"errorCode","int",false],
+      [4,"noteId","bytes",false]
+    ],
+    "NoteListRequest": [
+      [1,"direction","int",false],
+      [2,"noteId","bytes",false],
+      [3,"requestId","int",false]
+    ],
+    "NoteDetailRequest": [
+      [1,"noteId","bytes",false],
+      [2,"requestId","int",false]
+    ],
+    "NoteDetailPageRequest": [
+      [1,"noteId","bytes",false],
+      [2,"pageId","int",false],
+      [3,"requestId","int",false]
+    ],
+    "NotePageLoadDone": [
+      [1,"noteId","bytes",false],
+      [2,"startPageId","int",false],
+      [3,"endPageId","int",false]
+    ],
+    "NoteStatusNotify": [
+      [1,"cmd","int",false],
+      [2,"status","int",false],
+      [3,"errorCode","int",false]
+    ],
+    "NoteCommResp": [
+      [1,"ackedCommand","int",false],
+      [2,"errorCode","int",false]
+    ],
+    "NoteDraftAsrResult": [
+      [1,"replaceFrom","int",false],
+      [2,"text","string",false],
+      [3,"lineCount","int",false],
+      [4,"isFinal","int",false]
+    ],
+    "NoteDraftControl": [
+      [1,"action","int",false],
+      [2,"status","int",false]
+    ],
+    "NoteDraftVoiceControl": [
+      [1,"action","int",false]
+    ],
+    "NoteNetworkStatus": [
+      [1,"disconnected","int",false]
+    ],
+    "DashboardDataPackage": [
+      [1,"commandId","int",false],
+      [2,"magicRandom","int",false],
+      [3,"dashboardRespond","DashboardRespondToApp",false],
+      [4,"dashboardReceive","DashboardReceiveFromApp",false],
+      [5,"appRespond","AppRespondToDashboard",false],
+      [6,"appReceive","DashboardSendToApp",false],
+      [10,"ResNewsInfo","DeviceResponseNewsInfo",false],
+      [11,"ResNewsMsg","AppSendNewsData",false],
+      [12,"ResNewsData","DeviceResponseNewData",false]
+    ],
+    "DashboardRespondToApp": [
+      [1,"packageId","int",false],
+      [2,"flag","int",false]
+    ],
+    "DashboardReceiveFromApp": [
+      [1,"packageId","int",false],
+      [2,"displaySetting","DashboardDisplaySetting",false],
+      [3,"bashboardConfig","DashboardContent",false],
+      [4,"appRequest","AppRequest",false]
+    ],
+    "AppRequest": [
+      [1,"requestNewsInfo","int",false]
+    ],
+    "DashboardDisplaySetting": [
+      [1,"displayMode","int",false],
+      [2,"statusDisplayCount","int",false],
+      [3,"statusDisplayOrder","int",true],
+      [4,"widgetDisplayCount","int",false],
+      [5,"widgetDisplayOrder","int",true],
+      [6,"halfDayFormat","int",false],
+      [7,"temperatureUnit","int",false]
+    ],
+    "AppRespondToDashboard": [
+      [1,"packageId","int",false],
+      [2,"flag","int",false]
+    ],
+    "DashboardSendToApp": [
+      [1,"packageId","int",false],
+      [2,"reset","int",false],
+      [3,"statusComponents","sStatusComponent",false]
+    ],
+    "sStatusComponent": [
+      [1,"notification","sNotificationStatus",false],
+      [2,"power","sPowerStatus",false]
+    ],
+    "sNotificationStatus": [
+      [1,"unreadCount","int",false]
+    ],
+    "sPowerStatus": [
+      [1,"powerLeft","float",false],
+      [2,"powerRight","float",false]
+    ],
+    "DashboardContent": [
+      [1,"statusComponents","rStatusComponent",false],
+      [2,"widgetComponents","sWidgetComponent",false]
+    ],
+    "rStatusComponent": [
+      [1,"weather","rWeatherStatus",false]
+    ],
+    "rWeatherStatus": [
+      [2,"unit","int",false],
+      [3,"type","int",false],
+      [4,"updateTime","int",false],
+      [5,"statusString","string",false],
+      [6,"rainfallProbabilityIcon","int",false],
+      [7,"rainfallProbabilityHintString","string",false],
+      [8,"sunsetSelect","int",false],
+      [9,"sunsetStringHint","string",false]
+    ],
+    "sWidgetComponent": [
+      [1,"news","rNewsWidget",false],
+      [3,"schedule","rScheduleWidget",false]
+    ],
+    "rScheduleWidget": [
+      [1,"count","int",false],
+      [2,"totalCount","int",false],
+      [3,"schedule","Schedule",false]
+    ],
+    "Schedule": [
+      [1,"scheduleId","int",false],
+      [2,"title","string",false],
+      [3,"location","string",false],
+      [4,"time","string",false],
+      [5,"endTimestamp","int",false]
+    ],
+    "rNewsWidget": [
+      [1,"count","int",false],
+      [2,"news","News",true]
+    ],
+    "News": [
+      [1,"newsId","int",false],
+      [2,"title","string",false],
+      [3,"reportTime","int",false],
+      [4,"source","string",false],
+      [5,"content","string",false]
+    ],
+    "AppSendNewsData": [
+      [1,"sessionId","int",false],
+      [2,"sessionStatus","int",false],
+      [3,"totalCount","int",false],
+      [4,"index","int",false],
+      [5,"newsId","int",false],
+      [6,"title","string",false],
+      [7,"reportTime","int",false],
+      [8,"source","string",false],
+      [9,"content","string",false]
+    ],
+    "DeviceResponseNewData": [
+      [1,"sessionId","int",false],
+      [2,"totalCount","int",false],
+      [3,"index","int",false],
+      [4,"newsId","int",false],
+      [5,"status","int",false]
+    ],
+    "DeviceResponseNewsInfo": [
+      [1,"totalCount","int",false],
+      [2,"ids","int",true]
+    ],
+    "meun_main_msg_ctx": [
+      [1,"Cmd","int",false],
+      [2,"MagicRandom","int",false],
+      [3,"sendData","MenuInfoSend",false],
+      [4,"resData","ResponseMenuInfo",false]
+    ],
+    "MenuInfoSend": [
+      [1,"count","int",false],
+      [2,"item","MenuInfoItem",true]
+    ],
+    "MenuInfoItem": [
+      [1,"itemType","int",false],
+      [2,"iconNum","int",false],
+      [3,"itemName","string",false],
+      [4,"itemAppId","int",false]
+    ],
+    "ResponseMenuInfo": [
+      [1,"respValue","int",false]
+    ],
+    "DashboardExtPackage": [
+      [1,"cmdId","int",false],
+      [2,"magicRandom","int",false],
+      [3,"ReqPbInfoMsg","AppRequestPbFileInfo",false],
+      [4,"ResPbInfoMsg","OsResponsePbFileInfo",false],
+      [5,"ReqPbUpgrade","AppRequestUpgradePbFile",false],
+      [6,"ResPbupgrade","OsResponseUpgradePbFile",false],
+      [7,"NotifyPbTransStart","OsNotifyPbFileTransmitStart",false],
+      [8,"SendPbFile","AppSendPbFileData",false],
+      [9,"ResPbFile","OsResponsePbFileData",false],
+      [10,"NotifyPbUpdate","OsNotifyPbFileUpdate",false],
+      [12,"ResWidgetCtx","OsResponseWidgetCtx",false]
+    ],
+    "AppRequestPbFileInfo": [
+      [1,"cmd","int",false]
+    ],
+    "OsResponsePbFileInfo": [
+      [1,"isPbFileExist","int",false],
+      [2,"pbFileVersion","string",false],
+      [3,"pbFileHashCode","string",false]
+    ],
+    "AppRequestUpgradePbFile": [
+      [1,"cmd","int",false]
+    ],
+    "OsResponseUpgradePbFile": [
+      [1,"status","int",false]
+    ],
+    "OsNotifyPbFileTransmitStart": [
+      [1,"cmd","int",false]
+    ],
+    "AppSendPbFileData": [
+      [1,"sessionId","int",false],
+      [2,"totalSize","int",false],
+      [3,"compressMode","int",false],
+      [4,"fragmentIndex","int",false],
+      [5,"fragmentPacketSize","int",false],
+      [6,"data","bytes",false]
+    ],
+    "OsResponsePbFileData": [
+      [1,"sessionId","int",false],
+      [2,"totalSize","int",false],
+      [3,"compressMode","int",false],
+      [4,"fragmentIndex","int",false],
+      [5,"fragmentPacketSize","int",false],
+      [6,"status","int",false]
+    ],
+    "OsNotifyPbFileUpdate": [
+      [1,"cmd","int",false]
+    ],
+    "OsResponseWidgetCtx": [
+      [1,"subCmd","int",false],
+      [2,"status","int",false],
+      [3,"widgetPositionIndex","int",false],
+      [4,"userExtIndex","int",false],
+      [5,"mapSessionId","int",false],
+      [6,"mapFragmentIndex","int",false]
+    ],
+    "DashboardExtLayoutConfigureFile": [
+      [1,"pbFileVersion","string",false],
+      [2,"pbFileHashCode","string",false],
+      [3,"pos","int",false],
+      [4,"widgetCount","int",false],
+      [6,"widgetSeq","int",true],
+      [7,"watchfaceLayout","watchfaceLayoutConfigure",false],
+      [8,"userExtCfg","UserExtLayoutConfigure",true]
+    ],
+    "watchfaceLayoutConfigure": [
+      [1,"layout1","WatchfaceLayout1Cfg",false],
+      [2,"layout2","WatchfaceLayout2Cfg",false],
+      [3,"layout3","WatchfaceLayout3Cfg",false],
+      [4,"layout4","WatchfaceLayout4Cfg",false]
+    ],
+    "WatchfaceLayout1Cfg": [
+      [1,"clockType","int",false],
+      [2,"leftSelect","int",false],
+      [3,"rightSelect","int",false]
+    ],
+    "WatchfaceLayout2Cfg": [
+      [1,"alignIndex","int",false],
+      [2,"clockType","int",false],
+      [3,"dateEn","int",false]
+    ],
+    "WatchfaceLayout3Cfg": [
+      [1,"alignIndex","int",false],
+      [2,"dateEn","int",false],
+      [3,"temperatureEn","int",false]
+    ],
+    "WatchfaceLayout4Cfg": [
+      [1,"alignIndex","int",false],
+      [2,"worldClockCnt","int",false]
+    ],
+    "UserExtLayoutConfigure": [
+      [1,"userExtObjName","string",false],
+      [2,"miniWidget","mini_widget_object",true],
+      [3,"expandWidget","expand_widget_object",true],
+      [4,"iconRawData","bytes",false],
+      [5,"setupStatus","int",false],
+      [6,"widgetPositionIndex","int",false]
+    ],
+    "mini_widget_object": [
+      [1,"widgetPositionIndex","int",false],
+      [2,"userExtIndex","int",false],
+      [3,"containerType","int",false],
+      [4,"layoutX","int",false],
+      [5,"layoutY","int",false],
+      [6,"layoutHeight","int",false],
+      [7,"layoutLength","int",false]
+    ],
+    "expand_widget_object": [
+      [1,"widgetPositionIndex","int",false],
+      [2,"userExtIndex","int",false],
+      [3,"containerType","int",false],
+      [4,"layoutX","int",false],
+      [5,"layoutY","int",false],
+      [6,"layoutHeight","int",false],
+      [7,"layoutLength","int",false]
+    ]
+  },
+  "enums": {}
+}

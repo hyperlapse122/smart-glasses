@@ -1,0 +1,242 @@
+{
+  "messages": {
+    "evenhub_main_msg_ctx": [
+      [5,"ImgRawMsg","ImageRawDataUpdate",false],
+      [6,"ImgResCmd","ResponseImageRawDataCmd",false],
+      [7,"RebuildContainer","RebuildPageContainer",false],
+      [8,"RebuildResCmd","ResponseRebuildCmd",false],
+      [9,"TextUpgrade","TextContainerUpgrade",false],
+      [10,"TextResCmd","ResponseTextUpgradeCmd",false],
+      [11,"ShutDownCmd","ShutDownContaniner",false],
+      [12,"ShutDownResCmd","ResponseShutDownCmd",false],
+      [13,"DevEvent","SendDeviceEvent",false],
+      [14,"HeartPacketCmd","HeartBeatPacket",false],
+      [15,"DevResHeartPacket","ResponseHeartBeatCmd",false],
+      [16,"DevPrivateEvent","CommonDevicePrivateEvent",false],
+      [17,"DevSysEvent","CommonDevicePrivateSystemEvent",false],
+      [18,"AudioCtrCommand","AudioCtrCmd",false],
+      [19,"AudioResCommand","AudioResCmd",false],
+      [20,"MenuStartEv","MenuStartupEvent",false],
+      [21,"MenuRes","MenuStartUpResPonse",false],
+      [22,"ImuCtrl","IMU_CtrlCmd",false],
+      [23,"IMURes","IMU_CtrlCmd_Response",false],
+      [24,"MenuItemClick","MenuItemClickEvent",false],
+      [25,"MenuSubReq","MenuSubItemSwitchRequest",false],
+      [26,"MenuSubRes","MenuSubItemSwitchResponse",false]
+    ],
+    "CreateStartUpPageContainer": [
+      [2,"ListObject","ListContainerProperty",true],
+      [4,"ImageObject","ImageContainerProperty",true],
+      [6,"MenuObject","MenuContainerProperty",false],
+      [7,"sessionId","int",false]
+    ],
+    "RebuildPageContainer": [
+      [1,"ContainerTotalNum","int",false],
+      [2,"ListObject","ListContainerProperty",true],
+      [3,"TextObject","TextContainerProperty",true],
+      [4,"ImageObject","ImageContainerProperty",true],
+      [5,"MenuObject","MenuContainerProperty",false]
+    ],
+    "TextContainerProperty": [
+      [5,"BorderWidth","int",false],
+      [6,"BorderColor","int",false],
+      [7,"BorderRdaius","int",false],
+      [8,"PaddingLength","int",false],
+      [13,"BackgroundColor","int",false],
+      [14,"TextColor","int",false]
+    ],
+    "ImageContainerProperty": [
+      [1,"XPosition","int",false],
+      [2,"YPosition","int",false],
+      [3,"Width","int",false],
+      [4,"Height","int",false],
+      [5,"ContainerID","int",false],
+      [6,"ContainerName","string",false],
+      [7,"Color","int",false]
+    ],
+    "ListContainerProperty": [
+      [1,"XPosition","int",false],
+      [2,"YPosition","int",false],
+      [3,"Width","int",false],
+      [4,"Height","int",false],
+      [5,"BorderWidth","int",false],
+      [6,"BorderColor","int",false],
+      [7,"BorderRdaius","int",false],
+      [8,"PaddingLength","int",false],
+      [9,"ContainerID","int",false],
+      [10,"ContainerName","string",false],
+      [11,"ItemContainer","List_ItemContainerProperty",false],
+      [12,"IsEventCapture","int",false],
+      [13,"BackgroundColor","int",false]
+    ],
+    "MenuContainerProperty": [
+      [1,"Items","HubMenuItem",true]
+    ],
+    "HubMenuItem": [
+      [1,"ItemName","string",false],
+      [2,"ItemID","int",false],
+      [3,"Position","int",false],
+      [4,"SubItems","HubSubItem",true],
+      [5,"CheckedIndex","int",false]
+    ],
+    "HubSubItem": [
+      [1,"ItemName","string",false],
+      [2,"ItemID","int",false]
+    ],
+    "ImageRawDataUpdate": [
+      [1,"ContainerID","int",false],
+      [2,"ContainerName","string",false],
+      [3,"MapSessionId","int",false],
+      [4,"MapTotalSize","int",false],
+      [5,"CompressMode","int",false],
+      [6,"MapFragmentIndex","int",false],
+      [7,"MapFragmentPacketSize","int",false],
+      [8,"MapRawData","bytes",false]
+    ],
+    "ResponseImageRawDataCmd": [
+      [1,"ContainerID","int",false],
+      [2,"ContainerName","string",false],
+      [3,"MapSessionId","int",false],
+      [4,"MapTotalSize","int",false],
+      [5,"CompressMode","int",false],
+      [6,"MapFragmentIndex","int",false],
+      [7,"MapFragmentPacketSize","int",false],
+      [8,"ErrorCode","int",false]
+    ],
+    "ResponseRebuildCmd": [
+      [1,"ResCmdMsg","int",false]
+    ],
+    "TextContainerUpgrade": [
+      [1,"ContainerID","int",false],
+      [2,"ContainerName","string",false],
+      [3,"ContentOffset","int",false],
+      [4,"ContentLength","int",false],
+      [5,"Content","string",false],
+      [6,"TextColor","int",false]
+    ],
+    "ResponseTextUpgradeCmd": [
+      [1,"ResCmdMsg","int",false]
+    ],
+    "ShutDownContaniner": [
+      [1,"ExitMode","int",false]
+    ],
+    "ResponseShutDownCmd": [
+      [1,"ResCmdMsg","int",false]
+    ],
+    "SendDeviceEvent": [
+      [1,"ListEvent","List_ItemEvent",false],
+      [2,"TextEvent","Text_ItemEvent",false],
+      [3,"SysEvent","HubSystemEvent",false]
+    ],
+    "List_ItemEvent": [
+      [1,"ContainerID","int",false],
+      [2,"ContainerName","string",false],
+      [3,"CurrentSelectItemName","string",false],
+      [4,"CurrentSelectItemIndex","int",false],
+      [5,"EventType","int",false]
+    ],
+    "Text_ItemEvent": [
+      [1,"ContainerID","int",false],
+      [2,"ContainerName","string",false],
+      [3,"EventType","int",false]
+    ],
+    "HubSystemEvent": [
+      [1,"EventType","int",false],
+      [2,"EventSource","int",false],
+      [3,"IMUData","IMU_Report_Data",false],
+      [4,"systemExitReasonCode","int",false],
+      [5,"widgetId","int",false],
+      [6,"sessionId","int",false]
+    ],
+    "IMU_Report_Data": [
+      [1,"x","float",false],
+      [2,"y","float",false],
+      [3,"z","float",false]
+    ],
+    "HeartBeatPacket": [
+      [1,"Count","int",false]
+    ],
+    "ResponseHeartBeatCmd": [
+      [1,"Count","int",false],
+      [2,"ResCmdMsg","int",false]
+    ],
+    "CommonDevicePrivateEvent": [
+      [1,"ContainerID","int",false],
+      [2,"ContainerName","string",false],
+      [3,"eventId","int",false],
+      [4,"eventData","int",false]
+    ],
+    "CommonDevicePrivateSystemEvent": [
+      [1,"eventCmd","int",false],
+      [2,"value","int",false]
+    ],
+    "AudioCtrCmd": [
+      [1,"AudioEnable","int",false]
+    ],
+    "AudioResCmd": [
+      [1,"AudioStat","int",false]
+    ],
+    "MenuStartupEvent": [
+      [1,"widgetId","int",false]
+    ],
+    "MenuStartUpResPonse": [
+      [1,"errorCode","int",false],
+      [2,"errorString","string",false]
+    ],
+    "IMU_CtrlCmd": [
+      [1,"IMUReportEn","int",false],
+      [2,"ReportFrq","int",false]
+    ],
+    "IMU_CtrlCmd_Response": [
+      [1,"IMUReportEnStatus","int",false]
+    ],
+    "MenuItemClickEvent": [
+      [1,"ItemID","int",false]
+    ],
+    "MenuSubItemSwitchRequest": [
+      [1,"ParentItemID","int",false],
+      [2,"SubItemID","int",false],
+      [3,"SubItemIndex","int",false]
+    ],
+    "MenuSubItemSwitchResponse": [
+      [1,"ParentItemID","int",false],
+      [2,"SubItemID","int",false],
+      [3,"Status","int",false]
+    ],
+    "NotificationDataPackage": [
+      [1,"commandId","int",false],
+      [2,"magicRandom","int",false],
+      [3,"ctrl","NotificationControl",false],
+      [4,"IOS","NotificationIOS",false],
+      [5,"resp","NotificationCommRsp",false],
+      [6,"whitelistCtrl","NotificationWhitelistCtrl",false],
+      [7,"whitelistChk","NotificationWhitelistChk",false]
+    ],
+    "NotificationControl": [
+      [1,"notifEnable","int",false],
+      [2,"autoDispEnable","int",false],
+      [3,"dispTime","int",false],
+      [4,"errorCode","int",false],
+      [5,"avoidDisturbEnable","int",false]
+    ],
+    "NotificationIOS": [
+      [1,"appId","string",false],
+      [2,"displayName","string",false],
+      [3,"errorCode","int",false]
+    ],
+    "NotificationCommRsp": [
+      [1,"commandId","int",false],
+      [2,"errorCode","int",false]
+    ],
+    "NotificationWhitelistCtrl": [
+      [1,"whitelistDisable","int",false],
+      [2,"errorCode","int",false]
+    ],
+    "NotificationWhitelistChk": [
+      [1,"whitelistCrc","int",false],
+      [2,"checkStatus","int",false],
+      [3,"errorCode","int",false]
+    ]
+  },
+  "enums": {}
+}
