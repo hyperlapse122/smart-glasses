@@ -1610,3 +1610,17 @@ fn frame_reassembly_replaces_a_changed_total_and_preserves_the_owned_raw_input()
     assert_eq!(result.packet_count, 2);
     assert_eq!(reassembler.pending_count(), 0);
 }
+
+#[test]
+fn frame_expiry_distinguishes_clock_rollback_from_an_extreme_forward_jump() {
+    let first = [0xaa, 0x21, 9, 1, 2, 1, 6, 0x20, 1];
+    let mut receiver = fr::G2Reassembler::default();
+    receiver.feed(&first, Some(i64::MAX));
+    assert_eq!(receiver.expire(i64::MIN), 0);
+    assert_eq!(receiver.pending_count(), 1);
+    receiver.clear();
+    receiver.feed(&first, Some(i64::MIN));
+    assert_eq!(receiver.expire(i64::MAX), 1);
+    assert_eq!(receiver.expired_count, 1);
+    assert_eq!(receiver.pending_count(), 0);
+}
