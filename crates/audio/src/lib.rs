@@ -41,16 +41,17 @@ impl Lc3Decoder {
             .map_err(|code| AudioError::Codec { code })
     }
     pub fn decode(&self, frame: Vec<u8>) -> Result<Vec<u8>, AudioError> {
-        Ok(self.decode_packet(frame)?.pcm)
+        Ok(self.decode_frame(&frame)?.pcm)
     }
     pub fn decode_packet(&self, frame: Vec<u8>) -> Result<MicrophonePacket, AudioError> {
-        let p = self
-            .0
+        Ok(decoded_packet(self.decode_frame(&frame)?, frame))
+    }
+    fn decode_frame(&self, frame: &[u8]) -> Result<codec::Packet, AudioError> {
+        self.0
             .lock()
             .map_err(|_| AudioError::Unavailable)?
-            .decode(&frame)
-            .map_err(|code| AudioError::Codec { code })?;
-        Ok(decoded_packet(p, frame))
+            .decode(frame)
+            .map_err(|code| AudioError::Codec { code })
     }
 }
 
