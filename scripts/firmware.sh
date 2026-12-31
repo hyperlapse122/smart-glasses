@@ -9,6 +9,7 @@ mkdir "$dir/running" || exit 1
 trap 'rmdir "$dir/running"' EXIT
 git -C "$src" archive "$rev" crates/{even-emulator-core,even-emulator-bridge,even-protocol,even-sdk,even-lc3,even-testing} Cargo.toml Cargo.lock LICENSE NOTICE scenarios | tar -x -C "$dir"
 cp -R testing/g2-firmware/assets "$dir/"
+cp -R testing/g2-firmware/src/harness "$dir/crates/even-emulator-core/src/"
 cp testing/contract.rs "$dir/contract_shared.rs"
 cp testing/g2-firmware/contract.rs "$dir/board.rs"
 cp testing/g2-firmware/tests/common.rs "$dir/crates/even-emulator-core/tests/common/mod.rs"
@@ -41,6 +42,7 @@ case ${1:-contract} in
   contract) cargo test -p even-testing --test board -- dual_lens_contract --exact ;;
   displays) cargo test -p even-emulator-core --test renode_g2_display --test renode_g2_evenhub --test renode_g2_lens_input -- --test-threads=1 ;;
   ring) cargo test -p even-emulator-core --test renode_r1_board --test renode_r1_touch --test renode_r1_sensors -- --test-threads=1 ;;
+  harness) cargo test -p even-emulator-core --lib harness:: ;;
   boards)
     failed=0
     while read -r suite; do
