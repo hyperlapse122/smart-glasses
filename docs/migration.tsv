@@ -1394,3 +1394,83 @@ firmware-tests/apple/Tests/EvenRealitiesTests/EmulatorTransportLifecycleTests.sw
 firmware-tests/crates/even-emulator-core/src/backend/renode/monitor.rs:287	ported	testing/protocol-tests/tests/monitor.rs	.github/workflows/check.yml	Linux-only monitor integration test, explicit CI step
 firmware-tests/android/app/src/test/kotlin/dev/h82/evenrealities/example/FirmwareRealSourceTest.kt:15	ported	testing/board-cache/src/firmware/request.rs	testing/board-cache/tests/firmware_cache.rs	officialPinnedG2SourceIsVerifiedThenReadFromCache via local release bytes, size, verified files and cache reads in sdk_requests_revalidate_cached_g2_and_r1_without_a_transport
 firmware-tests/android/app/src/test/kotlin/dev/h82/evenrealities/example/FirmwareRealSourceTest.kt:49	ported	testing/board-cache/src/firmware/request.rs	testing/board-cache/tests/firmware_cache.rs	officialPinnedR1SourcesAreVerifiedExtractedAndReadFromCache via local release bytes, size, verified files and cache reads in sdk_requests_revalidate_cached_g2_and_r1_without_a_transport
+firmware-tests/crates/even-testing/src/actions.rs:151	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, timestamps_are_little_endian_and_bounded
+firmware-tests/crates/even-testing/src/guards.rs:266	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, rejects_malformed_native_results
+firmware-tests/crates/even-testing/src/guards.rs:309	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, preserves_optional_and_extensible_response_fields
+firmware-tests/crates/even-testing/src/lib.rs:345	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, rejects_malformed_config_before_boot
+firmware-tests/crates/even-testing/tests/bridge_options.rs:8	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, explicit_bridge_settings_have_fixture_defaults_and_validate_before_listening
+firmware-tests/crates/even-testing/tests/bridge_options.rs:78	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, host_services_clock_and_observes_ordered_bridge_evidence
+firmware-tests/crates/even-testing/tests/bridge_ownership.rs:7	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, close_is_idempotent_and_bridge_owns_its_session
+firmware-tests/crates/even-testing/tests/command_contract.rs:48	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, native_command_requests_and_results
+firmware-tests/crates/even-testing/tests/command_contract.rs:202	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, drop_peer_is_private_and_reopens_only_the_selected_firmware_link
+firmware-tests/crates/even-testing/tests/fixture_lifecycle.rs:6	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, live_fixture_reports_startup_and_idempotently_stops_bridge
+firmware-tests/crates/even-testing/tests/fixtures.rs:29	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, devcfg_lens_and_ring
+firmware-tests/crates/even-testing/tests/fixtures.rs:170	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, scoped_ring_clock
+firmware-tests/crates/even-testing/tests/fixtures.rs:187	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, rejects_an_empty_firmware_directory
+firmware-tests/crates/even-testing/tests/fixtures.rs:218	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, health_firmware_comparison
+firmware-tests/crates/even-testing/tests/fixtures.rs:301	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, injected_sleep_vitals_and_status
+firmware-tests/crates/even-testing/tests/fixtures.rs:385	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, g2_text_and_bundled_scenario
+firmware-tests/crates/even-testing/tests/gomore_live.rs:10	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, firmware_reports_roundtrip_through_raw_store_without_synthetic_values
+firmware-tests/crates/even-testing/tests/host.rs:45	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, signal_shutdown_and_private_evidence
+firmware-tests/crates/even-testing/tests/native_lifecycle.rs:34	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, bridge_can_restart_in_place_and_owner_drop_closes_both_listeners
+firmware-tests/crates/even-testing/tests/offline_state.rs:4	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, failed_roles_become_partial_after_all_attempts_settle
+firmware-tests/crates/even-testing/tests/r1_offline_session.rs:206	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, modeled_offline_pairing_waits_for_real_ring_binding_ack
+firmware-tests/crates/even-testing/tests/r1_offline_session.rs:248	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, r1_firmware_auto_health_setup_reports_actual_provisioning_status
+firmware-tests/crates/even-testing/tests/r1_source_scenario.rs:10	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, r1_bundled_health_scenario_and_raw_status_after_reauthorization
+firmware-tests/crates/even-testing/tests/session.rs:253	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, live_three_peers_reconnect
+firmware-tests/crates/even-testing/tests/session.rs:555	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, sdk_hub_transfer_observes_each_firmware_ack_and_rebuilds
+firmware-tests/crates/even-testing/tests/session.rs:691	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, sustained_connection_survives_multiple_controller_deadlines
+firmware-tests/crates/even-testing/tests/session/recovery.rs:29	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, socket_loss_then_adapter_retry_restores_three_roles_and_brightness
+firmware-tests/crates/even-testing/tests/session/recovery.rs:35	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, socket_loss_requests_automatic_retry_for_three_roles
+firmware-tests/crates/even-testing/tests/session/recovery.rs:41	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, three_peer_handshake_exposes_only_redacted_status_diagnostics
+firmware-tests/crates/even-testing/tests/session/recovery.rs:100	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, r1_health_checks_firmware_and_waits_for_real_write_completion
+firmware-tests/crates/even-testing/tests/session/recovery.rs:175	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, simultaneous_settings_queue_until_each_firmware_echo_and_keep_ring_ready
+firmware-tests/crates/even-testing/tests/session/recovery.rs:415	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, cancelled_inflight_left_connection_does_not_revive_on_late_bridge_response
+firmware-tests/crates/even-testing/tests/session/recovery.rs:737	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, quicklist_accepts_identifiers_from_the_whole_32_bit_range
+firmware-tests/crates/even-testing/tests/session/recovery.rs:792	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, glasses_microphone_capture_starts_after_connection
+firmware-tests/crates/even-emulator-bridge/tests/gatt_source_parity.rs:929	excluded			Exercises firmware installation or the dedicated updater transport, excluded from this library.
+firmware-tests/crates/even-emulator-bridge/tests/server.rs:894	excluded			Exercises firmware installation or the dedicated updater transport, excluded from this library.
+firmware-tests/crates/even-emulator-cli/tests/cli.rs:64	excluded			Requires the extracted official app schema. Only the independent schema is used.
+firmware-tests/crates/even-emulator-core/tests/core.rs:27	excluded			Requires the extracted official app schema. Only the independent schema is used.
+firmware-tests/crates/even-emulator-core/tests/g2_protocol.rs:384	excluded			Exercises firmware installation or the dedicated updater transport, excluded from this library.
+firmware-tests/crates/even-emulator-core/tests/g2_protocol.rs:1453	excluded			Requires the extracted official app schema. Only the independent schema is used.
+firmware-tests/crates/even-emulator-core/tests/renode_g2_recovery.rs:51	excluded			Starts two simultaneous Renode sessions. Single-board reset coverage runs in renode_g2_recovery.rs.
+firmware-tests/crates/even-emulator-core/tests/renode_g2_recovery.rs:109	excluded			Requires concurrent Renode sessions, contrary to the single-session constraint.
+firmware-tests/crates/even-protocol/tests/source_hub.rs:10	excluded			Requires captured official app fixtures. Synthetic packet tests run in protocol-tests.
+firmware-tests/crates/even-testing/tests/session.rs:885	excluded			Exercises firmware installation or the dedicated updater transport, excluded from this library.
+firmware-tests/crates/even-testing/tests/session.rs:890	excluded			Exercises firmware installation or the dedicated updater transport, excluded from this library.
+firmware-tests/crates/even-testing/tests/session.rs:895	excluded			Exercises firmware installation or the dedicated updater transport, excluded from this library.
+firmware-tests/android/app/src/test/kotlin/dev/h82/evenrealities/example/MountedFirmwareAppsTest.kt:21	excluded			Exercises the excluded native example app UI. Library and transport behavior are covered separately.
+firmware-tests/android/app/src/test/kotlin/dev/h82/evenrealities/example/MountedFirmwareAppsTest.kt:44	excluded			Exercises the excluded native example app UI. Library and transport behavior are covered separately.
+firmware-tests/apple/Example/EvenRealitiesExampleUITests/DeviceFlowsUITests.swift:8	excluded			Exercises the excluded native example app UI. Library and transport behavior are covered separately.
+firmware-tests/apple/Example/EvenRealitiesExampleUITests/DeviceFlowsUITests.swift:19	excluded			Exercises the excluded native example app UI. Library and transport behavior are covered separately.
+firmware-tests/apple/Example/EvenRealitiesExampleUITests/DeviceFlowsUITests.swift:43	excluded			Exercises the excluded native example app UI. Library and transport behavior are covered separately.
+firmware-tests/apple/Example/EvenRealitiesExampleUITests/DeviceFlowsUITests.swift:59	excluded			Exercises the excluded native example app UI. Library and transport behavior are covered separately.
+firmware-tests/apple/Example/EvenRealitiesExampleUITests/DeviceFlowsUITests.swift:88	excluded			Exercises the excluded native example app UI. Library and transport behavior are covered separately.
+firmware-tests/apple/Example/EvenRealitiesExampleUITests/DeviceFlowsUITests.swift:109	excluded			Exercises the excluded native example app UI. Library and transport behavior are covered separately.
+firmware-tests/apple/Example/EvenRealitiesExampleUITests/DeviceFlowsUITests.swift:130	excluded			Exercises the excluded native example app UI. Library and transport behavior are covered separately.
+firmware-tests/apple/Example/EvenRealitiesExampleUITests/DeviceFlowsUITests.swift:157	excluded			Exercises the excluded native example app UI. Library and transport behavior are covered separately.
+firmware-tests/apple/Example/EvenRealitiesExampleUITests/DeviceFlowsUITests.swift:166	excluded			Exercises the excluded native example app UI. Library and transport behavior are covered separately.
+firmware-tests/apple/Example/EvenRealitiesExampleUITests/DeviceFlowsUITests.swift:179	excluded			Exercises the excluded native example app UI. Library and transport behavior are covered separately.
+firmware-tests/apple/Example/EvenRealitiesExampleUITests/DeviceFlowsUITests.swift:194	excluded			Exercises the excluded native example app UI. Library and transport behavior are covered separately.
+firmware-tests/apple/Example/EvenRealitiesExampleUITests/DeviceFlowsUITests.swift:212	excluded			Exercises the excluded native example app UI. Library and transport behavior are covered separately.
+firmware-tests/apple/Example/EvenRealitiesExampleUITests/DeviceFlowsUITests.swift:275	excluded			Exercises the excluded native example app UI. Library and transport behavior are covered separately.
+firmware-tests/apple/Example/EvenRealitiesExampleUITests/DeviceFlowsUITests.swift:302	excluded			Exercises the excluded native example app UI. Library and transport behavior are covered separately.
+firmware-tests/apple/Tests/EvenRealitiesTests/LiveBridgeTransportTests.swift:42	excluded			Exercises firmware installation or the dedicated updater transport, excluded from this library.
+firmware-tests/crates/even-emulator-cli/tests/cli.rs:40	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, doctor_reports_independent_schema_and_scenarios
+firmware-tests/crates/even-emulator-cli/tests/cli.rs:88	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, the_backend_option_is_rejected
+firmware-tests/crates/even-emulator-cli/tests/cli.rs:99	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, features_lists_services_and_commands
+firmware-tests/crates/even-emulator-cli/tests/cli.rs:121	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, stdio_roundtrip
+firmware-tests/crates/even-emulator-cli/tests/cli.rs:161	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, firmware_inspect_raw_binary
+firmware-tests/crates/even-emulator-cli/tests/cli.rs:177	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, r1_send_returns_firmware_variant_response
+firmware-tests/crates/even-emulator-cli/tests/cli.rs:248	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, http_server_status_frame_and_command
+firmware-tests/crates/even-emulator-cli/tests/cli.rs:360	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, http_api_is_headless_by_default
+firmware-tests/crates/even-emulator-cli/tests/cli.rs:404	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, http_hardening_malformed_paths_and_bounds
+firmware-tests/crates/even-emulator-cli/tests/cli.rs:463	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, stdio_malformed_protobuf_does_not_kill_agent
+firmware-tests/crates/even-emulator-cli/tests/cli.rs:499	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, bridge_shuts_down_cleanly_on_a_hangup_sent_right_after_startup
+firmware-tests/crates/even-emulator-cli/tests/cli.rs:548	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, renode_start_script_errors_fail_the_command
+firmware-tests/crates/even-emulator-core/tests/g2_protocol.rs:510	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, ota_efs_start_and_chunks
+firmware-tests/crates/even-emulator-core/tests/renode_g2_dual.rs:169	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, capture_left_mic_speech
+firmware-tests/crates/even-emulator-core/tests/renode_g2_dual.rs:360	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, dual_advance_trace
+firmware-tests/crates/even-testing/tests/gomore_demo_source.rs:213	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, source_fixed_seed_ready_json_has_same_data_and_explicit_demo_label
+firmware-tests/crates/even-testing/tests/gomore_demo_source.rs:273	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, source_ready_json_matches_the_original_text_exactly
