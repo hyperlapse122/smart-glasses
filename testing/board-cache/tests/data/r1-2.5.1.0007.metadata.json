@@ -1,0 +1,14 @@
+{
+  "version": "2.5.1.0007",
+  "sourceUrl": "https://cdn.evenreal.co/firmware/2101b3849ddc3569e1bc5e23b0d18b77.zip",
+  "sourceSha256": "488a941ab47afc04d63863e26285fc62a02e1f566a9c62b4b42c2cc2fe0435a6",
+  "sourceSize": 625483,
+  "application": {
+    "binFile": "application.bin",
+    "binSha256": "d3363ee5573ccd69204643229b06c0b6ecf7a0fd55f5dc8f4b2b5e0fc029d43c",
+    "binSize": 624852,
+    "datFile": "application.dat",
+    "datSha256": "9dc8c79fdfb6ecd3d1dbad937b72a35f9b13cf60ae527440efe269a264e7eeae",
+    "datSize": 141
+  }
+}
