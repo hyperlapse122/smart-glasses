@@ -1303,3 +1303,56 @@ fn only_a_direct_write_to_the_allowlist_invalidates_its_cached_bytes() {
         }
     }
 }
+
+#[test]
+fn known_apps_still_validate_preferences_before_recording_anything() {
+    let lens = Lens::ready();
+    for preferences in [
+        json!(false),
+        json!({"calendar": 1}),
+        json!({"call": "true"}),
+        json!({"apps":[{"id":" "}]} ),
+    ] {
+        let mut input = sample();
+        input["preferences"] = preferences;
+        assert!(
+            lens.app
+                .perform_action(SAMPLE.into(), input.to_string())
+                .is_err()
+        );
+    }
+    assert_eq!(snapshot(&lens.app)["recentNotifications"], json!([]));
+    assert!(lens.app.drain_effects().is_empty());
+}
+
+#[test]
+fn an_explicit_list_overrides_nested_apps_without_changing_the_wire_format() {
+    let mut lens = Lens::ready();
+    let mut input = sample();
+    input["appId"] = json!("new");
+    input["preferences"] = json!({"apps":[{"id":"new"}], "call":false, "iosMail":false});
+    input["apps"] = json!([{"id":"  기존  ","name":"  "},{"id":"기존","name":"duplicate"}]);
+    action(&lens.app, SAMPLE, input);
+    let file = lens.upload(0, PATH, 1);
+    assert_eq!(
+        std::str::from_utf8(&file).unwrap(),
+        r#"{"calendar_enable":true,"call_enable":false,"msg_enable":true,"ios_mail_enable":false,"app":{"enable":true,"list":[{"id":"기존","name":"기존"},{"id":"new","name":"Test App"}]}}"#
+    );
+    assert_eq!(
+        snapshot(&lens.app)["whitelistApps"],
+        wire::parse_whitelist_json(file).unwrap()["app"]["list"]
+    );
+}
+
+#[test]
+fn an_app_name_cut_at_whitespace_stays_normalized_on_the_wire_and_in_settings() {
+    let mut lens = Lens::ready();
+    let name = "A".repeat(39);
+    let mut input = sample();
+    input["appId"] = json!("trimmed");
+    input["appName"] = json!(format!("{name} extra"));
+    action(&lens.app, SAMPLE, input);
+    let apps = wire::parse_whitelist_json(lens.upload(0, PATH, 1)).unwrap();
+    assert_eq!(apps["app"]["list"][6]["name"], name);
+    assert_eq!(snapshot(&lens.app)["whitelistApps"], apps["app"]["list"]);
+}
