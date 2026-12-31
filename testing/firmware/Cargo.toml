@@ -14,7 +14,7 @@ edition = "2024"
 license = "Apache-2.0"
 
 [workspace.dependencies]
-even-protocol = { package = "smart-glasses-even-protocol", version = "0.2.0", path = "../../crates/even-protocol" }
+even-protocol = { package = "smart-glasses-even-protocol", path = "../../crates/even-protocol" }
 even-sdk = { package = "smart-glasses-even-session", path = "../../crates/session" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

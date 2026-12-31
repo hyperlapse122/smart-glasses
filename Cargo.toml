@@ -20,3 +20,6 @@ repository = "https://github.com/hyperlapse122/smart-glasses"
 [workspace.dependencies]
 smart-glasses-core = { version = "0.2.0", path = "crates/smart-glasses-core" }
 smart-glasses-even = { version = "0.2.0", path = "crates/smart-glasses-even" }
+even-sdk = { package = "smart-glasses-even-session", version = "0.2.0", path = "crates/session" }
+even-protocol = { package = "smart-glasses-even-protocol", version = "0.2.0", path = "crates/even-protocol" }
+g2-audio = { package = "smart-glasses-even-audio", version = "0.2.0", path = "crates/audio" }
