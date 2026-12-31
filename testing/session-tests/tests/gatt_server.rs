@@ -1,8 +1,8 @@
 //! Server-message vectors from the pinned GATT contract, through the exported SDK boundary.
 
-// Adapted from even-sdk at 09bc6bb. The imports target glasses-connection.
+// Adapted from even-sdk at 09bc6bb.
 use even_protocol::gatt::{self, PeerId, R1Mode, ServiceSupport, uuid::*};
-use glasses_connection::connection::is_valid_gatt_server_message;
+use even_sdk::connection::is_valid_gatt_server_message;
 use serde_json::{Value, json};
 
 fn valid(message: &Value) -> bool {

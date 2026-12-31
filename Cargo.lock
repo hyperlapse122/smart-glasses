@@ -359,25 +359,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "glasses-connection"
-version = "0.1.0"
-dependencies = [
- "even-protocol",
- "serde",
- "serde_json",
- "uniffi",
-]
-
-[[package]]
-name = "glasses-control"
-version = "0.1.0"
-dependencies = [
- "even-protocol",
- "regex-lite",
- "thiserror",
-]
-
-[[package]]
 name = "glasses-session"
 version = "0.1.0"
 dependencies = [
@@ -586,14 +567,6 @@ name = "r-efi"
 version = "7.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "985ede7b27e96936c369ba18787c9178af0ef38d130792fc88e936242a7071c4"
-
-[[package]]
-name = "r1-health"
-version = "0.1.0"
-dependencies = [
- "serde_json",
- "thiserror",
-]
 
 [[package]]
 name = "regex-lite"

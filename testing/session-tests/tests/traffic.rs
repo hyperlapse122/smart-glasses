@@ -1,5 +1,5 @@
 use even_protocol::{g2::frame as g2, gatt::uuid, r1::frame as r1};
-use glasses_control::{DeviceRole::*, summarize_gatt_traffic as summary};
+use even_sdk::{DeviceRole::*, summarize_gatt_traffic as summary};
 
 fn control(notify: bool) -> Vec<u8> {
     g2::encode_single(
@@ -105,7 +105,7 @@ fn malformed_ring_data_has_no_payload_or_success_summary() {
 
 #[test]
 fn strict_console_bytes_accept_only_ascii_digits_and_safe_separators() {
-    use glasses_control::parse_console_hex;
+    use even_sdk::parse_console_hex;
     assert_eq!(
         parse_console_hex("  AA\t21\n01\r80 ".into()).unwrap(),
         [0xaa, 0x21, 1, 0x80]
@@ -136,7 +136,7 @@ fn strict_console_bytes_accept_only_ascii_digits_and_safe_separators() {
 
 #[test]
 fn utf8_console_payloads_escape_control_bytes_and_respect_redaction() {
-    use glasses_control::log_payload_as_utf8;
+    use even_sdk::log_payload_as_utf8;
     let display = |input: &str| log_payload_as_utf8(Some(input.into())).unwrap();
     assert_eq!(
         display("68690a740901ffe29c93"),
@@ -152,7 +152,7 @@ fn utf8_console_payloads_escape_control_bytes_and_respect_redaction() {
 
 #[test]
 fn diagnostics_mask_pair_auth_on_both_directions_and_unknown_bytes() {
-    use glasses_control::{g2_device_auth_frames, should_redact_gatt_payload as redact};
+    use even_sdk::{g2_device_auth_frames, should_redact_gatt_payload as redact};
     for role in [G2Right, G2Left] {
         for mtu in [23, 247] {
             for f in g2_device_auth_frames(101, mtu, 101).unwrap() {

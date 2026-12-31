@@ -771,7 +771,7 @@ crates/even-sdk/src/tests/session_hardening.rs	crates/session/src/tests/session_
 crates/even-sdk/src/traffic.rs	crates/session/src/traffic.rs	Local source or adapted test
 crates/even-sdk/src/translate.rs	crates/session/src/translate.rs	Local source or adapted test
 crates/even-sdk/test-mapping.tsv	docs/migration.tsv	Replaced by local test ledger
-crates/even-sdk/tests/connection.rs	crates/connection/tests/connection.rs	Local source or adapted test
+crates/even-sdk/tests/connection.rs	testing/session-tests/tests/connection.rs	Local source or adapted test
 crates/even-sdk/tests/device_settings.rs	testing/session-tests/tests/device_settings.rs	Local source or adapted test
 crates/even-sdk/tests/emulator_config.rs	testing/session-tests/tests/emulator_config.rs	Local source or adapted test
 crates/even-sdk/tests/even_ai.rs		Depends on omitted packet captures. Synthetic cases in even_ai_parity.rs
@@ -791,9 +791,9 @@ crates/even-sdk/tests/g2_app_source_dashboard.rs	testing/session-tests/tests/g2_
 crates/even-sdk/tests/g2_app_source_packets.rs	testing/session-tests/tests/g2_app_source_packets.rs	Local source or adapted test
 crates/even-sdk/tests/g2_app_source_regressions.rs	testing/session-tests/tests/g2_app_source_regressions.rs	Local source or adapted test
 crates/even-sdk/tests/g2_app_source_support/mod.rs	testing/session-tests/tests/g2_app_source_support/mod.rs	Local source or adapted test
-crates/even-sdk/tests/g2_device_auth.rs	crates/control/tests/g2_device_auth.rs	Local source or adapted test
+crates/even-sdk/tests/g2_device_auth.rs	testing/session-tests/tests/g2_device_auth.rs	Local source or adapted test
 crates/even-sdk/tests/g2_link.rs	testing/session-tests/tests/g2_link.rs	Local source or adapted test
-crates/even-sdk/tests/gatt_server.rs	crates/connection/tests/gatt_server.rs	Local source or adapted test
+crates/even-sdk/tests/gatt_server.rs	testing/session-tests/tests/gatt_server.rs	Local source or adapted test
 crates/even-sdk/tests/glass_owner_parity.rs	testing/session-tests/tests/glass_owner_parity.rs	Local source or adapted test
 crates/even-sdk/tests/gomore_local_key.rs	testing/session-tests/tests/gomore_local_key.rs	Local source or adapted test
 crates/even-sdk/tests/health_history.rs	testing/session-tests/tests/health_history.rs	Local source or adapted test
@@ -802,9 +802,9 @@ crates/even-sdk/tests/local_hub.rs	testing/session-tests/tests/local_hub.rs	Loca
 crates/even-sdk/tests/notifications.rs	testing/session-tests/tests/notifications.rs	Local source or adapted test
 crates/even-sdk/tests/port_extras.rs	testing/session-tests/tests/port_extras.rs	Local source or adapted test
 crates/even-sdk/tests/session_parity.rs	testing/session-tests/tests/session_parity.rs	Local source or adapted test
-crates/even-sdk/tests/storage.rs	crates/r1/tests/storage.rs	Local source or adapted test
+crates/even-sdk/tests/storage.rs	testing/session-tests/tests/storage.rs	Local source or adapted test
 crates/even-sdk/tests/terminal.rs	testing/session-tests/tests/terminal.rs	Local source or adapted test
-crates/even-sdk/tests/traffic.rs	crates/control/tests/traffic.rs	Local source or adapted test
+crates/even-sdk/tests/traffic.rs	testing/session-tests/tests/traffic.rs	Local source or adapted test
 crates/even-sdk/uniffi.toml	crates/session/uniffi.toml	Local source or adapted test
 crates/even-testing/Cargo.toml	testing/firmware/crates/even-testing/Cargo.toml	Local source or adapted test
 crates/even-testing/build.rs	testing/firmware/crates/even-testing/build.rs	Local source or adapted test

@@ -204,36 +204,36 @@ firmware-tests/crates/even-testing/tests/r1_update.rs:33	ported	scripts/firmware
 firmware-tests/crates/even-testing/tests/session/official_ota.rs:202	ported	scripts/firmware.sh	scripts/firmware.sh	right via updates on the pinned board harness
 firmware-tests/crates/even-testing/tests/session/official_ota.rs:207	ported	scripts/firmware.sh	scripts/firmware.sh	left via updates on the pinned board harness
 firmware-tests/apple/Tests/EvenRealitiesTests/LiveR1FirmwareUpdaterTests.swift:8	ported	scripts/native-reference.sh	scripts/native-reference.sh	testR1ButtonlessAndFullFirmwareTransfer via run apple-live with the pinned reference client
-sdk/connection.rs:16	ported	crates/connection/src/connection.rs	crates/connection/tests/gatt_server.rs	cargo test -p glasses-connection
-sdk/connection/discovery.rs:4	ported	crates/connection/src/connection/discovery.rs	crates/connection/tests/connection.rs	cargo test -p glasses-connection
-sdk/connection/discovery.rs:7	ported	crates/connection/src/connection/discovery.rs	crates/connection/tests/connection.rs	cargo test -p glasses-connection
-sdk/connection/discovery.rs:13	ported	crates/connection/src/connection/discovery.rs	crates/connection/tests/connection.rs	cargo test -p glasses-connection
-sdk/connection/discovery.rs:19	ported	crates/connection/src/connection/discovery.rs	crates/connection/tests/connection.rs	cargo test -p glasses-connection
-sdk/connection/discovery.rs:27	ported	crates/connection/src/connection/discovery.rs	crates/connection/tests/connection.rs	cargo test -p glasses-connection
-sdk/connection/discovery.rs:51	ported	crates/connection/src/connection/discovery.rs	crates/connection/tests/connection.rs	cargo test -p glasses-connection
-sdk/connection/discovery.rs:58	ported	crates/connection/src/connection/discovery.rs	crates/connection/tests/connection.rs	cargo test -p glasses-connection
-sdk/connection/discovery.rs:63	ported	crates/connection/src/connection/discovery.rs	crates/connection/tests/connection.rs	cargo test -p glasses-connection
-sdk/connection/discovery.rs:79	ported	crates/connection/src/connection/discovery.rs	crates/connection/tests/connection.rs	cargo test -p glasses-connection
-sdk/connection/discovery.rs:87	ported	crates/connection/src/connection/discovery.rs	crates/connection/tests/connection.rs	cargo test -p glasses-connection
-sdk/connection/discovery.rs:91	ported	crates/connection/src/connection/discovery.rs	crates/connection/tests/connection.rs	cargo test -p glasses-connection
-sdk/connection/emulator_config.rs:8	ported	crates/connection/src/connection/emulator_config.rs	crates/connection/tests/connection.rs	cargo test -p glasses-connection
-sdk/connection/probe.rs:7	ported	crates/connection/src/connection/probe.rs	crates/connection/tests/connection.rs	cargo test -p glasses-connection
-sdk/connection/probe.rs:13	ported	crates/connection/src/connection/probe.rs	crates/connection/tests/connection.rs	cargo test -p glasses-connection
-sdk/connection/probe.rs:32	ported	crates/connection/src/connection/probe.rs	crates/connection/tests/connection.rs	cargo test -p glasses-connection
-sdk/connection/probe.rs:57	ported	crates/connection/src/connection/probe.rs	crates/connection/tests/connection.rs	cargo test -p glasses-connection
-sdk/connection/probe.rs:64	ported	crates/connection/src/connection/probe.rs	crates/connection/tests/connection.rs	cargo test -p glasses-connection
-sdk/connection/probe.rs:68	ported	crates/connection/src/connection/probe.rs	crates/connection/tests/connection.rs	cargo test -p glasses-connection
-sdk/connection/probe.rs:86	ported	crates/connection/src/connection/probe.rs	crates/connection/tests/connection.rs	cargo test -p glasses-connection
-sdk/connection/target.rs:4	ported	crates/connection/src/connection/target.rs	crates/connection/tests/connection.rs	cargo test -p glasses-connection
-sdk/connection/target.rs:7	ported	crates/connection/src/connection/target.rs	crates/connection/tests/connection.rs	cargo test -p glasses-connection
-sdk/connection/target.rs:14	ported	crates/connection/src/connection/target.rs	crates/connection/tests/connection.rs	cargo test -p glasses-connection
-sdk/connection/target.rs:22	ported	crates/connection/src/connection/target.rs	crates/connection/tests/connection.rs	cargo test -p glasses-connection
-sdk/connection/target.rs:36	ported	crates/connection/src/connection/target.rs	crates/connection/tests/connection.rs	cargo test -p glasses-connection
-sdk/connection/target.rs:44	ported	crates/connection/src/connection/target.rs	crates/connection/tests/connection.rs	cargo test -p glasses-connection
-sdk/connection/target.rs:81	ported	crates/connection/src/connection/target.rs	crates/connection/tests/connection.rs	cargo test -p glasses-connection
-sdk/connection/target.rs:91	ported	crates/connection/src/connection/target.rs	crates/connection/tests/connection.rs	cargo test -p glasses-connection
-sdk/connection/target.rs:151	ported	crates/connection/src/connection/target.rs	crates/connection/tests/connection.rs	cargo test -p glasses-connection
-sdk/connection/target.rs:171	ported	crates/connection/src/connection/target.rs	crates/connection/tests/connection.rs	cargo test -p glasses-connection
+sdk/connection.rs:16	ported	crates/session/src/connection.rs	testing/session-tests/tests/gatt_server.rs	cargo test -p session-tests
+sdk/connection/discovery.rs:4	ported	crates/session/src/connection/discovery.rs	testing/session-tests/tests/connection.rs	cargo test -p session-tests
+sdk/connection/discovery.rs:7	ported	crates/session/src/connection/discovery.rs	testing/session-tests/tests/connection.rs	cargo test -p session-tests
+sdk/connection/discovery.rs:13	ported	crates/session/src/connection/discovery.rs	testing/session-tests/tests/connection.rs	cargo test -p session-tests
+sdk/connection/discovery.rs:19	ported	crates/session/src/connection/discovery.rs	testing/session-tests/tests/connection.rs	cargo test -p session-tests
+sdk/connection/discovery.rs:27	ported	crates/session/src/connection/discovery.rs	testing/session-tests/tests/connection.rs	cargo test -p session-tests
+sdk/connection/discovery.rs:51	ported	crates/session/src/connection/discovery.rs	testing/session-tests/tests/connection.rs	cargo test -p session-tests
+sdk/connection/discovery.rs:58	ported	crates/session/src/connection/discovery.rs	testing/session-tests/tests/connection.rs	cargo test -p session-tests
+sdk/connection/discovery.rs:63	ported	crates/session/src/connection/discovery.rs	testing/session-tests/tests/connection.rs	cargo test -p session-tests
+sdk/connection/discovery.rs:79	ported	crates/session/src/connection/discovery.rs	testing/session-tests/tests/connection.rs	cargo test -p session-tests
+sdk/connection/discovery.rs:87	ported	crates/session/src/connection/discovery.rs	testing/session-tests/tests/connection.rs	cargo test -p session-tests
+sdk/connection/discovery.rs:91	ported	crates/session/src/connection/discovery.rs	testing/session-tests/tests/connection.rs	cargo test -p session-tests
+sdk/connection/emulator_config.rs:8	ported	crates/session/src/connection/emulator_config.rs	testing/session-tests/tests/connection.rs	cargo test -p session-tests
+sdk/connection/probe.rs:7	ported	crates/session/src/connection/probe.rs	testing/session-tests/tests/connection.rs	cargo test -p session-tests
+sdk/connection/probe.rs:13	ported	crates/session/src/connection/probe.rs	testing/session-tests/tests/connection.rs	cargo test -p session-tests
+sdk/connection/probe.rs:32	ported	crates/session/src/connection/probe.rs	testing/session-tests/tests/connection.rs	cargo test -p session-tests
+sdk/connection/probe.rs:57	ported	crates/session/src/connection/probe.rs	testing/session-tests/tests/connection.rs	cargo test -p session-tests
+sdk/connection/probe.rs:64	ported	crates/session/src/connection/probe.rs	testing/session-tests/tests/connection.rs	cargo test -p session-tests
+sdk/connection/probe.rs:68	ported	crates/session/src/connection/probe.rs	testing/session-tests/tests/connection.rs	cargo test -p session-tests
+sdk/connection/probe.rs:86	ported	crates/session/src/connection/probe.rs	testing/session-tests/tests/connection.rs	cargo test -p session-tests
+sdk/connection/target.rs:4	ported	crates/session/src/connection/target.rs	testing/session-tests/tests/connection.rs	cargo test -p session-tests
+sdk/connection/target.rs:7	ported	crates/session/src/connection/target.rs	testing/session-tests/tests/connection.rs	cargo test -p session-tests
+sdk/connection/target.rs:14	ported	crates/session/src/connection/target.rs	testing/session-tests/tests/connection.rs	cargo test -p session-tests
+sdk/connection/target.rs:22	ported	crates/session/src/connection/target.rs	testing/session-tests/tests/connection.rs	cargo test -p session-tests
+sdk/connection/target.rs:36	ported	crates/session/src/connection/target.rs	testing/session-tests/tests/connection.rs	cargo test -p session-tests
+sdk/connection/target.rs:44	ported	crates/session/src/connection/target.rs	testing/session-tests/tests/connection.rs	cargo test -p session-tests
+sdk/connection/target.rs:81	ported	crates/session/src/connection/target.rs	testing/session-tests/tests/connection.rs	cargo test -p session-tests
+sdk/connection/target.rs:91	ported	crates/session/src/connection/target.rs	testing/session-tests/tests/connection.rs	cargo test -p session-tests
+sdk/connection/target.rs:151	ported	crates/session/src/connection/target.rs	testing/session-tests/tests/connection.rs	cargo test -p session-tests
+sdk/connection/target.rs:171	ported	crates/session/src/connection/target.rs	testing/session-tests/tests/connection.rs	cargo test -p session-tests
 sdk/lc3.rs:4	ported	crates/audio/src/lib.rs	crates/audio/src/lib.rs	cargo test -p g2-audio
 sdk/lc3.rs:12	ported	crates/audio/src/lib.rs	crates/audio/src/lib.rs	cargo test -p g2-audio
 sdk/lc3.rs:26	ported	crates/audio/src/lib.rs	crates/audio/src/lib.rs	cargo test -p g2-audio
@@ -265,33 +265,33 @@ firmware-tests/crates/even-emulator-core/tests/renode_r1_board.rs:347	ported	tes
 firmware-tests/crates/even-emulator-core/tests/renode_r1_board.rs:381	ported	testing/firmware/crates/even-emulator-core/tests/renode_r1_board.rs	testing/firmware/crates/even-emulator-core/tests/renode_r1_board.rs	r1_firmware_reset_with_the_dfu_gpregret_enters_dfu
 firmware-tests/crates/even-emulator-core/tests/renode_r1_sensors.rs:89	ported	testing/firmware/crates/even-emulator-core/tests/renode_r1_sensors.rs	testing/firmware/crates/even-emulator-core/tests/renode_r1_sensors.rs	r1_sensors_hardware_and_vitals_injection
 firmware-tests/crates/even-emulator-core/tests/renode_r1_touch.rs:308	ported	testing/firmware/crates/even-emulator-core/tests/renode_r1_touch.rs	testing/firmware/crates/even-emulator-core/tests/renode_r1_touch.rs	r1_touch_suite
-sdk/gomore.rs:5	ported	crates/r1/src/gomore.rs	crates/r1/tests/gomore_source_raw.rs	cargo test -p r1-health
-sdk/gomore.rs:7	ported	crates/r1/src/gomore.rs	crates/r1/tests/gomore_source_raw.rs	cargo test -p r1-health
-sdk/gomore.rs:12	ported	crates/r1/src/gomore.rs	crates/r1/tests/gomore_source_raw.rs	cargo test -p r1-health
-sdk/gomore.rs:28	ported	crates/r1/src/gomore.rs	crates/r1/tests/gomore_source_raw.rs	cargo test -p r1-health
-sdk/gomore.rs:50	ported	crates/r1/src/gomore.rs	crates/r1/tests/gomore_source_raw.rs	cargo test -p r1-health
-sdk/gomore.rs:114	ported	crates/r1/src/gomore.rs	crates/r1/tests/gomore_source_raw.rs	cargo test -p r1-health
-sdk/gomore.rs:125	ported	crates/r1/src/gomore.rs	crates/r1/tests/gomore_source_raw.rs	cargo test -p r1-health
-sdk/gomore.rs:131	ported	crates/r1/src/gomore.rs	crates/r1/tests/gomore_source_raw.rs	cargo test -p r1-health
-sdk/gomore.rs:157	ported	crates/r1/src/gomore.rs	crates/r1/tests/gomore_source_raw.rs	cargo test -p r1-health
-sdk/gomore.rs:168	ported	crates/r1/src/gomore.rs	crates/r1/tests/gomore_source_raw.rs	cargo test -p r1-health
-sdk/gomore.rs:179	ported	crates/r1/src/gomore.rs	crates/r1/tests/gomore_source_raw.rs	cargo test -p r1-health
-sdk/gomore.rs:182	ported	crates/r1/src/gomore.rs	crates/r1/tests/gomore_source_raw.rs	cargo test -p r1-health
-sdk/gomore.rs:185	ported	crates/r1/src/gomore.rs	crates/r1/tests/gomore_source_raw.rs	cargo test -p r1-health
-sdk/gomore.rs:198	ported	crates/r1/src/gomore.rs	crates/r1/tests/gomore_source_raw.rs	cargo test -p r1-health
-sdk/health_history.rs:8	ported	crates/r1/src/health_history.rs	crates/r1/tests/health_history.rs	cargo test -p r1-health
-sdk/health_history.rs:60	ported	crates/r1/src/health_history.rs	crates/r1/tests/health_history.rs	cargo test -p r1-health
-sdk/storage.rs:20	ported	crates/r1/src/storage.rs	crates/r1/tests/storage.rs	cargo test -p r1-health
-sdk/storage.rs:60	ported	crates/r1/src/storage.rs	crates/r1/tests/storage.rs	cargo test -p r1-health
-sdk/storage.rs:68	ported	crates/r1/src/storage.rs	crates/r1/tests/storage.rs	cargo test -p r1-health
-sdk/storage.rs:136	ported	crates/r1/src/storage.rs	crates/r1/tests/storage.rs	cargo test -p r1-health
-sdk/storage.rs:160	ported	crates/r1/src/storage.rs	crates/r1/tests/storage.rs	cargo test -p r1-health
-sdk/storage.rs:200	ported	crates/r1/src/storage.rs	crates/r1/tests/storage.rs	cargo test -p r1-health
-sdk/storage.rs:206	ported	crates/r1/src/storage.rs	crates/r1/tests/storage.rs	cargo test -p r1-health
-sdk/storage.rs:212	ported	crates/r1/src/storage.rs	crates/r1/tests/storage.rs	cargo test -p r1-health
-sdk/storage.rs:217	ported	crates/r1/src/storage.rs	crates/r1/tests/storage.rs	cargo test -p r1-health
-sdk/storage.rs:221	ported	crates/r1/src/storage.rs	crates/r1/tests/storage.rs	cargo test -p r1-health
-sdk/storage.rs:227	ported	crates/r1/src/storage.rs	crates/r1/tests/storage.rs	cargo test -p r1-health
+sdk/gomore.rs:5	ported	crates/session/src/gomore.rs	testing/session-tests/tests/gomore_source_raw.rs	cargo test -p session-tests
+sdk/gomore.rs:7	ported	crates/session/src/gomore.rs	testing/session-tests/tests/gomore_source_raw.rs	cargo test -p session-tests
+sdk/gomore.rs:12	ported	crates/session/src/gomore.rs	testing/session-tests/tests/gomore_source_raw.rs	cargo test -p session-tests
+sdk/gomore.rs:28	ported	crates/session/src/gomore.rs	testing/session-tests/tests/gomore_source_raw.rs	cargo test -p session-tests
+sdk/gomore.rs:50	ported	crates/session/src/gomore.rs	testing/session-tests/tests/gomore_source_raw.rs	cargo test -p session-tests
+sdk/gomore.rs:114	ported	crates/session/src/gomore.rs	testing/session-tests/tests/gomore_source_raw.rs	cargo test -p session-tests
+sdk/gomore.rs:125	ported	crates/session/src/gomore.rs	testing/session-tests/tests/gomore_source_raw.rs	cargo test -p session-tests
+sdk/gomore.rs:131	ported	crates/session/src/gomore.rs	testing/session-tests/tests/gomore_source_raw.rs	cargo test -p session-tests
+sdk/gomore.rs:157	ported	crates/session/src/gomore.rs	testing/session-tests/tests/gomore_source_raw.rs	cargo test -p session-tests
+sdk/gomore.rs:168	ported	crates/session/src/gomore.rs	testing/session-tests/tests/gomore_source_raw.rs	cargo test -p session-tests
+sdk/gomore.rs:179	ported	crates/session/src/gomore.rs	testing/session-tests/tests/gomore_source_raw.rs	cargo test -p session-tests
+sdk/gomore.rs:182	ported	crates/session/src/gomore.rs	testing/session-tests/tests/gomore_source_raw.rs	cargo test -p session-tests
+sdk/gomore.rs:185	ported	crates/session/src/gomore.rs	testing/session-tests/tests/gomore_source_raw.rs	cargo test -p session-tests
+sdk/gomore.rs:198	ported	crates/session/src/gomore.rs	testing/session-tests/tests/gomore_source_raw.rs	cargo test -p session-tests
+sdk/health_history.rs:8	ported	crates/session/src/health_history.rs	testing/session-tests/tests/health_history.rs	cargo test -p session-tests
+sdk/health_history.rs:60	ported	crates/session/src/health_history.rs	testing/session-tests/tests/health_history.rs	cargo test -p session-tests
+sdk/storage.rs:20	ported	crates/session/src/storage.rs	testing/session-tests/tests/storage.rs	cargo test -p session-tests
+sdk/storage.rs:60	ported	crates/session/src/storage.rs	testing/session-tests/tests/storage.rs	cargo test -p session-tests
+sdk/storage.rs:68	ported	crates/session/src/storage.rs	testing/session-tests/tests/storage.rs	cargo test -p session-tests
+sdk/storage.rs:136	ported	crates/session/src/storage.rs	testing/session-tests/tests/storage.rs	cargo test -p session-tests
+sdk/storage.rs:160	ported	crates/session/src/storage.rs	testing/session-tests/tests/storage.rs	cargo test -p session-tests
+sdk/storage.rs:200	ported	crates/session/src/storage.rs	testing/session-tests/tests/storage.rs	cargo test -p session-tests
+sdk/storage.rs:206	ported	crates/session/src/storage.rs	testing/session-tests/tests/storage.rs	cargo test -p session-tests
+sdk/storage.rs:212	ported	crates/session/src/storage.rs	testing/session-tests/tests/storage.rs	cargo test -p session-tests
+sdk/storage.rs:217	ported	crates/session/src/storage.rs	testing/session-tests/tests/storage.rs	cargo test -p session-tests
+sdk/storage.rs:221	ported	crates/session/src/storage.rs	testing/session-tests/tests/storage.rs	cargo test -p session-tests
+sdk/storage.rs:227	ported	crates/session/src/storage.rs	testing/session-tests/tests/storage.rs	cargo test -p session-tests
 firmware-tests/crates/even-sdk/tests/g2_link.rs:15	ported	testing/session-tests/tests/g2_link.rs	testing/session-tests/tests/g2_link.rs	mtu_23_rejects_unrepresentable_quicklist_without_sending_any_fragment
 firmware-tests/crates/even-sdk/tests/g2_link.rs:39	ported	testing/session-tests/tests/g2_link.rs	testing/session-tests/tests/g2_link.rs	translate_rejects_an_occupied_request_slot_without_sending
 firmware-tests/crates/even-sdk/tests/g2_link.rs:65	ported	testing/session-tests/tests/g2_link.rs	testing/session-tests/tests/g2_link.rs	failed_translate_write_releases_its_pending_request
@@ -325,70 +325,70 @@ firmware-tests/crates/even-sdk/tests/glass_owner_parity.rs:365	ported	testing/se
 firmware-tests/crates/even-sdk/tests/glass_owner_parity.rs:460	ported	testing/session-tests/tests/glass_owner_parity.rs	testing/session-tests/tests/glass_owner_parity.rs	unclaimed_setting_replies_do_not_create_app_diagnostics
 firmware-tests/crates/even-sdk/tests/glass_owner_parity.rs:476	ported	testing/session-tests/tests/glass_owner_parity.rs	testing/session-tests/tests/glass_owner_parity.rs	audio_report_queue_rejects_a_fourth_request_and_drops_waiters_on_disconnect
 firmware-tests/crates/even-sdk/tests/glass_owner_parity.rs:527	ported	testing/session-tests/tests/glass_owner_parity.rs	testing/session-tests/tests/glass_owner_parity.rs	note_draft_is_saved_and_refresh_frames_and_diagnostics_are_redacted
-firmware-tests/crates/even-sdk/tests/g2_device_auth.rs:9	ported	crates/control/tests/g2_device_auth.rs	crates/control/tests/g2_device_auth.rs	raw_request_matches_pinned_dev_cfg_bytes_and_uses_the_requested_sequence
-firmware-tests/crates/even-sdk/tests/g2_device_auth.rs:22	ported	crates/control/tests/g2_device_auth.rs	crates/control/tests/g2_device_auth.rs	echo_sec_auth_and_rejection_keep_their_own_results
-firmware-tests/crates/even-sdk/tests/g2_device_auth.rs:45	ported	crates/control/tests/g2_device_auth.rs	crates/control/tests/g2_device_auth.rs	corrupt_truncated_mixed_and_non_auth_notifications_never_indicate_success
-firmware-tests/crates/even-sdk/tests/connection.rs:21	ported	crates/connection/tests/connection.rs	crates/connection/tests/connection.rs	build_override_locks_selection_over_the_saved_target
-firmware-tests/crates/even-sdk/tests/connection.rs:38	ported	crates/connection/tests/connection.rs	crates/connection/tests/connection.rs	partial_build_override_locks_to_a_visible_error
-firmware-tests/crates/even-sdk/tests/connection.rs:51	ported	crates/connection/tests/connection.rs	crates/connection/tests/connection.rs	saved_target_is_selected_without_a_build_override
-firmware-tests/crates/even-sdk/tests/connection.rs:58	ported	crates/connection/tests/connection.rs	crates/connection/tests/connection.rs	absent_or_unreadable_saved_value_defaults_to_hardware
-firmware-tests/crates/even-sdk/tests/connection.rs:67	ported	crates/connection/tests/connection.rs	crates/connection/tests/connection.rs	saved_hardware_and_emulator_round_trip
-firmware-tests/crates/even-sdk/tests/connection.rs:75	ported	crates/connection/tests/connection.rs	crates/connection/tests/connection.rs	rejects_invalid_saved_targets
-firmware-tests/crates/even-sdk/tests/connection.rs:102	ported	crates/connection/tests/connection.rs	crates/connection/tests/connection.rs	normalizes_human_input_to_a_crockford_code
-firmware-tests/crates/even-sdk/tests/connection.rs:109	ported	crates/connection/tests/connection.rs	crates/connection/tests/connection.rs	rejects_invalid_pairing_codes
-firmware-tests/crates/even-sdk/tests/connection.rs:116	ported	crates/connection/tests/connection.rs	crates/connection/tests/connection.rs	bridge_address_builds_a_websocket_url
-firmware-tests/crates/even-sdk/tests/connection.rs:131	ported	crates/connection/tests/connection.rs	crates/connection/tests/connection.rs	bridge_address_rejects_other_schemes_paths_and_invalid_ports
-firmware-tests/crates/even-sdk/tests/connection.rs:145	ported	crates/connection/tests/connection.rs	crates/connection/tests/connection.rs	accepts_a_complete_emulator_override
-firmware-tests/crates/even-sdk/tests/connection.rs:158	ported	crates/connection/tests/connection.rs	crates/connection/tests/connection.rs	invalid_emulator_override_reports_an_error
-firmware-tests/crates/even-sdk/tests/connection.rs:209	ported	crates/connection/tests/connection.rs	crates/connection/tests/connection.rs	discovery_lists_a_bridge_using_the_advertised_endpoint
-firmware-tests/crates/even-sdk/tests/connection.rs:222	ported	crates/connection/tests/connection.rs	crates/connection/tests/connection.rs	discovery_replaces_in_place_and_removes_lost_rows
-firmware-tests/crates/even-sdk/tests/connection.rs:248	ported	crates/connection/tests/connection.rs	crates/connection/tests/connection.rs	discovery_ignores_invalid_resolved_services
-firmware-tests/crates/even-sdk/tests/connection.rs:272	ported	crates/connection/tests/connection.rs	crates/connection/tests/connection.rs	discovery_clears_errors_when_ready_or_after_a_resolution
-firmware-tests/crates/even-sdk/tests/connection.rs:290	ported	crates/connection/tests/connection.rs	crates/connection/tests/connection.rs	discovery_reports_errors_and_stops_once
-firmware-tests/crates/even-sdk/tests/connection.rs:303	ported	crates/connection/tests/connection.rs	crates/connection/tests/connection.rs	discovery_without_platform_support_reports_unavailable
-firmware-tests/crates/even-sdk/tests/connection.rs:376	ported	crates/connection/tests/connection.rs	crates/connection/tests/connection.rs	probe_accepts_firmware_and_closes_after_scan_stop
-firmware-tests/crates/even-sdk/tests/connection.rs:386	ported	crates/connection/tests/connection.rs	crates/connection/tests/connection.rs	probe_rejects_other_backends_or_nonexecuting_firmware
-firmware-tests/crates/even-sdk/tests/connection.rs:397	ported	crates/connection/tests/connection.rs	crates/connection/tests/connection.rs	probe_reports_rejected_codes_and_rate_limits
-firmware-tests/crates/even-sdk/tests/connection.rs:416	ported	crates/connection/tests/connection.rs	crates/connection/tests/connection.rs	probe_fails_without_advertisements
-firmware-tests/crates/even-sdk/tests/connection.rs:426	ported	crates/connection/tests/connection.rs	crates/connection/tests/connection.rs	aborting_while_opening_closes_without_sending_commands
-firmware-tests/crates/even-sdk/tests/connection.rs:437	ported	crates/connection/tests/connection.rs	crates/connection/tests/connection.rs	probe_ignores_unrelated_replies_and_closes_if_scan_stop_times_out
-sdk/g2_device_auth.rs:6	ported	crates/control/src/g2_device_auth.rs	crates/control/tests/g2_device_auth.rs	cargo test -p glasses-control
-sdk/g2_device_auth.rs:13	ported	crates/control/src/g2_device_auth.rs	crates/control/tests/g2_device_auth.rs	cargo test -p glasses-control
-sdk/g2_device_auth.rs:43	ported	crates/control/src/g2_device_auth.rs	crates/control/tests/g2_device_auth.rs	cargo test -p glasses-control
-sdk/redaction.rs:33	ported	crates/control/src/redaction.rs	crates/control/src/redaction.rs	cargo test -p glasses-control
-sdk/redaction.rs:51	ported	crates/control/src/redaction.rs	crates/control/src/redaction.rs	cargo test -p glasses-control
-sdk/redaction.rs:85	ported	crates/control/src/redaction.rs	crates/control/src/redaction.rs	cargo test -p glasses-control
-sdk/traffic.rs:6	ported	crates/control/src/traffic.rs	crates/control/tests/traffic.rs	cargo test -p glasses-control
-sdk/traffic.rs:91	ported	crates/control/src/traffic.rs	crates/control/tests/traffic.rs	cargo test -p glasses-control
-sdk/traffic.rs:114	ported	crates/control/src/traffic.rs	crates/control/tests/traffic.rs	cargo test -p glasses-control
-sdk/traffic.rs:151	ported	crates/control/src/traffic.rs	crates/control/tests/traffic.rs	cargo test -p glasses-control
-firmware-tests/crates/even-testing/tests/gomore_demo_source.rs:38	ported	crates/r1/tests/gomore_demo_source.rs	crates/r1/tests/gomore_demo_source.rs	source_offline_demo_is_explicit_deterministic_and_usable
-firmware-tests/crates/even-testing/tests/gomore_demo_source.rs:74	ported	crates/r1/tests/gomore_demo_source.rs	crates/r1/tests/gomore_demo_source.rs	source_raw_merges_measurements_but_not_ack
-firmware-tests/crates/even-testing/tests/gomore_demo_source.rs:126	ported	crates/r1/tests/gomore_demo_source.rs	crates/r1/tests/gomore_demo_source.rs	source_offsets_control_demo_dates_and_sport_times
-firmware-tests/crates/even-testing/tests/gomore_demo_source.rs:140	ported	crates/r1/tests/gomore_demo_source.rs	crates/r1/tests/gomore_demo_source.rs	source_series_order_is_by_epoch_across_year_boundary
-firmware-tests/crates/even-testing/tests/gomore_demo_source.rs:161	ported	crates/r1/tests/gomore_demo_source.rs	crates/r1/tests/gomore_demo_source.rs	source_wire_temperature_scale_merges_into_demo
-firmware-tests/crates/even-testing/tests/gomore_demo_source.rs:183	ported	crates/r1/tests/gomore_demo_source.rs	crates/r1/tests/gomore_demo_source.rs	legacy_bigint_epochs_keep_raw_values_without_unsafe_date_conversion
-firmware-tests/crates/even-testing/tests/gomore_demo_source.rs:286	ported	crates/r1/tests/gomore_demo_source.rs	crates/r1/tests/gomore_demo_source.rs	source_ready_json_repeats_the_demo_values
-firmware-tests/crates/even-testing/tests/gomore_demo_source.rs:308	ported	crates/r1/tests/gomore_demo_source.rs	crates/r1/tests/gomore_demo_source.rs	source_ready_json_escapes_and_rounds_sleep_nights
-firmware-tests/crates/even-testing/tests/gomore_demo_source.rs:336	ported	crates/r1/tests/gomore_demo_source.rs	crates/r1/tests/gomore_demo_source.rs	synthetic_ready_json_exposes_all_source_metrics_without_raw_hex
-firmware-tests/crates/even-testing/tests/gomore_demo_source.rs:362	ported	crates/r1/tests/gomore_demo_source.rs	crates/r1/tests/gomore_demo_source.rs	source_ack_with_measurement_changes_demo_output
-firmware-tests/crates/even-testing/tests/gomore_demo_source.rs:392	ported	crates/r1/tests/gomore_demo_source.rs	crates/r1/tests/gomore_demo_source.rs	source_ready_json_leaves_unmeasured_values_unknown
-firmware-tests/crates/even-testing/tests/gomore_frame_source.rs:19	ported	crates/r1/tests/gomore_frame_source.rs	crates/r1/tests/gomore_frame_source.rs	activity_daily_totals_and_signed_fields
-firmware-tests/crates/even-testing/tests/gomore_frame_source.rs:47	ported	crates/r1/tests/gomore_frame_source.rs	crates/r1/tests/gomore_frame_source.rs	narrow_and_wide_daily_common_layouts
-firmware-tests/crates/even-testing/tests/gomore_frame_source.rs:91	ported	crates/r1/tests/gomore_frame_source.rs	crates/r1/tests/gomore_frame_source.rs	all_day_activity_and_common_daily_min_max
-firmware-tests/crates/even-testing/tests/gomore_frame_source.rs:119	ported	crates/r1/tests/gomore_frame_source.rs	crates/r1/tests/gomore_frame_source.rs	signed_points_include_temperatures_hrv_and_spo2
-firmware-tests/crates/even-testing/tests/gomore_frame_source.rs:147	ported	crates/r1/tests/gomore_frame_source.rs	crates/r1/tests/gomore_frame_source.rs	truncated_payloads_and_ack_are_never_fabricated
-firmware-tests/crates/even-testing/tests/gomore_frame_source.rs:167	ported	crates/r1/tests/gomore_frame_source.rs	crates/r1/tests/gomore_frame_source.rs	sleep_stages_and_nested_period_series
-firmware-tests/crates/even-testing/tests/gomore_frame_source.rs:225	ported	crates/r1/tests/gomore_frame_source.rs	crates/r1/tests/gomore_frame_source.rs	unsigned_sleep_and_signed_point_timestamps
-firmware-tests/crates/even-testing/tests/gomore_frame_source.rs:240	ported	crates/r1/tests/gomore_frame_source.rs	crates/r1/tests/gomore_frame_source.rs	adversarial_sleep_and_daily_are_bounded_and_keep_hex
-firmware-tests/crates/even-testing/tests/gomore_frame_source.rs:248	ported	crates/r1/tests/gomore_frame_source.rs	crates/r1/tests/gomore_frame_source.rs	unknown_module_remains_an_observable_raw_frame
-firmware-tests/crates/even-testing/tests/gomore_frame_source.rs:257	ported	crates/r1/tests/gomore_frame_source.rs	crates/r1/tests/gomore_frame_source.rs	frame_time_uses_explicit_time_zone_and_floor_seconds
-firmware-tests/crates/even-testing/tests/gomore_source_raw.rs:21	ported	crates/r1/tests/gomore_source_raw.rs	crates/r1/tests/gomore_source_raw.rs	restored_count_is_available_before_load_and_ignores_invalid_rows
-firmware-tests/crates/even-testing/tests/gomore_source_raw.rs:35	ported	crates/r1/tests/gomore_source_raw.rs	crates/r1/tests/gomore_source_raw.rs	source_raw_store_survives_reopen_sanitizes_exports_and_clears
-firmware-tests/crates/even-testing/tests/gomore_source_raw.rs:68	ported	crates/r1/tests/gomore_source_raw.rs	crates/r1/tests/gomore_source_raw.rs	source_full_int64_timestamps_are_preserved_without_json_number_rounding
-firmware-tests/crates/even-testing/tests/gomore_source_raw.rs:117	ported	crates/r1/tests/gomore_source_raw.rs	crates/r1/tests/gomore_source_raw.rs	observed_values_preserve_missing_measurements_and_order_by_sensor_time
-firmware-tests/crates/even-testing/tests/gomore_source_raw.rs:205	ported	crates/r1/tests/gomore_source_raw.rs	crates/r1/tests/gomore_source_raw.rs	ready_json_escapes_control_characters_and_rejects_non_finite_decimals
-firmware-tests/crates/even-testing/tests/gomore_source_raw.rs:231	ported	crates/r1/tests/gomore_source_raw.rs	crates/r1/tests/gomore_source_raw.rs	observed_ready_json_formats_jvm_integer_and_decimal_boundaries
+firmware-tests/crates/even-sdk/tests/g2_device_auth.rs:9	ported	testing/session-tests/tests/g2_device_auth.rs	testing/session-tests/tests/g2_device_auth.rs	raw_request_matches_pinned_dev_cfg_bytes_and_uses_the_requested_sequence
+firmware-tests/crates/even-sdk/tests/g2_device_auth.rs:22	ported	testing/session-tests/tests/g2_device_auth.rs	testing/session-tests/tests/g2_device_auth.rs	echo_sec_auth_and_rejection_keep_their_own_results
+firmware-tests/crates/even-sdk/tests/g2_device_auth.rs:45	ported	testing/session-tests/tests/g2_device_auth.rs	testing/session-tests/tests/g2_device_auth.rs	corrupt_truncated_mixed_and_non_auth_notifications_never_indicate_success
+firmware-tests/crates/even-sdk/tests/connection.rs:21	ported	testing/session-tests/tests/connection.rs	testing/session-tests/tests/connection.rs	build_override_locks_selection_over_the_saved_target
+firmware-tests/crates/even-sdk/tests/connection.rs:38	ported	testing/session-tests/tests/connection.rs	testing/session-tests/tests/connection.rs	partial_build_override_locks_to_a_visible_error
+firmware-tests/crates/even-sdk/tests/connection.rs:51	ported	testing/session-tests/tests/connection.rs	testing/session-tests/tests/connection.rs	saved_target_is_selected_without_a_build_override
+firmware-tests/crates/even-sdk/tests/connection.rs:58	ported	testing/session-tests/tests/connection.rs	testing/session-tests/tests/connection.rs	absent_or_unreadable_saved_value_defaults_to_hardware
+firmware-tests/crates/even-sdk/tests/connection.rs:67	ported	testing/session-tests/tests/connection.rs	testing/session-tests/tests/connection.rs	saved_hardware_and_emulator_round_trip
+firmware-tests/crates/even-sdk/tests/connection.rs:75	ported	testing/session-tests/tests/connection.rs	testing/session-tests/tests/connection.rs	rejects_invalid_saved_targets
+firmware-tests/crates/even-sdk/tests/connection.rs:102	ported	testing/session-tests/tests/connection.rs	testing/session-tests/tests/connection.rs	normalizes_human_input_to_a_crockford_code
+firmware-tests/crates/even-sdk/tests/connection.rs:109	ported	testing/session-tests/tests/connection.rs	testing/session-tests/tests/connection.rs	rejects_invalid_pairing_codes
+firmware-tests/crates/even-sdk/tests/connection.rs:116	ported	testing/session-tests/tests/connection.rs	testing/session-tests/tests/connection.rs	bridge_address_builds_a_websocket_url
+firmware-tests/crates/even-sdk/tests/connection.rs:131	ported	testing/session-tests/tests/connection.rs	testing/session-tests/tests/connection.rs	bridge_address_rejects_other_schemes_paths_and_invalid_ports
+firmware-tests/crates/even-sdk/tests/connection.rs:145	ported	testing/session-tests/tests/connection.rs	testing/session-tests/tests/connection.rs	accepts_a_complete_emulator_override
+firmware-tests/crates/even-sdk/tests/connection.rs:158	ported	testing/session-tests/tests/connection.rs	testing/session-tests/tests/connection.rs	invalid_emulator_override_reports_an_error
+firmware-tests/crates/even-sdk/tests/connection.rs:209	ported	testing/session-tests/tests/connection.rs	testing/session-tests/tests/connection.rs	discovery_lists_a_bridge_using_the_advertised_endpoint
+firmware-tests/crates/even-sdk/tests/connection.rs:222	ported	testing/session-tests/tests/connection.rs	testing/session-tests/tests/connection.rs	discovery_replaces_in_place_and_removes_lost_rows
+firmware-tests/crates/even-sdk/tests/connection.rs:248	ported	testing/session-tests/tests/connection.rs	testing/session-tests/tests/connection.rs	discovery_ignores_invalid_resolved_services
+firmware-tests/crates/even-sdk/tests/connection.rs:272	ported	testing/session-tests/tests/connection.rs	testing/session-tests/tests/connection.rs	discovery_clears_errors_when_ready_or_after_a_resolution
+firmware-tests/crates/even-sdk/tests/connection.rs:290	ported	testing/session-tests/tests/connection.rs	testing/session-tests/tests/connection.rs	discovery_reports_errors_and_stops_once
+firmware-tests/crates/even-sdk/tests/connection.rs:303	ported	testing/session-tests/tests/connection.rs	testing/session-tests/tests/connection.rs	discovery_without_platform_support_reports_unavailable
+firmware-tests/crates/even-sdk/tests/connection.rs:376	ported	testing/session-tests/tests/connection.rs	testing/session-tests/tests/connection.rs	probe_accepts_firmware_and_closes_after_scan_stop
+firmware-tests/crates/even-sdk/tests/connection.rs:386	ported	testing/session-tests/tests/connection.rs	testing/session-tests/tests/connection.rs	probe_rejects_other_backends_or_nonexecuting_firmware
+firmware-tests/crates/even-sdk/tests/connection.rs:397	ported	testing/session-tests/tests/connection.rs	testing/session-tests/tests/connection.rs	probe_reports_rejected_codes_and_rate_limits
+firmware-tests/crates/even-sdk/tests/connection.rs:416	ported	testing/session-tests/tests/connection.rs	testing/session-tests/tests/connection.rs	probe_fails_without_advertisements
+firmware-tests/crates/even-sdk/tests/connection.rs:426	ported	testing/session-tests/tests/connection.rs	testing/session-tests/tests/connection.rs	aborting_while_opening_closes_without_sending_commands
+firmware-tests/crates/even-sdk/tests/connection.rs:437	ported	testing/session-tests/tests/connection.rs	testing/session-tests/tests/connection.rs	probe_ignores_unrelated_replies_and_closes_if_scan_stop_times_out
+sdk/g2_device_auth.rs:6	ported	crates/session/src/g2_device_auth.rs	testing/session-tests/tests/g2_device_auth.rs	cargo test -p session-tests
+sdk/g2_device_auth.rs:13	ported	crates/session/src/g2_device_auth.rs	testing/session-tests/tests/g2_device_auth.rs	cargo test -p session-tests
+sdk/g2_device_auth.rs:43	ported	crates/session/src/g2_device_auth.rs	testing/session-tests/tests/g2_device_auth.rs	cargo test -p session-tests
+sdk/redaction.rs:33	ported	crates/session/src/redaction.rs	crates/session/src/redaction.rs	cargo test -p session-tests
+sdk/redaction.rs:51	ported	crates/session/src/redaction.rs	crates/session/src/redaction.rs	cargo test -p session-tests
+sdk/redaction.rs:85	ported	crates/session/src/redaction.rs	crates/session/src/redaction.rs	cargo test -p session-tests
+sdk/traffic.rs:6	ported	crates/session/src/traffic.rs	testing/session-tests/tests/traffic.rs	cargo test -p session-tests
+sdk/traffic.rs:91	ported	crates/session/src/traffic.rs	testing/session-tests/tests/traffic.rs	cargo test -p session-tests
+sdk/traffic.rs:114	ported	crates/session/src/traffic.rs	testing/session-tests/tests/traffic.rs	cargo test -p session-tests
+sdk/traffic.rs:151	ported	crates/session/src/traffic.rs	testing/session-tests/tests/traffic.rs	cargo test -p session-tests
+firmware-tests/crates/even-testing/tests/gomore_demo_source.rs:38	ported	testing/session-tests/tests/gomore_demo_source.rs	testing/session-tests/tests/gomore_demo_source.rs	source_offline_demo_is_explicit_deterministic_and_usable
+firmware-tests/crates/even-testing/tests/gomore_demo_source.rs:74	ported	testing/session-tests/tests/gomore_demo_source.rs	testing/session-tests/tests/gomore_demo_source.rs	source_raw_merges_measurements_but_not_ack
+firmware-tests/crates/even-testing/tests/gomore_demo_source.rs:126	ported	testing/session-tests/tests/gomore_demo_source.rs	testing/session-tests/tests/gomore_demo_source.rs	source_offsets_control_demo_dates_and_sport_times
+firmware-tests/crates/even-testing/tests/gomore_demo_source.rs:140	ported	testing/session-tests/tests/gomore_demo_source.rs	testing/session-tests/tests/gomore_demo_source.rs	source_series_order_is_by_epoch_across_year_boundary
+firmware-tests/crates/even-testing/tests/gomore_demo_source.rs:161	ported	testing/session-tests/tests/gomore_demo_source.rs	testing/session-tests/tests/gomore_demo_source.rs	source_wire_temperature_scale_merges_into_demo
+firmware-tests/crates/even-testing/tests/gomore_demo_source.rs:183	ported	testing/session-tests/tests/gomore_demo_source.rs	testing/session-tests/tests/gomore_demo_source.rs	legacy_bigint_epochs_keep_raw_values_without_unsafe_date_conversion
+firmware-tests/crates/even-testing/tests/gomore_demo_source.rs:286	ported	testing/session-tests/tests/gomore_demo_source.rs	testing/session-tests/tests/gomore_demo_source.rs	source_ready_json_repeats_the_demo_values
+firmware-tests/crates/even-testing/tests/gomore_demo_source.rs:308	ported	testing/session-tests/tests/gomore_demo_source.rs	testing/session-tests/tests/gomore_demo_source.rs	source_ready_json_escapes_and_rounds_sleep_nights
+firmware-tests/crates/even-testing/tests/gomore_demo_source.rs:336	ported	testing/session-tests/tests/gomore_demo_source.rs	testing/session-tests/tests/gomore_demo_source.rs	synthetic_ready_json_exposes_all_source_metrics_without_raw_hex
+firmware-tests/crates/even-testing/tests/gomore_demo_source.rs:362	ported	testing/session-tests/tests/gomore_demo_source.rs	testing/session-tests/tests/gomore_demo_source.rs	source_ack_with_measurement_changes_demo_output
+firmware-tests/crates/even-testing/tests/gomore_demo_source.rs:392	ported	testing/session-tests/tests/gomore_demo_source.rs	testing/session-tests/tests/gomore_demo_source.rs	source_ready_json_leaves_unmeasured_values_unknown
+firmware-tests/crates/even-testing/tests/gomore_frame_source.rs:19	ported	testing/session-tests/tests/gomore_frame_source.rs	testing/session-tests/tests/gomore_frame_source.rs	activity_daily_totals_and_signed_fields
+firmware-tests/crates/even-testing/tests/gomore_frame_source.rs:47	ported	testing/session-tests/tests/gomore_frame_source.rs	testing/session-tests/tests/gomore_frame_source.rs	narrow_and_wide_daily_common_layouts
+firmware-tests/crates/even-testing/tests/gomore_frame_source.rs:91	ported	testing/session-tests/tests/gomore_frame_source.rs	testing/session-tests/tests/gomore_frame_source.rs	all_day_activity_and_common_daily_min_max
+firmware-tests/crates/even-testing/tests/gomore_frame_source.rs:119	ported	testing/session-tests/tests/gomore_frame_source.rs	testing/session-tests/tests/gomore_frame_source.rs	signed_points_include_temperatures_hrv_and_spo2
+firmware-tests/crates/even-testing/tests/gomore_frame_source.rs:147	ported	testing/session-tests/tests/gomore_frame_source.rs	testing/session-tests/tests/gomore_frame_source.rs	truncated_payloads_and_ack_are_never_fabricated
+firmware-tests/crates/even-testing/tests/gomore_frame_source.rs:167	ported	testing/session-tests/tests/gomore_frame_source.rs	testing/session-tests/tests/gomore_frame_source.rs	sleep_stages_and_nested_period_series
+firmware-tests/crates/even-testing/tests/gomore_frame_source.rs:225	ported	testing/session-tests/tests/gomore_frame_source.rs	testing/session-tests/tests/gomore_frame_source.rs	unsigned_sleep_and_signed_point_timestamps
+firmware-tests/crates/even-testing/tests/gomore_frame_source.rs:240	ported	testing/session-tests/tests/gomore_frame_source.rs	testing/session-tests/tests/gomore_frame_source.rs	adversarial_sleep_and_daily_are_bounded_and_keep_hex
+firmware-tests/crates/even-testing/tests/gomore_frame_source.rs:248	ported	testing/session-tests/tests/gomore_frame_source.rs	testing/session-tests/tests/gomore_frame_source.rs	unknown_module_remains_an_observable_raw_frame
+firmware-tests/crates/even-testing/tests/gomore_frame_source.rs:257	ported	testing/session-tests/tests/gomore_frame_source.rs	testing/session-tests/tests/gomore_frame_source.rs	frame_time_uses_explicit_time_zone_and_floor_seconds
+firmware-tests/crates/even-testing/tests/gomore_source_raw.rs:21	ported	testing/session-tests/tests/gomore_source_raw.rs	testing/session-tests/tests/gomore_source_raw.rs	restored_count_is_available_before_load_and_ignores_invalid_rows
+firmware-tests/crates/even-testing/tests/gomore_source_raw.rs:35	ported	testing/session-tests/tests/gomore_source_raw.rs	testing/session-tests/tests/gomore_source_raw.rs	source_raw_store_survives_reopen_sanitizes_exports_and_clears
+firmware-tests/crates/even-testing/tests/gomore_source_raw.rs:68	ported	testing/session-tests/tests/gomore_source_raw.rs	testing/session-tests/tests/gomore_source_raw.rs	source_full_int64_timestamps_are_preserved_without_json_number_rounding
+firmware-tests/crates/even-testing/tests/gomore_source_raw.rs:117	ported	testing/session-tests/tests/gomore_source_raw.rs	testing/session-tests/tests/gomore_source_raw.rs	observed_values_preserve_missing_measurements_and_order_by_sensor_time
+firmware-tests/crates/even-testing/tests/gomore_source_raw.rs:205	ported	testing/session-tests/tests/gomore_source_raw.rs	testing/session-tests/tests/gomore_source_raw.rs	ready_json_escapes_control_characters_and_rejects_non_finite_decimals
+firmware-tests/crates/even-testing/tests/gomore_source_raw.rs:231	ported	testing/session-tests/tests/gomore_source_raw.rs	testing/session-tests/tests/gomore_source_raw.rs	observed_ready_json_formats_jvm_integer_and_decimal_boundaries
 sdk/firmware/installation.rs:6	ported	crates/session/src/firmware/installation.rs	crates/session/src/firmware/transfer_tests.rs	G2InstallationStatus in the device-specific host runtime
 sdk/firmware/installation.rs:14	ported	crates/session/src/firmware/installation.rs	crates/session/src/firmware/transfer_tests.rs	G2Installation in the device-specific host runtime
 sdk/firmware/report.rs:8	ported	crates/session/src/firmware/report.rs	testing/session-tests/tests/firmware_owner_reports.rs	R1FirmwareResult in the device-specific host runtime
@@ -1347,10 +1347,10 @@ actions/action.devices.connect-ring	ported	crates/session/src/lib.rs	testing/ses
 actions/action.devices.refresh-system-state	ported	crates/session/src/lib.rs	testing/session-tests/tests/session_parity.rs	scanned_roles_complete_setup_and_interleaved_setting_and_ring_requests
 actions/action.devices.start-scan	ported	crates/session/src/lib.rs	testing/session-tests/tests/session_parity.rs	scanned_roles_complete_setup_and_interleaved_setting_and_ring_requests
 actions/action.devices.stop-scan	ported	crates/session/src/lib.rs	testing/session-tests/tests/session_parity.rs	scanned_roles_complete_setup_and_interleaved_setting_and_ring_requests
-actions/action.glassapps.go-more-raw-clear	ported	crates/r1/src/gomore.rs	crates/r1/tests/health_history.rs	health_owner_roundtrips_point_daily_sleep_and_empty_ack
-actions/action.glassapps.go-more-raw-export	ported	crates/r1/src/gomore.rs	crates/r1/tests/health_history.rs	health_owner_roundtrips_point_daily_sleep_and_empty_ack
-actions/action.glassapps.go-more-ready-export	ported	crates/r1/src/gomore.rs	crates/r1/tests/health_history.rs	no_measurements_do_not_become_fake_health_values
-actions/action.glassapps.r1-health-analyze-raw	ported	crates/r1/src/gomore.rs	crates/r1/tests/health_history.rs	health_owner_roundtrips_point_daily_sleep_and_empty_ack
+actions/action.glassapps.go-more-raw-clear	ported	crates/session/src/gomore.rs	testing/session-tests/tests/health_history.rs	health_owner_roundtrips_point_daily_sleep_and_empty_ack
+actions/action.glassapps.go-more-raw-export	ported	crates/session/src/gomore.rs	testing/session-tests/tests/health_history.rs	health_owner_roundtrips_point_daily_sleep_and_empty_ack
+actions/action.glassapps.go-more-ready-export	ported	crates/session/src/gomore.rs	testing/session-tests/tests/health_history.rs	no_measurements_do_not_become_fake_health_values
+actions/action.glassapps.r1-health-analyze-raw	ported	crates/session/src/gomore.rs	testing/session-tests/tests/health_history.rs	health_owner_roundtrips_point_daily_sleep_and_empty_ack
 firmware-tests/apple/Tests/EvenRealitiesTests/EmulatorTransportLifecycleTests.swift:8	ported	testing/swift/Sources/EvenRealities/EmulatorTransport.swift	testing/swift/Tests/EvenRealitiesTests/EmulatorTransportLifecycleTests.swift	testSocketThatTheBridgeClosedIsNotRetryable synthetic socket
 firmware-tests/apple/Tests/EvenRealitiesTests/EmulatorTransportLifecycleTests.swift:27	ported	testing/swift/Sources/EvenRealities/EmulatorTransport.swift	testing/swift/Tests/EvenRealitiesTests/EmulatorTransportLifecycleTests.swift	testRefusedMtuEndsTheConnectionWithItsOwnError synthetic socket
 firmware-tests/apple/Tests/EvenRealitiesTests/EmulatorTransportLifecycleTests.swift:53	ported	testing/swift/Sources/EvenRealities/EmulatorTransport.swift	testing/swift/Tests/EvenRealitiesTests/EmulatorTransportLifecycleTests.swift	testWaitEndsWhenTheDevicesHaveRunThatLongHoweverLongThePhoneWaited synthetic socket

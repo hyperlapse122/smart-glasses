@@ -4,7 +4,7 @@
 //! Explicit synthetic GoMore demo based on pinned original vectors.
 mod support;
 
-use r1_health::gomore::{
+use even_sdk::gomore::{
     GoMoreFrame, GoMoreValue, go_more_frame_from_wire, go_more_observed_health,
     go_more_observed_ready_json, go_more_ready_json, go_more_synthetic_demo,
     go_more_synthetic_demo_json,
