@@ -8,12 +8,15 @@ Usage: scripts/native-reference.sh MODE [SUITE]
 Modes
   build   Compile the selected native reference tests.
   list    Compile as needed and list the selected tests.
-  run     Run the selected tests sequentially using the firmware lock.
+  run     Run the selected tests sequentially.
 
 Suites
-  all (default), apple-host, apple-live, android-host, android-consumer
+  apple-sdk   Run the Swift SDK suite without firmware or Renode.
+  apple-live  Include the Swift SDK suite, private files and live installs.
+  apple-host, android-host, android-consumer
+  all (default) runs the host, consumer and apple-live suites.
 
-Run mode uses the existing
+Firmware runs share the board lock and use
 EVEN_FIRMWARE_CACHE (default ~/.cache/odd-realities/firmware).
 Builds use Python 3.11 or newer and Cargo.
 Android builds also use kotlinc and cached JNA, JUnit and Hamcrest JARs.
@@ -33,7 +36,7 @@ case ${1:-} in
 esac
 suite=${2:-all}
 case $suite in
-  all|apple-host|apple-live|android-host|android-consumer) ;;
+  all|apple-sdk|apple-host|apple-live|android-host|android-consumer) ;;
   *) usage >&2; exit 2 ;;
 esac
 [[ $# -le 2 ]] || { usage >&2; exit 2; }
@@ -42,13 +45,17 @@ esac
 script="$(cd "$(dirname "$0")" && pwd)/native-reference.sh"
 cd "$(dirname "$script")/.."
 root=$PWD
-dir="$PWD/target/native-reference"
-reference="$dir/source"
+export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$root/target}"
+mkdir -p "$CARGO_TARGET_DIR"
+CARGO_TARGET_DIR=$(cd "$CARGO_TARGET_DIR" && pwd)
+dir="$CARGO_TARGET_DIR/native-reference"
 lock="$PWD/target/ref/running"
 mkdir -p "$dir/tmp"
 mkdir "$dir/building" || fail "Native reference work is already locked at $dir/building."
 run_locked=
+reference=
 cleanup() {
+  if [[ -n $reference ]]; then rm -rf "$reference"; fi
   if [[ -n $run_locked ]]; then rmdir "$lock"; fi
   rmdir "$dir/building"
 }
@@ -56,6 +63,8 @@ trap cleanup EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
 export TMPDIR="$dir/tmp"
+export EVEN_LC3_FIXTURES="$root/crates/audio/fixtures"
+reference=$(mktemp -d "$dir/source.XXXXXX")
 
 prepare() {
   local tests="$reference/apple/Tests/EvenRealitiesTests"
@@ -66,14 +75,19 @@ prepare() {
   cp testing/swift/HostTesting/Package.swift.in "$reference/apple/HostTesting/Package.swift"
   cp -R testing/swift/HostTesting/{Sources,Tests} "$reference/apple/HostTesting/"
   ln -sfn ../Generated "$reference/apple/HostTesting/Generated"
-  cp testing/swift/Tests/EvenRealitiesTests/{LiveBridgeTransportTests,LiveR1FirmwareUpdaterTests,EmulatorTransportLifecycleTests}.swift "$tests/"
+  for source in testing/swift/Tests/EvenRealitiesTests/*.swift; do
+    if [[ $suite = apple-sdk && ${source##*/} = Live* ]]; then continue; fi
+    cp "$source" "$tests/"
+  done
   cp testing/swift/ManualPhone.swift "$tests/"
 }
 
 build_native() {
-  export CARGO_TARGET_DIR="$root/target" MACOSX_DEPLOYMENT_TARGET=13.0
+  local -a packages=(-p even-bindgen)
+  export MACOSX_DEPLOYMENT_TARGET=13.0
   cargo build --locked -p smart-glasses-even-session --features uniffi >&2
-  cargo build --locked --manifest-path testing/firmware/Cargo.toml -p even-bindgen -p even-testing >&2
+  if [[ $suite != apple-sdk ]]; then packages+=(-p even-testing); fi
+  cargo build --locked --manifest-path testing/firmware/Cargo.toml "${packages[@]}" >&2
   touch "$dir/native.ready"
 }
 
@@ -81,27 +95,27 @@ generate() {
   local workspace="$root"
   if [[ $2 = even_testing ]]; then workspace="$root/testing/firmware"; fi
   mkdir -p "$3"
-  (cd "$workspace" && "$root/target/debug/even-bindgen" generate --no-format \
-    --metadata-no-deps --language "$1" --out-dir "$3" "$root/target/debug/lib$2.dylib") >&2
+  (cd "$workspace" && "$CARGO_TARGET_DIR/debug/even-bindgen" generate --no-format \
+    --metadata-no-deps --language "$1" --out-dir "$3" "$CARGO_TARGET_DIR/debug/lib$2.dylib") >&2
 }
 
 swift_binding() {
   local crate=$1 module=$2
   local ffi="${2}FFI" stage="$dir/$2" destination="$reference/apple/Generated"
   local framework="$destination/${2}FFI.xcframework"
-  [[ "$framework/Info.plist" -nt "$dir/native.ready" && -f "$destination/$module/$module.swift" ]] && return
+  [[ -f "$framework/Info.plist" ]] && return 0
   generate swift "$crate" "$stage"
   mkdir -p "$stage/headers/$ffi" "$destination/$module"
   cp "$stage/$ffi.h" "$stage/headers/$ffi/"
   cp "$stage/$ffi.modulemap" "$stage/headers/$ffi/module.modulemap"
-  rm -rf "$framework"
-  xcodebuild -create-xcframework -library "$root/target/debug/lib$crate.a" \
+  xcodebuild -create-xcframework -library "$CARGO_TARGET_DIR/debug/lib$crate.a" \
     -headers "$stage/headers" -output "$framework" >&2
   cp "$stage/$module.swift" "$destination/$module/"
 }
 
 swift_suite() {
-  local package="$reference/apple" count=48 tests
+  local package="$reference/apple" count=175 tests
+  if [[ $1 = apple-sdk ]]; then count=168; fi
   if [[ $1 = apple-host ]]; then
     package="$package/HostTesting"
     count=14
@@ -109,12 +123,7 @@ swift_suite() {
   fi
   swift_binding even_sdk EvenRealitiesCore
   local -a paths=(--package-path "$package" --scratch-path "$dir/$1" --manifest-cache local)
-  if [[ ! -f "$dir/$1.ready" || "$dir/native.ready" -nt "$dir/$1.ready" ]] ||
-     ! find "$dir/$1" -name '*.xctest' -type d -print -quit | grep -q .; then
-    printf 'Building %s tests.\n' "$1" >&2
-    xcrun swift build "${paths[@]}" --build-tests >&2
-    touch "$dir/$1.ready"
-  fi
+  xcrun swift build "${paths[@]}" --build-tests >&2
   tests=$(xcrun swift test list "${paths[@]}" --skip-build --disable-swift-testing)
   [[ $(grep -c '/test' <<< "$tests") -eq $count ]] ||
     fail "Unexpected $1 test list: $tests"
@@ -158,7 +167,7 @@ android_suite() {
       *) fail 'Unsupported macOS architecture.' ;;
     esac
     mkdir -p "$kotlin/resources/$resources"
-    cp "$root/target/debug/libeven_testing.dylib" "$kotlin/resources/$resources/"
+    cp "$CARGO_TARGET_DIR/debug/libeven_testing.dylib" "$kotlin/resources/$resources/"
     jar uf "$kotlin/fixture-stage.jar" -C "$kotlin/resources" "$resources"
     mv "$kotlin/fixture-stage.jar" "$kotlin/fixture.jar"
   fi
@@ -187,21 +196,34 @@ android_suite() {
       ' ;;
     run)
       local -a jna_options=(-Djna.nosys=true)
-      [[ $1 != android-host ]] || jna_options+=("-Djna.library.path=$root/target/debug")
+      [[ $1 != android-host ]] || jna_options+=("-Djna.library.path=$CARGO_TARGET_DIR/debug")
       java "${jna_options[@]}" -cp "$tests:$kotlin/fixture.jar:$dependencies" org.junit.runner.JUnitCore "$class" ;;
   esac
 }
 
 prepare
 build_native
+if [[ $suite = apple-sdk ]]; then
+  unset EVEN_TEST_HOST EVEN_TEST_R1_INIT EVEN_TEST_R1_APPLICATION EVEN_G2_INSTALL_TEST EVEN_R1_FIRMWARE_TEST
+  export EVEN_FIRMWARE_CACHE="$reference/empty"
+  swift_suite apple-sdk
+  exit 0
+fi
 if [[ $mode = run ]]; then
   mkdir -p "$(dirname "$lock")"
   mkdir "$lock" || fail "Firmware runs are already locked at $lock."
   run_locked=1
   export EVEN_REQUIRE_RENODE=1 EVEN_EMULATOR_REPO="$root/testing/firmware"
   export EVEN_FIRMWARE_CACHE="${EVEN_FIRMWARE_CACHE:-$HOME/.cache/odd-realities/firmware}"
-  export EVEN_TEST_HOST="$root/target/debug/even-test-host"
+  export EVEN_TEST_HOST="$CARGO_TARGET_DIR/debug/even-test-host"
   export EVEN_G2_INSTALL_TEST=1 EVEN_R1_FIRMWARE_TEST=1
+  if [[ $suite = all || $suite = apple-live ]]; then
+    export EVEN_TEST_R1_INIT="$EVEN_FIRMWARE_CACHE/r1/2.5.1.0007/application.dat"
+    export EVEN_TEST_R1_APPLICATION="$EVEN_FIRMWARE_CACHE/r1/2.5.1.0007/application.bin"
+    for file in "$EVEN_TEST_R1_INIT" "$EVEN_TEST_R1_APPLICATION" "$EVEN_FIRMWARE_CACHE/g2/2.5.1.12/bundle.bin"; do
+      [[ -f $file ]] || fail "Missing required firmware file at $file."
+    done
+  fi
 fi
 
 for selected in apple-host apple-live android-host android-consumer; do
