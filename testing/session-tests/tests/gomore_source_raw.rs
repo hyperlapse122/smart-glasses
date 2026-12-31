@@ -2,7 +2,7 @@
 // Adapted from EvenRealities. See NOTICE.
 
 //! Original GoMore RAW persistence and int64 TSV vectors through the public SDK.
-use r1_health::gomore::{GoMoreFrame, GoMoreRawStore, GoMoreValue, go_more_parse_frame};
+use even_sdk::gomore::{GoMoreFrame, GoMoreRawStore, GoMoreValue, go_more_parse_frame};
 fn frame(epoch_ms: i64) -> GoMoreFrame {
     GoMoreFrame {
         time: "12:34:56.789".into(),
@@ -118,7 +118,7 @@ fn source_full_int64_timestamps_are_preserved_without_json_number_rounding() {
 
 #[test]
 fn observed_values_preserve_missing_measurements_and_order_by_sensor_time() {
-    use r1_health::gomore::{go_more_observed_health, go_more_observed_ready_json};
+    use even_sdk::gomore::{go_more_observed_health, go_more_observed_ready_json};
     let mut sport = frame(1_800_000_000_000);
     sport.metric = "sportRunData".into();
     sport.values = vec![
@@ -206,7 +206,7 @@ fn observed_values_preserve_missing_measurements_and_order_by_sensor_time() {
 }
 #[test]
 fn ready_json_escapes_control_characters_and_rejects_non_finite_decimals() {
-    use r1_health::gomore::{GoMorePoint, go_more_observed_health, go_more_observed_ready_json};
+    use even_sdk::gomore::{GoMorePoint, go_more_observed_health, go_more_observed_ready_json};
     let mut health = go_more_observed_health(1_800_000_000, vec![], 0, "source\t\u{1}".into());
     let json = go_more_observed_ready_json(health.clone(), 123).unwrap();
     assert!(json.contains("source\\t\\u0001"));
@@ -232,7 +232,7 @@ fn ready_json_escapes_control_characters_and_rejects_non_finite_decimals() {
 
 #[test]
 fn observed_ready_json_formats_jvm_integer_and_decimal_boundaries() {
-    use r1_health::gomore::{GoMorePoint, go_more_observed_health, go_more_observed_ready_json};
+    use even_sdk::gomore::{GoMorePoint, go_more_observed_health, go_more_observed_ready_json};
     let mut health = go_more_observed_health(1_800_000_000, vec![], 0, "source".into());
     for value in [36.15, -36.15, 2.675, -2.675] {
         health.skin_temp_series.push(GoMorePoint {
