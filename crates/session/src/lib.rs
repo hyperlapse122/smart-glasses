@@ -1143,18 +1143,18 @@ impl State {
         self.efs_since = None;
         Ok(())
     }
-    fn efs_response(&mut self, service: u8, payload: Vec<u8>) -> Result<()> {
+    fn efs_response(&mut self, service: u8, payload: &[u8]) -> Result<()> {
         if self.efs.is_none() {
             return Ok(());
         }
         if !self.efs_writes.is_empty() {
             if self.efs_buffer.len() < 64 {
-                self.efs_buffer.push((service, payload));
+                self.efs_buffer.push((service, payload.to_vec()));
             }
             return Ok(());
         }
         if let Some(t) = self.efs.as_mut()
-            && t.response(service, &payload)
+            && t.response(service, payload)
         {
             self.efs_since = None;
         }
@@ -2429,15 +2429,18 @@ impl CompanionSession {
                 s.reject_g2(role, &message);
                 return Ok(());
             }
+            // An accepted frame stays observable even if service decoding fails.
+            let result =
+                s.apply_g2_message(role, generation, &message, matched_notification, now_ms);
             s.push_event(ProtocolEvent {
                 role,
                 generation,
                 characteristic,
                 service: Some(message.sid),
-                payload: message.payload.clone(),
+                payload: message.payload,
                 received_at_ms: now_ms,
             });
-            s.apply_g2_message(role, generation, &message, matched_notification, now_ms)?;
+            return result;
         }
         Ok(())
     }
