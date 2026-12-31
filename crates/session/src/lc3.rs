@@ -23,35 +23,49 @@ pub struct MicrophonePacket {
     pub resync: bool,
 }
 
+impl From<g2_audio::AudioError> for AudioError {
+    fn from(error: g2_audio::AudioError) -> Self {
+        match error {
+            g2_audio::AudioError::Codec { code } => Self::Codec { code },
+            g2_audio::AudioError::Unavailable => Self::Unavailable,
+        }
+    }
+}
+
+impl From<g2_audio::MicrophonePacket> for MicrophonePacket {
+    fn from(packet: g2_audio::MicrophonePacket) -> Self {
+        Self {
+            pcm: packet.pcm,
+            raw: packet.raw,
+            stream: packet.stream,
+            ok_frames: packet.ok_frames,
+            plc_frames: packet.plc_frames,
+            metadata: packet.metadata,
+            frame_status: packet.frame_status,
+            sequence: packet.sequence,
+            dropped: packet.dropped,
+            resync: packet.resync,
+        }
+    }
+}
+
 #[cfg_attr(feature = "uniffi", derive(uniffi::Object))]
-pub struct Lc3Decoder(Mutex<g2_audio::codec::Decoder>);
+pub struct Lc3Decoder(g2_audio::Lc3Decoder);
 
 #[cfg_attr(feature = "uniffi", uniffi::export)]
 impl Lc3Decoder {
     #[cfg_attr(feature = "uniffi", uniffi::constructor)]
     pub fn new() -> Result<Self, AudioError> {
-        Ok(Self(Mutex::new(
-            g2_audio::codec::Decoder::new().map_err(|code| AudioError::Codec { code })?,
-        )))
+        Ok(Self(g2_audio::Lc3Decoder::new()?))
     }
     pub fn reset(&self) -> Result<(), AudioError> {
-        self.0
-            .lock()
-            .map_err(|_| AudioError::Unavailable)?
-            .reset()
-            .map_err(|code| AudioError::Codec { code })
+        self.0.reset().map_err(Into::into)
     }
     pub fn decode(&self, frame: Vec<u8>) -> Result<Vec<u8>, AudioError> {
-        Ok(self.decode_packet(frame)?.pcm)
+        self.0.decode(frame).map_err(Into::into)
     }
     pub fn decode_packet(&self, frame: Vec<u8>) -> Result<MicrophonePacket, AudioError> {
-        let p = self
-            .0
-            .lock()
-            .map_err(|_| AudioError::Unavailable)?
-            .decode(&frame)
-            .map_err(|code| AudioError::Codec { code })?;
-        Ok(decoded_packet(p, frame))
+        Ok(self.0.decode_packet(frame)?.into())
     }
 }
 
