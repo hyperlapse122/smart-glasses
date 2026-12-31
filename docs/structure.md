@@ -11,7 +11,7 @@ The layout follows recorders at `f71e626`.
 | docs | Guides, migration ledger and [historical reference](reference/README.md) | The reference retains separate licenses and original results. |
 | Toolchain | Rust 1.101.0 and Apple clang | The LC3 codec includes C sources. |
 | CI | Formatting, Clippy, documentation, repository inventory, tests, mobile builds, bindings and emulator compilation | The simulator suite runs 20 times offline after fetching dependencies. Firmware execution needs private inputs and a serialized runner. |
-| Distribution | No release or mirror workflow | Publishing, signing releases and mirroring are outside this migration. |
+| Distribution | [Rust release workflow](maintenance.md) | One release-plz proposal covers six crates. Swift and Kotlin are binding checks only. No mirror runs. |
 
 Run `python3 scripts/check.py` for the default suite and
 `python3 scripts/mutation.py` to verify that a missing tap fails the

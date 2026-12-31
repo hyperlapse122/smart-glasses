@@ -294,3 +294,14 @@ its UniFFI bindings. CI generates both languages once from the app library,
 compiles the tutorial clients and exercises both drivers. The optional
 firmware runner stages separate test clients under target. It never publishes
 a native package.
+
+## Packaging and release checks
+
+PR #55 isolates UniFFI. PR #56 runs the copied regression tests against
+the session used by hosts. PR #57 splits the facade, core and Even driver
+and uses the protocol crate’s existing 0.2.0 as the shared workspace
+version. This is a manifest version, with no release implied.
+PR #58 adds the public-history and dependency checks and compiles the
+legacy Swift surface in its own module to protect app type names.
+PR #59 verifies Rust archives. The release configuration follows the
+recorders main-branch workflow and leaves firmware runs independent.
