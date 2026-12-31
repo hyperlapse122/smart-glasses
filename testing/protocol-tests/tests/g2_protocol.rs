@@ -1,4 +1,4 @@
-use even_protocol::g2::{frame as fr, image, services as svc};
+use even_protocol::g2::{frame as fr, image, ota, services as svc};
 use even_protocol::util::bytes_to_hex;
 use serde_json::{Value, json};
 
@@ -1519,4 +1519,51 @@ fn floating_fields_use_the_width_the_firmware_decodes() {
     assert_eq!(bytes_to_hex(&weather.unwrap()), "0d0000ac41");
     let stock = encode_message(&json!({"marketCap": 1.0}), Some("Stock"), &schema);
     assert_eq!(bytes_to_hex(&stock.unwrap()), "19000000000000f03f");
+}
+
+#[test]
+fn ota_golden_envelopes_and_ack() {
+    assert_eq!(
+        bytes_to_hex(&ota::ota_begin(1)[0]),
+        "aa2101030101c00000f0e1"
+    );
+    assert_eq!(
+        bytes_to_hex(&ota::ota_heartbeat(2)[0]),
+        "aa21020801018000080e10266a00da07"
+    );
+    assert_eq!(
+        bytes_to_hex(&ota::ota_control(ota::OP_BLOCK, &[], 2)[0]),
+        "aa2102030101c00002b2c1"
+    );
+    let payload: Vec<u8> = (0..233u8).collect();
+    let frames = ota::ota_envelope(ota::OTA_SID_BLOCK, &payload, 0xFE);
+    assert_eq!(frames.len(), 2);
+    assert_eq!(frames[0][2], 0xFE);
+    assert_eq!(frames[0][3], 232);
+    assert_eq!(frames[0][4], 2);
+    assert_eq!(frames[0][5], 1);
+    assert_eq!(frames[0][6], 0xC1);
+    assert_eq!(frames[1][5], 2);
+    let block = ota::ota_block(&vec![0u8; 4096], 2);
+    assert_eq!(block.len(), 19);
+    assert!(block[1..].iter().all(|f| f[2] == 2));
+    let ack = ota::parse_ota_ack(&[
+        0xaa, 0x12, 0x44, 0x04, 0x01, 0x01, 0xc0, 0x00, 0x02, 0x07, 0x00, 0x00,
+    ])
+    .unwrap();
+    assert_eq!(
+        (ack.sequence, ack.sid, ack.opcode, ack.status),
+        (0x44, 0xC0, 2, 7)
+    );
+    assert!(ota::parse_ota_ack(&[1, 2, 3]).is_none());
+    let built = ota::ota_ack_frame(0x44, 0xC0, 2, 0, 0);
+    let parsed = ota::parse_ota_ack(&built).unwrap();
+    assert_eq!(
+        (parsed.sequence, parsed.opcode, parsed.status),
+        (0x44, 2, 0)
+    );
+    let blocks = ota::iter_ota_blocks(&vec![0u8; 5000], 4096).unwrap();
+    assert_eq!(blocks.len(), 2);
+    assert_eq!((blocks[0].0, blocks[0].1, blocks[0].2.len()), (0, 2, 4096));
+    assert_eq!(blocks[1].2.len(), 904);
 }

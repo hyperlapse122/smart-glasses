@@ -18,7 +18,7 @@ CI validates references and counts on each change. Use `--complete` for
 the final gate. File existence alone cannot prove behavior. Run the referenced
 tests and use the same contract on Renode for each new simulator behavior.
 
-The workbench and device update flows stay out of scope. Keep firmware
+The prototype excluded the workbench and updates. Decision 023 restores updates. Keep firmware
 provisioning for the reference runner separate from updating a device.
 
 ## 002. Keep bridge selection outside the device contract
@@ -98,9 +98,9 @@ failure if any target failed. Ignored benchmarks and capture jobs do not
 count as passing. These tests validate the board harness. They cannot
 establish simulator parity without a shared contract.
 
-## 011. Keep installation separate from board provisioning
+## 011. Keep installation separate from board provisioning (scope superseded by 023)
 
-The updater exclusion covers device installation, bootloader entry,
+The prototype updater exclusion covered device installation, bootloader entry,
 transfer retry logic and reporting installation outcomes. It does not
 cover reading a version, provisioning a board for a test, general file
 transfer, or validating the local cache. Track those independently.
@@ -211,6 +211,8 @@ inside a single test.
 
 ## 022. Require a disposition for every baseline entry
 
+These counts describe the first migration before decision 023.
+
 | Inventory | Ported | Excluded | Pending |
 | --- | ---: | ---: | ---: |
 | SDK declarations | 434 | 81 | 0 |
@@ -244,3 +246,16 @@ cover loss during reboot, failed heartbeat receipts and a right connection
 opened before final acceptance. The session tests also exercise the local
 cache implementation directly. The adapter must serialize subscription
 callbacks, bound release operations and avoid competing shared-link traffic.
+
+## 024. Separate update tests from ordinary checks
+
+The updated ledger covers 515 SDK declarations, 173 actions and 678
+tests or scenarios. The 131 exclusions still include UI-only example
+tests. In particular, the example's lens selection form and ring pairing
+buttons are outside this library. The owner tests cover their underlying
+release, cancellation and reset behavior.
+
+Run 13 synthetic R1 cases and the G2 envelope checks in the ordinary
+suite. The reference runner also exercises pinned binaries and both
+native update flows. The ledger identifies runnable paths. A row marked
+ported does not itself establish a successful firmware run.

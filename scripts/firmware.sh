@@ -7,7 +7,7 @@ dir="$PWD/target/ref"
 mkdir -p "$dir"
 mkdir "$dir/running" || exit 1
 trap 'rmdir "$dir/running"' EXIT
-git -C "$src" archive "$rev" crates/{even-emulator-core,even-emulator-bridge,even-emulator-cli,even-protocol,even-sdk,even-lc3,even-testing} Cargo.toml Cargo.lock LICENSE NOTICE scenarios | tar -x -C "$dir"
+git -C "$src" archive "$rev" crates/{even-emulator-core,even-emulator-bridge,even-emulator-cli,even-protocol,even-sdk,even-lc3,even-testing} Cargo.toml Cargo.lock LICENSE NOTICE scenarios scripts/emulator/verify-g2-storage.py | tar -x -C "$dir"
 cp -R testing/g2-firmware/assets "$dir/"
 cp -R testing/g2-firmware/src/harness "$dir/crates/even-emulator-core/src/"
 cp testing/contract.rs "$dir/contract_shared.rs"
@@ -56,23 +56,13 @@ with p.open('a') as f:
  for name,path in [('smart-glasses','smart-glasses'),('g2-driver','drivers/g2')]:
   print(name+' = { path = "' + str(Path('../..').resolve()/path) + '" }',file=f)
  print('sha2.workspace = true',file=f)
-if suite in ('live', 'tools', 'contract'):
+if suite in ('live', 'tools', 'contract', 'updates'):
     p = Path('crates/even-testing/Cargo.toml')
     local = Path('../../drivers/session').resolve()
     old = 'even-sdk = { path = "../even-sdk", features = ["renode-test-fixtures"] }'
     assert old in p.read_text()
-    p.write_text(p.read_text().replace(old, 'even-sdk = { package = "glasses-session", path = "' + str(local) + '" }'))
-    # Drop only the pinned updater tests and their phone-side transfer hooks.
-    p = Path('crates/even-testing/tests/session.rs')
-    source = p.read_text().split('/// Original Vitest transfer fixtures')[0]
-    for begin, end in [('                        if e.firmware_profile', '\n                    }\n                }'),
-                       ('        if self.negotiate_ota', '\n                    }\n                    EffectKind::Subscribe'),
-                       ('                        if self.corrupt_blocks', '                        let mut command'),
-                       ('                        if e.ota_block', '                        self.request(command);')]:
-        i = source.index(begin)
-        source = source[:i] + source[source.index(end, i):]
-    source = source.replace('let mut bytes = e.data;', 'let bytes = e.data;').replace('let mut command = json!({"type":"write"', 'let command = json!({"type":"write"')
-    p.write_text(''.join(line for line in source.splitlines(True) if not line.strip().startswith(('negotiate_ota:', 'corrupt_blocks:', 'batch_writes:'))))
+    p.write_text(p.read_text().replace(old, 'even-sdk = { package = "glasses-session", features = ["renode-test-fixtures"], path = "' + str(local) + '" }'))
+
 PY
 cp ../../testing/g2-firmware/phone.rs crates/even-testing/tests/board.rs
 echo 'include!("../../../board.rs");' >> crates/even-testing/tests/board.rs
@@ -101,12 +91,27 @@ with open(os.environ["EVEN_G2_SPEECH_PCM"], "wb") as f:
         f.write(struct.pack("<h", int(9000 * math.sin(math.tau * i / 80))))
 PY
     cargo test -p even-emulator-core --test renode_g2_dual -- --ignored --test-threads=1 ;;
+  updates)
+    export EVEN_FIRMWARE_CACHE="${EVEN_FIRMWARE_CACHE:-$HOME/.cache/odd-realities/firmware}"
+    export EVEN_G2_CAPTURE_INSTALL=1
+    cargo test -p even-emulator-core --test r1_dfu -- --include-ignored --test-threads=1
+    cargo test -p even-emulator-core --test g2_protocol -- ota_golden_envelopes_and_ack --exact
+    cargo test -p even-emulator-bridge --test gatt_source_parity -- full_dfu_uuids_route_wire_and_notifications --include-ignored --exact
+    cargo test -p even-emulator-bridge --test server -- renode_ota_routes_both_lenses_over_websocket --include-ignored --exact
+    cargo test -p even-testing --test session -- fixture_ota_ --include-ignored --test-threads=1
+    for suite in r1_dfu_faults r1_update g2_update; do
+      cargo test -p even-testing --test "$suite" -- --include-ignored --test-threads=1
+    done
+    for suite in renode_r1_dfu renode_g2_ota; do
+      cargo test -p even-emulator-core --test "$suite" -- --include-ignored --test-threads=1
+    done
+    cargo test -p even-testing --test session -- official_ota:: --include-ignored --test-threads=1 ;;
   live)
     export EVEN_FIRMWARE_CACHE="${EVEN_FIRMWARE_CACHE:-$HOME/.cache/odd-realities/firmware}"
     cargo test -p even-testing --lib -- --test-threads=1
     failed=0
     while read -r suite; do
-      cargo test -p even-testing --test "$suite" -- --include-ignored --test-threads=1 || failed=1
+      cargo test -p even-testing --test "$suite" -- --include-ignored --test-threads=1 --skip official_ota:: --skip fixture_ota_ || failed=1
     done < ../../testing/live-suites.txt
     exit "$failed" ;;
   bridge)

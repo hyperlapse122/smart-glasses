@@ -61,34 +61,34 @@ sdk/r1_dfu/transfer.rs:525	ported	drivers/session/src/r1_dfu/transfer.rs	drivers
 actions/action.firmware.cancel	ported	drivers/session/src/lib.rs	drivers/session/src/firmware/transfer_tests.rs	lib.rs in the device-specific host runtime
 actions/action.firmware.g2-ota	ported	drivers/session/src/lib.rs	drivers/session/src/firmware/transfer_tests.rs	lib.rs in the device-specific host runtime
 actions/action.glassapps.clear-ota-state	ported	drivers/session/src/lib.rs	drivers/session/src/firmware/transfer_tests.rs	lib.rs in the device-specific host runtime
-firmware-tests/crates/even-emulator-core/tests/r1_dfu.rs:20	excluded			Device firmware updates are out of scope.
-firmware-tests/crates/even-emulator-core/tests/r1_dfu.rs:62	excluded			Device firmware updates are out of scope.
-firmware-tests/crates/even-emulator-core/tests/r1_dfu.rs:88	excluded			Device firmware updates are out of scope.
-firmware-tests/crates/even-emulator-core/tests/r1_dfu.rs:101	excluded			Device firmware updates are out of scope.
-firmware-tests/crates/even-emulator-core/tests/r1_dfu.rs:117	excluded			Device firmware updates are out of scope.
-firmware-tests/crates/even-emulator-core/tests/r1_dfu.rs:156	excluded			Device firmware updates are out of scope.
-firmware-tests/crates/even-emulator-core/tests/r1_dfu.rs:198	excluded			Device firmware updates are out of scope.
-firmware-tests/crates/even-emulator-core/tests/r1_dfu.rs:271	excluded			Device firmware updates are out of scope.
-firmware-tests/crates/even-emulator-core/tests/r1_dfu.rs:327	excluded			Device firmware updates are out of scope.
-firmware-tests/crates/even-emulator-core/tests/r1_dfu.rs:359	excluded			Device firmware updates are out of scope.
-firmware-tests/crates/even-emulator-core/tests/r1_dfu.rs:383	excluded			Device firmware updates are out of scope.
-firmware-tests/crates/even-emulator-core/tests/r1_dfu.rs:434	excluded			Device firmware updates are out of scope.
-firmware-tests/crates/even-emulator-core/tests/r1_dfu.rs:456	excluded			Device firmware updates are out of scope.
-firmware-tests/crates/even-emulator-core/tests/r1_dfu.rs:467	excluded			Device firmware updates are out of scope.
-firmware-tests/crates/even-emulator-core/tests/r1_dfu.rs:477	excluded			Device firmware updates are out of scope.
-firmware-tests/crates/even-emulator-core/tests/renode_g2_ota.rs:12	excluded			Device firmware updates are out of scope.
-firmware-tests/crates/even-emulator-core/tests/renode_g2_ota.rs:46	excluded			Device firmware updates are out of scope.
-firmware-tests/crates/even-emulator-core/tests/renode_g2_ota.rs:205	excluded			Device firmware updates are out of scope.
-firmware-tests/crates/even-emulator-core/tests/renode_g2_ota.rs:220	excluded			Device firmware updates are out of scope.
-firmware-tests/crates/even-emulator-core/tests/renode_g2_ota.rs:226	excluded			Device firmware updates are out of scope.
-firmware-tests/crates/even-emulator-core/tests/renode_g2_ota.rs:429	excluded			Device firmware updates are out of scope.
-firmware-tests/crates/even-emulator-core/tests/renode_g2_ota.rs:448	excluded			Device firmware updates are out of scope.
-firmware-tests/crates/even-emulator-core/tests/renode_r1_dfu.rs:132	excluded			Device firmware updates are out of scope.
-firmware-tests/crates/even-emulator-core/tests/renode_r1_dfu.rs:525	excluded			Device firmware updates are out of scope.
-firmware-tests/crates/even-emulator-core/tests/renode_r1_dfu.rs:530	excluded			Device firmware updates are out of scope.
-firmware-tests/crates/even-emulator-core/tests/renode_r1_dfu.rs:671	excluded			Device firmware updates are out of scope.
-firmware-tests/crates/even-emulator-core/tests/renode_r1_dfu.rs:735	excluded			Device firmware updates are out of scope.
-firmware-tests/crates/even-emulator-core/tests/renode_r1_dfu.rs:782	excluded			Device firmware updates are out of scope.
+firmware-tests/crates/even-emulator-core/tests/r1_dfu.rs:20	ported	testing/protocol-tests/tests/r1_dfu.rs	testing/protocol-tests/tests/r1_dfu.rs	build_and_parse_signed with synthetic inputs in the default workspace suite
+firmware-tests/crates/even-emulator-core/tests/r1_dfu.rs:62	ported	testing/protocol-tests/tests/r1_dfu.rs	testing/protocol-tests/tests/r1_dfu.rs	unsigned_and_validation_errors with synthetic inputs in the default workspace suite
+firmware-tests/crates/even-emulator-core/tests/r1_dfu.rs:88	ported	testing/protocol-tests/tests/r1_dfu.rs	testing/protocol-tests/tests/r1_dfu.rs	bad_signature_length with synthetic inputs in the default workspace suite
+firmware-tests/crates/even-emulator-core/tests/r1_dfu.rs:101	ported	testing/protocol-tests/tests/r1_dfu.rs	testing/protocol-tests/tests/r1_dfu.rs	constants_and_helpers with synthetic inputs in the default workspace suite
+firmware-tests/crates/even-emulator-core/tests/r1_dfu.rs:117	ported	testing/protocol-tests/tests/r1_dfu.rs	testing/protocol-tests/tests/r1_dfu.rs	request_and_response_codec with synthetic inputs in the default workspace suite
+firmware-tests/crates/even-emulator-core/tests/r1_dfu.rs:156	ported	testing/protocol-tests/tests/r1_dfu.rs	testing/protocol-tests/tests/r1_dfu.rs	packets_and_receipt with synthetic inputs in the default workspace suite
+firmware-tests/crates/even-emulator-core/tests/r1_dfu.rs:198	ported	testing/protocol-tests/tests/r1_dfu.rs	testing/protocol-tests/tests/r1_dfu.rs	full_transfer_success_and_prn with synthetic inputs in the default workspace suite
+firmware-tests/crates/even-emulator-core/tests/r1_dfu.rs:271	ported	testing/protocol-tests/tests/r1_dfu.rs	testing/protocol-tests/tests/r1_dfu.rs	crc_failure_and_resume_select with synthetic inputs in the default workspace suite
+firmware-tests/crates/even-emulator-core/tests/r1_dfu.rs:327	ported	testing/protocol-tests/tests/r1_dfu.rs	testing/protocol-tests/tests/r1_dfu.rs	an_interrupted_application_object_resumes_behind_the_accepted_init_packet with synthetic inputs in the default workspace suite
+firmware-tests/crates/even-emulator-core/tests/r1_dfu.rs:359	ported	testing/protocol-tests/tests/r1_dfu.rs	testing/protocol-tests/tests/r1_dfu.rs	gating_and_bad_init with synthetic inputs in the default workspace suite
+firmware-tests/crates/even-emulator-core/tests/r1_dfu.rs:383	ported	scripts/firmware.sh	scripts/firmware.sh	shipped_asset_init_packet_parse_and_validate via updates on the pinned board harness
+firmware-tests/crates/even-emulator-core/tests/r1_dfu.rs:434	ported	testing/protocol-tests/tests/r1_dfu.rs	testing/protocol-tests/tests/r1_dfu.rs	target_snapshot_and_progress_intermediate with synthetic inputs in the default workspace suite
+firmware-tests/crates/even-emulator-core/tests/r1_dfu.rs:456	ported	testing/protocol-tests/tests/r1_dfu.rs	testing/protocol-tests/tests/r1_dfu.rs	malformed_varint_and_length_do_not_panic with synthetic inputs in the default workspace suite
+firmware-tests/crates/even-emulator-core/tests/r1_dfu.rs:467	ported	testing/protocol-tests/tests/r1_dfu.rs	testing/protocol-tests/tests/r1_dfu.rs	replacing_expected_firmware_clears_a_previous_simulated_version_label with synthetic inputs in the default workspace suite
+firmware-tests/crates/even-emulator-core/tests/r1_dfu.rs:477	ported	scripts/firmware.sh	scripts/firmware.sh	known_firmware_identity_takes_priority_over_a_simulated_label via updates on the pinned board harness
+firmware-tests/crates/even-emulator-core/tests/renode_g2_ota.rs:12	ported	scripts/firmware.sh	scripts/firmware.sh	original_g2_firmware_receives_ota_data_and_rejects_incomplete_image via updates on the pinned board harness
+firmware-tests/crates/even-emulator-core/tests/renode_g2_ota.rs:46	ported	scripts/firmware.sh	scripts/firmware.sh	original_g2_firmware_accepts_complete_main_image via updates on the pinned board harness
+firmware-tests/crates/even-emulator-core/tests/renode_g2_ota.rs:205	ported	scripts/firmware.sh	scripts/firmware.sh	previous_release_boots_without_version_specific_patches via updates on the pinned board harness
+firmware-tests/crates/even-emulator-core/tests/renode_g2_ota.rs:220	ported	scripts/firmware.sh	scripts/firmware.sh	g2_upgrade_installs_then_cold_boots_new_version via updates on the pinned board harness
+firmware-tests/crates/even-emulator-core/tests/renode_g2_ota.rs:226	ported	scripts/firmware.sh	scripts/firmware.sh	left_g2_upgrade_installs_then_cold_boots_new_version via updates on the pinned board harness
+firmware-tests/crates/even-emulator-core/tests/renode_g2_ota.rs:429	ported	scripts/firmware.sh	scripts/firmware.sh	ota_service_uses_bundle_even_when_the_directory_contains_a_main_image via updates on the pinned board harness
+firmware-tests/crates/even-emulator-core/tests/renode_g2_ota.rs:448	ported	scripts/firmware.sh	scripts/firmware.sh	original_g2_firmware_accepts_complete_auxiliary_components via updates on the pinned board harness
+firmware-tests/crates/even-emulator-core/tests/renode_r1_dfu.rs:132	ported	scripts/firmware.sh	scripts/firmware.sh	r1_security_smp_buttonless_and_secure_dfu_transport via updates on the pinned board harness
+firmware-tests/crates/even-emulator-core/tests/renode_r1_dfu.rs:525	ported	scripts/firmware.sh	scripts/firmware.sh	r1_completed_dfu_boots_the_new_application via updates on the pinned board harness
+firmware-tests/crates/even-emulator-core/tests/renode_r1_dfu.rs:530	ported	scripts/firmware.sh	scripts/firmware.sh	r1_completed_dfu_survives_reset_and_session_reopen_with_storage via updates on the pinned board harness
+firmware-tests/crates/even-emulator-core/tests/renode_r1_dfu.rs:671	ported	scripts/firmware.sh	scripts/firmware.sh	r1_application_that_resets_during_boot_fails_the_boot via updates on the pinned board harness
+firmware-tests/crates/even-emulator-core/tests/renode_r1_dfu.rs:735	ported	scripts/firmware.sh	scripts/firmware.sh	r1_boot_that_never_reaches_ready_cannot_report_success via updates on the pinned board harness
+firmware-tests/crates/even-emulator-core/tests/renode_r1_dfu.rs:782	ported	scripts/firmware.sh	scripts/firmware.sh	r1_official_250_to_251_dfu_boots_and_survives_reopen via updates on the pinned board harness
 firmware-tests/crates/even-emulator-gpui/src/attend.rs:450	excluded			The GPUI workbench is outside the library.
 firmware-tests/crates/even-emulator-gpui/src/cli.rs:266	excluded			The GPUI workbench is outside the library.
 firmware-tests/crates/even-emulator-gpui/src/cli.rs:271	excluded			The GPUI workbench is outside the library.
@@ -195,15 +195,15 @@ firmware-tests/crates/even-emulator-gpui/tests/ui.rs:183	excluded			The GPUI wor
 firmware-tests/crates/even-sdk/src/r1_dfu.rs:267	ported	drivers/session/src/r1_dfu.rs	drivers/session/src/r1_dfu.rs	writes_object_with_prn_crc_and_execute in the local SDK suite
 firmware-tests/crates/even-sdk/src/r1_dfu.rs:291	ported	drivers/session/src/r1_dfu.rs	drivers/session/src/r1_dfu.rs	receipt_on_last_packet_still_requires_explicit_crc_check in the local SDK suite
 firmware-tests/crates/even-sdk/src/r1_dfu.rs:307	ported	drivers/session/src/r1_dfu.rs	drivers/session/src/r1_dfu.rs	bad_crc_restarts_object_and_stops_after_three_attempts in the local SDK suite
-firmware-tests/crates/even-testing/tests/g2_update.rs:11	excluded			Device firmware updates are out of scope.
-firmware-tests/crates/even-testing/tests/r1_dfu_faults.rs:284	excluded			Device firmware updates are out of scope.
-firmware-tests/crates/even-testing/tests/r1_dfu_faults.rs:419	excluded			Device firmware updates are out of scope.
-firmware-tests/crates/even-testing/tests/r1_dfu_faults.rs:425	excluded			Device firmware updates are out of scope.
-firmware-tests/crates/even-testing/tests/r1_dfu_faults.rs:431	excluded			Device firmware updates are out of scope.
-firmware-tests/crates/even-testing/tests/r1_update.rs:33	excluded			Device firmware updates are out of scope.
-firmware-tests/crates/even-testing/tests/session/official_ota.rs:202	excluded			Device firmware updates are out of scope.
-firmware-tests/crates/even-testing/tests/session/official_ota.rs:207	excluded			Device firmware updates are out of scope.
-firmware-tests/apple/Tests/EvenRealitiesTests/LiveR1FirmwareUpdaterTests.swift:8	excluded			Device firmware updates are out of scope.
+firmware-tests/crates/even-testing/tests/g2_update.rs:11	ported	scripts/firmware.sh	scripts/firmware.sh	lens_rejects_damaged_blocks_and_sdk_honors_retry_limit via updates on the pinned board harness
+firmware-tests/crates/even-testing/tests/r1_dfu_faults.rs:284	ported	scripts/firmware.sh	scripts/firmware.sh	persistent_corruption_retries_and_leaves_no_committed_image via updates on the pinned board harness
+firmware-tests/crates/even-testing/tests/r1_dfu_faults.rs:419	ported	scripts/firmware.sh	scripts/firmware.sh	one_corrupt_packet_retries_once_and_installs_full_firmware via updates on the pinned board harness
+firmware-tests/crates/even-testing/tests/r1_dfu_faults.rs:425	ported	scripts/firmware.sh	scripts/firmware.sh	buttonless_reconnect_installs_unmodified_firmware via updates on the pinned board harness
+firmware-tests/crates/even-testing/tests/r1_dfu_faults.rs:431	ported	scripts/firmware.sh	scripts/firmware.sh	already_in_bootloader_reconnects_without_buttonless_service via updates on the pinned board harness
+firmware-tests/crates/even-testing/tests/r1_update.rs:33	ported	scripts/firmware.sh	scripts/firmware.sh	sdk_updates_pinned_r1_and_authenticates_after_reopen via updates on the pinned board harness
+firmware-tests/crates/even-testing/tests/session/official_ota.rs:202	ported	scripts/firmware.sh	scripts/firmware.sh	right via updates on the pinned board harness
+firmware-tests/crates/even-testing/tests/session/official_ota.rs:207	ported	scripts/firmware.sh	scripts/firmware.sh	left via updates on the pinned board harness
+firmware-tests/apple/Tests/EvenRealitiesTests/LiveR1FirmwareUpdaterTests.swift:8	ported	scripts/native-reference.sh	scripts/native-reference.sh	testR1ButtonlessAndFullFirmwareTransfer via run apple-live with the pinned reference client
 sdk/connection.rs:16	ported	drivers/connection/src/connection.rs	drivers/connection/tests/gatt_server.rs	cargo test -p glasses-connection
 sdk/connection/discovery.rs:4	ported	drivers/connection/src/connection/discovery.rs	drivers/connection/tests/connection.rs	cargo test -p glasses-connection
 sdk/connection/discovery.rs:7	ported	drivers/connection/src/connection/discovery.rs	drivers/connection/tests/connection.rs	cargo test -p glasses-connection
@@ -1428,18 +1428,18 @@ firmware-tests/crates/even-testing/tests/session/recovery.rs:175	ported	scripts/
 firmware-tests/crates/even-testing/tests/session/recovery.rs:415	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, cancelled_inflight_left_connection_does_not_revive_on_late_bridge_response
 firmware-tests/crates/even-testing/tests/session/recovery.rs:737	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, quicklist_accepts_identifiers_from_the_whole_32_bit_range
 firmware-tests/crates/even-testing/tests/session/recovery.rs:792	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, glasses_microphone_capture_starts_after_connection
-firmware-tests/crates/even-emulator-bridge/tests/gatt_source_parity.rs:929	excluded			Exercises firmware installation or the dedicated updater transport, excluded from this library.
-firmware-tests/crates/even-emulator-bridge/tests/server.rs:894	excluded			Exercises firmware installation or the dedicated updater transport, excluded from this library.
+firmware-tests/crates/even-emulator-bridge/tests/gatt_source_parity.rs:929	ported	scripts/firmware.sh	scripts/firmware.sh	full_dfu_uuids_route_wire_and_notifications via updates on the pinned board harness
+firmware-tests/crates/even-emulator-bridge/tests/server.rs:894	ported	scripts/firmware.sh	scripts/firmware.sh	renode_ota_routes_both_lenses_over_websocket via updates on the pinned board harness
 firmware-tests/crates/even-emulator-cli/tests/cli.rs:64	excluded			Requires the extracted official app schema. Only the independent schema is used.
 firmware-tests/crates/even-emulator-core/tests/core.rs:27	excluded			Requires the extracted official app schema. Only the independent schema is used.
-firmware-tests/crates/even-emulator-core/tests/g2_protocol.rs:384	excluded			Exercises firmware installation or the dedicated updater transport, excluded from this library.
+firmware-tests/crates/even-emulator-core/tests/g2_protocol.rs:384	ported	testing/protocol-tests/tests/g2_protocol.rs	testing/protocol-tests/tests/g2_protocol.rs	ota_golden_envelopes_and_ack with synthetic inputs in the default workspace suite
 firmware-tests/crates/even-emulator-core/tests/g2_protocol.rs:1453	excluded			Requires the extracted official app schema. Only the independent schema is used.
 firmware-tests/crates/even-emulator-core/tests/renode_g2_recovery.rs:51	excluded			Starts two simultaneous Renode sessions. Single-board reset coverage runs in renode_g2_recovery.rs.
 firmware-tests/crates/even-emulator-core/tests/renode_g2_recovery.rs:109	excluded			Requires concurrent Renode sessions, contrary to the single-session constraint.
 firmware-tests/crates/even-protocol/tests/source_hub.rs:10	excluded			Requires captured official app fixtures. Synthetic packet tests run in protocol-tests.
-firmware-tests/crates/even-testing/tests/session.rs:885	excluded			Exercises firmware installation or the dedicated updater transport, excluded from this library.
-firmware-tests/crates/even-testing/tests/session.rs:890	excluded			Exercises firmware installation or the dedicated updater transport, excluded from this library.
-firmware-tests/crates/even-testing/tests/session.rs:895	excluded			Exercises firmware installation or the dedicated updater transport, excluded from this library.
+firmware-tests/crates/even-testing/tests/session.rs:885	ported	scripts/firmware.sh	scripts/firmware.sh	fixture_ota_right_six_components via updates on the pinned board harness
+firmware-tests/crates/even-testing/tests/session.rs:890	ported	scripts/firmware.sh	scripts/firmware.sh	fixture_ota_left_recovers_from_one_corrupt_block via updates on the pinned board harness
+firmware-tests/crates/even-testing/tests/session.rs:895	ported	scripts/firmware.sh	scripts/firmware.sh	fixture_ota_right_detects_persistent_crc_error via updates on the pinned board harness
 firmware-tests/android/app/src/test/kotlin/dev/h82/evenrealities/example/MountedFirmwareAppsTest.kt:21	excluded			Exercises the excluded native example app UI. Library and transport behavior are covered separately.
 firmware-tests/android/app/src/test/kotlin/dev/h82/evenrealities/example/MountedFirmwareAppsTest.kt:44	excluded			Exercises the excluded native example app UI. Library and transport behavior are covered separately.
 firmware-tests/apple/Example/EvenRealitiesExampleUITests/DeviceFlowsUITests.swift:8	excluded			Exercises the excluded native example app UI. Library and transport behavior are covered separately.
@@ -1456,7 +1456,7 @@ firmware-tests/apple/Example/EvenRealitiesExampleUITests/DeviceFlowsUITests.swif
 firmware-tests/apple/Example/EvenRealitiesExampleUITests/DeviceFlowsUITests.swift:212	excluded			Exercises the excluded native example app UI. Library and transport behavior are covered separately.
 firmware-tests/apple/Example/EvenRealitiesExampleUITests/DeviceFlowsUITests.swift:275	excluded			Exercises the excluded native example app UI. Library and transport behavior are covered separately.
 firmware-tests/apple/Example/EvenRealitiesExampleUITests/DeviceFlowsUITests.swift:302	excluded			Exercises the excluded native example app UI. Library and transport behavior are covered separately.
-firmware-tests/apple/Tests/EvenRealitiesTests/LiveBridgeTransportTests.swift:42	excluded			Exercises firmware installation or the dedicated updater transport, excluded from this library.
+firmware-tests/apple/Tests/EvenRealitiesTests/LiveBridgeTransportTests.swift:42	ported	scripts/native-reference.sh	scripts/native-reference.sh	testDedicatedG2InstallTracksClockAndWriteFailures via run apple-live with the pinned reference client
 firmware-tests/crates/even-emulator-cli/tests/cli.rs:40	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, doctor_reports_independent_schema_and_scenarios
 firmware-tests/crates/even-emulator-cli/tests/cli.rs:88	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, the_backend_option_is_rejected
 firmware-tests/crates/even-emulator-cli/tests/cli.rs:99	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, features_lists_services_and_commands
