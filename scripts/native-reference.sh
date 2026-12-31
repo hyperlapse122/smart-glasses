@@ -69,7 +69,7 @@ prepare() {
   git -C "$src" archive "$rev" Cargo.toml Cargo.lock rust-toolchain.toml LICENSE NOTICE \
     "${sources[@]}" crates/even-emulator-core/fonts crates/even-lc3/{build.rs,cpp,LICENSE} \
     crates/{even-sdk,even-testing}/uniffi.toml crates/even-testing/build.rs assets/renode scenarios \
-    apple/{Package.swift,Sources,HostTesting} apple/Tests/EvenRealitiesTests/{LiveBridgeTransportTests,EmulatorTransportLifecycleTests}.swift \
+    apple/{Package.swift,Sources,HostTesting} apple/Tests/EvenRealitiesTests/{LiveBridgeTransportTests,LiveR1FirmwareUpdaterTests,EmulatorTransportLifecycleTests}.swift \
     android/host-testing/src/main android/host-testing/src/test/kotlin/dev/h82/evenrealities/testing/BridgeOptionsTest.kt \
     android/host-consumer/src/test | tar -xf - -C "$reference"
   cp testing/swift-transport/Tests/EvenRealitiesTests/ManualPhone.swift "$reference/apple/Tests/EvenRealitiesTests/"
@@ -83,11 +83,7 @@ members = sorted(path.parent.relative_to(root).as_posix() for path in root.glob(
 assert len(members) == 7, members
 manifest.write_text(manifest.read_text().replace('"crates/*"', ", ".join(f'"{m}"' for m in members)))
 
-test = root / "apple/Tests/EvenRealitiesTests/LiveBridgeTransportTests.swift"
-source = test.read_text()
-start = source.index("    func testDedicatedG2InstallTracksClockAndWriteFailures(")
-end = source.index("    private func runFirmwareSession(", start)
-test.write_text(source[:start] + source[end:])
+
 PY
   cp "$reference/Cargo.lock" "$dir/pinned.lock"
   touch "$reference/.prepared"
@@ -145,7 +141,7 @@ swift_binding() {
 }
 
 swift_suite() {
-  local package="$reference/apple" count=46 tests
+  local package="$reference/apple" count=48 tests
   if [[ $1 = apple-host ]]; then
     package="$package/HostTesting"
     count=14
@@ -160,7 +156,7 @@ swift_suite() {
     touch "$dir/$1.ready"
   fi
   tests=$(xcrun swift test list "${paths[@]}" --skip-build --disable-swift-testing)
-  [[ $(grep -c '/test' <<< "$tests") -eq $count && $tests != *testDedicatedG2Install* ]] ||
+  [[ $(grep -c '/test' <<< "$tests") -eq $count ]] ||
     fail "Unexpected $1 test list: $tests"
   case $mode in
     list) printf '%s\n' "$tests" ;;
@@ -245,7 +241,7 @@ if [[ $mode = run ]]; then
   export EVEN_REQUIRE_RENODE=1 EVEN_EMULATOR_REPO="$reference" EVEN_KNOWLEDGE_DIR="$reference/knowledge"
   export EVEN_FIRMWARE_CACHE="${EVEN_FIRMWARE_CACHE:-$HOME/.cache/odd-realities/firmware}"
   export EVEN_TEST_HOST="$dir/cargo/debug/even-test-host"
-  unset EVEN_G2_INSTALL_TEST
+  export EVEN_G2_INSTALL_TEST=1 EVEN_R1_FIRMWARE_TEST=1
 fi
 
 for selected in apple-host apple-live android-host android-consumer; do
