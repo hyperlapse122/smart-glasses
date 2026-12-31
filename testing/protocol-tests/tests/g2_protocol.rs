@@ -1567,3 +1567,46 @@ fn ota_golden_envelopes_and_ack() {
     assert_eq!((blocks[0].0, blocks[0].1, blocks[0].2.len()), (0, 2, 4096));
     assert_eq!(blocks[1].2.len(), 904);
 }
+
+#[test]
+fn frame_reassembly_handles_the_full_serial_range_and_crc_only_tail() {
+    let payload = (1..=254u8).collect::<Vec<_>>();
+    let mut reassembler = fr::G2Reassembler::default();
+    let mut last = vec![0xaa, 0x21, 9, 2, 255, 255, 6, 0x20];
+    last.extend(fr::crc16(&payload).to_le_bytes());
+    assert!(reassembler.feed(&last, Some(0)).is_none());
+    for serial in (2..=254u8).rev() {
+        let mut raw = [0xaa, 0x21, 9, 1, 255, serial, 6, 0x20, serial];
+        assert!(reassembler.feed(&raw, Some(0)).is_none());
+        raw[8] ^= 0xff;
+        assert!(reassembler.feed(&raw, Some(0)).is_none());
+    }
+    assert_eq!(reassembler.dropped_duplicate_frames, 253);
+    let first = [0xaa, 0x21, 9, 1, 255, 1, 6, 0x20, 1];
+    let result = reassembler.feed(&first, Some(0)).unwrap();
+    assert_eq!(result.payload, payload);
+    assert!(result.crc_ok);
+    assert_eq!(result.packet_count, 255);
+    assert_eq!(reassembler.pending_count(), 0);
+}
+
+#[test]
+fn frame_reassembly_replaces_a_changed_total_and_preserves_the_owned_raw_input() {
+    let mut reassembler = fr::G2Reassembler::default();
+    let abandoned = [0xaa, 0x21, 9, 1, 255, 1, 6, 0x20, 1];
+    assert!(reassembler.feed(&abandoned, Some(0)).is_none());
+    let mut tail = vec![0xaa, 0x21, 9, 3, 2, 2, 6, 0x20, 3];
+    tail.extend(fr::crc16(&[2, 3]).to_le_bytes());
+    tail.extend([4, 5]);
+    let owned = fr::parse_frame(&tail).unwrap();
+    assert_eq!(owned.raw, tail);
+    assert_eq!(owned.payload, [3]);
+    assert!(reassembler.feed(&tail, Some(0)).is_none());
+    tail.fill(0);
+    let first = [0xaa, 0x21, 9, 1, 2, 1, 6, 0x20, 2];
+    let result = reassembler.feed(&first, Some(0)).unwrap();
+    assert_eq!(result.payload, [2, 3]);
+    assert!(result.crc_ok);
+    assert_eq!(result.packet_count, 2);
+    assert_eq!(reassembler.pending_count(), 0);
+}

@@ -392,7 +392,20 @@ pub fn encode_single(
         .ok_or_else(|| EmulatorError::protocol("empty payload"))
 }
 
-fn parse_frame_inner(data: &[u8]) -> Option<Frame> {
+struct FrameView<'a> {
+    dest: u8,
+    src: u8,
+    sync_id: u8,
+    total: u8,
+    serial: u8,
+    sid: u8,
+    flags: u8,
+    decoded: FrameFlags,
+    payload: &'a [u8],
+    crc: Option<u16>,
+}
+
+fn frame_view(data: &[u8]) -> Option<FrameView<'_>> {
     if data.len() < HEADER_SIZE || data[0] != MAGIC {
         return None;
     }
@@ -418,30 +431,45 @@ fn parse_frame_inner(data: &[u8]) -> Option<Frame> {
     } else {
         packet_len as usize
     };
-    let payload = data[HEADER_SIZE..HEADER_SIZE + payload_len].to_vec();
+    let payload = &data[HEADER_SIZE..HEADER_SIZE + payload_len];
     let crc = if last {
         let at = HEADER_SIZE + payload_len;
         Some(u16::from(data[at]) | (u16::from(data[at + 1]) << 8))
     } else {
         None
     };
-    let d = decode_flags(flags);
-    Some(Frame {
-        magic: MAGIC,
-        dest: (b1 >> 4) & 0x0F,
+    Some(FrameView {
+        dest: b1 >> 4,
         src: b1 & 0x0F,
         sync_id,
-        packet_len: packet_len as u16,
-        total: total as u16,
-        serial: serial as u16,
+        total,
+        serial,
         sid,
         flags,
-        notify: d.notify,
-        result_code: d.result_code,
-        sync_both: d.sync_both,
-        version: d.version,
+        decoded: decode_flags(flags),
         payload,
         crc,
+    })
+}
+
+fn parse_frame_inner(data: &[u8]) -> Option<Frame> {
+    let frame = frame_view(data)?;
+    Some(Frame {
+        magic: MAGIC,
+        dest: frame.dest,
+        src: frame.src,
+        sync_id: frame.sync_id,
+        packet_len: data[3].into(),
+        total: frame.total.into(),
+        serial: frame.serial.into(),
+        sid: frame.sid,
+        flags: frame.flags,
+        notify: frame.decoded.notify,
+        result_code: frame.decoded.result_code,
+        sync_both: frame.decoded.sync_both,
+        version: frame.decoded.version,
+        payload: frame.payload.to_vec(),
+        crc: frame.crc,
         raw: data.to_vec(),
     })
 }
@@ -484,16 +512,12 @@ pub fn parse_frames(data: &[u8]) -> Result<Vec<Frame>> {
 
 #[derive(Debug, Clone, Default)]
 struct Partial {
-    total: u16,
-    chunks: HashMap<u16, Vec<u8>>,
+    chunks: Vec<Option<Box<[u8]>>>,
+    received: usize,
     last_crc: Option<u16>,
     notify: bool,
     result_code: u8,
     flags: u8,
-    src: u8,
-    dst: u8,
-    #[allow(dead_code)]
-    first_ms: Option<i64>,
     updated_ms: Option<i64>,
 }
 
@@ -585,14 +609,14 @@ impl G2Reassembler {
         } else {
             self.last_time_ms
         };
-        let Some(frame) = parse_frame_inner(raw) else {
+        let Some(frame) = frame_view(raw) else {
             self.dropped_bad_frames += 1;
             self.last_error = Some("bad_frame".into());
             return None;
         };
         let key = (frame.src, frame.dest, frame.sync_id, frame.sid);
         if frame.total == 1 {
-            let computed = crc16(&frame.payload);
+            let computed = crc16(frame.payload);
             let ok = frame.crc == Some(computed);
             if !ok {
                 self.dropped_bad_crc += 1;
@@ -601,9 +625,9 @@ impl G2Reassembler {
             return Some(Message {
                 sid: frame.sid,
                 sync_id: frame.sync_id,
-                payload: frame.payload,
-                notify: frame.notify,
-                result_code: frame.result_code,
+                payload: frame.payload.to_vec(),
+                notify: frame.decoded.notify,
+                result_code: frame.decoded.result_code,
                 src: frame.src,
                 dst: frame.dest,
                 crc_ok: ok,
@@ -612,56 +636,45 @@ impl G2Reassembler {
                 crc: frame.crc,
             });
         }
-        if let Some(p) = self.pending.get(&key)
-            && p.total != frame.total
+        let total = usize::from(frame.total);
+        if self
+            .pending
+            .get(&key)
+            .is_some_and(|p| p.chunks.len() != total)
         {
             self.pending.remove(&key);
         }
-        if !self.pending.contains_key(&key) {
-            if self.pending.len() >= self.max_slots {
-                self.dropped_slots += 1;
-                self.last_error = Some("no_resources".into());
-                return None;
-            }
-            self.pending.insert(
-                key,
-                Partial {
-                    total: frame.total,
-                    notify: frame.notify,
-                    result_code: frame.result_code,
-                    flags: frame.flags,
-                    src: frame.src,
-                    dst: frame.dest,
-                    first_ms: Some(now),
-                    updated_ms: Some(now),
-                    ..Default::default()
-                },
-            );
-        }
-        let partial = self.pending.get_mut(&key).unwrap();
-        if partial.chunks.contains_key(&frame.serial) {
-            self.dropped_duplicate_frames += 1;
-            partial.updated_ms = Some(now);
+        if self.pending.len() >= self.max_slots && !self.pending.contains_key(&key) {
+            self.dropped_slots += 1;
+            self.last_error = Some("no_resources".into());
             return None;
         }
-        partial.chunks.insert(frame.serial, frame.payload.clone());
+        let partial = self.pending.entry(key).or_insert_with(|| Partial {
+            chunks: vec![None; total],
+            result_code: frame.decoded.result_code,
+            flags: frame.flags,
+            ..Default::default()
+        });
         partial.updated_ms = Some(now);
-        partial.notify = partial.notify || frame.notify;
+        let slot = &mut partial.chunks[usize::from(frame.serial - 1)];
+        if slot.is_some() {
+            self.dropped_duplicate_frames += 1;
+            return None;
+        }
+        *slot = Some(frame.payload.into());
+        partial.received += 1;
+        partial.notify |= frame.decoded.notify;
         if frame.serial == frame.total {
             partial.last_crc = frame.crc;
         }
-        if partial.chunks.len() < partial.total as usize || partial.last_crc.is_none() {
-            return None;
-        }
-        if (1..=partial.total).any(|i| !partial.chunks.contains_key(&i)) {
+        if partial.received < total {
             return None;
         }
         let partial = self.pending.remove(&key).unwrap();
-        let mut payload = Vec::new();
-        for i in 1..=partial.total {
-            if let Some(chunk) = partial.chunks.get(&i) {
-                payload.extend_from_slice(chunk);
-            }
+        let chunks = partial.chunks.iter().flatten();
+        let mut payload = Vec::with_capacity(chunks.clone().map(|chunk| chunk.len()).sum());
+        for chunk in chunks {
+            payload.extend_from_slice(chunk);
         }
         let ok = crc16(&payload) == partial.last_crc.unwrap_or(0);
         if !ok {
@@ -674,10 +687,10 @@ impl G2Reassembler {
             payload,
             notify: partial.notify,
             result_code: partial.result_code,
-            src: partial.src,
-            dst: partial.dst,
+            src: frame.src,
+            dst: frame.dest,
             crc_ok: ok,
-            packet_count: partial.total as usize,
+            packet_count: total,
             flags: partial.flags,
             crc: partial.last_crc,
         })
