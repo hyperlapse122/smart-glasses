@@ -298,14 +298,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "even-lc3"
-version = "0.2.0"
-source = "git+https://github.com/hyperlapse122/even-realities.git?rev=09bc6bb882c6cb784ed14bacde525220381fe07a#09bc6bb882c6cb784ed14bacde525220381fe07a"
-dependencies = [
- "cc",
-]
-
-[[package]]
 name = "even-protocol"
 version = "0.2.0"
 source = "git+https://github.com/hyperlapse122/even-realities.git?rev=09bc6bb882c6cb784ed14bacde525220381fe07a#09bc6bb882c6cb784ed14bacde525220381fe07a"
@@ -316,24 +308,6 @@ dependencies = [
  "sha2",
  "thiserror",
  "time",
-]
-
-[[package]]
-name = "even-sdk"
-version = "0.2.0"
-source = "git+https://github.com/hyperlapse122/even-realities.git?rev=09bc6bb882c6cb784ed14bacde525220381fe07a#09bc6bb882c6cb784ed14bacde525220381fe07a"
-dependencies = [
- "base64",
- "even-lc3",
- "even-protocol",
- "flate2",
- "futures-channel",
- "png",
- "regex-lite",
- "serde",
- "serde_json",
- "thiserror",
- "uniffi",
 ]
 
 [[package]]
@@ -788,8 +762,8 @@ version = "0.1.0"
 dependencies = [
  "base64",
  "even-protocol",
- "even-sdk",
  "flate2",
+ "glasses-session",
  "serde_json",
 ]
 

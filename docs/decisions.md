@@ -121,3 +121,29 @@ revision Cargo already fetched. Keep using the reference session for
 integration tests until all modules compile together. Only the local
 test run can move a feature to ported. Remove a path from the verbatim
 list when adapting it and cover the change with a regression test.
+
+## 014. Activate the local host runtime
+
+The device-specific session emits transport effects and consumes reports
+from the platform. It owns protocol deadlines, per-peer generations and
+acknowledgements. It does not implement platform Bluetooth. The common
+Glasses and Ble traits are unchanged. The local session tests now depend
+on glasses-session instead of the original SDK. The protocol dependency
+stays pinned. Host behavior and simulator parity have separate evidence.
+The Hello driver still exercises the small shared board contract.
+
+## 015. Device confirmation takes precedence over late delivery errors
+
+The seven independent reviewers inspected 1c0b17a..dd2c0aa. Astra compared
+30,000 lifecycle steps and Opus compared 457,527 operations with the
+reference. Luna checked peer ownership and Terra checked import evidence.
+Sonnet and Fable verified additional upstream tests and identified gaps
+in permanent audio and fixture coverage. None reproduced a migration
+regression. Sol reproduced an inherited bug on both revisions.
+
+A matching successful device configuration reply confirms delivery.
+Keep its outstanding effect IDs in order for role-based callbacks, but
+consume late receipts without failing that link. Before the fix,
+`cargo test -p session-tests --test g2_link confirmed_time_sync` reported
+Failed instead of Ready. The same case now passes. The panel comparison
+predates this intentional change. It did not prove firmware parity.
