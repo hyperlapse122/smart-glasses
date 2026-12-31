@@ -776,6 +776,7 @@ dependencies = [
  "base64",
  "even-protocol",
  "flate2",
+ "g2-audio",
  "glasses-session",
  "serde_json",
 ]
