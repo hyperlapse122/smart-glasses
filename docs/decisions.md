@@ -231,3 +231,16 @@ firmware suites serially. One session may use a process for each device
 but two sessions may never overlap. The shared contract covers a single
 page and two successive taps. Additional host operations do not imply
 a simulated response.
+
+## 023. Restore device updates after the prototype
+
+The prototype exclusion ended with the design review. Restore the pinned
+G2 and R1 owners in the device-specific session. Keep the common API and
+the simulator response set unchanged. Production entry points validate
+release pins. Only board tests enable the synthetic transfer feature.
+
+Seven reviewers compared the import with 09bc6bb. Regression tests now
+cover loss during reboot, failed heartbeat receipts and a right connection
+opened before final acceptance. The session tests also exercise the local
+cache implementation directly. The adapter must serialize subscription
+callbacks, bound release operations and avoid competing shared-link traffic.

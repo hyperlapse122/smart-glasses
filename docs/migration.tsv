@@ -1,66 +1,66 @@
 source	state	implementation	test	evidence
-sdk/firmware.rs:19	excluded			G2 firmware transfer is out of scope.
-sdk/firmware.rs:32	excluded			G2 firmware transfer is out of scope.
-sdk/firmware.rs:42	excluded			G2 firmware transfer is out of scope.
-sdk/firmware.rs:59	excluded			G2 firmware transfer is out of scope.
-sdk/firmware.rs:83	excluded			G2 firmware transfer is out of scope.
-sdk/firmware.rs:102	excluded			G2 firmware transfer is out of scope.
-sdk/firmware.rs:105	excluded			G2 firmware transfer is out of scope.
-sdk/firmware.rs:108	excluded			G2 firmware transfer is out of scope.
-sdk/firmware.rs:111	excluded			G2 firmware transfer is out of scope.
-sdk/firmware.rs:118	excluded			G2 firmware transfer is out of scope.
-sdk/firmware.rs:131	excluded			G2 firmware transfer is out of scope.
-sdk/firmware.rs:183	excluded			G2 firmware transfer is out of scope.
-sdk/firmware.rs:277	excluded			G2 firmware transfer is out of scope.
-sdk/r1_dfu.rs:16	excluded			Device firmware updates are out of scope.
-sdk/r1_dfu.rs:29	excluded			Device firmware updates are out of scope.
-sdk/r1_dfu.rs:40	excluded			Device firmware updates are out of scope.
-sdk/r1_dfu.rs:49	excluded			Device firmware updates are out of scope.
-sdk/r1_dfu.rs:66	excluded			Device firmware updates are out of scope.
-sdk/r1_dfu.rs:96	excluded			Device firmware updates are out of scope.
-sdk/r1_dfu.rs:99	excluded			Device firmware updates are out of scope.
-sdk/r1_dfu.rs:102	excluded			Device firmware updates are out of scope.
-sdk/r1_dfu.rs:105	excluded			Device firmware updates are out of scope.
-sdk/r1_dfu.rs:108	excluded			Device firmware updates are out of scope.
-sdk/r1_dfu.rs:137	excluded			Device firmware updates are out of scope.
-sdk/r1_dfu.rs:164	excluded			Device firmware updates are out of scope.
-sdk/r1_dfu.rs:189	excluded			Device firmware updates are out of scope.
-sdk/r1_dfu.rs:248	excluded			Device firmware updates are out of scope.
-sdk/r1_dfu/entry.rs:7	excluded			Device firmware updates are out of scope.
-sdk/r1_dfu/entry.rs:19	excluded			Device firmware updates are out of scope.
-sdk/r1_dfu/entry.rs:25	excluded			Device firmware updates are out of scope.
-sdk/r1_dfu/entry.rs:32	excluded			Device firmware updates are out of scope.
-sdk/r1_dfu/entry.rs:38	excluded			Device firmware updates are out of scope.
-sdk/r1_dfu/entry.rs:45	excluded			Device firmware updates are out of scope.
-sdk/r1_dfu/entry.rs:58	excluded			Device firmware updates are out of scope.
-sdk/r1_dfu/entry.rs:174	excluded			Device firmware updates are out of scope.
-sdk/r1_dfu/entry.rs:185	excluded			Device firmware updates are out of scope.
-sdk/r1_dfu/entry.rs:190	excluded			Device firmware updates are out of scope.
-sdk/r1_dfu/entry.rs:219	excluded			Device firmware updates are out of scope.
-sdk/r1_dfu/entry.rs:225	excluded			Device firmware updates are out of scope.
-sdk/r1_dfu/entry.rs:298	excluded			Device firmware updates are out of scope.
-sdk/r1_dfu/entry.rs:315	excluded			Device firmware updates are out of scope.
-sdk/r1_dfu/entry.rs:327	excluded			Device firmware updates are out of scope.
-sdk/r1_dfu/entry.rs:330	excluded			Device firmware updates are out of scope.
-sdk/r1_dfu/transfer.rs:10	excluded			Device firmware updates are out of scope.
-sdk/r1_dfu/transfer.rs:20	excluded			Device firmware updates are out of scope.
-sdk/r1_dfu/transfer.rs:35	excluded			Device firmware updates are out of scope.
-sdk/r1_dfu/transfer.rs:40	excluded			Device firmware updates are out of scope.
-sdk/r1_dfu/transfer.rs:52	excluded			Device firmware updates are out of scope.
-sdk/r1_dfu/transfer.rs:61	excluded			Device firmware updates are out of scope.
-sdk/r1_dfu/transfer.rs:69	excluded			Device firmware updates are out of scope.
-sdk/r1_dfu/transfer.rs:460	excluded			Device firmware updates are out of scope.
-sdk/r1_dfu/transfer.rs:473	excluded			Device firmware updates are out of scope.
-sdk/r1_dfu/transfer.rs:505	excluded			Device firmware updates are out of scope.
-sdk/r1_dfu/transfer.rs:508	excluded			Device firmware updates are out of scope.
-sdk/r1_dfu/transfer.rs:511	excluded			Device firmware updates are out of scope.
-sdk/r1_dfu/transfer.rs:514	excluded			Device firmware updates are out of scope.
-sdk/r1_dfu/transfer.rs:518	excluded			Device firmware updates are out of scope.
-sdk/r1_dfu/transfer.rs:522	excluded			Device firmware updates are out of scope.
-sdk/r1_dfu/transfer.rs:525	excluded			Device firmware updates are out of scope.
-actions/action.firmware.cancel	excluded			Device firmware updates are out of scope.
-actions/action.firmware.g2-ota	excluded			Device firmware updates are out of scope.
-actions/action.glassapps.clear-ota-state	excluded			Device firmware updates are out of scope.
+sdk/firmware.rs:19	ported	drivers/session/src/firmware.rs	drivers/session/src/firmware/transfer_tests.rs	Stage in the device-specific host runtime
+sdk/firmware.rs:32	ported	drivers/session/src/firmware.rs	drivers/session/src/firmware/transfer_tests.rs	WriteBatch in the device-specific host runtime
+sdk/firmware.rs:42	ported	drivers/session/src/firmware.rs	drivers/session/src/firmware/transfer_tests.rs	G2OtaTransfer in the device-specific host runtime
+sdk/firmware.rs:59	ported	drivers/session/src/firmware.rs	drivers/session/src/firmware/transfer_tests.rs	from_pinned_bundle in the device-specific host runtime
+sdk/firmware.rs:83	ported	drivers/session/src/firmware.rs	drivers/session/src/firmware/transfer_tests.rs	heartbeat in the device-specific host runtime
+sdk/firmware.rs:102	ported	drivers/session/src/firmware.rs	drivers/session/src/firmware/transfer_tests.rs	stage in the device-specific host runtime
+sdk/firmware.rs:105	ported	drivers/session/src/firmware.rs	drivers/session/src/firmware/transfer_tests.rs	error in the device-specific host runtime
+sdk/firmware.rs:108	ported	drivers/session/src/firmware.rs	drivers/session/src/firmware/transfer_tests.rs	progress in the device-specific host runtime
+sdk/firmware.rs:111	ported	drivers/session/src/firmware.rs	drivers/session/src/firmware/transfer_tests.rs	cancel in the device-specific host runtime
+sdk/firmware.rs:118	ported	drivers/session/src/firmware.rs	drivers/session/src/firmware/transfer_tests.rs	abort in the device-specific host runtime
+sdk/firmware.rs:131	ported	drivers/session/src/firmware.rs	drivers/session/src/firmware/transfer_tests.rs	poll in the device-specific host runtime
+sdk/firmware.rs:183	ported	drivers/session/src/firmware.rs	drivers/session/src/firmware/transfer_tests.rs	acknowledge in the device-specific host runtime
+sdk/firmware.rs:277	ported	drivers/session/src/firmware.rs	drivers/session/src/firmware/transfer_tests.rs	tick in the device-specific host runtime
+sdk/r1_dfu.rs:16	ported	drivers/session/src/r1_dfu.rs	drivers/session/src/r1_dfu.rs	R1DfuErrorCode in the device-specific host runtime
+sdk/r1_dfu.rs:29	ported	drivers/session/src/r1_dfu.rs	drivers/session/src/r1_dfu.rs	Stage in the device-specific host runtime
+sdk/r1_dfu.rs:40	ported	drivers/session/src/r1_dfu.rs	drivers/session/src/r1_dfu.rs	Write in the device-specific host runtime
+sdk/r1_dfu.rs:49	ported	drivers/session/src/r1_dfu.rs	drivers/session/src/r1_dfu.rs	ObjectTransfer in the device-specific host runtime
+sdk/r1_dfu.rs:66	ported	drivers/session/src/r1_dfu.rs	drivers/session/src/r1_dfu.rs	new in the device-specific host runtime
+sdk/r1_dfu.rs:96	ported	drivers/session/src/r1_dfu.rs	drivers/session/src/r1_dfu.rs	stage in the device-specific host runtime
+sdk/r1_dfu.rs:99	ported	drivers/session/src/r1_dfu.rs	drivers/session/src/r1_dfu.rs	offset in the device-specific host runtime
+sdk/r1_dfu.rs:102	ported	drivers/session/src/r1_dfu.rs	drivers/session/src/r1_dfu.rs	attempt in the device-specific host runtime
+sdk/r1_dfu.rs:105	ported	drivers/session/src/r1_dfu.rs	drivers/session/src/r1_dfu.rs	error in the device-specific host runtime
+sdk/r1_dfu.rs:108	ported	drivers/session/src/r1_dfu.rs	drivers/session/src/r1_dfu.rs	cancel in the device-specific host runtime
+sdk/r1_dfu.rs:137	ported	drivers/session/src/r1_dfu.rs	drivers/session/src/r1_dfu.rs	next_write in the device-specific host runtime
+sdk/r1_dfu.rs:164	ported	drivers/session/src/r1_dfu.rs	drivers/session/src/r1_dfu.rs	write_completed in the device-specific host runtime
+sdk/r1_dfu.rs:189	ported	drivers/session/src/r1_dfu.rs	drivers/session/src/r1_dfu.rs	response in the device-specific host runtime
+sdk/r1_dfu.rs:248	ported	drivers/session/src/r1_dfu.rs	drivers/session/src/r1_dfu.rs	timeout in the device-specific host runtime
+sdk/r1_dfu/entry.rs:7	ported	drivers/session/src/r1_dfu/entry.rs	testing/session-tests/tests/firmware_owners_r1_entry.rs	R1DfuEntryEffectKind in the device-specific host runtime
+sdk/r1_dfu/entry.rs:19	ported	drivers/session/src/r1_dfu/entry.rs	testing/session-tests/tests/firmware_owners_r1_entry.rs	R1DfuEntryOutcome in the device-specific host runtime
+sdk/r1_dfu/entry.rs:25	ported	drivers/session/src/r1_dfu/entry.rs	testing/session-tests/tests/firmware_owners_r1_entry.rs	R1DfuEntryPhase in the device-specific host runtime
+sdk/r1_dfu/entry.rs:32	ported	drivers/session/src/r1_dfu/entry.rs	testing/session-tests/tests/firmware_owners_r1_entry.rs	R1DfuEntryEventKind in the device-specific host runtime
+sdk/r1_dfu/entry.rs:38	ported	drivers/session/src/r1_dfu/entry.rs	testing/session-tests/tests/firmware_owners_r1_entry.rs	R1DfuEntryEvent in the device-specific host runtime
+sdk/r1_dfu/entry.rs:45	ported	drivers/session/src/r1_dfu/entry.rs	testing/session-tests/tests/firmware_owners_r1_entry.rs	R1DfuEntryEffect in the device-specific host runtime
+sdk/r1_dfu/entry.rs:58	ported	drivers/session/src/r1_dfu/entry.rs	testing/session-tests/tests/firmware_owners_r1_entry.rs	R1DfuEntryProgress in the device-specific host runtime
+sdk/r1_dfu/entry.rs:174	ported	drivers/session/src/r1_dfu/entry.rs	testing/session-tests/tests/firmware_owners_r1_entry.rs	R1DfuEntry in the device-specific host runtime
+sdk/r1_dfu/entry.rs:185	ported	drivers/session/src/r1_dfu/entry.rs	testing/session-tests/tests/firmware_owners_r1_entry.rs	new in the device-specific host runtime
+sdk/r1_dfu/entry.rs:190	ported	drivers/session/src/r1_dfu/entry.rs	testing/session-tests/tests/firmware_owners_r1_entry.rs	with_timing in the device-specific host runtime
+sdk/r1_dfu/entry.rs:219	ported	drivers/session/src/r1_dfu/entry.rs	testing/session-tests/tests/firmware_owners_r1_entry.rs	effect in the device-specific host runtime
+sdk/r1_dfu/entry.rs:225	ported	drivers/session/src/r1_dfu/entry.rs	testing/session-tests/tests/firmware_owners_r1_entry.rs	complete in the device-specific host runtime
+sdk/r1_dfu/entry.rs:298	ported	drivers/session/src/r1_dfu/entry.rs	testing/session-tests/tests/firmware_owners_r1_entry.rs	disconnected in the device-specific host runtime
+sdk/r1_dfu/entry.rs:315	ported	drivers/session/src/r1_dfu/entry.rs	testing/session-tests/tests/firmware_owners_r1_entry.rs	progress in the device-specific host runtime
+sdk/r1_dfu/entry.rs:327	ported	drivers/session/src/r1_dfu/entry.rs	testing/session-tests/tests/firmware_owners_r1_entry.rs	drain_events in the device-specific host runtime
+sdk/r1_dfu/entry.rs:330	ported	drivers/session/src/r1_dfu/entry.rs	testing/session-tests/tests/firmware_owners_r1_entry.rs	cancel in the device-specific host runtime
+sdk/r1_dfu/transfer.rs:10	ported	drivers/session/src/r1_dfu/transfer.rs	drivers/session/src/r1_dfu.rs	R1DfuPhase in the device-specific host runtime
+sdk/r1_dfu/transfer.rs:20	ported	drivers/session/src/r1_dfu/transfer.rs	drivers/session/src/r1_dfu.rs	R1DfuProgress in the device-specific host runtime
+sdk/r1_dfu/transfer.rs:35	ported	drivers/session/src/r1_dfu/transfer.rs	drivers/session/src/r1_dfu.rs	R1DfuEventKind in the device-specific host runtime
+sdk/r1_dfu/transfer.rs:40	ported	drivers/session/src/r1_dfu/transfer.rs	drivers/session/src/r1_dfu.rs	R1DfuEvent in the device-specific host runtime
+sdk/r1_dfu/transfer.rs:52	ported	drivers/session/src/r1_dfu/transfer.rs	drivers/session/src/r1_dfu.rs	R1DfuNoticeKind in the device-specific host runtime
+sdk/r1_dfu/transfer.rs:61	ported	drivers/session/src/r1_dfu/transfer.rs	drivers/session/src/r1_dfu.rs	R1DfuNotice in the device-specific host runtime
+sdk/r1_dfu/transfer.rs:69	ported	drivers/session/src/r1_dfu/transfer.rs	drivers/session/src/r1_dfu.rs	R1DfuWrite in the device-specific host runtime
+sdk/r1_dfu/transfer.rs:460	ported	drivers/session/src/r1_dfu/transfer.rs	drivers/session/src/r1_dfu.rs	R1FirmwareTransfer in the device-specific host runtime
+sdk/r1_dfu/transfer.rs:473	ported	drivers/session/src/r1_dfu/transfer.rs	drivers/session/src/r1_dfu.rs	new in the device-specific host runtime
+sdk/r1_dfu/transfer.rs:505	ported	drivers/session/src/r1_dfu/transfer.rs	drivers/session/src/r1_dfu.rs	next_write in the device-specific host runtime
+sdk/r1_dfu/transfer.rs:508	ported	drivers/session/src/r1_dfu/transfer.rs	drivers/session/src/r1_dfu.rs	write_completed in the device-specific host runtime
+sdk/r1_dfu/transfer.rs:511	ported	drivers/session/src/r1_dfu/transfer.rs	drivers/session/src/r1_dfu.rs	notification in the device-specific host runtime
+sdk/r1_dfu/transfer.rs:514	ported	drivers/session/src/r1_dfu/transfer.rs	drivers/session/src/r1_dfu.rs	progress in the device-specific host runtime
+sdk/r1_dfu/transfer.rs:518	ported	drivers/session/src/r1_dfu/transfer.rs	drivers/session/src/r1_dfu.rs	drain_events in the device-specific host runtime
+sdk/r1_dfu/transfer.rs:522	ported	drivers/session/src/r1_dfu/transfer.rs	drivers/session/src/r1_dfu.rs	drain_notices in the device-specific host runtime
+sdk/r1_dfu/transfer.rs:525	ported	drivers/session/src/r1_dfu/transfer.rs	drivers/session/src/r1_dfu.rs	cancel in the device-specific host runtime
+actions/action.firmware.cancel	ported	drivers/session/src/lib.rs	drivers/session/src/firmware/transfer_tests.rs	lib.rs in the device-specific host runtime
+actions/action.firmware.g2-ota	ported	drivers/session/src/lib.rs	drivers/session/src/firmware/transfer_tests.rs	lib.rs in the device-specific host runtime
+actions/action.glassapps.clear-ota-state	ported	drivers/session/src/lib.rs	drivers/session/src/firmware/transfer_tests.rs	lib.rs in the device-specific host runtime
 firmware-tests/crates/even-emulator-core/tests/r1_dfu.rs:20	excluded			Device firmware updates are out of scope.
 firmware-tests/crates/even-emulator-core/tests/r1_dfu.rs:62	excluded			Device firmware updates are out of scope.
 firmware-tests/crates/even-emulator-core/tests/r1_dfu.rs:88	excluded			Device firmware updates are out of scope.
@@ -192,9 +192,9 @@ firmware-tests/crates/even-emulator-gpui/tests/ui.rs:122	excluded			The GPUI wor
 firmware-tests/crates/even-emulator-gpui/tests/ui.rs:142	excluded			The GPUI workbench is outside the library.
 firmware-tests/crates/even-emulator-gpui/tests/ui.rs:155	excluded			The GPUI workbench is outside the library.
 firmware-tests/crates/even-emulator-gpui/tests/ui.rs:183	excluded			The GPUI workbench is outside the library.
-firmware-tests/crates/even-sdk/src/r1_dfu.rs:267	excluded			Device firmware updates are out of scope.
-firmware-tests/crates/even-sdk/src/r1_dfu.rs:291	excluded			Device firmware updates are out of scope.
-firmware-tests/crates/even-sdk/src/r1_dfu.rs:307	excluded			Device firmware updates are out of scope.
+firmware-tests/crates/even-sdk/src/r1_dfu.rs:267	ported	drivers/session/src/r1_dfu.rs	drivers/session/src/r1_dfu.rs	writes_object_with_prn_crc_and_execute in the local SDK suite
+firmware-tests/crates/even-sdk/src/r1_dfu.rs:291	ported	drivers/session/src/r1_dfu.rs	drivers/session/src/r1_dfu.rs	receipt_on_last_packet_still_requires_explicit_crc_check in the local SDK suite
+firmware-tests/crates/even-sdk/src/r1_dfu.rs:307	ported	drivers/session/src/r1_dfu.rs	drivers/session/src/r1_dfu.rs	bad_crc_restarts_object_and_stops_after_three_attempts in the local SDK suite
 firmware-tests/crates/even-testing/tests/g2_update.rs:11	excluded			Device firmware updates are out of scope.
 firmware-tests/crates/even-testing/tests/r1_dfu_faults.rs:284	excluded			Device firmware updates are out of scope.
 firmware-tests/crates/even-testing/tests/r1_dfu_faults.rs:419	excluded			Device firmware updates are out of scope.
@@ -389,65 +389,65 @@ firmware-tests/crates/even-testing/tests/gomore_source_raw.rs:68	ported	drivers/
 firmware-tests/crates/even-testing/tests/gomore_source_raw.rs:117	ported	drivers/r1/tests/gomore_source_raw.rs	drivers/r1/tests/gomore_source_raw.rs	observed_values_preserve_missing_measurements_and_order_by_sensor_time
 firmware-tests/crates/even-testing/tests/gomore_source_raw.rs:205	ported	drivers/r1/tests/gomore_source_raw.rs	drivers/r1/tests/gomore_source_raw.rs	ready_json_escapes_control_characters_and_rejects_non_finite_decimals
 firmware-tests/crates/even-testing/tests/gomore_source_raw.rs:231	ported	drivers/r1/tests/gomore_source_raw.rs	drivers/r1/tests/gomore_source_raw.rs	observed_ready_json_formats_jvm_integer_and_decimal_boundaries
-sdk/firmware/installation.rs:6	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-sdk/firmware/installation.rs:14	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-sdk/firmware/report.rs:8	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-sdk/firmware/report.rs:144	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-sdk/firmware/report.rs:167	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-sdk/lib.rs:81	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-sdk/lib.rs:3012	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-sdk/lib.rs:3059	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-sdk/lib.rs:3074	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-sdk/lib.rs:3098	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-sdk/lib.rs:31	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-sdk/lib.rs:3090	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-actions/action.glassapps.g2-firmware-update-latest	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-actions/action.glassapps.r1-firmware-update-latest	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:272	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:319	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:371	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:390	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:411	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:447	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:483	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:500	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:522	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:562	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:574	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:589	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:607	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:625	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:647	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:665	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:691	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:705	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:719	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:757	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:798	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:923	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:957	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:987	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:1030	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:1077	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:1183	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:1212	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:1225	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:1241	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:1263	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:1300	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:1331	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:1349	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:1367	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:1383	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:1409	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:1456	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:1496	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-firmware-tests/crates/even-sdk/tests/firmware_owners_r1_entry.rs:35	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-firmware-tests/crates/even-sdk/tests/firmware_owners_r1_entry.rs:74	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-firmware-tests/crates/even-sdk/tests/firmware_owners_r1_entry.rs:140	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-firmware-tests/crates/even-sdk/tests/firmware_owners_r1_entry.rs:169	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-firmware-tests/crates/even-sdk/tests/firmware_owners_r1_entry.rs:185	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
-firmware-tests/crates/even-sdk/tests/firmware_owners_r1_entry.rs:215	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+sdk/firmware/installation.rs:6	ported	drivers/session/src/firmware/installation.rs	drivers/session/src/firmware/transfer_tests.rs	G2InstallationStatus in the device-specific host runtime
+sdk/firmware/installation.rs:14	ported	drivers/session/src/firmware/installation.rs	drivers/session/src/firmware/transfer_tests.rs	G2Installation in the device-specific host runtime
+sdk/firmware/report.rs:8	ported	drivers/session/src/firmware/report.rs	testing/session-tests/tests/firmware_owner_reports.rs	R1FirmwareResult in the device-specific host runtime
+sdk/firmware/report.rs:144	ported	drivers/session/src/firmware/report.rs	testing/session-tests/tests/firmware_owner_reports.rs	release_ring_for_firmware in the device-specific host runtime
+sdk/firmware/report.rs:167	ported	drivers/session/src/firmware/report.rs	testing/session-tests/tests/firmware_owner_reports.rs	report_r1_firmware_result in the device-specific host runtime
+sdk/lib.rs:81	ported	drivers/session/src/lib.rs	drivers/session/src/firmware/transfer_tests.rs	validate_g2_ota_block in the device-specific host runtime
+sdk/lib.rs:3012	ported	drivers/session/src/lib.rs	drivers/session/src/firmware/transfer_tests.rs	report_g2_ota_capability in the device-specific host runtime
+sdk/lib.rs:3059	ported	drivers/session/src/lib.rs	drivers/session/src/firmware/transfer_tests.rs	report_g2_firmware_release in the device-specific host runtime
+sdk/lib.rs:3074	ported	drivers/session/src/lib.rs	drivers/session/src/firmware/transfer_tests.rs	start_g2_firmware_install in the device-specific host runtime
+sdk/lib.rs:3098	ported	drivers/session/src/lib.rs	drivers/session/src/firmware/transfer_tests.rs	start_g2_firmware_update in the device-specific host runtime
+sdk/lib.rs:31	ported	drivers/session/src/lib.rs	drivers/session/src/firmware/transfer_tests.rs	r1_dfu in the device-specific host runtime
+sdk/lib.rs:3090	ported	drivers/session/src/lib.rs	drivers/session/src/firmware/transfer_tests.rs	r1_firmware_target in the device-specific host runtime
+actions/action.glassapps.g2-firmware-update-latest	ported	drivers/session/src/lib.rs	drivers/session/src/firmware/transfer_tests.rs	lib.rs in the device-specific host runtime
+actions/action.glassapps.r1-firmware-update-latest	ported	drivers/session/src/r1_dfu/entry.rs	testing/session-tests/tests/firmware_owners_r1_entry.rs	R1FirmwareEntry / R1FirmwareTransfer in the device-specific host runtime
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:272	ported	drivers/session/src/firmware/transfer_tests.rs	drivers/session/src/firmware/transfer_tests.rs	negotiated_batches_preserve_controls_and_wait_for_write_completion in the local SDK suite
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:319	ported	drivers/session/src/firmware/transfer_tests.rs	drivers/session/src/firmware/transfer_tests.rs	pinned_start_writes_all_components_in_order in the local SDK suite
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:371	ported	drivers/session/src/firmware/transfer_tests.rs	drivers/session/src/firmware/transfer_tests.rs	splits_5000_byte_payload_into_rigid_fragments_and_two_blocks in the local SDK suite
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:390	ported	drivers/session/src/firmware/transfer_tests.rs	drivers/session/src/firmware/transfer_tests.rs	nak_retries_the_same_block_after_delay_with_a_new_sequence in the local SDK suite
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:411	ported	drivers/session/src/firmware/transfer_tests.rs	drivers/session/src/firmware/transfer_tests.rs	block_timeout_rewinds_to_file_check_and_resends_the_component in the local SDK suite
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:447	ported	drivers/session/src/firmware/transfer_tests.rs	drivers/session/src/firmware/transfer_tests.rs	exhausts_three_component_attempts_without_end_or_completion in the local SDK suite
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:483	ported	drivers/session/src/firmware/transfer_tests.rs	drivers/session/src/firmware/transfer_tests.rs	end_can_take_longer_than_the_control_deadline in the local SDK suite
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:500	ported	drivers/session/src/firmware/transfer_tests.rs	drivers/session/src/firmware/transfer_tests.rs	missing_end_ack_fails_at_the_end_deadline_without_replay in the local SDK suite
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:522	ported	drivers/session/src/firmware/transfer_tests.rs	drivers/session/src/firmware/transfer_tests.rs	final_restart_waits_without_writes_and_survives_reboot_link_loss in the local SDK suite
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:562	ported	drivers/session/src/firmware/transfer_tests.rs	drivers/session/src/firmware/transfer_tests.rs	ignores_a_wrong_sequence_block_ack_and_accepts_the_matching_one in the local SDK suite
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:574	ported	drivers/session/src/firmware/transfer_tests.rs	drivers/session/src/firmware/transfer_tests.rs	public_start_rejects_invalid_firmware_without_any_transport_effect in the local SDK suite
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:589	ported	drivers/session/src/firmware/transfer_tests.rs	drivers/session/src/firmware/transfer_tests.rs	rejects_wrong_missing_and_unverifiable_side_and_unsupported_transport_before_ota in the local SDK suite
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:607	ported	drivers/session/src/firmware/transfer_tests.rs	drivers/session/src/firmware/transfer_tests.rs	requires_mtu_243_before_subscribing_or_writing_ota_frames in the local SDK suite
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:625	ported	drivers/session/src/firmware/transfer_tests.rs	drivers/session/src/firmware/transfer_tests.rs	cancelling_while_waiting_for_block_ack_clears_deadline_and_heartbeat in the local SDK suite
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:647	ported	drivers/session/src/firmware/transfer_tests.rs	drivers/session/src/firmware/transfer_tests.rs	shutdown_cancels_active_ack_wait_and_queues_disconnect_only in the local SDK suite
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:665	ported	drivers/session/src/firmware/transfer_tests.rs	drivers/session/src/firmware/transfer_tests.rs	heartbeat_uses_the_control_characteristic_and_stops_at_completion in the local SDK suite
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:691	ported	drivers/session/src/firmware/transfer_tests.rs	drivers/session/src/firmware/transfer_tests.rs	concurrent_start_reports_busy_without_replacing_active_transfer in the local SDK suite
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:705	ported	drivers/session/src/firmware/transfer_tests.rs	drivers/session/src/firmware/transfer_tests.rs	failed_ota_subscription_preserves_transport_error_without_writes in the local SDK suite
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:719	ported	drivers/session/src/firmware/transfer_tests.rs	drivers/session/src/firmware/transfer_tests.rs	begin_rejection_and_timeout_have_a_bounded_retry_budget in the local SDK suite
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:757	ported	drivers/session/src/firmware/transfer_tests.rs	drivers/session/src/firmware/transfer_tests.rs	a_missing_block_write_receipt_times_out_even_with_an_early_ack in the local SDK suite
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:798	ported	drivers/session/src/firmware/transfer_tests.rs	drivers/session/src/firmware/transfer_tests.rs	link_loss_between_components_stops_writes_and_fences_the_old_generation in the local SDK suite
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:923	ported	drivers/session/src/firmware/transfer_tests.rs	drivers/session/src/firmware/transfer_tests.rs	fresh_right_settings_verify_left_install_without_reusing_old_versions in the local SDK suite
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:957	ported	drivers/session/src/firmware/transfer_tests.rs	drivers/session/src/firmware/transfer_tests.rs	a_right_lens_can_reconnect_during_its_final_reboot_wait in the local SDK suite
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:987	ported	drivers/session/src/firmware/transfer_tests.rs	drivers/session/src/firmware/transfer_tests.rs	a_disconnected_readback_cannot_confirm_and_a_confirmed_version_is_stable in the local SDK suite
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:1030	ported	drivers/session/src/firmware/transfer_tests.rs	drivers/session/src/firmware/transfer_tests.rs	right_install_releases_only_the_original_connection_and_requires_new_versions in the local SDK suite
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:1077	ported	drivers/session/src/firmware/transfer_tests.rs	drivers/session/src/firmware/transfer_tests.rs	left_install_never_closes_an_unrelated_right_lens in the local SDK suite
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:1183	ported	drivers/session/src/firmware/transfer_tests.rs	drivers/session/src/firmware/transfer_tests.rs	reboot_closes_the_dedicated_link_without_sending_a_second_disconnect in the local SDK suite
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:1212	ported	drivers/session/src/firmware/transfer_tests.rs	drivers/session/src/firmware/transfer_tests.rs	fresh_link_opens_both_subscriptions_and_accepts_a_non_echoed_sequence in the local SDK suite
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:1225	ported	drivers/session/src/firmware/transfer_tests.rs	drivers/session/src/firmware/transfer_tests.rs	rejected_begin_creates_a_new_link_and_resets_the_sequence in the local SDK suite
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:1241	ported	drivers/session/src/firmware/transfer_tests.rs	drivers/session/src/firmware/transfer_tests.rs	loss_between_components_restarts_from_the_first_file_only_once in the local SDK suite
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:1263	ported	drivers/session/src/firmware/transfer_tests.rs	drivers/session/src/firmware/transfer_tests.rs	reset_during_a_block_releases_once_and_discards_late_callbacks in the local SDK suite
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:1300	ported	drivers/session/src/firmware/transfer_tests.rs	drivers/session/src/firmware/transfer_tests.rs	reset_does_not_wait_for_or_erase_the_next_install in the local SDK suite
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:1331	ported	drivers/session/src/firmware/transfer_tests.rs	drivers/session/src/firmware/transfer_tests.rs	reset_clears_failed_release_without_reconnecting in the local SDK suite
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:1349	ported	drivers/session/src/firmware/transfer_tests.rs	drivers/session/src/firmware/transfer_tests.rs	disconnect_role_does_not_cancel_the_transfer_but_explicit_cancel_releases_it in the local SDK suite
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:1367	ported	drivers/session/src/firmware/transfer_tests.rs	drivers/session/src/firmware/transfer_tests.rs	connection_failure_is_bounded_and_preserves_the_cause in the local SDK suite
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:1383	ported	drivers/session/src/firmware/transfer_tests.rs	drivers/session/src/firmware/transfer_tests.rs	target_errors_and_invalid_pins_do_not_release_a_live_lens in the local SDK suite
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:1409	ported	drivers/session/src/firmware/transfer_tests.rs	drivers/session/src/firmware/transfer_tests.rs	release_error_and_wrong_or_late_completions_do_not_open_a_link in the local SDK suite
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:1456	ported	drivers/session/src/firmware/transfer_tests.rs	drivers/session/src/firmware/transfer_tests.rs	release_waits_for_both_lenses_and_ignores_repeated_callbacks in the local SDK suite
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:1496	ported	drivers/session/src/firmware/transfer_tests.rs	drivers/session/src/firmware/transfer_tests.rs	scanned_address_resolves_case_insensitively_without_substituting_another_side in the local SDK suite
+firmware-tests/crates/even-sdk/tests/firmware_owners_r1_entry.rs:35	ported	testing/session-tests/tests/firmware_owners_r1_entry.rs	testing/session-tests/tests/firmware_owners_r1_entry.rs	entry_waits_for_indications_before_sending_enter_bootloader in the local SDK suite
+firmware-tests/crates/even-sdk/tests/firmware_owners_r1_entry.rs:74	ported	testing/session-tests/tests/firmware_owners_r1_entry.rs	testing/session-tests/tests/firmware_owners_r1_entry.rs	entry_stops_after_probe_or_indication_failure in the local SDK suite
+firmware-tests/crates/even-sdk/tests/firmware_owners_r1_entry.rs:140	ported	testing/session-tests/tests/firmware_owners_r1_entry.rs	testing/session-tests/tests/firmware_owners_r1_entry.rs	ring_update_accepts_the_known_ring_and_names_every_refused_address in the local SDK suite
+firmware-tests/crates/even-sdk/tests/firmware_owners_r1_entry.rs:169	ported	testing/session-tests/tests/firmware_owners_r1_entry.rs	testing/session-tests/tests/firmware_owners_r1_entry.rs	physical_ring_keeps_its_link_because_no_image_is_approved_for_it in the local SDK suite
+firmware-tests/crates/even-sdk/tests/firmware_owners_r1_entry.rs:185	ported	testing/session-tests/tests/firmware_owners_r1_entry.rs	testing/session-tests/tests/firmware_owners_r1_entry.rs	ring_update_needs_a_working_system_bond in the local SDK suite
+firmware-tests/crates/even-sdk/tests/firmware_owners_r1_entry.rs:215	ported	testing/session-tests/tests/firmware_owners_r1_entry.rs	testing/session-tests/tests/firmware_owners_r1_entry.rs	entry_names_the_step_that_failed in the local SDK suite
 firmware-tests/crates/even-emulator-core/src/harness/evidence/tests.rs:83	ported	testing/g2-firmware/src/harness/evidence/tests.rs	testing/g2-firmware/src/harness/evidence/tests.rs	a_timeout_fails_the_step_it_cut_short_and_dates_the_files
 firmware-tests/crates/even-emulator-core/src/harness/evidence/tests.rs:108	ported	testing/g2-firmware/src/harness/evidence/tests.rs	testing/g2-firmware/src/harness/evidence/tests.rs	a_timeout_during_the_boot_blames_no_step
 firmware-tests/crates/even-emulator-core/src/harness/evidence/tests.rs:126	ported	testing/g2-firmware/src/harness/evidence/tests.rs	testing/g2-firmware/src/harness/evidence/tests.rs	the_first_finish_decides_and_nothing_is_saved_after_it
@@ -1270,40 +1270,40 @@ firmware-tests/crates/even-sdk/src/firmware/request/acquisition/tests.rs:183	por
 firmware-tests/crates/even-sdk/src/firmware/request/acquisition/tests.rs:211	ported	testing/board-cache/src/firmware/request/acquisition/tests.rs	testing/board-cache/src/firmware/request/acquisition/tests.rs	corrupt_download_requires_offline_error_and_verified_online_repair (board cache)
 firmware-tests/crates/even-sdk/src/firmware/request/acquisition/tests.rs:241	ported	testing/board-cache/src/firmware/request/acquisition/tests.rs	testing/board-cache/src/firmware/request/acquisition/tests.rs	http_errors_are_typed_shared_and_do_not_stage_a_file (board cache)
 firmware-tests/crates/even-sdk/src/firmware/request/acquisition/tests.rs:268	ported	testing/board-cache/src/firmware/request/acquisition/tests.rs	testing/board-cache/src/firmware/request/acquisition/tests.rs	oversized_or_truncated_source_is_rejected_before_creating_files (board cache)
-sdk/firmware/cache.rs:173	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
-sdk/firmware/cache.rs:184	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
-sdk/firmware/cache/owner.rs:5	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
-sdk/firmware/cache/owner.rs:12	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
-sdk/firmware/cache/owner.rs:32	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
-sdk/firmware/cache/owner.rs:44	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
-sdk/firmware/cache/owner.rs:113	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
-sdk/firmware/cache/owner.rs:94	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
-sdk/firmware/cache/owner.rs:102	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
-sdk/firmware/fixture.rs:83	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
-firmware-tests/crates/even-sdk/src/firmware.rs:345	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
-firmware-tests/crates/even-sdk/src/firmware.rs:391	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
-firmware-tests/crates/even-sdk/src/firmware.rs:410	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
-firmware-tests/crates/even-sdk/src/firmware.rs:447	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
-firmware-tests/crates/even-sdk/src/lib.rs:4788	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
-firmware-tests/crates/even-sdk/tests/firmware_cache.rs:897	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
-firmware-tests/crates/even-sdk/tests/firmware_cache.rs:937	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
-firmware-tests/crates/even-sdk/tests/firmware_cache.rs:1022	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
-firmware-tests/crates/even-sdk/tests/firmware_cache.rs:1085	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
-firmware-tests/crates/even-sdk/tests/firmware_owner_reports.rs:60	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
-firmware-tests/crates/even-sdk/tests/firmware_owner_reports.rs:79	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
-firmware-tests/crates/even-sdk/tests/firmware_owner_reports.rs:103	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
-firmware-tests/crates/even-sdk/tests/firmware_owner_reports.rs:122	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
-firmware-tests/crates/even-sdk/tests/firmware_owner_reports.rs:153	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
-firmware-tests/crates/even-sdk/tests/firmware_owner_reports.rs:197	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
-firmware-tests/crates/even-sdk/tests/firmware_owners_cache.rs:28	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
-firmware-tests/crates/even-sdk/tests/firmware_owners_parity.rs:203	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
-firmware-tests/crates/even-sdk/tests/firmware_owners_parity.rs:247	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
-firmware-tests/crates/even-sdk/tests/firmware_owners_parity.rs:306	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
-firmware-tests/crates/even-sdk/tests/firmware_owners_parity.rs:336	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
-firmware-tests/crates/even-sdk/tests/firmware_owners_parity.rs:379	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
-firmware-tests/crates/even-sdk/tests/firmware_owners_parity.rs:419	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
-firmware-tests/crates/even-sdk/tests/firmware_owners_parity.rs:478	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
-firmware-tests/crates/even-sdk/tests/firmware_owners_parity.rs:601	excluded			Updater-specific transfer preparation, installation ownership or post-installation verification. Offline cache validation is covered separately.
+sdk/firmware/cache.rs:173	ported	drivers/session/src/firmware/cache.rs	testing/session-tests/tests/firmware_cache.rs	prepare_g2_transfer in the device-specific host runtime
+sdk/firmware/cache.rs:184	ported	drivers/session/src/firmware/cache.rs	testing/session-tests/tests/firmware_cache.rs	prepare_r1_transfer in the device-specific host runtime
+sdk/firmware/cache/owner.rs:5	ported	drivers/session/src/firmware/cache/owner.rs	testing/session-tests/tests/firmware_cache.rs	FirmwareTarget in the device-specific host runtime
+sdk/firmware/cache/owner.rs:12	ported	drivers/session/src/firmware/cache/owner.rs	testing/session-tests/tests/firmware_cache.rs	OwnerError in the device-specific host runtime
+sdk/firmware/cache/owner.rs:32	ported	drivers/session/src/firmware/cache/owner.rs	testing/session-tests/tests/firmware_cache.rs	FirmwareOwnerState in the device-specific host runtime
+sdk/firmware/cache/owner.rs:44	ported	drivers/session/src/firmware/cache/owner.rs	testing/session-tests/tests/firmware_cache.rs	validate_start in the device-specific host runtime
+sdk/firmware/cache/owner.rs:113	ported	drivers/session/src/firmware/cache/owner.rs	testing/session-tests/tests/firmware_cache.rs	verify in the device-specific host runtime
+sdk/firmware/cache/owner.rs:94	ported	drivers/session/src/firmware/cache/owner.rs	testing/session-tests/tests/firmware_cache.rs	G2VersionVerification in the device-specific host runtime
+sdk/firmware/cache/owner.rs:102	ported	drivers/session/src/firmware/cache/owner.rs	testing/session-tests/tests/firmware_cache.rs	G2VersionReadback in the device-specific host runtime
+sdk/firmware/fixture.rs:83	ported	drivers/session/src/firmware/fixture.rs	drivers/session/src/firmware/transfer_tests.rs	start_renode_fixture in the device-specific host runtime
+firmware-tests/crates/even-sdk/src/firmware.rs:345	ported	drivers/session/src/firmware.rs	drivers/session/src/firmware.rs	sequences_components_and_retries_nak_without_repeating_accepted_block in the local SDK suite
+firmware-tests/crates/even-sdk/src/firmware.rs:391	ported	drivers/session/src/firmware.rs	drivers/session/src/firmware.rs	rejects_unpinned_bytes_and_never_replays_end_on_timeout in the local SDK suite
+firmware-tests/crates/even-sdk/src/firmware.rs:410	ported	drivers/session/src/firmware.rs	drivers/session/src/firmware.rs	retries_exhaustion_and_cancel_stop_writes in the local SDK suite
+firmware-tests/crates/even-sdk/src/firmware.rs:447	ported	drivers/session/src/firmware.rs	drivers/session/src/firmware.rs	accepts_pinned_previous_bundle_before_begin in the local SDK suite
+firmware-tests/crates/even-sdk/src/lib.rs:4788	ported	drivers/session/src/lib.rs	drivers/session/src/lib.rs	ota_session_verifies_bundle_and_correlates_early_begin_ack in the local SDK suite
+firmware-tests/crates/even-sdk/tests/firmware_cache.rs:897	ported	testing/session-tests/tests/firmware_cache.rs	testing/session-tests/tests/firmware_cache.rs	owner_target_resolution_obeys_address_role_and_link_preference in the local SDK suite
+firmware-tests/crates/even-sdk/tests/firmware_cache.rs:937	ported	testing/session-tests/tests/firmware_cache.rs	testing/session-tests/tests/firmware_cache.rs	owner_preflight_guards_hardware_bond_busy_and_disposed_sessions in the local SDK suite
+firmware-tests/crates/even-sdk/tests/firmware_cache.rs:1022	ported	testing/session-tests/tests/firmware_cache.rs	testing/session-tests/tests/firmware_cache.rs	locally_supplied_releases_pass_transfer_validation_and_reject_mixed_r1_members in the local SDK suite
+firmware-tests/crates/even-sdk/tests/firmware_cache.rs:1085	ported	testing/session-tests/tests/firmware_cache.rs	testing/session-tests/tests/firmware_cache.rs	ota_readback_requires_ready_lens_identity_pair_and_generation in the local SDK suite
+firmware-tests/crates/even-sdk/tests/firmware_owner_reports.rs:60	ported	testing/session-tests/tests/firmware_owner_reports.rs	testing/session-tests/tests/firmware_owner_reports.rs	a_bundle_that_is_not_firmware_fails_before_any_link_is_touched in the local SDK suite
+firmware-tests/crates/even-sdk/tests/firmware_owner_reports.rs:79	ported	testing/session-tests/tests/firmware_owner_reports.rs	testing/session-tests/tests/firmware_owner_reports.rs	a_missing_ring_and_a_failed_bond_are_reported_by_their_code in the local SDK suite
+firmware-tests/crates/even-sdk/tests/firmware_owner_reports.rs:103	ported	testing/session-tests/tests/firmware_owner_reports.rs	testing/session-tests/tests/firmware_owner_reports.rs	a_disposed_session_reports_both_updates_and_opens_nothing in the local SDK suite
+firmware-tests/crates/even-sdk/tests/firmware_owner_reports.rs:122	ported	testing/session-tests/tests/firmware_owner_reports.rs	testing/session-tests/tests/firmware_owner_reports.rs	the_ring_link_is_released_through_the_session in the local SDK suite
+firmware-tests/crates/even-sdk/tests/firmware_owner_reports.rs:153	ported	testing/session-tests/tests/firmware_owner_reports.rs	testing/session-tests/tests/firmware_owner_reports.rs	ring_results_reach_the_session_error_and_the_log_without_secrets in the local SDK suite
+firmware-tests/crates/even-sdk/tests/firmware_owner_reports.rs:197	ported	testing/session-tests/tests/firmware_owner_reports.rs	testing/session-tests/tests/firmware_owner_reports.rs	a_refused_action_starts_no_update in the local SDK suite
+firmware-tests/crates/even-sdk/tests/firmware_owners_cache.rs:28	ported	testing/session-tests/tests/firmware_owners_cache.rs	testing/session-tests/tests/firmware_owners_cache.rs	rejects_corrupt_official_cache_before_preparing_transfers in the local SDK suite
+firmware-tests/crates/even-sdk/tests/firmware_owners_parity.rs:203	ported	testing/session-tests/tests/firmware_owners_parity.rs	testing/session-tests/tests/firmware_owners_parity.rs	g2_releases_both_lenses_and_refuses_duplicate_start_until_release_completes in the local SDK suite
+firmware-tests/crates/even-sdk/tests/firmware_owners_parity.rs:247	ported	testing/session-tests/tests/firmware_owners_parity.rs	testing/session-tests/tests/firmware_owners_parity.rs	g2_skips_connection_after_cancel_shutdown_or_failed_release in the local SDK suite
+firmware-tests/crates/even-sdk/tests/firmware_owners_parity.rs:306	ported	testing/session-tests/tests/firmware_owners_parity.rs	testing/session-tests/tests/firmware_owners_parity.rs	session_role_release_does_not_end_g2_ota_but_cancel_and_reset_do in the local SDK suite
+firmware-tests/crates/even-sdk/tests/firmware_owners_parity.rs:336	ported	testing/session-tests/tests/firmware_owners_parity.rs	testing/session-tests/tests/firmware_owners_parity.rs	g2_reset_returns_before_transport_completion_and_preserves_the_next_install in the local SDK suite
+firmware-tests/crates/even-sdk/tests/firmware_owners_parity.rs:379	ported	testing/session-tests/tests/firmware_owners_parity.rs	testing/session-tests/tests/firmware_owners_parity.rs	g2_rejects_missing_and_unknown_targets_without_releasing_the_session_link in the local SDK suite
+firmware-tests/crates/even-sdk/tests/firmware_owners_parity.rs:419	ported	testing/session-tests/tests/firmware_owners_parity.rs	testing/session-tests/tests/firmware_owners_parity.rs	r1_entry_waits_for_session_release_and_ignores_late_success_after_cancel_or_failure in the local SDK suite
+firmware-tests/crates/even-sdk/tests/firmware_owners_parity.rs:478	ported	testing/session-tests/tests/firmware_owners_parity.rs	testing/session-tests/tests/firmware_owners_parity.rs	g2_reset_and_r1_dfu_cancel_are_independent in the local SDK suite
+firmware-tests/crates/even-sdk/tests/firmware_owners_parity.rs:601	ported	testing/session-tests/tests/firmware_owners_parity.rs	testing/session-tests/tests/firmware_owners_parity.rs	ring_health_and_both_firmware_transfers_finish_side_by_side in the local SDK suite
 firmware-tests/crates/even-sdk/tests/firmware_owners_parity.rs:722	ported	testing/board-cache/src/firmware/request.rs	testing/board-cache/tests/firmware_source_cases.rs	cancelling_each_download_request_signals_its_stalled_loader
 firmware-tests/crates/even-emulator-bridge/tests/gatt_source_parity.rs:49	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, errors_keep_request_ids_and_closed_connections_stay_stale
 firmware-tests/crates/even-emulator-bridge/tests/gatt_source_parity.rs:140	ported	scripts/firmware.sh	scripts/firmware.sh	Pinned reference suite 09bc6bb, websocket_auth_accepts_bearer_and_query_tokens

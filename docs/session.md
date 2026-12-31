@@ -50,7 +50,7 @@ callback and timer tick. Dispatch platform calls outside the session.
 | Subscribe | Subscribe to the requested characteristic and call report_subscribed. Preserve the characteristic on every notification. |
 | Bond, Unbond | Ask the OS for the operation and call report_bonded or report_unbonded. |
 | Write | Send the bytes with the requested response mode. Call report_effect_result with the original effect ID and generation. |
-| Disconnect | Report closure with report_disconnected. Use report_transport_lost for an unexpected loss. |
+| Disconnect | For a firmware_profile release call report_g2_firmware_release with its effect ID. Otherwise report closure with report_disconnected. Use report_transport_lost for an unexpected loss. |
 
 ## Select peers and observe completion
 
@@ -66,6 +66,52 @@ for a complete transport exchange. The [action inventory](inventory-actions.md)
 lists source identifiers. Use [the migration ledger](migration.tsv) to
 distinguish local dispatch checks from firmware observations.
 
-The host library does not provide the OS radio, device firmware updates,
+The host library does not provide the OS radio,
 an account service or a general speech model. Offline sample services are
 explicitly labeled. Avoid logging unfiltered transport payloads.
+
+## Install a pinned release
+
+The device-specific Rust session owns the update state machines. The
+platform owns BLE, the file cache and the user's decision to install.
+Read the selected release through `firmware::cache::FirmwareCache` and
+check the target before opening an update transport. Use regular files
+in the cache. Symlinks are rejected. Never put the bytes into logs.
+
+### G2
+
+Use `start_g2_firmware_install(role, device_id, version, bundle)` for a
+dedicated connection. Select one lens per call. Finish or cancel other
+app operations first. The dedicated path releases existing links before
+connecting. For each disconnect with `firmware_profile`, finish the OS
+operation and call `report_g2_firmware_release(effect_id, error)`. An
+ordinary disconnection callback cannot complete that release. Set a
+platform timeout and report failures even when no session timer is due.
+
+For an existing ready connection, call `report_g2_ota_capability` with
+the connection generation and the supported OTA and batch flags before
+`start_g2_firmware_update`. Subscribe on the requested characteristic.
+Serialize subscriptions and drain outstanding callbacks before restarting
+on a shared link. Send an `ota_block` as an ordered batch and return one
+receipt for the effect. Keep processing notifications and ticks. Report
+write completions before the corresponding notifications when the
+platform delivers them together. Keep navigation and other writes off
+the update link.
+
+Use `action.firmware.cancel` before the final acceptance. A host cancel
+cannot undo a device reboot. Inspect `g2_ota_phase` and `g2_installation`
+in the snapshot. After reboot, reconnect and obtain fresh settings from
+the right lens. Only `Confirmed` establishes a matching version for the
+target. An accepted transfer alone cannot do that.
+
+### R1
+
+The R1 update is a host operation. Resolve the peer with
+`r1_firmware_target`. Use `R1DfuEntry` to request release of the normal
+ring session, enter the bootloader and reconnect. Complete each effect
+with its ticket and generation. Use `R1FirmwareTransfer::new` with the
+matching version, signed init packet and application. Drive `next_write`,
+`write_completed` and `notification` with monotonic milliseconds. Check
+`progress` and forward the terminal result to `report_r1_firmware_result`.
+Cancel the active owner on user cancellation. The ring runs independently
+of the lens transfer.
