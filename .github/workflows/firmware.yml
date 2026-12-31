@@ -19,3 +19,5 @@ jobs:
       - run: bash scripts/firmware.sh host
       - run: bash scripts/firmware.sh fixtures
       - run: bash scripts/firmware.sh boards
+      - run: bash scripts/firmware.sh bridge
+      - run: bash scripts/firmware.sh gatt
