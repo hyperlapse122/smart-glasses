@@ -16,3 +16,7 @@ It is never linked into the device simulator.
 | g2_link | MTU limits, pending requests, correlation and redaction |
 | device_settings | Validation, writes, acknowledgements, timeouts and ring identity |
 | notifications | Preferences, ingestion, overlays and file transfer |
+| g2_app_source_dashboard | Dashboard layout acknowledgement ordering |
+| g2_app_source_packets | Packet fields, image tiling and health payloads |
+| g2_app_source_regressions | Acknowledgements, retries, persistence and failures |
+| glass_owner_parity | Microphone setup, conversation, image reconnect and redaction |
