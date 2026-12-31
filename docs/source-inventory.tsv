@@ -1071,7 +1071,7 @@ knowledge/tools/update/tests/test_public_text.py		Research tooling for upstream 
 knowledge/tools/update/tests/test_schema_update.py		Research tooling for upstream analysis, extraction, capture, or downloads
 knowledge/tools/update/verify_assets.py		Research tooling for upstream analysis, extraction, capture, or downloads
 mise.toml		Local Rust toolchain selection
-rust-toolchain.toml		Use the recorders toolchain pin
+rust-toolchain.toml	rust-toolchain.toml	Use the recorders toolchain pin
 scenarios/full_pairing.json	testing/firmware/scenarios/full_pairing.json	Emulator workspace
 scenarios/g2_boot_touch.json	testing/firmware/scenarios/g2_boot_touch.json	Emulator workspace
 scenarios/g2_case_lifecycle.json	testing/firmware/scenarios/g2_case_lifecycle.json	Emulator workspace

@@ -1,0 +1,18 @@
+# Workspace and CI
+
+The layout follows recorders at `f71e626`.
+
+| Area | smart-glasses | Reason for differences |
+| --- | --- | --- |
+| crates | Common API, drivers, protocol, audio and session | One G2 session coordinates multiple bonded links. |
+| testing | Tutorial app crate, simulators, contract and host tests | The firmware workspace has its own lockfile so ordinary tests never start Renode. |
+| examples | Rust entry point and the [Swift](swift.md) and [Kotlin](kotlin.md) tutorial programs | CI extracts both native programs directly from the tutorials. Sample app screens are outside scope. |
+| bindings | Apple and Android package sources | The full session and the small app tutorial each generate their own bindings. |
+| docs | Guides, migration ledger and [historical reference](reference/README.md) | The reference retains separate licenses and original results. |
+| Toolchain | Rust 1.101.0 and Apple clang | The LC3 codec includes C sources. |
+| CI | Formatting, Clippy, documentation, repository inventory, tests, mobile builds, bindings and emulator compilation | The simulator suite runs 20 times offline after fetching dependencies. Firmware execution needs private inputs and a serialized runner. |
+| Distribution | No release or mirror workflow | Publishing, signing releases and mirroring are outside this migration. |
+
+Run `python3 scripts/check.py` for the default suite and
+`python3 scripts/mutation.py` to verify that a missing tap fails the
+contract. See [firmware verification](firmware.md) for opt-in tests.
