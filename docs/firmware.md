@@ -36,7 +36,7 @@ arguments select additional suites.
 
 Run `bash scripts/native-reference.sh list` to build and inspect the
 native suite. Run `bash scripts/native-reference.sh run` to execute it.
-The native reference clients use the pinned original SDK. The separate
+The native reference clients use the local session library. The separate
 app binding check uses the new library. The two firmware scripts share
 a lock in `target/ref/running`. Never run another checkout concurrently
 on the same machine. All generated inputs and outputs stay under target.

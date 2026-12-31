@@ -1,0 +1,428 @@
+source_path	destination_path	status	notes
+LICENSE	bindings/apple/LICENSE	ported	Source retained.
+LICENSE-DOCS	bindings/apple/LICENSE-DOCS	ported	Source retained.
+NOTICE	bindings/apple/NOTICE	adapted	adds port attribution with pinned source and summary of changes
+THIRD_PARTY_NOTICES.md	bindings/apple/THIRD_PARTY_NOTICES.md	adapted	resolves upstream links at the pinned revision
+android/README.md	bindings/android/README.md	adapted	local Gradle, Cargo and SDK inputs
+android/VERIFICATION.md		excluded	historical example-app verification report
+android/app/build.gradle.kts		excluded	example application and its tests
+android/app/src/androidTest/kotlin/dev/h82/evenrealities/example/ConsolePanelUiTest.kt		excluded	example application and its tests
+android/app/src/androidTest/kotlin/dev/h82/evenrealities/example/EmulatorIntegrationTest.kt		excluded	example application and its tests
+android/app/src/androidTest/kotlin/dev/h82/evenrealities/example/FirmwarePanelUiTest.kt		excluded	example application and its tests
+android/app/src/androidTest/kotlin/dev/h82/evenrealities/example/MatrixDriverTest.kt		excluded	example application and its tests
+android/app/src/androidTest/kotlin/dev/h82/evenrealities/example/MockBindingsTest.kt		excluded	example application and its tests
+android/app/src/androidTest/kotlin/dev/h82/evenrealities/example/RawHealthFilesTest.kt		excluded	example application and its tests
+android/app/src/androidTest/kotlin/dev/h82/evenrealities/example/SecureGoMoreKeyStoreTest.kt		excluded	example application and its tests
+android/app/src/androidTest/kotlin/dev/h82/evenrealities/example/SpeechControlsUiTest.kt		excluded	example application and its tests
+android/app/src/debug/AndroidManifest.xml		excluded	example application and its tests
+android/app/src/debug/kotlin/dev/h82/evenrealities/example/TestControlActivity.kt		excluded	example application and its tests
+android/app/src/main/AndroidManifest.xml		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/ActionCatalog.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/ActionStatus.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/AiDetails.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/AiMonitor.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/AiQuestions.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/AiRequests.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/AiSessionState.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/AndroidBridgeProbe.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/AndroidEmulatorDiscovery.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/AppActions.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/BluetoothAccess.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/ConnectionCoordinator.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/ConnectionSelectionPolicy.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/ConsoleLog.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/ConsoleWrite.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/ConversationHistory.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/DashboardPanel.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/DeviceFormats.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/DeviceStatusPanel.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/EvenAiControls.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/EvenNotificationListener.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/FilePanel.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/FirmwareDownload.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/FirmwarePanel.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/GlassAppControls.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/GlassFeatureRows.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/GlassesSpeechPanel.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/GlassesSpeechWorkflow.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/GoMoreAckFence.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/GoMoreController.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/GoMoreKeyCoordinator.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/HostInference.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/ImageHubPanel.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/InferencePanel.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/LocalBleBridge.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/LocalBridgePanel.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/LocalBridgeProtocol.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/LocalBridgeReceiver.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/LocalBridgeSessionHost.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/LocalDocumentStore.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/LocalFeatures.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/MainActivity.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/MicCapabilities.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/MicCapture.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/MockTools.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/NavigationMenu.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/NavigationPanel.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/NotificationPanel.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/OwnershipStore.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/PanelItem.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/PhoneMicrophone.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/SecureGoMoreKeyStore.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/SessionSlot.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/SettingControls.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/SkillSelection.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/ToolPanels.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/ToolsValues.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/TranscribeControls.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/TranslatePanel.kt		excluded	example application and its tests
+android/app/src/main/kotlin/dev/h82/evenrealities/example/WhitelistDraft.kt		excluded	example application and its tests
+android/app/src/main/res/drawable/nav_back.xml		excluded	example application and its tests
+android/app/src/main/res/drawable/nav_gear.xml		excluded	example application and its tests
+android/app/src/main/res/drawable/nav_home.xml		excluded	example application and its tests
+android/app/src/main/res/drawable/nav_library.xml		excluded	example application and its tests
+android/app/src/main/res/drawable/nav_talk.xml		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/AiBindingsTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/AiMonitorTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/AiQuestionsTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/AiRequestsTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/AiScreenTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/AiSessionStateTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/AndroidBleFrameworkTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/AndroidPhonePcmInputTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/AppActionsTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/BluetoothAccessTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/ConnectionBoundaryTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/ConnectionCoordinatorTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/ConnectionSelectionPolicyTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/ConsoleHexTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/ConsoleWriteTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/ConversationHistoryTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/DeviceFormatsTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/DocumentParityTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/FileRequestTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/FirmwareCacheTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/FirmwareCancelTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/FirmwareDownloadTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/FirmwareHost.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/FirmwareInputTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/FirmwarePreparationTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/FirmwareRealSourceTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/G2BundleInputTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/G2InstallationStatusTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/GlassFeatureUiTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/GlassesSpeechPanelTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/GlassesSpeechWorkflowTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/GoMoreAckFenceTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/GoMoreFirmwareTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/GoMoreKeyCoordinatorTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/GoMoreNativeTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/HealthClearFenceTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/HealthExportTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/HealthOperationStatusTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/HostInferenceTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/HubImageInputTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/LocalBridgeTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/MicCaptureTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/MockToolsTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/MountedAppTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/MountedConnectionTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/MountedDriverTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/MountedFirmware.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/MountedFirmwareActionsTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/MountedFirmwareAppsTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/MountedFirmwareTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/MountedFirmwareUpdateTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/MountedGlassesQuestionTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/MountedGlassesSpeechTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/MountedPermissionTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/MountedToolsTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/NotificationListenerTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/NotificationRecordsTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/NotificationRestoreTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/OwnershipStoreTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/PhoneMicrophoneTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/QuicklistPayloadTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/RawHealthFilePolicyTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/RenodeGlasses.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/SessionSlotTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/SkillSelectionTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/StatusTextTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/TelepromptFilesTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/ToolsValuesTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/TranscribeControlsTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/TranslateVoiceTest.kt		excluded	example application and its tests
+android/app/src/test/kotlin/dev/h82/evenrealities/example/WhitelistDraftTest.kt		excluded	example application and its tests
+android/build.gradle.kts	bindings/android/build.gradle.kts	adapted	remove example plugins and retain local package version default
+android/consumer/build.gradle.kts		excluded	example Android application and instrumentation tests
+android/consumer/gradle.properties		excluded	example Android application and instrumentation tests
+android/consumer/settings.gradle.kts		excluded	example Android application and instrumentation tests
+android/consumer/src/androidTest/kotlin/dev/h82/evenrealities/consumer/TestingArtifactTest.kt		excluded	example Android application and instrumentation tests
+android/consumer/src/main/AndroidManifest.xml		excluded	example Android application and instrumentation tests
+android/consumer/src/main/kotlin/dev/h82/evenrealities/consumer/MainActivity.kt		excluded	example Android application and instrumentation tests
+android/evidence/2026-12-29-shared-session.txt		excluded	historical evidence and captures
+android/evidence/gomore-raw-export.png		excluded	historical evidence and captures
+android/evidence/h82-mock-ai.png		excluded	historical evidence and captures
+android/evidence/jvm-reconnected.json		excluded	historical evidence and captures
+android/evidence/jvm-reconnected.png		excluded	historical evidence and captures
+android/evidence/local-bridge-renode.png		excluded	historical evidence and captures
+android/evidence/note-renode.png		excluded	historical evidence and captures
+android/evidence/notification-renode.png		excluded	historical evidence and captures
+android/evidence/offline-pairing-renode.png		excluded	historical evidence and captures
+android/evidence/renode-three-peers.png		excluded	historical evidence and captures
+android/evidence/transcribe-renode-queued.png		excluded	historical evidence and captures
+android/gradle.properties	bindings/android/gradle.properties	ported	Source retained.
+android/gradle/wrapper/gradle-wrapper.jar		excluded	compiled Gradle bootstrap JAR
+android/gradle/wrapper/gradle-wrapper.properties	bindings/android/gradle/wrapper/gradle-wrapper.properties	ported	Source retained.
+android/gradlew		excluded	launcher requires excluded Gradle bootstrap JAR
+android/gradlew.bat		excluded	launcher requires excluded Gradle bootstrap JAR
+android/host-consumer/build.gradle.kts	bindings/android/host-consumer/build.gradle.kts	ported	Source retained.
+android/host-consumer/settings.gradle.kts	bindings/android/host-consumer/settings.gradle.kts	adapted	resolve SDK artifact exclusively from the local publication
+android/host-consumer/src/test/kotlin/dev/h82/evenrealities/consumer/ConsumerTest.kt	bindings/android/host-consumer/src/test/kotlin/dev/h82/evenrealities/consumer/ConsumerTest.kt	ported	Source retained.
+android/host-testing/build.gradle.kts	bindings/android/host-testing/build.gradle.kts	adapted	resolve local generated bindings and libraries
+android/host-testing/src/main/kotlin/dev/h82/evenrealities/testing/EmulatorFixture.kt	bindings/android/host-testing/src/main/kotlin/dev/h82/evenrealities/testing/EmulatorFixture.kt	ported	Source retained.
+android/host-testing/src/test/kotlin/dev/h82/evenrealities/testing/BridgeOptionsTest.kt	bindings/android/host-testing/src/test/kotlin/dev/h82/evenrealities/testing/BridgeOptionsTest.kt	ported	Source retained.
+android/host-testing/src/test/kotlin/dev/h82/evenrealities/testing/EmulatorFixtureTest.kt	bindings/android/host-testing/src/test/kotlin/dev/h82/evenrealities/testing/EmulatorFixtureTest.kt	ported	Source retained.
+android/parity/actions.tsv	bindings/android/parity/actions.tsv	ported	Source retained.
+android/parity/ble-source.tsv	bindings/android/parity/ble-source.tsv	ported	Source retained.
+android/parity/test-mapping.tsv	bindings/android/parity/test-mapping.tsv	ported	Source retained.
+android/sdk/build.gradle.kts	bindings/android/sdk/build.gradle.kts	adapted	resolve local generated bindings and libraries
+android/sdk/src/main/AndroidManifest.xml	bindings/android/sdk/src/main/AndroidManifest.xml	ported	Source retained.
+android/sdk/src/main/kotlin/dev/h82/evenrealities/AndroidBleGattTransport.kt	bindings/android/sdk/src/main/kotlin/dev/h82/evenrealities/AndroidBleGattTransport.kt	ported	Source retained.
+android/sdk/src/main/kotlin/dev/h82/evenrealities/AndroidBleTransport.kt	bindings/android/sdk/src/main/kotlin/dev/h82/evenrealities/AndroidBleTransport.kt	ported	Source retained.
+android/sdk/src/main/kotlin/dev/h82/evenrealities/AndroidBond.kt	bindings/android/sdk/src/main/kotlin/dev/h82/evenrealities/AndroidBond.kt	ported	Source retained.
+android/sdk/src/main/kotlin/dev/h82/evenrealities/AndroidBondPlatform.kt	bindings/android/sdk/src/main/kotlin/dev/h82/evenrealities/AndroidBondPlatform.kt	ported	Source retained.
+android/sdk/src/main/kotlin/dev/h82/evenrealities/BridgeRuntime.kt	bindings/android/sdk/src/main/kotlin/dev/h82/evenrealities/BridgeRuntime.kt	ported	Source retained.
+android/sdk/src/main/kotlin/dev/h82/evenrealities/DeviceClock.kt	bindings/android/sdk/src/main/kotlin/dev/h82/evenrealities/DeviceClock.kt	ported	Source retained.
+android/sdk/src/main/kotlin/dev/h82/evenrealities/EmulatorDiscovery.kt	bindings/android/sdk/src/main/kotlin/dev/h82/evenrealities/EmulatorDiscovery.kt	ported	Source retained.
+android/sdk/src/main/kotlin/dev/h82/evenrealities/EmulatorGattTransport.kt	bindings/android/sdk/src/main/kotlin/dev/h82/evenrealities/EmulatorGattTransport.kt	ported	Source retained.
+android/sdk/src/main/kotlin/dev/h82/evenrealities/EvenRealities.kt	bindings/android/sdk/src/main/kotlin/dev/h82/evenrealities/EvenRealities.kt	ported	Source retained.
+android/sdk/src/main/kotlin/dev/h82/evenrealities/G2InstallationRecovery.kt	bindings/android/sdk/src/main/kotlin/dev/h82/evenrealities/G2InstallationRecovery.kt	ported	Source retained.
+android/sdk/src/main/kotlin/dev/h82/evenrealities/GattTransport.kt	bindings/android/sdk/src/main/kotlin/dev/h82/evenrealities/GattTransport.kt	ported	Source retained.
+android/sdk/src/main/kotlin/dev/h82/evenrealities/GlassFeatureState.kt	bindings/android/sdk/src/main/kotlin/dev/h82/evenrealities/GlassFeatureState.kt	ported	Source retained.
+android/sdk/src/main/kotlin/dev/h82/evenrealities/R1FirmwareUpdater.kt	bindings/android/sdk/src/main/kotlin/dev/h82/evenrealities/R1FirmwareUpdater.kt	ported	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/AndroidBleGattTransportTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/AndroidBleGattTransportTest.kt	ported	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/AndroidBondAddressTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/AndroidBondAddressTest.kt	ported	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/AuthDiagnosticTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/AuthDiagnosticTest.kt	ported	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/ClockOffsetsTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/ClockOffsetsTest.kt	ported	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/DeviceClockTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/DeviceClockTest.kt	ported	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/EmulatorGattTransportTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/EmulatorGattTransportTest.kt	ported	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/EvenRealitiesWiringTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/EvenRealitiesWiringTest.kt	ported	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/G2InstallationRecoveryTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/G2InstallationRecoveryTest.kt	ported	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/GattProfileFixtures.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/GattProfileFixtures.kt	ported	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/GattWriteLimitsTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/GattWriteLimitsTest.kt	ported	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/Lc3SourceProbeTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/Lc3SourceProbeTest.kt	adapted	use local shared LC3 fixtures
+android/sdk/src/test/kotlin/dev/h82/evenrealities/R1FirmwareInstallTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/R1FirmwareInstallTest.kt	ported	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/R1FirmwareUpdaterTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/R1FirmwareUpdaterTest.kt	ported	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/SessionGattQueueTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/SessionGattQueueTest.kt	ported	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/SessionLogTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/SessionLogTest.kt	ported	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/SettingTicketTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/SettingTicketTest.kt	ported	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/SettingsRenodeIntegrationTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/SettingsRenodeIntegrationTest.kt	ported	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/SnapshotPublicationTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/SnapshotPublicationTest.kt	ported	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/SourceGattContractTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/SourceGattContractTest.kt	ported	Source retained.
+android/sdk/src/test/kotlin/dev/h82/evenrealities/UnpairRenodeTest.kt	bindings/android/sdk/src/test/kotlin/dev/h82/evenrealities/UnpairRenodeTest.kt	ported	Source retained.
+android/settings.gradle.kts	bindings/android/settings.gradle.kts	adapted	remove example module
+android/test-tools/bridge-relay.py	bindings/android/test-tools/bridge-relay.py	ported	Source retained.
+android/test-tools/check-parity.py	bindings/android/test-tools/check-parity.py	adapted	resolve parity data from the ported package
+android/testing/build.gradle.kts	bindings/android/testing/build.gradle.kts	ported	Source retained.
+android/testing/src/main/AndroidManifest.xml	bindings/android/testing/src/main/AndroidManifest.xml	ported	Source retained.
+android/testing/src/main/kotlin/dev/h82/evenrealities/testing/EmulatorControl.kt	bindings/android/testing/src/main/kotlin/dev/h82/evenrealities/testing/EmulatorControl.kt	ported	Source retained.
+apple/ACTION_COVERAGE.md		excluded	generated example-app coverage report
+apple/Consumer/Package.swift		excluded	example Swift executable
+apple/Consumer/Sources/Consumer/main.swift		excluded	example Swift executable
+apple/Example/EvenRealitiesExample.xcodeproj/project.pbxproj		excluded	example application and its tests
+apple/Example/EvenRealitiesExample.xcodeproj/project.xcworkspace/contents.xcworkspacedata		excluded	example application and its tests
+apple/Example/EvenRealitiesExample.xcodeproj/xcshareddata/xcschemes/EvenRealitiesExample.xcscheme		excluded	example application and its tests
+apple/Example/EvenRealitiesExample.xcodeproj/xcshareddata/xcschemes/EvenRealitiesTestHarness.xcscheme		excluded	example application and its tests
+apple/Example/EvenRealitiesExample/ActionStatus.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExample/AudioFeatures.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExample/BluetoothSystemMonitor.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExample/ConnectionScreen.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExample/ConnectionScreenPolicy.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExample/ConnectionStartup.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExample/ConnectionTargetVault.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExample/ConsoleEventSummary.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExample/ConsoleLog.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExample/ConsoleRawSection.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExample/DestinationScreen.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExample/DeviceStatusSections.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExample/DeviceStatusText.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExample/EvenAiControlSection.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExample/EvenAiController.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExample/EvenRealitiesExampleApp.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExample/FirmwareDownload.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExample/FirmwareResetCoordinator.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExample/FirmwareSection.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExample/FormatDraft.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExample/GlassAppSections.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExample/GlassFeatureRows.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExample/GoMoreFeatures.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExample/GoMoreKeyCoordinator.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExample/GoMoreKeyVault.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExample/HealthFeatures.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExample/HomeShortcuts.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExample/ImageHubFeatures.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExample/Info.plist		excluded	example application and its tests
+apple/Example/EvenRealitiesExample/LocalFeatures.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExample/NotificationSections.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExample/OnDeviceAssistant.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExample/PhoneAudioRecorder.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExample/RingOwnershipStore.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExample/SettingControls.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExample/SettingsUnitsSection.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExample/TelepromptSection.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExample/ToolsFeatures.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExample/TranscriptionControlsPolicy.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExample/routes.json		excluded	example application and its tests
+apple/Example/EvenRealitiesExampleTests/BridgeControlTests.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExampleTests/ConnectionCoordinatorTests.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExampleTests/ConnectionScreenPolicyTests.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExampleTests/ConnectionStartupTests.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExampleTests/ConsoleLogTests.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExampleTests/ConsolePrivacyTests.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExampleTests/DeviceStatusTextTests.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExampleTests/EvenAiVoiceTests.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExampleTests/FirmwareDownloadTests.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExampleTests/FirmwareResetTests.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExampleTests/FormatDraftTests.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExampleTests/GoMoreFirmwareTests.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExampleTests/GoMoreKeyCoordinatorTests.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExampleTests/GoMoreStorageTests.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExampleTests/HomeShortcutsTests.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExampleTests/RingOwnershipStoreTests.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExampleTests/ToolsScreenTests.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExampleTests/TranscriptionControlsPolicyTests.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExampleUITests/ActionCatalogUITests.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExampleUITests/ConnectionSwitchUITests.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExampleUITests/DeviceFlowsUITests.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExampleUITests/FirmwareUITestCase.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExampleUITests/GlassAppsUITests.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExampleUITests/MatrixDriverTests.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExampleUITests/NativeFlowsUITests.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesExampleUITests/Reveal.swift		excluded	example application and its tests
+apple/Example/EvenRealitiesTestHarness/TestHarnessApp.swift		excluded	example application and its tests
+apple/Example/project.yml		excluded	example application and its tests
+apple/ExampleData/LinuxSupport/Combine/Combine.swift		excluded	example application support package and tests
+apple/ExampleData/Package.swift		excluded	example application support package and tests
+apple/ExampleData/Sources/EvenExampleData/AiHistoryRecords.swift		excluded	example application support package and tests
+apple/ExampleData/Sources/EvenExampleData/AppActionConstraints.swift		excluded	example application support package and tests
+apple/ExampleData/Sources/EvenExampleData/AssistantHistory.swift		excluded	example application support package and tests
+apple/ExampleData/Sources/EvenExampleData/Dictation.swift		excluded	example application support package and tests
+apple/ExampleData/Sources/EvenExampleData/EvenAiObservation.swift		excluded	example application support package and tests
+apple/ExampleData/Sources/EvenExampleData/GlassesAudio.swift		excluded	example application support package and tests
+apple/ExampleData/Sources/EvenExampleData/HostInference.swift		excluded	example application support package and tests
+apple/ExampleData/Sources/EvenExampleData/InferenceProviders.swift		excluded	example application support package and tests
+apple/ExampleData/Sources/EvenExampleData/LocalFeatures.swift		excluded	example application support package and tests
+apple/ExampleData/Sources/EvenExampleData/NotificationHistory.swift		excluded	example application support package and tests
+apple/ExampleData/Sources/EvenExampleData/PhoneMicrophone.swift		excluded	example application support package and tests
+apple/ExampleData/Sources/EvenExampleData/PixelConversion.swift		excluded	example application support package and tests
+apple/ExampleData/Sources/EvenExampleData/SessionSlot.swift		excluded	example application support package and tests
+apple/ExampleData/Sources/EvenExampleData/SpeechPCM.swift		excluded	example application support package and tests
+apple/ExampleData/Sources/EvenExampleData/SpeechProviders.swift		excluded	example application support package and tests
+apple/ExampleData/Sources/EvenExampleData/Teleprompt.swift		excluded	example application support package and tests
+apple/ExampleData/Sources/EvenExampleData/ToolsValues.swift		excluded	example application support package and tests
+apple/ExampleData/Tests/EvenExampleDataTests/AiHistoryRecordsTests.swift		excluded	example application support package and tests
+apple/ExampleData/Tests/EvenExampleDataTests/AppActionTests.swift		excluded	example application support package and tests
+apple/ExampleData/Tests/EvenExampleDataTests/AppleProviderTests.swift		excluded	example application support package and tests
+apple/ExampleData/Tests/EvenExampleDataTests/AssistantHistoryTests.swift		excluded	example application support package and tests
+apple/ExampleData/Tests/EvenExampleDataTests/DictationTests.swift		excluded	example application support package and tests
+apple/ExampleData/Tests/EvenExampleDataTests/EvenAiObservationTests.swift		excluded	example application support package and tests
+apple/ExampleData/Tests/EvenExampleDataTests/GlassesAudioTests.swift		excluded	example application support package and tests
+apple/ExampleData/Tests/EvenExampleDataTests/HostInferenceTests.swift		excluded	example application support package and tests
+apple/ExampleData/Tests/EvenExampleDataTests/LocalFeatureStoreTests.swift		excluded	example application support package and tests
+apple/ExampleData/Tests/EvenExampleDataTests/NotificationHistoryTests.swift		excluded	example application support package and tests
+apple/ExampleData/Tests/EvenExampleDataTests/PhoneMicrophoneTests.swift		excluded	example application support package and tests
+apple/ExampleData/Tests/EvenExampleDataTests/PixelConversionTests.swift		excluded	example application support package and tests
+apple/ExampleData/Tests/EvenExampleDataTests/SessionSlotTests.swift		excluded	example application support package and tests
+apple/ExampleData/Tests/EvenExampleDataTests/SpeechPCMTests.swift		excluded	example application support package and tests
+apple/ExampleData/Tests/EvenExampleDataTests/TelepromptTests.swift		excluded	example application support package and tests
+apple/ExampleData/Tests/EvenExampleDataTests/ToolsValuesTests.swift		excluded	example application support package and tests
+apple/HostTesting/Generated	bindings/apple/HostTesting/Generated	ported	Source retained.
+apple/HostTesting/Package.swift	bindings/apple/HostTesting/Package.swift	ported	Source retained.
+apple/HostTesting/Sources/EvenRealitiesHostTesting/EmulatorFixture.swift	bindings/apple/HostTesting/Sources/EvenRealitiesHostTesting/EmulatorFixture.swift	ported	Source retained.
+apple/HostTesting/Tests/EvenRealitiesHostTestingTests/AsyncFixtureTests.swift	bindings/apple/HostTesting/Tests/EvenRealitiesHostTestingTests/AsyncFixtureTests.swift	ported	Source retained.
+apple/HostTesting/Tests/EvenRealitiesHostTestingTests/BridgeOptionsTests.swift	bindings/apple/HostTesting/Tests/EvenRealitiesHostTestingTests/BridgeOptionsTests.swift	ported	Source retained.
+apple/HostTesting/Tests/EvenRealitiesHostTestingTests/CoexistenceTests.swift	bindings/apple/HostTesting/Tests/EvenRealitiesHostTestingTests/CoexistenceTests.swift	ported	Source retained.
+apple/HostTesting/Tests/EvenRealitiesHostTestingTests/EmulatorFixtureTests.swift	bindings/apple/HostTesting/Tests/EvenRealitiesHostTestingTests/EmulatorFixtureTests.swift	ported	Source retained.
+apple/Package.swift	bindings/apple/Package.swift	ported	Source retained.
+apple/README.md	bindings/apple/README.md	adapted	local Swift package and generation inputs
+apple/Sources/EvenRealities/AppleBond.swift	bindings/apple/Sources/EvenRealities/AppleBond.swift	ported	Source retained.
+apple/Sources/EvenRealities/BluetoothLink.swift	bindings/apple/Sources/EvenRealities/BluetoothLink.swift	ported	Source retained.
+apple/Sources/EvenRealities/BluetoothScan.swift	bindings/apple/Sources/EvenRealities/BluetoothScan.swift	ported	Source retained.
+apple/Sources/EvenRealities/BluetoothTransport.swift	bindings/apple/Sources/EvenRealities/BluetoothTransport.swift	ported	Source retained.
+apple/Sources/EvenRealities/BluetoothWriteQueue.swift	bindings/apple/Sources/EvenRealities/BluetoothWriteQueue.swift	ported	Source retained.
+apple/Sources/EvenRealities/BridgeProbe.swift	bindings/apple/Sources/EvenRealities/BridgeProbe.swift	ported	Source retained.
+apple/Sources/EvenRealities/DeviceClock.swift	bindings/apple/Sources/EvenRealities/DeviceClock.swift	ported	Source retained.
+apple/Sources/EvenRealities/EmulatorDiscovery.swift	bindings/apple/Sources/EvenRealities/EmulatorDiscovery.swift	ported	Source retained.
+apple/Sources/EvenRealities/EmulatorTransport.swift	bindings/apple/Sources/EvenRealities/EmulatorTransport.swift	ported	Source retained.
+apple/Sources/EvenRealities/EvenRealitiesClient.swift	bindings/apple/Sources/EvenRealities/EvenRealitiesClient.swift	ported	Source retained.
+apple/Sources/EvenRealities/R1FirmwareUpdater.swift	bindings/apple/Sources/EvenRealities/R1FirmwareUpdater.swift	ported	Source retained.
+apple/Sources/EvenRealities/Transport.swift	bindings/apple/Sources/EvenRealities/Transport.swift	ported	Source retained.
+apple/Sources/EvenRealitiesTesting/EmulatorControl.swift	bindings/apple/Sources/EvenRealitiesTesting/EmulatorControl.swift	ported	Source retained.
+apple/Tests/DocumentParityHost/Package.swift		excluded	example parity tests require excluded EvenExampleData
+apple/Tests/DocumentParityHost/Tests/DocumentParityTests/DocumentParityTests.swift		excluded	example parity tests require excluded EvenExampleData
+apple/Tests/EvenRealitiesTests/AppleBondTests.swift	bindings/apple/Tests/EvenRealitiesTests/AppleBondTests.swift	ported	Source retained.
+apple/Tests/EvenRealitiesTests/BleNativeTransportTests.swift	bindings/apple/Tests/EvenRealitiesTests/BleNativeTransportTests.swift	ported	Source retained.
+apple/Tests/EvenRealitiesTests/BluetoothAccessTests.swift	bindings/apple/Tests/EvenRealitiesTests/BluetoothAccessTests.swift	ported	Source retained.
+apple/Tests/EvenRealitiesTests/BluetoothEntryPointTests.swift	bindings/apple/Tests/EvenRealitiesTests/BluetoothEntryPointTests.swift	ported	Source retained.
+apple/Tests/EvenRealitiesTests/BluetoothOperationTests.swift	bindings/apple/Tests/EvenRealitiesTests/BluetoothOperationTests.swift	ported	Source retained.
+apple/Tests/EvenRealitiesTests/ConnectionPolicyTests.swift	bindings/apple/Tests/EvenRealitiesTests/ConnectionPolicyTests.swift	ported	Source retained.
+apple/Tests/EvenRealitiesTests/DeviceClockTests.swift	bindings/apple/Tests/EvenRealitiesTests/DeviceClockTests.swift	ported	Source retained.
+apple/Tests/EvenRealitiesTests/EmulatorDiscoveryTests.swift	bindings/apple/Tests/EvenRealitiesTests/EmulatorDiscoveryTests.swift	ported	Source retained.
+apple/Tests/EvenRealitiesTests/EmulatorTransportLifecycleTests.swift	bindings/apple/Tests/EvenRealitiesTests/EmulatorTransportLifecycleTests.swift	ported	Source retained.
+apple/Tests/EvenRealitiesTests/EvenRealitiesClientWiringTests.swift	bindings/apple/Tests/EvenRealitiesTests/EvenRealitiesClientWiringTests.swift	ported	Source retained.
+apple/Tests/EvenRealitiesTests/FirmwareCapabilityTests.swift	bindings/apple/Tests/EvenRealitiesTests/FirmwareCapabilityTests.swift	ported	Source retained.
+apple/Tests/EvenRealitiesTests/GoMoreInteropTests.swift	bindings/apple/Tests/EvenRealitiesTests/GoMoreInteropTests.swift	ported	Source retained.
+apple/Tests/EvenRealitiesTests/Lc3SourceProbeTests.swift	bindings/apple/Tests/EvenRealitiesTests/Lc3SourceProbeTests.swift	adapted	use local shared LC3 fixtures
+apple/Tests/EvenRealitiesTests/LiveBridgeTransportTests.swift	bindings/apple/Tests/EvenRealitiesTests/LiveBridgeTransportTests.swift	ported	Source retained.
+apple/Tests/EvenRealitiesTests/LiveR1FirmwareUpdaterTests.swift	bindings/apple/Tests/EvenRealitiesTests/LiveR1FirmwareUpdaterTests.swift	ported	Source retained.
+apple/Tests/EvenRealitiesTests/R1FirmwareInstallTests.swift	bindings/apple/Tests/EvenRealitiesTests/R1FirmwareInstallTests.swift	ported	Source retained.
+apple/Tests/EvenRealitiesTests/R1FirmwareUpdaterTests.swift	bindings/apple/Tests/EvenRealitiesTests/R1FirmwareUpdaterTests.swift	ported	Source retained.
+apple/Tests/EvenRealitiesTests/SessionTimelineTests.swift	bindings/apple/Tests/EvenRealitiesTests/SessionTimelineTests.swift	ported	Source retained.
+apple/Tests/EvenRealitiesTests/SettingTicketTests.swift	bindings/apple/Tests/EvenRealitiesTests/SettingTicketTests.swift	ported	Source retained.
+apple/Tests/EvenRealitiesTests/SnapshotPublicationTests.swift	bindings/apple/Tests/EvenRealitiesTests/SnapshotPublicationTests.swift	ported	Source retained.
+apple/Tests/EvenRealitiesTests/StorageInteropTests.swift	bindings/apple/Tests/EvenRealitiesTests/StorageInteropTests.swift	ported	Source retained.
+apple/Tests/EvenRealitiesTests/TransportTests.swift	bindings/apple/Tests/EvenRealitiesTests/TransportTests.swift	ported	Source retained.
+apple/VERIFICATION.md		excluded	historical example-app verification report
+apple/action-coverage.py	bindings/apple/action-coverage.py	adapted	accept route/source/evidence inputs explicitly
+apple/ble-source.tsv	bindings/apple/ble-source.tsv	ported	Source retained.
+apple/evidence/bridge-fresh.json		excluded	historical evidence and captures
+apple/evidence/brightness.json		excluded	historical evidence and captures
+apple/evidence/control-advanced.png		excluded	historical evidence and captures
+apple/evidence/current-sdk-ready.png		excluded	historical evidence and captures
+apple/evidence/current-sdk-teleprompt.json		excluded	historical evidence and captures
+apple/evidence/devices-ready.png		excluded	historical evidence and captures
+apple/evidence/devices-reconnected.png		excluded	historical evidence and captures
+apple/evidence/fresh-offline-pairing.json		excluded	historical evidence and captures
+apple/evidence/gomore-observed.json		excluded	historical evidence and captures
+apple/evidence/heartbeat-stability.json		excluded	historical evidence and captures
+apple/evidence/mobile21-pairing-autonomous.json		excluded	historical evidence and captures
+apple/evidence/mobile21-pairing-autonomous.png		excluded	historical evidence and captures
+apple/evidence/mobile24-g2-ota-timeout.json		excluded	historical evidence and captures
+apple/evidence/mobile24-g2-ota-timeout.png		excluded	historical evidence and captures
+apple/evidence/mobile30-g2-ota-readback.json		excluded	historical evidence and captures
+apple/evidence/mobile9-firmware-pairing.json		excluded	historical evidence and captures
+apple/evidence/newid-bridge.json		excluded	historical evidence and captures
+apple/evidence/newid-brightness.json		excluded	historical evidence and captures
+apple/evidence/newid-devices-ready.png		excluded	historical evidence and captures
+apple/evidence/notification-overlay.json		excluded	historical evidence and captures
+apple/evidence/offline-pairing-complete.png		excluded	historical evidence and captures
+apple/evidence/offline-pairing.json		excluded	historical evidence and captures
+apple/evidence/paired-stability-disagreement.json		excluded	historical evidence and captures
+apple/evidence/paired-stability-link-state.png		excluded	historical evidence and captures
+apple/evidence/quicklist-persisted.png		excluded	historical evidence and captures
+apple/evidence/r1-firmware-cache.png		excluded	historical evidence and captures
+apple/evidence/r1-firmware-offline.png		excluded	historical evidence and captures
+apple/evidence/r1-firmware-update.json		excluded	historical evidence and captures
+apple/evidence/reconnect-after.json		excluded	historical evidence and captures
+apple/evidence/reconnect-before.json		excluded	historical evidence and captures
+apple/evidence/reconnect-brightness.json		excluded	historical evidence and captures
+apple/evidence/settings-brightness.json		excluded	historical evidence and captures
+apple/evidence/settings-observed.png		excluded	historical evidence and captures
+apple/evidence/teleprompt-note-preview.png		excluded	historical evidence and captures
+apple/evidence/teleprompt-restored-preview.png		excluded	historical evidence and captures
+apple/test-mapping.tsv	bindings/apple/test-mapping.tsv	ported	Source retained.
+crates/bindgen/Cargo.toml	bindings/android/bindgen/Cargo.toml	adapted	pinned UniFFI and explicit independent package metadata
+crates/bindgen/src/main.rs	bindings/android/bindgen/src/main.rs	ported	Source retained.
+docs/migration/parity/actions.json	bindings/android/parity/source-actions.json	ported	Source retained.
+tools/bindings.py	bindings/android/generate-kotlin.py	adapted	preserves Kotlin generation and plain messages for already-built local Rust libraries

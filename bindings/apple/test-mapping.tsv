@@ -1,0 +1,54 @@
+source assertion at pinned commit	Swift assertion	status and scope
+apps/emulator/tests/vitest/g2.test.ts:31	apple/HostTesting/Tests/EvenRealitiesHostTestingTests/EmulatorFixtureTests.swift:408	Renode backend; Swift host test
+apps/emulator/tests/vitest/g2.test.ts:32	apple/HostTesting/Tests/EvenRealitiesHostTestingTests/EmulatorFixtureTests.swift:409	Firmware execution; Swift host test
+apps/emulator/tests/vitest/g2.test.ts:33	apple/HostTesting/Tests/EvenRealitiesHostTestingTests/EmulatorFixtureTests.swift:411	Bundled schema count only; external schema variant not tested
+apps/emulator/tests/vitest/g2.test.ts:35	apple/HostTesting/Tests/EvenRealitiesHostTestingTests/EmulatorFixtureTests.swift:412	Bundled schema message name
+apps/emulator/tests/vitest/g2.test.ts:36	apple/HostTesting/Tests/EvenRealitiesHostTestingTests/EmulatorFixtureTests.swift:415	Bundled schema fields array
+apps/emulator/tests/vitest/testing.test.ts:20	apple/HostTesting/Tests/EvenRealitiesHostTestingTests/EmulatorFixtureTests.swift:433	Virtual time advance of 100 ms
+packages/protocol/tests/mock-backend.test.ts:7	apple/Tests/EvenRealitiesTests/TransportTests.swift:60	English mock translation
+packages/protocol/tests/mock-backend.test.ts:9	apple/Tests/EvenRealitiesTests/TransportTests.swift:61	Japanese mock translation
+packages/protocol/tests/mock-backend.test.ts:10	apple/Tests/EvenRealitiesTests/TransportTests.swift:62	Korean fallback mock translation
+packages/protocol/tests/mock-backend.test.ts:12	apple/Tests/EvenRealitiesTests/TransportTests.swift:63	Chinese mock translation
+packages/protocol/tests/mock-backend.test.ts:19	apple/Tests/EvenRealitiesTests/TransportTests.swift:64	Empty mock translation
+packages/protocol/tests/mock-backend.test.ts:63	apple/Tests/EvenRealitiesTests/TransportTests.swift:71	Sample briefing city
+packages/protocol/tests/mock-backend.test.ts:64	apple/Tests/EvenRealitiesTests/TransportTests.swift:72	Sample briefing temperature
+packages/protocol/tests/mock-backend.test.ts:65	apple/Tests/EvenRealitiesTests/TransportTests.swift:73	Sample briefing event count
+packages/protocol/tests/mock-backend.test.ts:70	apple/Tests/EvenRealitiesTests/TransportTests.swift:74	Quicklist formatting
+apps/example-react-native/tests/features/g2-apps/local-engine.test.ts:110	apple/ExampleData/Tests/EvenExampleDataTests/TelepromptTests.swift:8	Custom script identifier
+apps/example-react-native/tests/features/g2-apps/local-engine.test.ts:114	apple/ExampleData/Tests/EvenExampleDataTests/TelepromptTests.swift:9	Three stable teleprompt page keys
+apps/example-react-native/tests/features/g2-apps/local-engine.test.ts:119	apple/ExampleData/Tests/EvenExampleDataTests/TelepromptTests.swift:10	Teleprompt lines per page
+apps/example-react-native/tests/features/g2-apps/local-engine.test.ts:120	apple/ExampleData/Tests/EvenExampleDataTests/TelepromptTests.swift:11	Final teleprompt page text
+apps/example-react-native/tests/features/g2-apps/local-engine.test.ts:132	apple/ExampleData/Tests/EvenExampleDataTests/LocalFeatureStoreTests.swift:45	64-bit millisecond timestamp on stored item
+apps/example-react-native/tests/features/tools/tools.test.ts:112	apple/ExampleData/Tests/EvenExampleDataTests/LocalFeatureStoreTests.swift:35	Blank note rejected
+apps/example-react-native/tests/features/tools/tools.test.ts:155	apple/ExampleData/Tests/EvenExampleDataTests/LocalFeatureStoreTests.swift:36	Blank Quicklist item rejected
+apps/emulator/tests/vitest/mobile-gatt-transport.test.ts:565	apple/Tests/EvenRealitiesTests/EmulatorTransportLifecycleTests.swift:305	Oversized write rejected in fake socket test
+apps/emulator/tests/vitest/mobile-gatt-transport.test.ts:601	apple/Tests/EvenRealitiesTests/EmulatorTransportLifecycleTests.swift:305	Write order checked at fake socket boundary; live firmware frames not compared here
+apps/emulator/tests/vitest/mobile-gatt-transport.test.ts:856	apple/Tests/EvenRealitiesTests/EmulatorTransportLifecycleTests.swift:362	Stale notifications omitted; fake socket
+apps/emulator/tests/vitest/mobile-gatt-transport.test.ts:951	apple/Tests/EvenRealitiesTests/EmulatorTransportLifecycleTests.swift:362	Write timeout reported; fake socket
+apps/emulator/tests/vitest/mobile-gatt-transport.test.ts:952	apple/Tests/EvenRealitiesTests/EmulatorTransportLifecycleTests.swift:362	Queued write fails on timeout; fake socket
+apps/emulator/tests/vitest/mobile-gatt-transport.test.ts:955	apple/Tests/EvenRealitiesTests/EmulatorTransportLifecycleTests.swift:362	Only one write sent after timeout; fake socket
+apps/emulator/tests/vitest/mobile-gatt-transport.test.ts:749	apple/Tests/EvenRealitiesTests/EmulatorTransportLifecycleTests.swift:416	Auth failure makes one socket; simulated error
+apps/emulator/tests/vitest/gatt-bridge-guards.test.ts:107	apple/Tests/EvenRealitiesTests/EmulatorTransportLifecycleTests.swift:542	Invalid connection IDs and characteristic UUIDs; other parser cases remain outstanding
+apps/emulator/tests/vitest/gatt-bridge-guards.test.ts:237	apple/Tests/EvenRealitiesTests/EmulatorTransportLifecycleTests.swift:477	Reject malformed or replayed notifications; other server shape cases remain outstanding
+apps/emulator/tests/vitest/mobile-gatt-transport.test.ts:965	apple/Tests/EvenRealitiesTests/EmulatorTransportLifecycleTests.swift:576	Firmware connect remains pending beyond three ordinary request timeouts and then succeeds
+apps/example-react-native/tests/features/health/raw-storage.test.ts:57	apple/Tests/EvenRealitiesTests/GoMoreInteropTests.swift:15	Partial: Swift shared RAW store round-trip, observed JSON value, export and clear; file adapter and source separation are separate checks
+apps/emulator/tests/vitest/testing.test.ts:23	apple/HostTesting/Tests/EvenRealitiesHostTestingTests/EmulatorFixtureTests.swift:390	Actual R1 firmware, 250ms elapsed inside scoped callback and closed afterward
+packages/protocol/tests/transport-wait-clock.test.ts:14	apple/Tests/EvenRealitiesTests/EmulatorTransportLifecycleTests.swift:282	Fake socket accepts safe integer times and fails closed for bool, negative, fractional, string and unsafe values
+apps/emulator/tests/vitest/mobile-gatt-transport.test.ts:753	apple/Tests/EvenRealitiesTests/EmulatorTransportLifecycleTests.swift:99	Fake socket: canonical batch and per-frame MTU; live OTA not yet verified
+apps/emulator/tests/vitest/mobile-gatt-transport.test.ts:776	apple/Tests/EvenRealitiesTests/EmulatorTransportLifecycleTests.swift:254	Fake socket: OTA service required for capability
+apps/emulator/tests/vitest/mobile-gatt-transport.test.ts:787	apple/Tests/EvenRealitiesTests/EmulatorTransportLifecycleTests.swift:187	Fake socket: reads dual-firmware microphone metadata
+apps/emulator/tests/vitest/mobile-gatt-transport.test.ts:1123	apple/HostTesting/Tests/EvenRealitiesHostTestingTests/EmulatorFixtureTests.swift:372	Real Renode R1 bridge; bootloader normal session rejected, firmware profile accepted; G2 Left follow-up connected and disconnected
+apps/emulator/tests/vitest/mobile-gatt-transport.test.ts:1138	apple/HostTesting/Tests/EvenRealitiesHostTestingTests/EmulatorFixtureTests.swift:355	Real Renode R1 bridge; unsubscribed buttonless write returns ATT 0xFD
+apps/example-react-native/tests/connection/target.test.ts:28	apple/Tests/EvenRealitiesTests/ConnectionPolicyTests.swift:17	Shared policy rejects invalid locked build override; native build environment not independently tested
+apps/example-react-native/tests/connection/target.test.ts:69	apple/Tests/EvenRealitiesTests/ConnectionPolicyTests.swift:5	Pairing normalization, address validation and target encode/decode
+apps/example-react-native/tests/connection/probe.test.ts:59	apple/HostTesting/Tests/EvenRealitiesHostTestingTests/EmulatorFixtureTests.swift:340	Real Renode bridge accepts valid token and names rejected token; other original probe cases remain open
+apps/emulator/tests/vitest/mobile-gatt-transport.test.ts:426	apple/HostTesting/Tests/EvenRealitiesHostTestingTests/EmulatorFixtureTests.swift:288	Real Renode: name reads, rejected notify read, two decoded auth replies, magic, bridge sequences and exact wire bytes; diagnostics empty
+apps/emulator/tests/vitest/mobile-gatt-transport.test.ts:482	apple/HostTesting/Tests/EvenRealitiesHostTestingTests/EmulatorFixtureTests.swift:247	Real Renode: characteristic, sequence, wire bytes and complete 18-byte ACK including both CRC fields match; diagnostics empty
+apps/emulator/tests/vitest/mobile-gatt-transport.test.ts:656	apple/HostTesting/Tests/EvenRealitiesHostTestingTests/EmulatorFixtureTests.swift:108	Real Renode: three mic generations and wire sequences, stale delivery and write guards, disposed scan/write, empty diagnostics
+apps/emulator/tests/vitest/mobile-gatt-transport.test.ts:612	apple/HostTesting/Tests/EvenRealitiesHostTestingTests/EmulatorFixtureTests.swift:187	Real Renode: concurrent G2 and R1 requests route to their respective links, responses and wire sequences, authenticated firmware state; diagnostics empty
+apps/emulator/tests/vitest/mobile-gatt-transport.test.ts:524	apple/HostTesting/Tests/EvenRealitiesHostTestingTests/EmulatorFixtureTests.swift:8	Real Renode: CCCD gate; invalid characteristic, MTU, mode and rejected-write no wire; 20/21-byte frames matched wire; 205-byte mic sequence and wire match
+apps/emulator/tests/vitest/mobile-gatt-transport.test.ts:801	apple/Tests/EvenRealitiesTests/EmulatorTransportLifecycleTests.swift:26	Partial: fake bridge confirms three malformed diagnostics and subsequent notification; metadata and stale cases are separate tests; matched malformed response fails closed
+apps/example-react-native/tests/features/health/firmware-owners.test.ts:633	apple/Example/EvenRealitiesExampleTests/FirmwareResetTests.swift:5	Partial: coordinator cancels both acquisition jobs and R1 before clearing G2; simultaneous live transfers not yet verified
+apps/example-react-native/tests/features/health/firmware-owners.test.ts:650	apple/Example/EvenRealitiesExampleTests/FirmwareResetTests.swift:15	Partial: generation fences stale callback; real transfer started during reset is not yet verified
+apps/example-react-native/tests/features/health/firmware-owners.test.ts:661	apple/Example/EvenRealitiesExampleTests/FirmwareDownloadTests.swift:139	Partial: reset and immediate reacquisition do not rejoin or overwrite with cancelled download; transfer release overlap not yet verified
+apps/example-react-native/tests/app/more-navigation.test.tsx:61	apple/Example/EvenRealitiesExampleTests/HomeShortcutsTests.swift:5	Home section identifiers and destination mapping tested; XCUI navigation test built but not run

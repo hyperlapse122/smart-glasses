@@ -16,7 +16,6 @@ license = "Apache-2.0"
 [workspace.dependencies]
 even-protocol = { path = "../../crates/even-protocol" }
 even-sdk = { package = "glasses-session", path = "../../crates/session" }
-g2-audio = { path = "../../crates/audio" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 thiserror = "2"

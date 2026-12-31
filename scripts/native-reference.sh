@@ -13,9 +13,9 @@ Modes
 Suites
   all (default), apple-host, apple-live, android-host, android-consumer
 
-EVEN_SOURCE defaults to ../even-realities. Run mode uses the existing
+Run mode uses the existing
 EVEN_FIRMWARE_CACHE (default ~/.cache/odd-realities/firmware).
-Builds use Python 3.11 or newer and cached Cargo dependencies.
+Builds use Python 3.11 or newer and Cargo.
 Android builds also use kotlinc and cached JNA, JUnit and Hamcrest JARs.
 Override their paths with KOTLINC, JNA_JAR, JUNIT_JAR and HAMCREST_JAR.
 HELP
@@ -41,8 +41,7 @@ esac
 
 script="$(cd "$(dirname "$0")" && pwd)/native-reference.sh"
 cd "$(dirname "$script")/.."
-src=${EVEN_SOURCE:-../even-realities}
-rev=09bc6bb882c6cb784ed14bacde525220381fe07a
+root=$PWD
 dir="$PWD/target/native-reference"
 reference="$dir/source"
 lock="$PWD/target/ref/running"
@@ -59,70 +58,29 @@ trap 'exit 143' TERM
 export TMPDIR="$dir/tmp"
 
 prepare() {
-  [[ "$reference/.prepared" -nt "$script" ]] && return
-  printf 'Extracting reference sources at %.7s.\n' "$rev" >&2
-  mkdir -p "$reference"
-  local crate sources=()
-  for crate in bindgen even-emulator-core even-emulator-bridge even-protocol even-sdk even-lc3 even-testing; do
-    sources+=("crates/$crate/Cargo.toml" "crates/$crate/src")
-  done
-  git -C "$src" archive "$rev" Cargo.toml Cargo.lock rust-toolchain.toml LICENSE NOTICE \
-    "${sources[@]}" crates/even-emulator-core/fonts crates/even-lc3/{build.rs,cpp,LICENSE} \
-    crates/{even-sdk,even-testing}/uniffi.toml crates/even-testing/build.rs assets/renode scenarios \
-    apple/{Package.swift,Sources,HostTesting} apple/Tests/EvenRealitiesTests/{LiveBridgeTransportTests,LiveR1FirmwareUpdaterTests,EmulatorTransportLifecycleTests}.swift \
-    android/host-testing/src/main android/host-testing/src/test/kotlin/dev/h82/evenrealities/testing/BridgeOptionsTest.kt \
-    android/host-consumer/src/test | tar -xf - -C "$reference"
-  cp testing/swift-transport/Tests/EvenRealitiesTests/ManualPhone.swift "$reference/apple/Tests/EvenRealitiesTests/"
-  python3 - "$reference" <<'PY'
-from pathlib import Path
-import sys
-
-root = Path(sys.argv[1])
-manifest = root / "Cargo.toml"
-members = sorted(path.parent.relative_to(root).as_posix() for path in root.glob("crates/*/Cargo.toml"))
-assert len(members) == 7, members
-manifest.write_text(manifest.read_text().replace('"crates/*"', ", ".join(f'"{m}"' for m in members)))
-
-
-PY
-  cp "$reference/Cargo.lock" "$dir/pinned.lock"
-  touch "$reference/.prepared"
+  local tests="$reference/apple/Tests/EvenRealitiesTests"
+  mkdir -p "$tests"
+  cp -R bindings/apple/{Package.swift,Sources} "$reference/apple/"
+  mkdir -p "$reference/apple/HostTesting"
+  cp -R bindings/apple/HostTesting/{Package.swift,Sources,Tests} "$reference/apple/HostTesting/"
+  ln -sfn ../Generated "$reference/apple/HostTesting/Generated"
+  cp bindings/apple/Tests/EvenRealitiesTests/{LiveBridgeTransportTests,LiveR1FirmwareUpdaterTests,EmulatorTransportLifecycleTests}.swift "$tests/"
+  cp testing/swift-transport/Tests/EvenRealitiesTests/ManualPhone.swift "$tests/"
 }
 
 build_native() {
-  if [[ "$dir/native.ready" -nt "$reference/.prepared" &&
-        -x "$dir/cargo/debug/even-bindgen" && -x "$dir/cargo/debug/even-test-host" &&
-        -f "$dir/cargo/debug/libeven_testing.dylib" && -f "$dir/cargo/debug/libeven_testing.a" &&
-        -f "$dir/cargo/debug/libeven_sdk.dylib" && -f "$dir/cargo/debug/libeven_sdk.a" ]]; then
-    return
-  fi
-  printf 'Building macOS native libraries and test host.\n' >&2
-  (
-    cd "$reference"
-    export CARGO_TARGET_DIR="$dir/cargo" MACOSX_DEPLOYMENT_TARGET=13.0
-    # Cargo prunes the lockfile for the reduced workspace. Verify it retained pinned versions.
-    cargo build --offline -p even-bindgen -p even-sdk -p even-testing
-  ) >&2
-  python3 - "$dir/pinned.lock" "$reference/Cargo.lock" <<'PY'
-import sys
-import tomllib
-
-def packages(path):
-    with open(path, "rb") as file:
-        return {(p["name"], p["version"], p.get("source"), p.get("checksum"))
-                for p in tomllib.load(file)["package"]}
-
-unpinned = packages(sys.argv[2]) - packages(sys.argv[1])
-if unpinned:
-    sys.exit(f"Reduced Cargo workspace selected unpinned packages: {sorted(unpinned)}")
-PY
+  export CARGO_TARGET_DIR="$root/target" MACOSX_DEPLOYMENT_TARGET=13.0
+  cargo build --locked -p glasses-session >&2
+  cargo build --locked --manifest-path testing/firmware/Cargo.toml -p even-bindgen -p even-testing >&2
   touch "$dir/native.ready"
 }
 
 generate() {
+  local workspace="$root"
+  if [[ $2 = even_testing ]]; then workspace="$root/testing/firmware"; fi
   mkdir -p "$3"
-  (cd "$reference" && "$dir/cargo/debug/even-bindgen" generate --no-format \
-    --metadata-no-deps --language "$1" --out-dir "$3" "$dir/cargo/debug/lib$2.dylib") >&2
+  (cd "$workspace" && "$root/target/debug/even-bindgen" generate --no-format \
+    --metadata-no-deps --language "$1" --out-dir "$3" "$root/target/debug/lib$2.dylib") >&2
 }
 
 swift_binding() {
@@ -135,7 +93,7 @@ swift_binding() {
   cp "$stage/$ffi.h" "$stage/headers/$ffi/"
   cp "$stage/$ffi.modulemap" "$stage/headers/$ffi/module.modulemap"
   rm -rf "$framework"
-  xcodebuild -create-xcframework -library "$dir/cargo/debug/lib$crate.a" \
+  xcodebuild -create-xcframework -library "$root/target/debug/lib$crate.a" \
     -headers "$stage/headers" -output "$framework" >&2
   cp "$stage/$module.swift" "$destination/$module/"
 }
@@ -173,7 +131,7 @@ cached_jar() {
 
 android_suite() {
   local jna junit hamcrest class module test_source resources compiler
-  local kotlin="$dir/kotlin" fixture="$reference/android/host-testing/src/main/kotlin"
+  local kotlin="$dir/kotlin" fixture="$root/bindings/android/host-testing/src/main/kotlin"
   jna=${JNA_JAR:-$(cached_jar net.java.dev.jna jna 5.18.1 JNA_JAR)}
   junit=${JUNIT_JAR:-$(cached_jar junit junit 4.13.2 JUNIT_JAR)}
   hamcrest=${HAMCREST_JAR:-$(cached_jar org.hamcrest hamcrest-core 1.3 HAMCREST_JAR)}
@@ -198,7 +156,7 @@ android_suite() {
       *) fail 'Unsupported macOS architecture.' ;;
     esac
     mkdir -p "$kotlin/resources/$resources"
-    cp "$dir/cargo/debug/libeven_testing.dylib" "$kotlin/resources/$resources/"
+    cp "$root/target/debug/libeven_testing.dylib" "$kotlin/resources/$resources/"
     jar uf "$kotlin/fixture-stage.jar" -C "$kotlin/resources" "$resources"
     mv "$kotlin/fixture-stage.jar" "$kotlin/fixture.jar"
   fi
@@ -211,7 +169,7 @@ android_suite() {
       module=host-consumer
       class=dev.h82.evenrealities.consumer.ConsumerTest ;;
   esac
-  test_source="$reference/android/$module/src/test/kotlin/${class//./\/}.kt"
+  test_source="$root/bindings/android/$module/src/test/kotlin/${class//./\/}.kt"
   local tests="$kotlin/$1.jar"
   if [[ ! "$tests" -nt "$kotlin/fixture.jar" || "$junit" -nt "$tests" || "$hamcrest" -nt "$tests" ]]; then
     printf 'Building %s tests.\n' "$1" >&2
@@ -227,7 +185,7 @@ android_suite() {
       ' ;;
     run)
       local -a jna_options=(-Djna.nosys=true)
-      [[ $1 != android-host ]] || jna_options+=("-Djna.library.path=$dir/cargo/debug")
+      [[ $1 != android-host ]] || jna_options+=("-Djna.library.path=$root/target/debug")
       java "${jna_options[@]}" -cp "$tests:$kotlin/fixture.jar:$dependencies" org.junit.runner.JUnitCore "$class" ;;
   esac
 }
@@ -238,9 +196,9 @@ if [[ $mode = run ]]; then
   mkdir -p "$(dirname "$lock")"
   mkdir "$lock" || fail "Firmware runs are already locked at $lock."
   run_locked=1
-  export EVEN_REQUIRE_RENODE=1 EVEN_EMULATOR_REPO="$reference" EVEN_KNOWLEDGE_DIR="$reference/knowledge"
+  export EVEN_REQUIRE_RENODE=1 EVEN_EMULATOR_REPO="$root/testing/firmware"
   export EVEN_FIRMWARE_CACHE="${EVEN_FIRMWARE_CACHE:-$HOME/.cache/odd-realities/firmware}"
-  export EVEN_TEST_HOST="$dir/cargo/debug/even-test-host"
+  export EVEN_TEST_HOST="$root/target/debug/even-test-host"
   export EVEN_G2_INSTALL_TEST=1 EVEN_R1_FIRMWARE_TEST=1
 fi
 
