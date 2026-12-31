@@ -493,10 +493,29 @@ impl State {
     }
 
     fn upload_notification_file(&mut self, file_type: u32, bytes: Vec<u8>) -> Result<()> {
-        self.efs =
-            Some(EfsUpload::new(file_type, bytes, EFS_NOTIFICATION_PATH).map_err(|e| invalid(&e))?);
+        self.start_efs_upload(file_type, bytes, EFS_NOTIFICATION_PATH)
+    }
+
+    pub(super) fn start_efs_upload(
+        &mut self,
+        file_type: u32,
+        bytes: Vec<u8>,
+        path: &str,
+    ) -> Result<()> {
+        let upload = EfsUpload::new(file_type, bytes, path)
+            .map_err(|detail| SdkError::InvalidInput { detail })?;
+        if self.delivery.push.is_none()
+            && file_type == 0
+            && even_protocol::g2::efs::path_for(path) == EFS_NOTIFICATION_PATH
+        {
+            self.delivery.uploaded_whitelist = None;
+            self.delivery.whitelist_crc = None;
+            self.delivery.whitelist_check = None;
+        }
+        self.efs = Some(upload);
         self.efs_pump()
     }
+
     pub(super) fn notification_upload_result(&mut self, success: bool) -> Result<()> {
         if self.delivery.push.is_some() {
             return self.notification_settings_uploaded(success);
