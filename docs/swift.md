@@ -20,6 +20,10 @@ precondition(tapped)
 print("Swift tap")
 ```
 
+The [sample app](../testing/app/consumer/src/lib.rs) retries a transport
+failure during cleanup once. The driver only retries links that remain open.
+If cleanup still fails, keep the device and finish closing it before reconnecting.
+
 The core exports SmartGlassesCapabilities, SmartGlassesError and
 SmartGlassesInput. Compile EvenRealitiesCore.swift as a separate Swift
 module against the same app library, as shown in [the runner](../testing/run.sh).

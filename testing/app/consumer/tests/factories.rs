@@ -1,9 +1,6 @@
 mod tutorial {
     use smart_glasses::{Ble, Error};
-    use std::sync::{
-        Arc,
-        atomic::{AtomicUsize, Ordering},
-    };
+    use std::sync::{Arc, Mutex};
 
     include!("../../../../examples/hello.rs");
 
@@ -13,36 +10,67 @@ mod tutorial {
         greet(&glasses_app::dual()).unwrap();
     }
 
-    struct FailingConnection(Arc<AtomicUsize>);
+    struct FlakyLinks {
+        fail_connect: bool,
+        failed_closes: usize,
+        closes: Arc<Mutex<Vec<u8>>>,
+    }
 
-    impl Ble for FailingConnection {
+    impl Ble for FlakyLinks {
         fn connect(&mut self, peer: u8, _: bool, _: u16) -> Result<(), Error> {
-            match peer {
-                0 => Ok(()),
-                _ => Err(Error::Transport),
+            if self.fail_connect && peer == 1 {
+                return Err(Error::Transport);
             }
+            Ok(())
         }
         fn disconnect(&mut self, peer: u8) -> Result<(), Error> {
-            assert_eq!(peer, 0);
-            match self.0.fetch_add(1, Ordering::SeqCst) {
-                0 => Err(Error::Transport),
-                _ => Ok(()),
+            self.closes.lock().unwrap().push(peer);
+            if self.failed_closes > 0 {
+                self.failed_closes -= 1;
+                return Err(Error::Transport);
             }
+            Ok(())
         }
         fn write(&mut self, _: u8, _: u16, _: &[u8]) -> Result<(), Error> {
-            panic!("the second link failed")
+            panic!("unexpected write")
         }
         fn receive(&mut self, _: u8, _: u16) -> Result<Option<Vec<u8>>, Error> {
-            panic!("the second link failed")
+            panic!("unexpected read")
         }
     }
 
     #[test]
     fn tutorial_releases_the_first_link_after_rollback_fails() {
-        let closes = Arc::new(AtomicUsize::new(0));
-        let device = glasses_app::with_transport(FailingConnection(closes.clone()));
+        let closes = Arc::new(Mutex::new(Vec::new()));
+        let device = glasses_app::with_transport(FlakyLinks {
+            fail_connect: true,
+            failed_closes: 1,
+            closes: closes.clone(),
+        });
         assert!(greet(&device).is_err());
-        assert_eq!(closes.load(Ordering::SeqCst), 2);
+        assert_eq!(*closes.lock().unwrap(), [0, 0]);
+    }
+
+    #[test]
+    fn cleanup_retries_unreleased_links_once_and_reports_persistent_failure() {
+        for (failures, expected) in [(1, vec![1, 0, 1]), (4, vec![1, 0, 1, 0])] {
+            let closes = Arc::new(Mutex::new(Vec::new()));
+            let device = glasses_app::with_transport(FlakyLinks {
+                fail_connect: false,
+                failed_closes: failures,
+                closes: closes.clone(),
+            });
+            device.connect().unwrap();
+            let result = device.disconnect();
+            assert_eq!(*closes.lock().unwrap(), expected);
+            assert_eq!(result.is_ok(), failures == 1);
+            if result.is_err() {
+                assert!(device.connect().is_err());
+                device.disconnect().unwrap();
+            }
+            device.connect().unwrap();
+            device.disconnect().unwrap();
+        }
     }
 }
 
