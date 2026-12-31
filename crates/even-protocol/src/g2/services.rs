@@ -4426,18 +4426,48 @@ pub fn notification_file_json(
             &date_owned
         }
     };
-    format!(
-        "{{\"android_notification\":{{\"msg_id\":{},\"action\":{},\"app_identifier\":{},\"title\":{},\"subtitle\":{},\"message\":{},\"time_s\":{},\"date\":{},\"display_name\":{}}}}}",
-        msg_id,
-        action,
-        json_quote(app_identifier),
-        json_quote(title),
-        json_quote(subtitle),
-        json_quote(message),
-        time_s,
-        json_quote(date),
-        json_quote(display_name)
+    #[derive(serde::Serialize)]
+    enum NotificationFile<'a> {
+        #[serde(rename = "android_notification")]
+        Notification {
+            msg_id: i64,
+            action: i64,
+            app_identifier: &'a str,
+            title: &'a str,
+            subtitle: &'a str,
+            message: &'a str,
+            time_s: i64,
+            date: &'a str,
+            display_name: &'a str,
+        },
+    }
+    // Reserve 142 bytes for keys and punctuation, plus 20 bytes per signed integer.
+    const OVERHEAD: usize = 142 + 3 * 20;
+    let mut output = Vec::with_capacity(
+        OVERHEAD
+            + app_identifier.len()
+            + title.len()
+            + subtitle.len()
+            + message.len()
+            + date.len()
+            + display_name.len(),
+    );
+    serde_json::to_writer(
+        &mut output,
+        &NotificationFile::Notification {
+            msg_id,
+            action,
+            app_identifier,
+            title,
+            subtitle,
+            message,
+            time_s,
+            date,
+            display_name,
+        },
     )
+    .expect("notification fields are strings and integers");
+    String::from_utf8(output).expect("JSON is UTF-8")
 }
 
 pub fn parse_whitelist_json(raw: impl AsRef<[u8]>) -> Result<Value> {
@@ -4447,8 +4477,11 @@ pub fn parse_whitelist_json(raw: impl AsRef<[u8]>) -> Result<Value> {
 
 pub fn parse_notification_json(raw: impl AsRef<[u8]>) -> Result<Value> {
     let text = String::from_utf8_lossy(raw.as_ref());
-    let data: Value = serde_json::from_str(&text)?;
-    Ok(data.get("android_notification").cloned().unwrap_or(data))
+    let mut data: Value = serde_json::from_str(&text)?;
+    Ok(data
+        .get_mut("android_notification")
+        .map(Value::take)
+        .unwrap_or(data))
 }
 
 pub fn parse_whitelist_apps(raw: Option<&str>) -> Option<Vec<Value>> {
