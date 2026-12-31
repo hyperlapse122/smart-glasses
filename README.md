@@ -1,7 +1,7 @@
 # smart-glasses
 
 Write one Rust interaction for glasses with different displays and inputs.
-The review prototype shows one text page, receives a tap and closes the session.
+The common API example shows one text page, receives a tap and closes the session.
 It runs locally without a radio. The G2 example uses a narrow test device.
 It does not pair with physical glasses.
 
@@ -20,4 +20,10 @@ Use `glasses_app::from_driver` to inject another Rust implementation.
 `glasses_app::with_transport` accepts a Rust BLE adapter that returns ready
 links. Pairing and session negotiation remain the adapter's responsibility.
 
-See [SDK coverage](docs/inventory-sdk.md) and [firmware checks](docs/design.md#reproduce).
+For a platform integration, follow the [G2 host session guide](docs/session.md).
+The host runtime handles discovery reports, separate link generations, GATT
+effects, settings, local pages, audio and optional ring operations. The
+common tutorial uses a smaller fixture and does not expose the entire host SDK.
+
+See [migration decisions](docs/decisions.md), [coverage](docs/migration.tsv)
+and [firmware verification](docs/firmware.md).
