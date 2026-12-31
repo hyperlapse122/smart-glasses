@@ -6,9 +6,15 @@ Replace `single()` with `dual()` for the two-link fixture.
 
 ```swift
 let device = single()
-try device.connect()
-try device.show(text: "Hello")
-let tapped = try device.pollTap()
+let tapped: Bool
+do {
+    try device.connect()
+    try device.show(text: "Hello")
+    tapped = try device.pollTap()
+} catch {
+    try device.disconnect()
+    throw error
+}
 try device.disconnect()
 precondition(tapped)
 print("Swift tap")
