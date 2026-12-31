@@ -43,6 +43,7 @@ case ${1:-contract} in
   displays) cargo test -p even-emulator-core --test renode_g2_display --test renode_g2_evenhub --test renode_g2_lens_input -- --test-threads=1 ;;
   ring) cargo test -p even-emulator-core --test renode_r1_board --test renode_r1_touch --test renode_r1_sensors -- --test-threads=1 ;;
   harness) cargo test -p even-emulator-core --lib harness:: ;;
+  recovery) cargo test -p even-emulator-core --test renode_g2_recovery ;;
   boards)
     failed=0
     while read -r suite; do
