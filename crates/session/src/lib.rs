@@ -24,7 +24,7 @@ pub mod gomore;
 pub mod health_history;
 pub mod hub;
 mod lc3;
-pub use lc3::Lc3Decoder;
+pub use lc3::{AudioError, Lc3Decoder, MicrophonePacket};
 pub mod mock;
 pub mod navigation;
 mod notes;
