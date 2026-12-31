@@ -752,8 +752,10 @@ dependencies = [
 name = "session-tests"
 version = "0.1.0"
 dependencies = [
+ "base64",
  "even-protocol",
  "even-sdk",
+ "flate2",
  "serde_json",
 ]
 
