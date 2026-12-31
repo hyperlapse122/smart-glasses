@@ -87,3 +87,13 @@ suppresses sensitive payloads and bounds transport detail. The device role
 is local to the adapter and does not appear in the common API.
 The ledger also reconciles the 24 connection test names ported with the
 bridge selection package.
+
+## 010. Run board regressions separately from the shared contract
+
+Run `bash scripts/firmware.sh boards` on a provisioned host. The manifest
+selects integration targets from the pinned reference checkout. The two
+targets that cache multiple sessions now stop each board when its guard
+leaves scope. The runner continues after a failed target and returns a
+failure if any target failed. Ignored benchmarks and capture jobs do not
+count as passing. These tests validate the board harness. They cannot
+establish simulator parity without a shared contract.
