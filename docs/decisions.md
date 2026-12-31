@@ -45,3 +45,12 @@ two distinct click cycles on one page. Each cycle requires a fresh UART
 event, a BLE notification and an empty poll after the tap. A third click or
 a second click while one is pending remains unsupported. The tutorial still
 schedules one click. No public type or driver method changed.
+
+## 005. Run display regressions on the board
+
+Run `bash scripts/firmware.sh displays` for dashboard connectivity, EvenHub
+acknowledgements, image and text rendering, CJK glyphs and lens input.
+The test sources in testing/g2-firmware/tests come from even-emulator-core
+at 09bc6bb under the adjacent Apache license. The shared fixture helper
+requires local cached firmware. It never calls a downloader or reports a
+missing image as a pass. Only this separate board job serializes test cases.

@@ -251,3 +251,9 @@ sdk/lc3.rs:131	ported	drivers/audio/src/lib.rs	drivers/audio/src/lib.rs	cargo te
 sdk/lc3.rs:138	ported	drivers/audio/src/lib.rs	drivers/audio/src/lib.rs	cargo test -p g2-audio
 sdk/lc3.rs:145	ported	drivers/audio/src/lib.rs	drivers/audio/src/lib.rs	cargo test -p g2-audio
 firmware-tests/scenarios/g2_evenhub_page.json	ported	testing/g2-firmware/contract.rs	testing/contract.rs	Dual-lens contract verifies the rendered page digest, UART clicks and BLE tap delivery on both passes.
+firmware-tests/crates/even-emulator-core/tests/renode_g2_display.rs:295	ported	testing/g2-firmware/tests/renode_g2_display.rs	testing/g2-firmware/tests/renode_g2_display.rs	g2_display_suite
+firmware-tests/crates/even-emulator-core/tests/renode_g2_display.rs:330	ported	testing/g2-firmware/tests/renode_g2_display.rs	testing/g2-firmware/tests/renode_g2_display.rs	dashboard_drops_the_disconnected_icon_once_the_phone_connects
+firmware-tests/crates/even-emulator-core/tests/renode_g2_evenhub.rs:249	ported	testing/g2-firmware/tests/renode_g2_evenhub.rs	testing/g2-firmware/tests/renode_g2_evenhub.rs	g2_evenhub_pages_are_acked_and_drawn
+firmware-tests/crates/even-emulator-core/tests/renode_g2_evenhub.rs:325	ported	testing/g2-firmware/tests/renode_g2_evenhub.rs	testing/g2-firmware/tests/renode_g2_evenhub.rs	g2_sync_acks_survive_a_false_header
+firmware-tests/crates/even-emulator-core/tests/renode_g2_evenhub.rs:404	ported	testing/g2-firmware/tests/renode_g2_evenhub.rs	testing/g2-firmware/tests/renode_g2_evenhub.rs	cjk_glyphs_reach_the_firmware_framebuffer
+firmware-tests/crates/even-emulator-core/tests/renode_g2_lens_input.rs:200	ported	testing/g2-firmware/tests/renode_g2_lens_input.rs	testing/g2-firmware/tests/renode_g2_lens_input.rs	g2_lens_input_suite
