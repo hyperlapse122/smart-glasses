@@ -54,3 +54,11 @@ The test sources in testing/g2-firmware/tests come from even-emulator-core
 at 09bc6bb under the adjacent Apache license. The shared fixture helper
 requires local cached firmware. It never calls a downloader or reports a
 missing image as a pass. Only this separate board job serializes test cases.
+
+## 006. Test the accessory separately
+
+Run `bash scripts/firmware.sh ring` for R1 reset, flash, ADC, sensors and
+touch. The board tests use the standalone ring image. A boot-mode assertion
+checks register behavior. It does not install a firmware image. Keep this
+suite in the same serialized workflow as the glasses. The original tests
+come from even-emulator-core at 09bc6bb under the adjacent Apache license.
