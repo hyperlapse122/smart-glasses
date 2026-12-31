@@ -8,6 +8,17 @@ trap 'rmdir "$dir/running"' EXIT
 export EVEN_REQUIRE_RENODE=1
 export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$PWD/target}"
 cd testing/firmware
+capture_speech() {
+  if [[ ! -f ${EVEN_G2_SPEECH_PCM:-} || ${EVEN_G2_SPEECH_PCM:-} != /* ]]; then
+    echo "Set EVEN_G2_SPEECH_PCM to the absolute path of a synthetic PCM file." >&2
+    exit 2
+  fi
+  if [[ ${EVEN_G2_SPEECH_PACKETS:-} != /* || -e $EVEN_G2_SPEECH_PACKETS ]]; then
+    echo "Set EVEN_G2_SPEECH_PACKETS to a new absolute output path." >&2
+    exit 2
+  fi
+  cargo test --locked -p even-emulator-core --test renode_g2_dual -- --ignored --exact capture_left_mic_speech
+}
 case ${1:-contract} in
   contract) cargo test --locked -p even-testing --test board -- dual_lens_contract --exact ;;
   displays) cargo test --locked -p even-emulator-core --test renode_g2_display --test renode_g2_evenhub --test renode_g2_lens_input -- --test-threads=1 ;;
@@ -20,19 +31,22 @@ case ${1:-contract} in
   host)
     cargo test --locked -p even-emulator-core --lib -- --test-threads=1
     cargo test --locked -p even-emulator-bridge --lib --test gatt_source_guards --test source_client_guards -- --test-threads=1 ;;
+  speech) capture_speech ;;
   tools)
     cargo test --locked -p even-testing --test gomore_demo_source
     cargo test --locked -p even-emulator-cli --test cli -- --test-threads=1
     cargo test --locked -p even-emulator-core --test g2_protocol -- ota_efs_start_and_chunks --exact
-    export EVEN_G2_SPEECH_PCM="$dir/synthetic.pcm"
-    export EVEN_G2_SPEECH_PACKETS="$dir/mic.packets"
+    speech=$(mktemp -d "$dir/speech.XXXXXX")
+    export EVEN_G2_SPEECH_PCM="$speech/synthetic.pcm"
+    export EVEN_G2_SPEECH_PACKETS="$speech/mic.packets"
     python3 - <<'PY'
 import math, os, struct
 with open(os.environ["EVEN_G2_SPEECH_PCM"], "wb") as f:
     for i in range(16000):
         f.write(struct.pack("<h", int(9000 * math.sin(math.tau * i / 80))))
 PY
-    cargo test --locked -p even-emulator-core --test renode_g2_dual -- --ignored --test-threads=1 ;;
+    capture_speech
+    cargo test --locked -p even-emulator-core --test renode_g2_dual -- --ignored --exact dual_advance_trace ;;
   updates)
     export EVEN_FIRMWARE_CACHE="${EVEN_FIRMWARE_CACHE:-$HOME/.cache/odd-realities/firmware}"
     export EVEN_G2_CAPTURE_INSTALL=1
