@@ -56,7 +56,7 @@ with p.open('a') as f:
  for name,path in [('smart-glasses','smart-glasses'),('g2-driver','drivers/g2')]:
   print(name+' = { path = "' + str(Path('../..').resolve()/path) + '" }',file=f)
  print('sha2.workspace = true',file=f)
-if suite in ('live', 'tools'):
+if suite in ('live', 'tools', 'contract'):
     p = Path('crates/even-testing/Cargo.toml')
     local = Path('../../drivers/session').resolve()
     old = 'even-sdk = { path = "../even-sdk", features = ["renode-test-fixtures"] }'

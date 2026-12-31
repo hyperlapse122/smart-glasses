@@ -170,11 +170,6 @@ impl Phone {
                     EffectKind::Disconnect => {
                         let (connection, _) = self.connections.remove(&e.role.unwrap()).unwrap();
                         self.request(json!({"type":"disconnect","connectionId":connection}));
-                        if e.firmware_profile {
-                            self.session
-                                .report_g2_firmware_release(e.effect_id, None)
-                                .unwrap();
-                        }
                     }
                 }
             }
