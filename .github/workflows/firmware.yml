@@ -15,4 +15,5 @@ jobs:
       - run: bash scripts/firmware.sh
       - run: bash scripts/firmware.sh displays
       - run: bash scripts/firmware.sh ring
+      - run: bash scripts/firmware.sh harness
       - run: bash scripts/firmware.sh boards
