@@ -147,3 +147,14 @@ consume late receipts without failing that link. Before the fix,
 `cargo test -p session-tests --test g2_link confirmed_time_sync` reported
 Failed instead of Ready. The same case now passes. The panel comparison
 predates this intentional change. It did not prove firmware parity.
+
+## 016. Split the two-device event checks at the peer boundary
+
+Two wire event tests opened independent G2 and R1 sessions in a tuple.
+The initial run was interrupted. Drop the G2 guard after the lens
+assertions and before opening R1. All four cases passed on rerun.
+The host and fixture commands also execute the pinned harness and
+protocol checks. Omit the two research schema tests before compiling
+the reference sources. The independent schema remains available.
+Rows labeled pinned reference suite describe executable reference tests,
+not simulator implementations.
