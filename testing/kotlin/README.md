@@ -23,9 +23,21 @@ By default the runner ignores private test inputs. To include the file-based
 update tests, point `EVEN_TEST_G2_BUNDLE` to the 2.5.1.12 bundle and
 `EVEN_TEST_R1_INIT` and `EVEN_TEST_R1_APPLICATION` to the 2.5.1.0007 DAT
 and BIN files. Pass `--fixtures` to require those files. Tests that need
-a live bridge still report a skip. The optional
-[firmware tests](../../docs/firmware.md) compile the host fixture and its
-consumer into temporary JARs.
+a live bridge still report a skip.
+
+## Run the live SDK tests
+
+Follow the [firmware setup](../../docs/firmware.md), then run
+
+```sh
+bash scripts/native-reference.sh list android-live
+bash scripts/native-reference.sh run android-live
+```
+
+Each method in a test class with `Renode` in its name gets a new test host.
+A missing prerequisite or skipped method fails the live run.
+The separate `android-host` and `android-consumer` suites check the fixture
+and its packaged native library.
 
 ## Use the retained adapters
 

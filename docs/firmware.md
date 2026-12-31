@@ -7,8 +7,8 @@ same lock across checkouts under one account. The workflow serializes
 scheduled and manual runs. Use a single runner account on each machine.
 
 Use one dedicated macOS runner with Renode, Xcode, Python 3.11 or later,
-Rust, JDK 21, Kotlin and the dependency caches listed by
-`scripts/native-reference.sh --help`. The local Rust workspace uses its own lockfile.
+Rust, JDK 21, Kotlin, Android SDK Platform 36 and the dependency caches listed by
+`scripts/native-reference.sh --help`. Set `ANDROID_HOME` to the Android SDK directory. The local Rust workspace uses its own lockfile.
 The tests do not download release files. The bridge suite needs a local
 network interface with a non-loopback IPv4 address. The reference job
 fails when that prerequisite is missing.
@@ -78,7 +78,15 @@ consumer loads the native library from a temporary JAR for the host CPU.
 bash scripts/native-reference.sh list android-host
 bash scripts/native-reference.sh run android-host
 bash scripts/native-reference.sh run android-consumer
+bash scripts/native-reference.sh list android-live
+bash scripts/native-reference.sh run android-live
 ```
+
+The live Android SDK suite starts a fresh private host for each JUnit method.
+The tests cover concurrent settings, three active peers, microphone capture
+and unpairing each device type. A skipped live test fails the command.
+The host sends connection details directly to the runner. Keep its startup
+line out of logs.
 
 The scripts hold an advisory lock on `~/.cache/smart-glasses/firmware.lock`
 until the session exits. The file can remain after a run. Do not delete
