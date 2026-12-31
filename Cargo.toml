@@ -16,6 +16,9 @@ edition = "2024"
 license = "MIT"
 rust-version = "1.101"
 repository = "https://github.com/hyperlapse122/smart-glasses"
+authors = ["Joosung Park"]
+keywords = ["smart-glasses", "ble", "wearables"]
+categories = ["hardware-support"]
 
 [workspace.dependencies]
 smart-glasses-core = { version = "0.2.0", path = "crates/smart-glasses-core" }

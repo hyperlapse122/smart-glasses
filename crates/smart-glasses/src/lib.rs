@@ -1,4 +1,5 @@
-//! Shared glasses interfaces and optional device drivers.
+#![doc = include_str!("../README.md")]
+
 pub use smart_glasses_core::*;
 #[cfg(feature = "even")]
 pub use smart_glasses_even as even;
