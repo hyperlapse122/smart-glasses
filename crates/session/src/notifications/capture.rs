@@ -136,14 +136,6 @@ pub(super) struct Policy {
     settings_dirty: Option<settings::PushMode>,
 }
 
-fn whitelist_apps(bytes: &[u8]) -> Value {
-    serde_json::from_slice::<Value>(bytes).expect("valid whitelist JSON")["app"]["list"].clone()
-}
-
-fn default_apps() -> Value {
-    whitelist_apps(&whitelist(&json!({})).expect("valid default whitelist"))
-}
-
 fn unavailable(reason: &str) -> Value {
     json!({"supported":false,"available":false,"accessGranted":false,"permissionGranted":false,"reason":reason})
 }
@@ -189,7 +181,7 @@ impl Policy {
         let missing = |apps: &[Value]| !apps.iter().any(|app| app["id"] == id);
         if self
             .app_lists()
-            .any(|apps| apps.len() >= 60 && missing(apps))
+            .any(|apps| apps.len() >= APP_LIMIT && missing(apps))
         {
             return Err(invalid("Whitelist limit of 60 reached"));
         }
@@ -334,8 +326,7 @@ impl State {
             && self.links[0].snapshot.phase == LinkPhase::Ready
             && let Some(mode) = self.delivery.policy.settings_dirty
         {
-            let mut input = serde_json::to_value(&self.delivery.policy.prefs).unwrap();
-            input["apps"] = self.delivery.policy.apps.clone();
+            let input = serde_json::to_value(&self.delivery.policy.prefs).unwrap();
             self.push_notification_settings(&input, mode)?;
             self.delivery.policy.settings_dirty = None;
         }
@@ -455,11 +446,7 @@ impl CompanionSession {
                 .get("preferences")
                 .map(|v| policy.prefs.with_changes(v))
                 .transpose()?;
-            let apps = input
-                .get("whitelistApps")
-                .map(|apps| whitelist(&json!({ "apps": apps })))
-                .transpose()?
-                .map(|bytes| whitelist_apps(&bytes));
+            let apps = input.get("whitelistApps").map(normalize_apps).transpose()?;
             let disabled = input
                 .get("whitelistDisabled")
                 .map(|value| {
