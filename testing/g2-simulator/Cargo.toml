@@ -6,3 +6,6 @@ license.workspace = true
 publish = false
 [dependencies]
 smart-glasses.workspace = true
+
+[dev-dependencies]
+g2-driver.workspace = true

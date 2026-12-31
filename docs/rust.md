@@ -1,6 +1,6 @@
 # Rust
 
-Run `cargo run -p glasses-app --example hello`. Change the constructor to
+Run `cargo run --locked --manifest-path testing/app/Cargo.toml --example hello`. Change the constructor to
 `glasses_app::dual()` for the simulated G2. Both fixtures schedule one tap.
 In an app, poll from the event loop until input arrives. Close even on error.
 
