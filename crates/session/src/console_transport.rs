@@ -23,7 +23,7 @@ mod tests {
         let session = CompanionSession::new();
         {
             let mut state = session.inner.lock().unwrap();
-            state.links[2].snapshot.phase = LinkPhase::Ready;
+            state.links[2].ready_for_test();
             state.links[2].snapshot.generation = 5;
             state.serial = 3;
         }
@@ -183,7 +183,7 @@ mod tests {
             let mut state = session.inner.lock().unwrap();
             state.bond_supported = true;
             for link in &mut state.links {
-                link.snapshot.phase = LinkPhase::Ready;
+                link.ready_for_test();
                 link.snapshot.generation = 5;
             }
             state.links[2].snapshot.bond_state = crate::BondState::Bonded;

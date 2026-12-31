@@ -268,6 +268,35 @@ fn bridge_setup_reissues_only_the_settings_read_with_a_fresh_magic() {
 }
 
 #[test]
+fn late_replies_are_ignored_after_transport_closure_in_the_same_generation() {
+    for lost in [false, true] {
+        let (session, generation) = ready();
+        session
+            .perform_action("action.dashboard.g2-send-time-sync".into(), "{}".into())
+            .unwrap();
+        let pending = write(&session);
+        if lost {
+            session
+                .report_transport_lost(RIGHT, generation, "link lost".into(), false)
+                .unwrap();
+        } else {
+            session
+                .report_disconnected(RIGHT, generation, None)
+                .unwrap();
+        }
+        let phase = session.snapshot().links[0].phase;
+        assert_eq!(session.snapshot().links[0].generation, generation);
+        reply_g2(&session, generation, pending, &[], 201);
+        assert!(session.drain_events().is_empty());
+        assert_eq!(session.session_report().links[0].ignored_notifications, 1);
+        let state = session.snapshot();
+        assert_eq!(state.links[0].phase, phase);
+        assert!(!state.links[0].time_synced);
+        assert!(session.drain_effects().is_empty());
+    }
+}
+
+#[test]
 fn disconnect_cancels_time_sync_and_preserves_the_other_lens() {
     let (session, generation) = ready();
     let left_generation = attach(&session, LEFT, "left-peer");

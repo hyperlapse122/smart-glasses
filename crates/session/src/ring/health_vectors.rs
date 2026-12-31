@@ -6,9 +6,8 @@ fn ready() -> CompanionSession {
     let session = CompanionSession::new();
     {
         let mut s = session.inner.lock().unwrap();
-        s.links[2].snapshot.phase = LinkPhase::Ready;
+        s.links[2].ready_for_test();
         s.links[2].snapshot.generation = 5;
-        s.links[2].transport_open = true;
         s.ring_state.firmware = Some((5, "9.0.0.0001".into()));
     }
     session
@@ -151,7 +150,7 @@ fn disconnect_cancels_pending_and_stale_ack_cannot_finish_new_generation() {
     s.drain_effects();
     {
         let mut state = s.inner.lock().unwrap();
-        state.links[2].snapshot.phase = LinkPhase::Ready;
+        state.links[2].ready_for_test();
         state.links[2].snapshot.generation = 6;
         state.ring_state.firmware = Some((6, "9.0.0.0001".into()));
     }
@@ -443,7 +442,7 @@ fn retryable_transport_loss_uses_bounded_backoff_and_fences_old_generations() {
     let s = CompanionSession::new();
     {
         let mut state = s.inner.lock().unwrap();
-        state.links[1].snapshot.phase = LinkPhase::Ready;
+        state.links[1].ready_for_test();
         state.links[1].snapshot.generation = 5;
         state.links[1].snapshot.device_id = "g2_l".into();
     }
