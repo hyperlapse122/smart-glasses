@@ -7,7 +7,7 @@ dir="$PWD/target/ref"
 mkdir -p "$dir"
 mkdir "$dir/running" || exit 1
 trap 'rmdir "$dir/running"' EXIT
-git -C "$src" archive "$rev" crates/{even-emulator-core,even-emulator-bridge,even-protocol,even-sdk,even-lc3,even-testing} Cargo.toml Cargo.lock LICENSE NOTICE scenarios | tar -x -C "$dir"
+git -C "$src" archive "$rev" crates/{even-emulator-core,even-emulator-bridge,even-emulator-cli,even-protocol,even-sdk,even-lc3,even-testing} Cargo.toml Cargo.lock LICENSE NOTICE scenarios | tar -x -C "$dir"
 cp -R testing/g2-firmware/assets "$dir/"
 cp -R testing/g2-firmware/src/harness "$dir/crates/even-emulator-core/src/"
 cp testing/contract.rs "$dir/contract_shared.rs"
@@ -50,13 +50,13 @@ for name, case in [("core", "schema_has_all_messages_and_auth_vector"),
                             'panic!("Missing firmware fixture {}", path.display());')
     test.write_text(source)
 p=Path("Cargo.toml")
-p.write_text(p.read_text().replace('"crates/*"',','.join('"crates/even-'+x+'"' for x in ['testing','sdk','lc3','protocol','emulator-core','emulator-bridge'])).replace('gpui-kit = "1"',''))
+p.write_text(p.read_text().replace('"crates/*"',','.join('"crates/even-'+x+'"' for x in ['testing','sdk','lc3','protocol','emulator-core','emulator-bridge','emulator-cli'])).replace('gpui-kit = "1"',''))
 p=Path('crates/even-testing/Cargo.toml')
 with p.open('a') as f:
  for name,path in [('smart-glasses','smart-glasses'),('g2-driver','drivers/g2')]:
   print(name+' = { path = "' + str(Path('../..').resolve()/path) + '" }',file=f)
  print('sha2.workspace = true',file=f)
-if suite == 'live':
+if suite in ('live', 'tools'):
     p = Path('crates/even-testing/Cargo.toml')
     local = Path('../../drivers/session').resolve()
     old = 'even-sdk = { path = "../even-sdk", features = ["renode-test-fixtures"] }'
@@ -88,6 +88,19 @@ case ${1:-contract} in
   host)
     cargo test -p even-emulator-core --lib -- --test-threads=1
     cargo test -p even-emulator-bridge --lib --test gatt_source_guards --test source_client_guards -- --test-threads=1 ;;
+  tools)
+    cargo test -p even-testing --test gomore_demo_source
+    cargo test -p even-emulator-cli --test cli -- --test-threads=1 --skip doctor_reports_schema_and_scenarios
+    cargo test -p even-emulator-core --test g2_protocol -- ota_efs_start_and_chunks --exact
+    export EVEN_G2_SPEECH_PCM="$dir/synthetic.pcm"
+    export EVEN_G2_SPEECH_PACKETS="$dir/mic.packets"
+    python3 - <<'PY'
+import math, os, struct
+with open(os.environ["EVEN_G2_SPEECH_PCM"], "wb") as f:
+    for i in range(16000):
+        f.write(struct.pack("<h", int(9000 * math.sin(math.tau * i / 80))))
+PY
+    cargo test -p even-emulator-core --test renode_g2_dual -- --ignored --test-threads=1 ;;
   live)
     export EVEN_FIRMWARE_CACHE="${EVEN_FIRMWARE_CACHE:-$HOME/.cache/odd-realities/firmware}"
     cargo test -p even-testing --lib -- --test-threads=1
