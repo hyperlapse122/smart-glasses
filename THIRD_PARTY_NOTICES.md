@@ -5,9 +5,9 @@ dependencies. The optional LC3 archive includes Google liblc3.
 Review the installed dependency metadata with `pnpm -r licenses list`.
 Preserve applicable copyright, license and attribution notices in redistributions.
 
-- [G2 audio decoder](crates/even-lc3/NOTICE.md) contains Google liblc3
+- [G2 audio decoder](drivers/audio/NOTICE.md) contains Google liblc3
   sources under Apache-2.0. The 31 vendored source files match the revision identified in the decoder notices.
-- [Emulator notices](docs/emulator/NOTICE.md) cover Renode, g2emu and Rust components.
+- [Emulator notices](testing/g2-firmware/EMULATOR-NOTICE.md) cover Renode, g2emu and Rust components.
   Review font conversion and the OFL files in the
   [font directory](crates/even-emulator-core/fonts) before distribution.
 - [Research provenance](knowledge/docs/analysis/provenance.md) describes external inputs.

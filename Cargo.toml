@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["smart-glasses", "drivers/g2", "drivers/connection", "testing/g2-simulator", "app"]
+members = ["smart-glasses", "drivers/g2", "drivers/connection", "drivers/audio", "testing/g2-simulator", "app"]
 exclude = ["testing/g2-firmware"]
 [workspace.package]
 version = "0.1.0"

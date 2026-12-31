@@ -28,3 +28,11 @@ addresses, probe effects and server message validation. These operations
 can run before a driver exists. They do not add methods to Glasses or Ble.
 The package uses the pinned even-protocol validator and preserves the
 upstream UniFFI declarations. No firmware executes during its tests.
+
+## 003. Decode microphone packets independently of BLE
+
+The g2-audio package owns the native LC3 decoder and per-stream sequence
+tracking. A packet can be decoded without opening a radio or running a
+firmware image. The fixture generator synthesizes its own signal. Native
+tests compare decoded samples, packet boundaries and loss handling.
+The imported source remains Apache-2.0. See drivers/audio/NOTICE.md.
