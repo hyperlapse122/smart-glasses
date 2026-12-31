@@ -196,3 +196,15 @@ common API exposes every vendor-specific operation. Build them only on
 a provisioned Mac. Run the Swift client suite serially, including the
 snapshot and MTU checks that require the full native client. The
 Kotlin consumer loads a temporary JAR without publishing it.
+
+## 021. Keep serial board evidence distinct from simultaneous sessions
+
+The local session passed the two-lens contract and the recovery tests
+against the pinned firmware. The tools suite also checked microphone
+capture, trace advancement and general EFS transfer. Two upstream tests
+require concurrent emulators. Exclude those cases explicitly. Sequential
+reset checks cover recovery but cannot establish isolation between two
+simultaneous processes. During migration two other upstream tests started
+overlapping boards. We stopped those runs, serialized their board lifetimes
+and reran the cases. The run lock alone cannot serialize boards opened
+inside a single test.
