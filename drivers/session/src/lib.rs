@@ -901,6 +901,11 @@ impl State {
             return Ok(());
         };
         let stage = ota.transfer.stage();
+        if matches!(stage, Stage::Restarting | Stage::Complete)
+            && let Some(tracker) = &mut self.installation
+        {
+            tracker.accepted_at(self.links[0].snapshot.generation);
+        }
         if stage == Stage::Restarting {
             self.discard_ota_heartbeats();
             return Ok(());
@@ -948,9 +953,7 @@ impl State {
         let Some(ota) = self.ota.as_mut() else {
             return Ok(());
         };
-        if ota.heartbeats.remove(&id) {
-            return Ok(());
-        }
+
         if !ota.writes.remove(&id) {
             return Ok(());
         }
@@ -1874,7 +1877,7 @@ impl CompanionSession {
         if matches!(phase, LinkPhase::Idle | LinkPhase::Failed) {
             return Ok(());
         }
-        if s.owns_install(role) {
+        if s.owns_install(role) && !restarting {
             s.retry_install(&detail);
             return Ok(());
         }
@@ -2005,6 +2008,12 @@ impl CompanionSession {
                 }
                 if s.efs_writes.contains(&effect_id) {
                     return s.efs_write_finished(effect_id, error.as_deref());
+                }
+                if s.ota
+                    .as_mut()
+                    .is_some_and(|ota| ota.heartbeats.remove(&effect_id))
+                {
+                    return Ok(());
                 }
                 s.ota_write_finished(effect_id, error.as_deref())?;
                 if s.ring_write_finished(effect_id, generation, error.as_deref()) {

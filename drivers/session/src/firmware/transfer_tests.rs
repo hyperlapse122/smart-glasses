@@ -672,6 +672,13 @@ fn heartbeat_uses_the_control_characteristic_and_stops_at_completion() {
     assert!(!heartbeat[0].with_response);
     let (_, heartbeat_payload) = decode_envelope(&heartbeat[0].data, 0x80, heartbeat[0].data[2]);
     assert_eq!(heartbeat_payload, [8, 14, 16, 38, 106, 0]);
+    lens.session
+        .report_effect_result(
+            heartbeat[0].effect_id,
+            lens.generation,
+            Some("heartbeat dropped".into()),
+        )
+        .unwrap();
     lens.ack(&block, 0, START + 1);
     let end = lens.request(3);
     lens.sent(&end);
@@ -900,6 +907,10 @@ fn right_report(
 }
 
 fn finish_transfer_with_reboot(lens: &Lens, status: u8) {
+    transfer_with_hook(lens, status, || {});
+}
+
+fn transfer_with_hook(lens: &Lens, status: u8, before_end: impl FnOnce()) {
     let mut image = transfer(8);
     image.version = "2.5.1.12".into();
     lens.session
@@ -910,13 +921,33 @@ fn finish_transfer_with_reboot(lens: &Lens, status: u8) {
         .unwrap();
     lens.subscribe_ota(None);
     lens.accept(0, START);
+    let mut hook = Some(before_end);
     for index in 0..6 {
         lens.accept(1, START);
         lens.accept(2, START);
         let end = lens.request(3);
+        if index == 5 {
+            hook.take().unwrap()();
+        }
         lens.sent(&end);
         lens.ack(&end, if index == 5 { status } else { 0 }, START + 1);
     }
+}
+
+#[test]
+fn a_right_connection_opened_during_transfer_cannot_verify_the_reboot() {
+    let lens = Lens::ready(Some("Even G2_S21_L_0201"), 247, Some((true, true)));
+    transfer_with_hook(&lens, 8, || {
+        right_report(
+            &lens.session,
+            "Even G2_S21_R_0201",
+            "right",
+            Some("2.5.1.12"),
+            Some("other"),
+        );
+    });
+    lens.session.tick(START + 10001).unwrap();
+    assert_eq!(lens.session.snapshot().links[0].phase, LinkPhase::Idle);
 }
 
 #[test]
@@ -1181,7 +1212,7 @@ mod dedicated {
 
     #[test]
     fn reboot_closes_the_dedicated_link_without_sending_a_second_disconnect() {
-        for status in [8, 9] {
+        for (status, lost) in [(8, false), (9, false), (8, true), (9, true)] {
             let mut lens = install("");
             connect(&mut lens, START);
             let now = START + 2500;
@@ -1197,9 +1228,15 @@ mod dedicated {
                 lens.session.snapshot().g2_ota_phase.as_deref(),
                 Some("Restarting")
             );
-            lens.session
-                .report_disconnected(ROLE, lens.generation, Some("peer_disconnected".into()))
-                .unwrap();
+            if lost {
+                lens.session
+                    .report_transport_lost(ROLE, lens.generation, "socket lost".into(), true)
+                    .unwrap();
+            } else {
+                lens.session
+                    .report_disconnected(ROLE, lens.generation, Some("peer_disconnected".into()))
+                    .unwrap();
+            }
             assert_eq!(lens.link_phase(), LinkPhase::Idle);
             lens.session.tick(now + 9999).unwrap();
             assert!(lens.session.drain_effects().is_empty());

@@ -21,6 +21,7 @@ pub struct G2Installation {
 pub(crate) struct InstallTracker {
     target: DiscoveredDevice,
     initial_right_generation: u64,
+    accepted: bool,
     buffered: Option<SettingsReport>,
     pub(crate) result: G2Installation,
 }
@@ -33,6 +34,14 @@ struct SettingsReport {
 }
 
 impl InstallTracker {
+    // Only a connection established after final acceptance can verify a reboot.
+    pub(crate) fn accepted_at(&mut self, generation: u64) {
+        if !self.accepted {
+            self.initial_right_generation = generation;
+            self.accepted = true;
+        }
+    }
+
     pub(crate) fn new(
         target: DiscoveredDevice,
         version: String,
@@ -41,6 +50,7 @@ impl InstallTracker {
         Self {
             target,
             initial_right_generation,
+            accepted: false,
             buffered: None,
             result: G2Installation {
                 status: G2InstallationStatus::Accepted,
