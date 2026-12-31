@@ -5,7 +5,13 @@ version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 repository.workspace = true
+authors.workspace = true
+keywords.workspace = true
+categories.workspace = true
 license = "Apache-2.0"
+
+[package.metadata.docs.rs]
+all-features = true
 
 [lib]
 name = "even_sdk"
