@@ -4234,11 +4234,7 @@ impl State {
                     .map_err(|_| SdkError::InvalidInput {
                         detail: "data must be a byte array".into(),
                     })?;
-                s.efs = Some(
-                    efs_transfer::EfsUpload::new(file_type, data, path)
-                        .map_err(|detail| SdkError::InvalidInput { detail })?,
-                );
-                s.efs_pump()?;
+                s.start_efs_upload(file_type, data, path)?;
             }
             "action.glassapps.r1-health-request-daily" => {
                 let version = ring::firmware_version(value)?;
