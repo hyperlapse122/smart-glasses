@@ -1081,7 +1081,15 @@ fn sdk_requests_revalidate_cached_g2_and_r1_without_a_transport() {
             );
         }
         assert_eq!(request().read_offline().unwrap(), verified);
+        // Carry the Android source checks over to the offline loader boundary.
         if role == DeviceRole::R1 {
+            let expected = match version {
+                "2.5.0.0005" => 619_252,
+                "2.5.1.0007" => 624_852,
+                _ => panic!("unexpected release"),
+            };
+            assert_eq!(verified.application.len(), expected);
+            assert_eq!(verified.init_packet.len(), 141);
             assert!(verified.bundle.is_empty());
             assert_eq!(
                 verified.application,
@@ -1094,6 +1102,27 @@ fn sdk_requests_revalidate_cached_g2_and_r1_without_a_transport() {
         } else {
             assert!(verified.application.is_empty() && verified.init_packet.is_empty());
             assert_eq!(verified.bundle, bytes);
+            assert_eq!(verified.bundle.len(), 4_627_169);
+            let snapshots = fs::read_dir(temp.0.join("sources/g2"))
+                .unwrap()
+                .collect::<Result<Vec<_>, _>>()
+                .unwrap();
+            assert_eq!(snapshots.len(), 1);
+            let mut damaged = bytes.clone();
+            damaged[0] ^= 1;
+            fs::write(snapshots[0].path(), damaged).unwrap();
+            assert!(matches!(
+                request().read_offline(),
+                Err(board_cache::firmware::request::FirmwareRequestError::OfflineInvalid { .. })
+            ));
+            let repair = request().begin_acquisition();
+            let loader = repair.take_loader().unwrap();
+            assert!(!loader.check_cache());
+            loader.provide(bytes.clone());
+            let repaired = completed(repair.await_result()).unwrap();
+            assert!(!repaired.from_cache);
+            assert_eq!(repaired.files, verified);
+            assert_eq!(request().read_offline().unwrap(), verified);
         }
         bytes[0] ^= 1;
         assert!(handle.import_source(bytes).is_err());
