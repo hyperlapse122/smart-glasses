@@ -70,15 +70,15 @@ fn release_metadata_matches_repository_manifests() {
     let manifests = [
         (
             OfficialRelease::G2,
-            include_str!("../../board-cache/tests/data/g2-2.5.1.12.metadata.json"),
+            include_str!("data/g2-2.5.1.12.metadata.json"),
         ),
         (
             OfficialRelease::R1,
-            include_str!("../../board-cache/tests/data/r1-2.5.1.0007.metadata.json"),
+            include_str!("data/r1-2.5.1.0007.metadata.json"),
         ),
         (
             OfficialRelease::PreviousR1,
-            include_str!("../../board-cache/tests/data/r1-2.5.0.0005.metadata.json"),
+            include_str!("data/r1-2.5.0.0005.metadata.json"),
         ),
     ];
     for (release, metadata) in manifests {

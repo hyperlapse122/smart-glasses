@@ -165,6 +165,7 @@ impl FirmwareCache {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::firmware::cache::{Artifact, BytePin, Format, SourceUrl};
 
     #[test]
     fn percent_encodes_file_paths_without_changing_directory_boundaries() {
@@ -173,5 +174,54 @@ mod tests {
             "file:///private/%EA%B0%80%201/100%25%3F%23.bin"
         );
         assert!(file_uri(Path::new("relative")).is_err());
+    }
+
+    #[test]
+    fn reopen_checks_the_export_and_revalidates_members_without_repair() {
+        let root = tempfile::tempdir().unwrap();
+        let cache = FirmwareCache::new(root.path());
+        let pin = BytePin {
+            size: 3,
+            sha256: "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+        };
+        let spec = Spec {
+            version: "1.0",
+            source_url: SourceUrl::parse("https://firmware.invalid/bundle.bin").unwrap(),
+            source: pin,
+            artifacts: &[Artifact {
+                name: "bundle.bin",
+                member: "bundle.bin",
+                pin,
+            }],
+            format: Format::G2Bundle,
+        };
+        let cancel = AtomicBool::new(false);
+        let imported = cache.import(&spec, &b"abc"[..], None).unwrap();
+        let mut export = cache.verified_files(&spec, &cancel).unwrap();
+        assert_eq!(
+            cache.reopen_files(&spec, &export, &cancel).unwrap(),
+            imported
+        );
+
+        let uri = std::mem::replace(&mut export.files[0].uri, "file:///unrelated".into());
+        assert!(matches!(
+            cache.reopen_files(&spec, &export, &cancel),
+            Err(CacheError::InvalidCache("verified member metadata changed"))
+        ));
+        export.files[0].uri = uri;
+
+        let member = root
+            .path()
+            .join("verified/g2/1.0")
+            .join(pin.sha256)
+            .join("bundle.bin");
+        fs::write(&member, b"xyz").unwrap();
+        assert!(matches!(
+            cache.reopen_files(&spec, &export, &cancel),
+            Err(CacheError::Hash(name)) if name == "bundle.bin"
+        ));
+        assert_eq!(fs::read(&member).unwrap(), b"xyz");
+        assert_eq!(cache.verified_files(&spec, &cancel).unwrap(), export);
+        assert_eq!(fs::read(&member).unwrap(), b"abc");
     }
 }

@@ -1,6 +1,6 @@
-use board_cache::DeviceRole;
-use board_cache::firmware::cache::{CacheError, FirmwareCache, OfficialRelease};
-use board_cache::firmware::request::{FirmwareRequest, FirmwareRequestError};
+use even_sdk::DeviceRole;
+use even_sdk::firmware::cache::{CacheError, FirmwareCache, OfficialRelease};
+use even_sdk::firmware::request::{FirmwareRequest, FirmwareRequestError};
 use std::fs::{self, File};
 use std::future::Future;
 use std::io;
@@ -81,7 +81,7 @@ fn cache_io_errors_survive_preparation_and_prevent_download_fallback() {
 
 #[test]
 fn ensure_failure_is_preserved_without_a_hidden_second_read() {
-    use board_cache::firmware::request::FirmwareProvisionError;
+    use even_sdk::firmware::request::FirmwareProvisionError;
     let temp = TempCache::new();
     let g2 = request(
         &temp.0,
