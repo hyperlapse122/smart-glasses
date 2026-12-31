@@ -1,6 +1,6 @@
 # Swift
 
-Run `bash scripts/bindings.sh` on macOS with Rust, Swift, Kotlin, a JDK and JNA.
+Run `testing/run.sh bindings` on macOS with Rust, Swift, Kotlin, a JDK and JNA.
 The script builds the app crate and compiles this file with its generated Swift module.
 Replace `single()` with `dual()` for the two-link fixture.
 

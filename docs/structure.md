@@ -7,7 +7,7 @@ The layout follows recorders at `f71e626`.
 | crates | Common API, drivers, protocol, audio and session | One G2 session coordinates multiple bonded links. |
 | testing | Tutorial app crate, simulators, contract and host tests | The firmware workspace has its own lockfile so ordinary tests never start Renode. |
 | examples | Rust entry point and the [Swift](swift.md) and [Kotlin](kotlin.md) tutorial programs | CI extracts both native programs directly from the tutorials. Sample app screens are outside scope. |
-| bindings | Apple and Android package sources | The full session and the small app tutorial each generate their own bindings. |
+| testing/swift and testing/kotlin | Native test clients | `testing/run.sh bindings` generates both languages from one app crate. Only Rust crates are distribution units. |
 | docs | Guides, migration ledger and [historical reference](reference/README.md) | The reference retains separate licenses and original results. |
 | Toolchain | Rust 1.101.0 and Apple clang | The LC3 codec includes C sources. |
 | CI | Formatting, Clippy, documentation, repository inventory, tests, mobile builds, bindings and emulator compilation | The simulator suite runs 20 times offline after fetching dependencies. Firmware execution needs private inputs and a serialized runner. |
