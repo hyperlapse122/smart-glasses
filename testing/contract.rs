@@ -19,4 +19,17 @@ fn contract(board: impl Fixture) {
     }
     glasses.disconnect().unwrap();
     assert_eq!(glasses.board.connected(), [false, false]);
+
+    for peer in [1, 0] {
+        glasses.connect().unwrap();
+        assert_eq!(glasses.board.connected(), [true, true]);
+        glasses.board.disconnect(peer).unwrap();
+        assert_eq!(glasses.board.connected(), [peer != 0, peer != 1]);
+        glasses.disconnect().unwrap();
+        assert_eq!(glasses.board.connected(), [false, false]);
+    }
+    glasses.connect().unwrap();
+    assert_eq!(glasses.board.connected(), [true, true]);
+    glasses.disconnect().unwrap();
+    assert_eq!(glasses.board.connected(), [false, false]);
 }

@@ -98,18 +98,20 @@ impl Ble for Hardware {
         Ok(self.tap.take())
     }
     fn disconnect(&mut self, peer: u8) -> Result<(), Error> {
-        self.phone.session.disconnect(ROLES[peer as usize]).unwrap();
+        let role = ROLES[usize::from(peer)];
+        self.phone.session.disconnect(role).unwrap();
         self.phone.dispatch();
-        if peer == 0 {
-            assert!(
-                self.phone
-                    .session
-                    .snapshot()
-                    .links
-                    .iter()
-                    .all(|l| l.phase == LinkPhase::Idle)
-            );
-            assert!(self.phone.connections.is_empty())
+        let state = self.phone.session.snapshot();
+        assert!(
+            state
+                .links
+                .iter()
+                .any(|link| link.role == role && link.phase == LinkPhase::Idle)
+        );
+        assert!(!self.phone.connections.contains_key(&role));
+        if !self.connected().contains(&true) {
+            assert!(state.links.iter().all(|link| link.phase == LinkPhase::Idle));
+            assert!(self.phone.connections.is_empty());
         }
         Ok(())
     }

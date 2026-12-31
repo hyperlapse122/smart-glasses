@@ -17,6 +17,17 @@ fn dual_lens_contract() {
     contract(Board::default())
 }
 #[test]
+fn release_rejects_unknown_and_unused_peers() {
+    let mut board = Board::default();
+    for peer in [0, 1, 2, u8::MAX] {
+        assert_eq!(board.disconnect(peer), Err(Error::Unsupported));
+    }
+    board.connect(0, true, 0x5402).unwrap();
+    assert_eq!(board.disconnect(1), Err(Error::Unsupported));
+    assert_eq!(board.links(), [true, false]);
+}
+
+#[test]
 fn unsupported_and_isolated() {
     let mut a = Driver::new(Board::default());
     let mut b = Driver::new(Board::default());
