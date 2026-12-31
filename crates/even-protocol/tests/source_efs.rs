@@ -221,3 +221,51 @@ fn app_list_preserves_legacy_tuple_bytes_and_object_values() {
         json!([])
     );
 }
+
+#[test]
+fn notification_fields_preserve_controls_and_full_width_integers() {
+    let controls = (0..=31).map(char::from).collect::<String>();
+    let payload = wire::notification_file_json(
+        i64::MIN,
+        &controls,
+        "中文",
+        &controls,
+        i64::MAX,
+        Some(""),
+        "Emoji 🌍",
+        "",
+        -1,
+        None,
+    );
+    assert!(!payload.chars().any(char::is_control));
+    assert!(payload.contains(&wire::json_quote(&controls)));
+    let file = wire::parse_notification_json(payload).unwrap();
+    assert_eq!(
+        file,
+        json!({
+            "msg_id":i64::MIN, "app_identifier":controls, "title":"中文", "message":controls,
+            "time_s":i64::MAX, "date":"", "display_name":"Emoji 🌍", "subtitle":"", "action":-1
+        })
+    );
+}
+
+#[test]
+fn notification_parser_distinguishes_absent_and_null_envelopes() {
+    for value in [
+        Value::Null,
+        json!([1, 2]),
+        json!({"message":"hi"}),
+        json!(true),
+    ] {
+        let wrapped = json!({"android_notification":value, "ignored":true});
+        assert_eq!(
+            wire::parse_notification_json(wrapped.to_string()).unwrap(),
+            value
+        );
+        assert_eq!(
+            wire::parse_notification_json(value.to_string()).unwrap(),
+            value
+        );
+    }
+    assert!(wire::parse_notification_json(b"{").is_err());
+}
