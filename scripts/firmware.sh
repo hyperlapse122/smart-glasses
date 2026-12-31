@@ -56,6 +56,11 @@ with p.open('a') as f:
  for name,path in [('smart-glasses','smart-glasses'),('g2-driver','drivers/g2')]:
   print(name+' = { path = "' + str(Path('../..').resolve()/path) + '" }',file=f)
  print('sha2.workspace = true',file=f)
+if suite == 'updates':
+    # Use one type identity for OtaAck in the board and local host.
+    with Path('Cargo.toml').open('a') as manifest:
+        print('\n[patch."https://github.com/hyperlapse122/even-realities.git"]', file=manifest)
+        print('even-protocol = { path = "crates/even-protocol" }', file=manifest)
 if suite in ('live', 'tools', 'contract', 'updates'):
     p = Path('crates/even-testing/Cargo.toml')
     local = Path('../../drivers/session').resolve()
