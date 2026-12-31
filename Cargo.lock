@@ -460,6 +460,23 @@ dependencies = [
 ]
 
 [[package]]
+name = "glasses-session"
+version = "0.1.0"
+dependencies = [
+ "base64",
+ "even-protocol",
+ "flate2",
+ "futures-channel",
+ "g2-audio",
+ "png",
+ "regex-lite",
+ "serde",
+ "serde_json",
+ "thiserror",
+ "uniffi",
+]
+
+[[package]]
 name = "glob"
 version = "0.3.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
