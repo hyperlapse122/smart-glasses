@@ -36,3 +36,12 @@ tracking. A packet can be decoded without opening a radio or running a
 firmware image. The fixture generator synthesizes its own signal. Native
 tests compare decoded samples, packet boundaries and loss handling.
 The imported source remains Apache-2.0. See drivers/audio/NOTICE.md.
+
+## 004. Replay a second touch only after the first is consumed
+
+The original simulator returned Unsupported on the second click. The shared
+test ran against the G2 firmware before changing the simulator and observed
+two distinct click cycles on one page. Each cycle requires a fresh UART
+event, a BLE notification and an empty poll after the tap. A third click or
+a second click while one is pending remains unsupported. The tutorial still
+schedules one click. No public type or driver method changed.

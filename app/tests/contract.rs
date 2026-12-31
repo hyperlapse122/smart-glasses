@@ -119,6 +119,8 @@ fn unverified_repetitions_fail() {
     assert_eq!(d.show("Hello"), Err(Error::Unsupported));
     d.board.tap_and_advance();
     assert_eq!(d.poll().unwrap(), Some(Input::Tap));
+    d.board.tap_and_advance();
+    assert_eq!(d.poll().unwrap(), Some(Input::Tap));
     assert_eq!(d.board.click(), Err(Error::Unsupported));
     d.disconnect().unwrap();
     assert_eq!(d.poll(), Err(Error::InvalidState));

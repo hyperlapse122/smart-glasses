@@ -12,9 +12,11 @@ fn contract(board: impl Fixture) {
     glasses.show("Hello").unwrap();
     assert!(glasses.board.page_visible());
     assert_eq!(glasses.poll().unwrap(), None);
-    glasses.board.tap_and_advance();
-    assert_eq!(glasses.poll().unwrap(), Some(Input::Tap));
-    assert_eq!(glasses.poll().unwrap(), None);
+    for _ in 0..2 {
+        glasses.board.tap_and_advance();
+        assert_eq!(glasses.poll().unwrap(), Some(Input::Tap));
+        assert_eq!(glasses.poll().unwrap(), None);
+    }
     glasses.disconnect().unwrap();
     assert_eq!(glasses.board.connected(), [false, false]);
 }
