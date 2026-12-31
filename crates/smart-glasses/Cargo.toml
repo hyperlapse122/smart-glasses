@@ -2,6 +2,14 @@
 name = "smart-glasses"
 version.workspace = true
 edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
 license.workspace = true
-publish = false
+
+[features]
+even = ["dep:smart-glasses-even"]
+uniffi = ["smart-glasses-core/uniffi", "smart-glasses-even?/uniffi"]
+
 [dependencies]
+smart-glasses-core.workspace = true
+smart-glasses-even = { workspace = true, optional = true }

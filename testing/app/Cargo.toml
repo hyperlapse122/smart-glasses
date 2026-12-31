@@ -1,29 +1,3 @@
 [workspace]
 resolver = "3"
-
-[package]
-name = "glasses-app"
-version = "0.1.0"
-edition = "2024"
-license = "MIT"
-publish = false
-[dependencies]
-toy-driver = { path = "../toy-driver" }
-smart-glasses = { path = "../../crates/smart-glasses" }
-g2-driver = { path = "../../crates/g2" }
-g2-simulator = { path = "../g2-simulator", optional = true }
-uniffi = "=0.33.0"
-thiserror = "2"
-[lib]
-crate-type = ["lib", "cdylib"]
-[features]
-default = ["simulator"]
-simulator = ["dep:g2-simulator"]
-bindgen = ["uniffi/cli"]
-[[bin]]
-name = "bindgen"
-required-features = ["bindgen"]
-
-[[example]]
-name = "hello"
-path = "../../examples/hello.rs"
+members = ["consumer", "unrelated"]

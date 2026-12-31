@@ -3,7 +3,7 @@
 //! R1 DFU facts follow `knowledge/docs/protocols/firmware-ota.md` chapter 5:
 //! - service 0000FE59-0000-1000-8000-00805F9B34FB
 //! - control 8EC90001-..., packet 8EC90002-..., buttonless 8EC90003-...
-//! - 20-byte packet slices; response [0x60][op][status][payload...], success 0x01
+//! - 20-byte packet slices; response `[0x60][op][status][payload...]`, success 0x01
 //! - opcodes CREATE 0x01, SET_PRN 0x02, CALC_CRC 0x03, EXECUTE 0x04,
 //!   REQUEST_RECEIPT 0x05, SELECT 0x06
 //! - standard CRC-32 (IEEE) over object bytes from 0.

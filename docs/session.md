@@ -7,7 +7,7 @@ by the example.
 
 ```toml
 [dependencies]
-even_sdk = { package = "glasses-session", path = "crates/session" }
+even_sdk = { package = "smart-glasses-even-session", path = "crates/session" }
 ```
 
 Adjust the relative path from your manifest. The package is unpublished.
@@ -37,7 +37,7 @@ fn main() -> Result<(), SdkError> {
 }
 ```
 
-Run `cargo run -p glasses-session --example scan` to check the example.
+Run `cargo run -p smart-glasses-even-session --example scan` to check the example.
 Replace the sample timestamp with Unix seconds and the local UTC offset
 in minutes. Feed monotonic milliseconds to tick and receive_notification.
 Schedule the next wakeup from next_deadline_ms. Drain effects after each

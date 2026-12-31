@@ -6,4 +6,4 @@ license.workspace = true
 publish = false
 
 [dependencies]
-smart-glasses.workspace = true
+smart-glasses-core.workspace = true

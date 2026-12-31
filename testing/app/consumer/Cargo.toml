@@ -1,0 +1,29 @@
+[package]
+name = "glasses-app"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["lib", "cdylib"]
+
+[[bin]]
+name = "uniffi-bindgen"
+required-features = ["bindgen"]
+
+[[example]]
+name = "hello"
+path = "../../../examples/hello.rs"
+
+[features]
+bindgen = ["uniffi/cli"]
+
+[dependencies]
+g2-simulator = { path = "../../g2-simulator" }
+smart-glasses = { path = "../../../crates/smart-glasses", features = ["even", "uniffi"] }
+thiserror = "2"
+toy-driver = { path = "../../toy-driver" }
+toy-simulator = { path = "../../toy-simulator" }
+uniffi = "=0.33.0"
+unrelated = { path = "../unrelated" }
