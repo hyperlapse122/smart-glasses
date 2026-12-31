@@ -26,6 +26,7 @@ crates/even-emulator-cli/src/main.rs	even-realities@09bc6bb:crates/even-emulator
 crates/even-emulator-cli/src/server.rs	even-realities@09bc6bb:crates/even-emulator-cli/src/server.rs	copied	Unmodified source.
 crates/even-emulator-cli/src/test_cmd.rs	even-realities@09bc6bb:crates/even-emulator-cli/src/test_cmd.rs	copied	Unmodified source.
 crates/even-emulator-cli/tests/cli.rs	even-realities@09bc6bb:crates/even-emulator-cli/tests/cli.rs	adapted	Keep the bundled-schema doctor test and omit the app-derived variant
+crates/even-emulator-cli/tests/reference.rs	even-realities@09bc6bb:scripts/emulator/verify.sh	replacement	Test the local CLI with the bundled schema, supplied releases and all six scenarios
 crates/even-emulator-core/Cargo.toml	even-realities@09bc6bb:crates/even-emulator-core/Cargo.toml	adapted	Inherit the relocated protocol dependency
 crates/even-emulator-core/fonts/LICENSES/ark-pixel/OFL.txt	even-realities@09bc6bb:crates/even-emulator-core/fonts/LICENSES/ark-pixel/OFL.txt	copied	Unmodified source.
 crates/even-emulator-core/fonts/LICENSES/cubic-11/OFL.txt	even-realities@09bc6bb:crates/even-emulator-core/fonts/LICENSES/cubic-11/OFL.txt	copied	Unmodified source.

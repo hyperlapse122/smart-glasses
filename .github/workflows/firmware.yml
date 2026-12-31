@@ -22,6 +22,7 @@ jobs:
       - run: bash scripts/firmware.sh bridge
       - run: bash scripts/firmware.sh gatt
       - run: bash scripts/firmware.sh live
+      - run: bash scripts/firmware.sh scenarios
       - run: bash scripts/firmware.sh tools
       - run: bash scripts/native-reference.sh run apple-host
       - run: bash scripts/native-reference.sh run android-host
