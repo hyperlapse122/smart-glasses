@@ -112,3 +112,12 @@ test. Serial libtest execution cannot prevent that. The first run was
 stopped and does not count. The local replacement checks two resets and
 UART capture clearing on one board. Cross-session isolation and the
 parallel benchmark remain unverified.
+
+## 013. Verify source imports before activating the session
+
+The host session and its feature modules refer to one another. Stage
+unchanged groups separately and check them byte for byte against the
+revision Cargo already fetched. Keep using the reference session for
+integration tests until all modules compile together. Only the local
+test run can move a feature to ported. Remove a path from the verbatim
+list when adapting it and cover the change with a regression test.
