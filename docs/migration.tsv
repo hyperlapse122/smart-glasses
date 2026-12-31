@@ -362,3 +362,89 @@ sdk/traffic.rs:6	ported	drivers/control/src/traffic.rs	drivers/control/tests/tra
 sdk/traffic.rs:91	ported	drivers/control/src/traffic.rs	drivers/control/tests/traffic.rs	cargo test -p glasses-control
 sdk/traffic.rs:114	ported	drivers/control/src/traffic.rs	drivers/control/tests/traffic.rs	cargo test -p glasses-control
 sdk/traffic.rs:151	ported	drivers/control/src/traffic.rs	drivers/control/tests/traffic.rs	cargo test -p glasses-control
+firmware-tests/crates/even-testing/tests/gomore_demo_source.rs:38	ported	drivers/r1/tests/gomore_demo_source.rs	drivers/r1/tests/gomore_demo_source.rs	source_offline_demo_is_explicit_deterministic_and_usable
+firmware-tests/crates/even-testing/tests/gomore_demo_source.rs:74	ported	drivers/r1/tests/gomore_demo_source.rs	drivers/r1/tests/gomore_demo_source.rs	source_raw_merges_measurements_but_not_ack
+firmware-tests/crates/even-testing/tests/gomore_demo_source.rs:126	ported	drivers/r1/tests/gomore_demo_source.rs	drivers/r1/tests/gomore_demo_source.rs	source_offsets_control_demo_dates_and_sport_times
+firmware-tests/crates/even-testing/tests/gomore_demo_source.rs:140	ported	drivers/r1/tests/gomore_demo_source.rs	drivers/r1/tests/gomore_demo_source.rs	source_series_order_is_by_epoch_across_year_boundary
+firmware-tests/crates/even-testing/tests/gomore_demo_source.rs:161	ported	drivers/r1/tests/gomore_demo_source.rs	drivers/r1/tests/gomore_demo_source.rs	source_wire_temperature_scale_merges_into_demo
+firmware-tests/crates/even-testing/tests/gomore_demo_source.rs:183	ported	drivers/r1/tests/gomore_demo_source.rs	drivers/r1/tests/gomore_demo_source.rs	legacy_bigint_epochs_keep_raw_values_without_unsafe_date_conversion
+firmware-tests/crates/even-testing/tests/gomore_demo_source.rs:286	ported	drivers/r1/tests/gomore_demo_source.rs	drivers/r1/tests/gomore_demo_source.rs	source_ready_json_repeats_the_demo_values
+firmware-tests/crates/even-testing/tests/gomore_demo_source.rs:308	ported	drivers/r1/tests/gomore_demo_source.rs	drivers/r1/tests/gomore_demo_source.rs	source_ready_json_escapes_and_rounds_sleep_nights
+firmware-tests/crates/even-testing/tests/gomore_demo_source.rs:336	ported	drivers/r1/tests/gomore_demo_source.rs	drivers/r1/tests/gomore_demo_source.rs	synthetic_ready_json_exposes_all_source_metrics_without_raw_hex
+firmware-tests/crates/even-testing/tests/gomore_demo_source.rs:362	ported	drivers/r1/tests/gomore_demo_source.rs	drivers/r1/tests/gomore_demo_source.rs	source_ack_with_measurement_changes_demo_output
+firmware-tests/crates/even-testing/tests/gomore_demo_source.rs:392	ported	drivers/r1/tests/gomore_demo_source.rs	drivers/r1/tests/gomore_demo_source.rs	source_ready_json_leaves_unmeasured_values_unknown
+firmware-tests/crates/even-testing/tests/gomore_frame_source.rs:19	ported	drivers/r1/tests/gomore_frame_source.rs	drivers/r1/tests/gomore_frame_source.rs	activity_daily_totals_and_signed_fields
+firmware-tests/crates/even-testing/tests/gomore_frame_source.rs:47	ported	drivers/r1/tests/gomore_frame_source.rs	drivers/r1/tests/gomore_frame_source.rs	narrow_and_wide_daily_common_layouts
+firmware-tests/crates/even-testing/tests/gomore_frame_source.rs:91	ported	drivers/r1/tests/gomore_frame_source.rs	drivers/r1/tests/gomore_frame_source.rs	all_day_activity_and_common_daily_min_max
+firmware-tests/crates/even-testing/tests/gomore_frame_source.rs:119	ported	drivers/r1/tests/gomore_frame_source.rs	drivers/r1/tests/gomore_frame_source.rs	signed_points_include_temperatures_hrv_and_spo2
+firmware-tests/crates/even-testing/tests/gomore_frame_source.rs:147	ported	drivers/r1/tests/gomore_frame_source.rs	drivers/r1/tests/gomore_frame_source.rs	truncated_payloads_and_ack_are_never_fabricated
+firmware-tests/crates/even-testing/tests/gomore_frame_source.rs:167	ported	drivers/r1/tests/gomore_frame_source.rs	drivers/r1/tests/gomore_frame_source.rs	sleep_stages_and_nested_period_series
+firmware-tests/crates/even-testing/tests/gomore_frame_source.rs:225	ported	drivers/r1/tests/gomore_frame_source.rs	drivers/r1/tests/gomore_frame_source.rs	unsigned_sleep_and_signed_point_timestamps
+firmware-tests/crates/even-testing/tests/gomore_frame_source.rs:240	ported	drivers/r1/tests/gomore_frame_source.rs	drivers/r1/tests/gomore_frame_source.rs	adversarial_sleep_and_daily_are_bounded_and_keep_hex
+firmware-tests/crates/even-testing/tests/gomore_frame_source.rs:248	ported	drivers/r1/tests/gomore_frame_source.rs	drivers/r1/tests/gomore_frame_source.rs	unknown_module_remains_an_observable_raw_frame
+firmware-tests/crates/even-testing/tests/gomore_frame_source.rs:257	ported	drivers/r1/tests/gomore_frame_source.rs	drivers/r1/tests/gomore_frame_source.rs	frame_time_uses_explicit_time_zone_and_floor_seconds
+firmware-tests/crates/even-testing/tests/gomore_source_raw.rs:21	ported	drivers/r1/tests/gomore_source_raw.rs	drivers/r1/tests/gomore_source_raw.rs	restored_count_is_available_before_load_and_ignores_invalid_rows
+firmware-tests/crates/even-testing/tests/gomore_source_raw.rs:35	ported	drivers/r1/tests/gomore_source_raw.rs	drivers/r1/tests/gomore_source_raw.rs	source_raw_store_survives_reopen_sanitizes_exports_and_clears
+firmware-tests/crates/even-testing/tests/gomore_source_raw.rs:68	ported	drivers/r1/tests/gomore_source_raw.rs	drivers/r1/tests/gomore_source_raw.rs	source_full_int64_timestamps_are_preserved_without_json_number_rounding
+firmware-tests/crates/even-testing/tests/gomore_source_raw.rs:117	ported	drivers/r1/tests/gomore_source_raw.rs	drivers/r1/tests/gomore_source_raw.rs	observed_values_preserve_missing_measurements_and_order_by_sensor_time
+firmware-tests/crates/even-testing/tests/gomore_source_raw.rs:205	ported	drivers/r1/tests/gomore_source_raw.rs	drivers/r1/tests/gomore_source_raw.rs	ready_json_escapes_control_characters_and_rejects_non_finite_decimals
+firmware-tests/crates/even-testing/tests/gomore_source_raw.rs:231	ported	drivers/r1/tests/gomore_source_raw.rs	drivers/r1/tests/gomore_source_raw.rs	observed_ready_json_formats_jvm_integer_and_decimal_boundaries
+sdk/firmware/installation.rs:6	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+sdk/firmware/installation.rs:14	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+sdk/firmware/report.rs:8	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+sdk/firmware/report.rs:144	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+sdk/firmware/report.rs:167	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+sdk/lib.rs:81	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+sdk/lib.rs:3012	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+sdk/lib.rs:3059	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+sdk/lib.rs:3074	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+sdk/lib.rs:3098	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+sdk/lib.rs:31	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+sdk/lib.rs:3090	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+actions/action.glassapps.g2-firmware-update-latest	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+actions/action.glassapps.r1-firmware-update-latest	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:272	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:319	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:371	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:390	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:411	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:447	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:483	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:500	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:522	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:562	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:574	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:589	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:607	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:625	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:647	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:665	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:691	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:705	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:719	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:757	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:798	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:923	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:957	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:987	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:1030	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:1077	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:1183	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:1212	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:1225	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:1241	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:1263	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:1300	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:1331	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:1349	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:1367	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:1383	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:1409	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:1456	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+firmware-tests/crates/even-sdk/src/firmware/transfer_tests.rs:1496	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+firmware-tests/crates/even-sdk/tests/firmware_owners_r1_entry.rs:35	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+firmware-tests/crates/even-sdk/tests/firmware_owners_r1_entry.rs:74	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+firmware-tests/crates/even-sdk/tests/firmware_owners_r1_entry.rs:140	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+firmware-tests/crates/even-sdk/tests/firmware_owners_r1_entry.rs:169	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+firmware-tests/crates/even-sdk/tests/firmware_owners_r1_entry.rs:185	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.
+firmware-tests/crates/even-sdk/tests/firmware_owners_r1_entry.rs:215	excluded			Device updater only. The library does not install images, enter the bootloader or track an installation.

@@ -97,3 +97,10 @@ leaves scope. The runner continues after a failed target and returns a
 failure if any target failed. Ignored benchmarks and capture jobs do not
 count as passing. These tests validate the board harness. They cannot
 establish simulator parity without a shared contract.
+
+## 011. Keep installation separate from board provisioning
+
+The updater exclusion covers device installation, bootloader entry,
+transfer retry logic and reporting installation outcomes. It does not
+cover reading a version, provisioning a board for a test, general file
+transfer, or validating the local cache. Track those independently.
