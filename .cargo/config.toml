@@ -1,0 +1,5 @@
+# Use Apple clang to compile the LC3 codec for Apple targets.
+[env]
+CC_aarch64_apple_darwin = "/usr/bin/cc"
+CC_aarch64_apple_ios = "/usr/bin/cc"
+CC_aarch64_apple_ios_sim = "/usr/bin/cc"

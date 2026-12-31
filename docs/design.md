@@ -26,10 +26,8 @@ The simulator accepts one page request and two sequential clicks. It does
 not emulate the handshake, radio timing or OS bonding. The 500 ms advance is
 a test window, not a measured latency. Other text fails with Unsupported.
 
-Run `bash scripts/shared-ble.sh` with a sibling recorders checkout (tested at
-583bfbee63e0fecb2dedc5662e0df3b10683df06187d6f4ddfd9155d2cf7034e).
-One radio can back both adapters. The probe implements the real Peripheral
-trait and routes writes only. Its other operations are stubs. GattProfile
+The interoperability probe at commit d3da5b2 exercised writes through a single
+radio adapter shared with recorders. It stubbed the other operations. GattProfile
 selects one write and notify pair and receive drops the characteristic.
 Keep the existing recorder adapter. For direct reuse, propose a lower-level
 platform trait with full service and characteristic UUIDs, tagged notifications,
