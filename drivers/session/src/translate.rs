@@ -244,6 +244,7 @@ impl State {
             );
         if self.links[0].snapshot.phase != LinkPhase::Ready
             || (self.links[0].pending.is_some() && !replacing)
+            || self.ota.is_some()
             || self.efs.is_some()
         {
             return Err(SdkError::InvalidState {

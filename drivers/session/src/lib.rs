@@ -17,6 +17,7 @@ mod deadline;
 pub mod device_settings;
 pub mod efs_transfer;
 pub mod even_ai;
+pub mod firmware;
 mod g2_device_auth;
 mod glass_apps;
 pub mod gomore;
@@ -27,6 +28,7 @@ pub mod mock;
 pub mod navigation;
 mod notes;
 mod notifications;
+pub mod r1_dfu;
 mod redaction;
 mod ring;
 mod session_diagnostics;
@@ -73,6 +75,16 @@ pub fn validate_raw_characteristic(role: DeviceRole, characteristic: String) -> 
         })
 }
 
+/// A write request carries an ordered group of complete frames, each of
+/// which must fit the MTU negotiated on the underlying GATT link.
+#[uniffi::export]
+pub fn validate_g2_ota_block(data: Vec<u8>, mtu: u16) -> bool {
+    even_protocol::g2::ota::ota_block_frame_size(&data)
+        .is_some_and(|size| size + 3 <= usize::from(mtu))
+}
+
+const G2_OTA_WRITE: &str = "00002760-08c2-11e1-9073-0e8ac72e0001";
+const G2_OTA_NOTIFY: &str = "00002760-08c2-11e1-9073-0e8ac72e0002";
 const G2_WRITE: &str = "00002760-08c2-11e1-9073-0e8ac72e5401";
 const G2_NOTIFY: &str = "00002760-08c2-11e1-9073-0e8ac72e5402";
 const G2_FILE_NOTIFY: &str = "00002760-08c2-11e1-9073-0e8ac72e7402";
@@ -180,6 +192,11 @@ pub struct TransportEffect {
     pub characteristic: String,
     pub data: Vec<u8>,
     pub with_response: bool,
+    /// True only for a negotiated bridge batch on the G2 OTA characteristic.
+    pub ota_block: bool,
+    /// A dedicated firmware connect, or a disconnect that must report
+    /// release before the dedicated connection can start.
+    pub firmware_profile: bool,
     pub generation: u64,
 }
 #[derive(Debug, Clone, uniffi::Record)]
@@ -235,6 +252,12 @@ pub struct SessionSnapshot {
     pub hub_error: Option<String>,
     pub notification_id: Option<i64>,
     pub notification_status: String,
+    pub g2_ota_phase: Option<String>,
+    pub g2_installation: Option<firmware::G2Installation>,
+    pub g2_ota_component: u32,
+    pub g2_ota_component_count: u32,
+    pub g2_ota_offset: u64,
+    pub g2_ota_error: Option<String>,
     pub error: Option<String>,
 }
 #[derive(Debug, Clone, uniffi::Record)]
@@ -319,6 +342,8 @@ struct Link {
     setup_settings_retried: bool,
     subscription_step: u8,
     verified_device: Option<DiscoveredDevice>,
+    ota_supported: Option<bool>,
+    ota_batch: bool,
     ignored_notifications: u64,
     discovered_gatt: Option<(u64, Vec<DiscoveredGattService>)>,
 }
@@ -346,6 +371,8 @@ impl Link {
             setup_settings_retried: false,
             subscription_step: 0,
             verified_device: None,
+            ota_supported: None,
+            ota_batch: false,
             ignored_notifications: 0,
             discovered_gatt: None,
         }
@@ -363,6 +390,8 @@ impl Link {
         self.auth_attempts = 0;
         self.subscription_step = 0;
         self.reassembler.clear();
+        self.ota_supported = None;
+        self.ota_batch = false;
         self.discovered_gatt = None;
     }
 
@@ -424,6 +453,62 @@ impl RetryWait {
         now.saturating_sub(*started) >= self.delay
     }
 }
+#[derive(Clone, Debug)]
+struct OtaProgress {
+    stage: firmware::Stage,
+    progress: (usize, usize, usize),
+    error: Option<String>,
+}
+impl OtaProgress {
+    fn of(transfer: &firmware::G2OtaTransfer) -> Self {
+        Self {
+            stage: transfer.stage(),
+            progress: transfer.progress(),
+            error: transfer.error().map(String::from),
+        }
+    }
+}
+
+struct OtaSession {
+    dedicated: Option<firmware::dedicated::DedicatedLink>,
+    role: DeviceRole,
+    transfer: firmware::G2OtaTransfer,
+    subscribed: bool,
+    writes: HashSet<u64>,
+    write_deadline: Option<u64>,
+    buffered: Vec<(even_protocol::g2::ota::OtaAck, u64)>,
+    heartbeats: HashSet<u64>,
+    last_heartbeat: Option<i64>,
+}
+impl OtaSession {
+    fn new(role: DeviceRole, transfer: firmware::G2OtaTransfer) -> Self {
+        Self {
+            dedicated: None,
+            role,
+            transfer,
+            subscribed: false,
+            writes: HashSet::new(),
+            write_deadline: None,
+            buffered: vec![],
+            last_heartbeat: None,
+            heartbeats: HashSet::new(),
+        }
+    }
+
+    fn acknowledge(&mut self, ack: &even_protocol::g2::ota::OtaAck, now: u64) {
+        // The source installer matches only the opcode on a dedicated connection.
+        // Shared links also require a sequence match to isolate unrelated traffic.
+        self.transfer.match_ack(ack, now, self.dedicated.is_none());
+    }
+}
+impl std::fmt::Debug for OtaSession {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("OtaSession")
+            .field("role", &self.role)
+            .field("stage", &self.transfer.stage())
+            .finish()
+    }
+}
 #[derive(Debug)]
 struct State {
     scanning: bool,
@@ -458,6 +543,9 @@ struct State {
     efs_writes: HashSet<u64>,
     efs_buffer: Vec<(u8, Vec<u8>)>,
     efs_since: Option<i64>,
+    ota: Option<OtaSession>,
+    ota_result: Option<OtaProgress>,
+    installation: Option<firmware::InstallTracker>,
     now_clock: Option<i64>,
     follow_up: bool,
     wall_clock_anchor: Option<i64>,
@@ -514,6 +602,9 @@ impl Default for State {
             efs_writes: HashSet::new(),
             efs_buffer: Vec::new(),
             efs_since: None,
+            ota: None,
+            ota_result: None,
+            installation: None,
             now_clock: None,
             follow_up: false,
             wall_clock_anchor: None,
@@ -623,6 +714,9 @@ impl State {
             characteristic: characteristic.into(),
             data,
             with_response: false,
+            ota_block: false,
+            firmware_profile: kind == EffectKind::Connect
+                && role.is_some_and(|r| self.owns_install(r)),
             generation,
         });
     }
@@ -640,10 +734,17 @@ impl State {
         }
     }
     fn release_role(&mut self, role: DeviceRole) {
+        // A dedicated installation has independent cancellation.
+        if self.owns_install(role) {
+            return;
+        }
         let i = State::index(role);
         if self.links[i].snapshot.phase != LinkPhase::Idle {
             self.clear_link_error(role);
             self.reset_glass_services(role);
+            if self.ota.as_ref().is_some_and(|o| o.role == role) {
+                self.cancel_ota();
+            }
             self.discard_role_work(role);
             self.operations.reset(role);
             self.push_effect(EffectKind::Disconnect, Some(role), "", vec![]);
@@ -694,7 +795,185 @@ impl State {
         if self.clock_set && self.wall_clock_anchor.is_none() {
             self.wall_clock_anchor = Some(now);
         }
+        if self.now_clock.is_none()
+            && let Some(ota) = self.ota.as_mut()
+        {
+            let epoch = now.max(0) as u64;
+            ota.transfer.rebase_clock(epoch);
+            if let Some(link) = &mut ota.dedicated
+                && let firmware::dedicated::Setup::Settling(due) = &mut link.setup
+            {
+                *due = due.saturating_add(epoch);
+            }
+            if let Some(deadline) = &mut ota.write_deadline {
+                *deadline = deadline.saturating_add(epoch);
+            }
+        }
         self.now_clock = Some(now);
+    }
+    fn clock(&self) -> u64 {
+        self.now_clock.unwrap_or(0).max(0) as u64
+    }
+    fn discard_ota_heartbeats(&mut self) {
+        if let Some(ota) = self.ota.as_mut() {
+            self.effects
+                .retain(|effect| !ota.heartbeats.contains(&effect.effect_id));
+            for id in ota.heartbeats.drain() {
+                self.pending_writes.remove(&id);
+            }
+        }
+    }
+    fn ota_restarting(&self, role: DeviceRole) -> bool {
+        self.ota
+            .as_ref()
+            .is_some_and(|o| o.role == role && o.transfer.stage() == firmware::Stage::Restarting)
+    }
+    fn cancel_ota(&mut self) {
+        if let Some(ota) = self.ota.as_mut() {
+            ota.transfer.cancel();
+            self.end_ota(None);
+        }
+    }
+    fn end_ota(&mut self, reason: Option<&str>) {
+        self.discard_ota_heartbeats();
+        if let Some(mut ota) = self.ota.take() {
+            if let Some(detail) = reason {
+                ota.transfer.abort(detail);
+            }
+            self.effects.retain(|e| {
+                !(e.role == Some(ota.role)
+                    && matches!(e.characteristic.as_str(), G2_OTA_WRITE | G2_OTA_NOTIFY))
+            });
+            self.pending_writes.retain(|id, _| !ota.writes.contains(id));
+            if ota.dedicated.is_some() {
+                self.release_role(ota.role);
+            }
+            if ota.transfer.stage() != firmware::Stage::Complete {
+                self.installation = None;
+            } else {
+                self.finish_installation();
+            }
+            let end = OtaProgress::of(&ota.transfer);
+            self.ota_result = Some(end.clone());
+            self.report_g2_end(ota.role, &end, &ota.transfer.version);
+        }
+    }
+
+    fn start_ota(&mut self, role: DeviceRole, transfer: firmware::G2OtaTransfer) -> Result<()> {
+        self.check_g2_update_idle()?;
+        if role == DeviceRole::R1
+            || self.links[Self::index(role)].snapshot.phase != LinkPhase::Ready
+        {
+            return Err(SdkError::InvalidState {
+                detail: "target G2 lens is not ready".into(),
+            });
+        }
+        let link = &self.links[Self::index(role)];
+        let Some(target) = link.verified_device.clone() else {
+            return Err(SdkError::InvalidInput {
+                detail: "G2 OTA requires a matching advertised lens side".into(),
+            });
+        };
+        if link.ota_supported == Some(false) {
+            return Err(SdkError::InvalidState {
+                detail: "G2 OTA service unavailable".into(),
+            });
+        }
+        if link.snapshot.mtu < 243 {
+            return Err(SdkError::InvalidState {
+                detail: "G2 OTA requires an ATT MTU of at least 243".into(),
+            });
+        }
+        self.ota_result = None;
+        self.installation = Some(firmware::InstallTracker::new(
+            target,
+            transfer.version.clone(),
+            self.links[0].snapshot.generation,
+        ));
+        self.ota = Some(OtaSession::new(role, transfer));
+        self.push_effect(EffectKind::Subscribe, Some(role), G2_OTA_NOTIFY, Vec::new());
+        Ok(())
+    }
+    fn ota_pump(&mut self, now: u64) -> Result<()> {
+        self.advance_install(now);
+        use firmware::Stage;
+        let Some(ota) = self.ota.as_mut() else {
+            return Ok(());
+        };
+        let stage = ota.transfer.stage();
+        if matches!(stage, Stage::Restarting | Stage::Complete)
+            && let Some(tracker) = &mut self.installation
+        {
+            tracker.accepted_at(self.links[0].snapshot.generation);
+        }
+        if stage == Stage::Restarting {
+            self.discard_ota_heartbeats();
+            return Ok(());
+        }
+        if stage == Stage::Failed {
+            self.end_ota(None);
+            return Ok(());
+        }
+        if matches!(stage, Stage::Complete | Stage::Cancelled) {
+            self.end_ota(None);
+            return Ok(());
+        }
+        if !ota.subscribed || !ota.writes.is_empty() {
+            return Ok(());
+        }
+        let role = ota.role;
+        let Some(batch) = ota.transfer.poll(now) else {
+            return Ok(());
+        };
+        ota.write_deadline = Some(now.saturating_add(batch.timeout_ms));
+        let link = &self.links[Self::index(role)];
+        if batch
+            .frames
+            .iter()
+            .any(|frame| frame.len() + 3 > usize::from(link.snapshot.mtu))
+        {
+            self.end_ota(Some("G2 OTA frame exceeds negotiated ATT MTU"));
+            return Ok(());
+        }
+        let grouped = batch.opcode == even_protocol::g2::ota::OP_BLOCK && link.ota_batch;
+        let writes = if grouped {
+            vec![batch.frames.concat()]
+        } else {
+            batch.frames
+        };
+        for frame in writes {
+            self.push_effect(EffectKind::Write, Some(role), G2_OTA_WRITE, frame);
+            self.effects.last_mut().unwrap().ota_block = grouped;
+            let id = self.next_effect_id;
+            self.ota.as_mut().unwrap().writes.insert(id);
+        }
+        Ok(())
+    }
+    fn ota_write_finished(&mut self, id: u64, error: Option<&str>) -> Result<()> {
+        let Some(ota) = self.ota.as_mut() else {
+            return Ok(());
+        };
+
+        if !ota.writes.remove(&id) {
+            return Ok(());
+        }
+        if let Some(error) = error {
+            if ota.dedicated.is_some() {
+                self.retry_install(error);
+                return Ok(());
+            }
+            ota.transfer.abort(error);
+            return self.ota_pump(self.clock());
+        }
+        if !ota.writes.is_empty() {
+            return Ok(());
+        }
+        ota.write_deadline = None;
+        let now = self.now_clock.unwrap_or(0).max(0) as u64;
+        for (ack, arrived_at) in std::mem::take(&mut ota.buffered) {
+            ota.acknowledge(&ack, arrived_at);
+        }
+        self.ota_pump(now)
     }
     fn discard_efs_writes(&mut self) {
         self.effects
@@ -744,6 +1023,9 @@ impl State {
             self.ring_flow = None;
         }
         self.reset_glass_services(role);
+        if self.ota.as_ref().is_some_and(|o| o.role == role) {
+            self.end_ota(Some(&message));
+        }
         self.discard_role_work(role);
         self.operations.fail_pending(role);
         let i = Self::index(role);
@@ -1296,6 +1578,11 @@ impl CompanionSession {
         }
         let mut s = self.inner.lock().unwrap();
         s.ensure_open()?;
+        if s.owns_install(role) {
+            return Err(SdkError::InvalidState {
+                detail: "G2 firmware installation is active".into(),
+            });
+        }
         let i = State::index(role);
         if !matches!(
             s.links[i].snapshot.phase,
@@ -1307,6 +1594,9 @@ impl CompanionSession {
         }
         s.clear_link_error(role);
         s.reset_glass_services(role);
+        if !s.ota_restarting(role) && s.ota.as_ref().is_some_and(|o| o.role == role) {
+            s.end_ota(Some("G2 link closed during update"));
+        }
         s.discard_role_work(role);
         s.operations.reset(role);
         let verified_device = s
@@ -1343,6 +1633,11 @@ impl CompanionSession {
     pub fn retry(&self, role: DeviceRole) -> Result<()> {
         let mut s = self.inner.lock().unwrap();
         s.ensure_open()?;
+        if s.owns_install(role) {
+            return Err(SdkError::InvalidState {
+                detail: "G2 firmware installation is active".into(),
+            });
+        }
         let i = State::index(role);
         if !matches!(
             s.links[i].snapshot.phase,
@@ -1408,8 +1703,22 @@ impl CompanionSession {
             return Ok(());
         }
         l.transport_open = true;
+        l.ota_supported = None;
+        l.ota_batch = false;
         l.snapshot.mtu = mtu.clamp(23, 517);
         l.snapshot.phase = LinkPhase::Subscribing;
+        if let Some(ota) = s.ota.as_mut()
+            && ota.role == role
+            && let Some(dedicated) = &mut ota.dedicated
+        {
+            if mtu < 243 {
+                s.end_ota(Some("G2 OTA requires an ATT MTU of at least 243"));
+            } else {
+                dedicated.setup = firmware::dedicated::Setup::Data;
+                s.push_effect(EffectKind::Subscribe, Some(role), G2_OTA_NOTIFY, Vec::new());
+            }
+            return Ok(());
+        }
         s.push_effect(
             EffectKind::Subscribe,
             Some(role),
@@ -1439,6 +1748,29 @@ impl CompanionSession {
             s.transport_errors[State::index(role)] = Some(code);
             safe
         });
+        if s.owns_install(role) {
+            s.install_subscribed(role, error);
+            return Ok(());
+        }
+        if s.ota
+            .as_ref()
+            .is_some_and(|o| o.role == role && !o.subscribed)
+        {
+            if let Some(error) = error {
+                if let Some(ota) = s.ota.as_mut() {
+                    ota.transfer.abort(error);
+                }
+                let now = s.clock();
+                s.ota_pump(now)?;
+            } else {
+                if let Some(ota) = s.ota.as_mut() {
+                    ota.subscribed = true;
+                }
+                let now = s.clock();
+                s.ota_pump(now)?;
+            }
+            return Ok(());
+        }
         if s.links[State::index(role)].snapshot.phase != LinkPhase::Subscribing {
             return Ok(());
         }
@@ -1540,12 +1872,20 @@ impl CompanionSession {
         s.transport_errors[State::index(role)] = Some(code);
         let i = State::index(role);
         s.links[i].transport_open = false;
+        let restarting = s.ota_restarting(role);
         let phase = s.links[i].snapshot.phase;
         if matches!(phase, LinkPhase::Idle | LinkPhase::Failed) {
             return Ok(());
         }
-        let retry = retryable && phase == LinkPhase::Ready;
+        if s.owns_install(role) && !restarting {
+            s.retry_install(&detail);
+            return Ok(());
+        }
+        let retry = !restarting && retryable && phase == LinkPhase::Ready;
         s.reset_glass_services(role);
+        if !s.ota_restarting(role) && s.ota.as_ref().is_some_and(|o| o.role == role) {
+            s.end_ota(Some("G2 link closed during update"));
+        }
         s.discard_role_work(role);
         s.operations.reset(role);
         let now = s.now_clock;
@@ -1555,7 +1895,11 @@ impl CompanionSession {
         link.pending = None;
         link.pending_since_ms = None;
         link.reassembler.clear();
-        if retry {
+        if restarting {
+            link.recovery = None;
+            link.snapshot.phase = LinkPhase::Idle;
+            link.snapshot.error = None;
+        } else if retry {
             link.recovery = Some(Recovery {
                 attempt: 1,
                 wait: None,
@@ -1595,12 +1939,23 @@ impl CompanionSession {
         });
         let index = State::index(role);
         s.links[index].transport_open = false;
+        // A reboot after the final END closes the bearer itself. Retire it
+        // here while the installation timer continues, so completion does
+        // not issue a second disconnect against a stale connection ID.
+        if s.owns_install(role) && !s.ota_restarting(role) {
+            s.retry_install(error.as_deref().unwrap_or("G2 OTA link disconnected"));
+            return Ok(());
+        }
         if s.links[index].snapshot.phase == LinkPhase::Failed {
             return Ok(());
         }
         s.reset_glass_services(role);
+        if !s.ota_restarting(role) && s.ota.as_ref().is_some_and(|o| o.role == role) {
+            s.end_ota(Some("G2 link closed during update"));
+        }
         s.discard_role_work(role);
         s.operations.reset(role);
+        let error = if s.ota_restarting(role) { None } else { error };
         let now = s.now_clock;
         let link = &mut s.links[State::index(role)];
         link.snapshot.phase = if error.is_some() {
@@ -1654,6 +2009,13 @@ impl CompanionSession {
                 if s.efs_writes.contains(&effect_id) {
                     return s.efs_write_finished(effect_id, error.as_deref());
                 }
+                if s.ota
+                    .as_mut()
+                    .is_some_and(|ota| ota.heartbeats.remove(&effect_id))
+                {
+                    return Ok(());
+                }
+                s.ota_write_finished(effect_id, error.as_deref())?;
                 if s.ring_write_finished(effect_id, generation, error.as_deref()) {
                     return Ok(());
                 }
@@ -1709,6 +2071,32 @@ impl CompanionSession {
         }
         s.observe_time(now_ms);
         let i = State::index(role);
+        if characteristic.eq_ignore_ascii_case(G2_OTA_NOTIFY) {
+            if let Some(ack) = even_protocol::g2::ota::parse_ota_ack(&data) {
+                if s.events.len() >= 512 {
+                    s.events.remove(0);
+                }
+                s.events.push(ProtocolEvent {
+                    role,
+                    generation,
+                    characteristic,
+                    service: Some(ack.sid),
+                    payload: data,
+                    received_at_ms: now_ms,
+                });
+                if let Some(ota) = s.ota.as_mut()
+                    && ota.role == role
+                {
+                    if ota.writes.is_empty() {
+                        ota.acknowledge(&ack, now_ms.max(0) as u64);
+                    } else {
+                        ota.buffered.push((ack, now_ms.max(0) as u64));
+                    }
+                }
+                s.ota_pump(now_ms.max(0) as u64)?;
+            }
+            return Ok(());
+        }
         if role == DeviceRole::R1 {
             if !characteristic.eq_ignore_ascii_case(R1_NOTIFY) {
                 return Ok(());
@@ -2330,7 +2718,7 @@ impl CompanionSession {
         s.offline_pairing_tick(now_ms)?;
         s.ring_tick(now_ms)?;
         s.ring_requests_tick();
-        if s.links[0].snapshot.phase == LinkPhase::Ready {
+        if s.links[0].snapshot.phase == LinkPhase::Ready && s.ota.is_none() {
             let previous = *s.g2_heartbeat_ms.get_or_insert(now_ms);
             if previous > now_ms {
                 s.g2_heartbeat_ms = Some(now_ms);
@@ -2346,7 +2734,7 @@ impl CompanionSession {
         // right-lens syncBoth traffic don't refresh the left controller watchdog.
         // Physical G2 links retain their original right-only heartbeat policy.
         let left = &s.links[State::index(DeviceRole::G2Left)].snapshot;
-        if left.phase == LinkPhase::Ready && left.device_id == BRIDGE_LEFT_LENS {
+        if left.phase == LinkPhase::Ready && left.device_id == BRIDGE_LEFT_LENS && s.ota.is_none() {
             let generation = left.generation;
             if s.bridge_left_heartbeat.is_none_or(|(seen, last)| {
                 seen != generation
@@ -2374,6 +2762,37 @@ impl CompanionSession {
         s.tick_apps(now_ms)?;
         s.navigation_tick(now_ms)?;
         s.tick_dashboard(now_ms)?;
+        let heartbeat = if let Some(ota) = s.ota.as_mut() {
+            let now = now_ms.max(0) as u64;
+            // An ACK alone cannot confirm the platform has completed every
+            // write. Do not retry a possibly partial batch over the same link.
+            if ota.write_deadline.is_some_and(|deadline| now >= deadline) {
+                ota.transfer
+                    .abort("write_timeout: G2 OTA write completion timed out");
+            } else if ota.writes.is_empty() {
+                ota.transfer.tick(now);
+            }
+            if ota.subscribed
+                && ota
+                    .last_heartbeat
+                    .is_none_or(|previous| now_ms.saturating_sub(previous) >= G2_HEARTBEAT_MS)
+            {
+                ota.last_heartbeat = Some(now_ms);
+                ota.transfer.heartbeat().map(|frames| (ota.role, frames))
+            } else {
+                None
+            }
+        } else {
+            None
+        };
+        if let Some((role, frames)) = heartbeat {
+            for frame in frames {
+                s.push_effect(EffectKind::Write, Some(role), G2_WRITE, frame);
+                let id = s.next_effect_id;
+                s.ota.as_mut().unwrap().heartbeats.insert(id);
+            }
+        }
+        s.ota_pump(now_ms.max(0) as u64)?;
         if s.efs.as_ref().is_some_and(|t| !t.in_flight()) {
             s.efs_pump()?;
         }
@@ -2621,9 +3040,114 @@ impl CompanionSession {
         let id = action_id.clone();
         self.tracked(&id, || self.run_action(action_id, payload_json))
     }
+    /// Advertise transport support immediately after connecting. Old callbacks
+    /// must not alter the new generation's capabilities. Ordinary GATT writes
+    /// remain the default until the bridge explicitly offers batch delivery.
+    pub fn report_g2_ota_capability(
+        &self,
+        role: DeviceRole,
+        generation: u64,
+        supported: bool,
+        batch: bool,
+    ) -> Result<()> {
+        let mut s = self.inner.lock().unwrap();
+        s.ensure_open()?;
+        if !s.current(role, generation) {
+            return Ok(());
+        }
+        if role == DeviceRole::R1 || (batch && !supported) {
+            return Err(SdkError::InvalidInput {
+                detail: "invalid lens OTA capability".into(),
+            });
+        }
+        if s.owns_install(role) {
+            if !s
+                .ota
+                .as_ref()
+                .and_then(|o| o.dedicated.as_ref())
+                .is_some_and(|link| link.setup == firmware::dedicated::Setup::Data)
+            {
+                return Ok(());
+            }
+            if !supported {
+                s.end_ota(Some("G2 OTA service unavailable"));
+                return Ok(());
+            }
+        } else if s.ota.as_ref().is_some_and(|ota| ota.role == role) {
+            return Err(SdkError::InvalidState {
+                detail: "cannot change capability during G2 OTA".into(),
+            });
+        }
+        let link = &mut s.links[State::index(role)];
+        if matches!(
+            link.snapshot.phase,
+            LinkPhase::Subscribing | LinkPhase::Authenticating | LinkPhase::Ready
+        ) {
+            link.ota_supported = Some(supported);
+            link.ota_batch = batch;
+        }
+        Ok(())
+    }
+    /// Complete a firmware-profile disconnect. A cancelled or superseded
+    /// installation ignores the late callback and never opens a new link.
+    pub fn report_g2_firmware_release(&self, effect_id: u64, error: Option<String>) -> Result<()> {
+        let mut state = self.inner.lock().unwrap();
+        state.ensure_open()?;
+        let error = error.map(|detail| {
+            state
+                .transport_failure(&detail, TransportErrorCode::TransportFailed)
+                .1
+        });
+        state.finish_install_release(effect_id, error);
+        Ok(())
+    }
+
+    /// Verify the bundle, then release the selected session role and open a
+    /// dedicated firmware connection. An empty ID selects the linked or scanned
+    /// lens for this role. Cancel with action.firmware.cancel.
+    pub fn start_g2_firmware_install(
+        &self,
+        role: DeviceRole,
+        device_id: String,
+        version: String,
+        bundle: Vec<u8>,
+    ) -> Result<()> {
+        self.start_g2_update(role, &bundle, &version, |s, transfer| {
+            s.start_install(role, &device_id, transfer)
+        })
+    }
+
+    /// Resolve the ring for an R1 firmware update from a device ID or address.
+    /// A blank address selects the known ring. Errors start with a stable code:
+    /// `r1_image_unavailable`, `r1_dfu_bond_failed`, `device_not_found` or
+    /// `wrong_device_role`.
+    pub fn r1_firmware_target(&self, address: String) -> Result<String> {
+        let mut s = self.inner.lock().unwrap();
+        s.ensure_open()
+            .and_then(|()| s.r1_update_target(&address))
+            .inspect_err(|error| s.refuse_r1_update(error))
+    }
+
+    /// Verify the complete version-pinned bundle before subscribing or writing to a lens.
+    pub fn start_g2_firmware_update(
+        &self,
+        role: DeviceRole,
+        version: String,
+        bundle: Vec<u8>,
+    ) -> Result<()> {
+        self.start_g2_update(role, &bundle, &version, |s, transfer| {
+            s.start_ota(role, transfer)
+        })
+    }
     pub fn snapshot(&self) -> SessionSnapshot {
         let mut s = self.inner.lock().unwrap();
         s.settle_action();
+        let progress = s
+            .ota
+            .as_ref()
+            .map(|o| OtaProgress::of(&o.transfer))
+            .or_else(|| s.ota_result.clone());
+        let (component, count, offset) = progress.as_ref().map(|p| p.progress).unwrap_or_default();
         let mut pairing = s.ring_state.progress.clone();
         pairing.g2_ready = s.links[0].snapshot.phase == LinkPhase::Ready;
         pairing.r1_ready = s.links[2].snapshot.phase == LinkPhase::Ready;
@@ -2657,6 +3181,16 @@ impl CompanionSession {
             hub_error: s.hub.error.clone(),
             notification_id: s.delivery.id,
             notification_status: s.delivery.status(),
+            g2_installation: s
+                .installation
+                .as_ref()
+                .filter(|_| s.ota.is_none())
+                .map(|sample| sample.result.clone()),
+            g2_ota_phase: progress.as_ref().map(|p| format!("{:?}", p.stage)),
+            g2_ota_component: component as u32,
+            g2_ota_component_count: count as u32,
+            g2_ota_offset: offset as u64,
+            g2_ota_error: progress.and_then(|p| p.error),
             scanning: s.scanning,
             closed: s.closed,
             devices: s.devices.clone(),
@@ -2695,6 +3229,7 @@ impl CompanionSession {
             l.pending = None;
         }
         s.clear_efs();
+        s.cancel_ota();
         s.pending_writes.clear();
         s.devcfg_writes.clear();
         s.confirmed_writes.clear();
@@ -3339,6 +3874,25 @@ fn get_bytes<'a>(fields: &[Field<'a>], field: u64) -> Option<&'a [u8]> {
 }
 
 impl CompanionSession {
+    /// Verifies the bundle without holding the session, so its links stay served.
+    fn start_g2_update(
+        &self,
+        role: DeviceRole,
+        bundle: &[u8],
+        version: &str,
+        start: impl FnOnce(&mut State, firmware::G2OtaTransfer) -> Result<()>,
+    ) -> Result<()> {
+        {
+            let mut s = self.inner.lock().unwrap();
+            if let Err(error) = s.check_g2_update_idle() {
+                return Err(s.refuse_g2_update(role, error));
+            }
+        }
+        let transfer = firmware::G2OtaTransfer::from_pinned_bundle(bundle, version);
+        let mut s = self.inner.lock().unwrap();
+        let transfer = transfer.map_err(|detail| s.fail_g2_bundle(role, detail))?;
+        start(&mut s, transfer).map_err(|error| s.refuse_g2_update(role, error))
+    }
     fn run_action(&self, action_id: String, payload_json: String) -> Result<()> {
         let value: serde_json::Value =
             serde_json::from_str(&payload_json).map_err(|e| SdkError::InvalidInput {
@@ -3386,6 +3940,7 @@ impl State {
                 ) || !s.links[0].transport_open
                     || s.links[0].recovery.is_some()
                     || s.links[0].pending.is_some()
+                    || s.ota.is_some()
                     || s.efs.is_some()
                 {
                     return Err(SdkError::InvalidState {
@@ -3401,6 +3956,7 @@ impl State {
             "action.dashboard.g2-send-time-sync" => {
                 if s.links[0].snapshot.phase != LinkPhase::Ready
                     || s.links[0].pending.is_some()
+                    || s.ota.is_some()
                     || s.efs.is_some()
                 {
                     return Err(SdkError::InvalidState {
@@ -3562,10 +4118,44 @@ impl State {
                 let magic = s.next_magic()?;
                 s.write_g2(DeviceRole::G2Right, 0x80, package(14, magic, 13, &[]), true)?;
             }
+            "action.glassapps.clear-ota-state" => {
+                // Revoke the current transfer's tickets and generation while
+                // holding the same lock used to start its successor.
+                s.cancel_ota();
+                s.ota_result = None;
+                s.installation = None;
+            }
+            "action.firmware.cancel" => s.cancel_ota(),
+            "action.firmware.g2-ota" | "action.glassapps.g2-firmware-update-latest" => {
+                let role = match required_text(value, "role")? {
+                    "left" => DeviceRole::G2Left,
+                    "right" => DeviceRole::G2Right,
+                    _ => {
+                        return Err(SdkError::InvalidInput {
+                            detail: "role must be left or right".into(),
+                        });
+                    }
+                };
+                let version = required_text(value, "version")?;
+                let data: Vec<u8> =
+                    serde_json::from_value(value["data"].clone()).map_err(|_| {
+                        SdkError::InvalidInput {
+                            detail: "data must be a byte array".into(),
+                        }
+                    })?;
+                if let Err(error) = s.check_g2_update_idle() {
+                    return Err(s.refuse_g2_update(role, error));
+                }
+                let transfer = firmware::G2OtaTransfer::from_pinned_bundle(&data, version)
+                    .map_err(|detail| s.fail_g2_bundle(role, detail))?;
+                s.start_ota(role, transfer)
+                    .map_err(|error| s.refuse_g2_update(role, error))?;
+            }
             "action.file.upload" => {
                 if s.links[0].snapshot.phase != LinkPhase::Ready
                     || s.notification_settings_busy()
                     || s.efs.is_some()
+                    || s.ota.is_some()
                 {
                     return Err(SdkError::InvalidState {
                         detail: "G2 not ready or file upload already active".into(),
@@ -4228,6 +4818,54 @@ mod tests {
                 )
                 .is_ok()
         );
+    }
+    #[test]
+    #[ignore = "requires a separately supplied pinned firmware bundle"]
+    fn ota_session_verifies_bundle_and_correlates_early_begin_ack() {
+        let cache = std::env::var_os("EVEN_FIRMWARE_CACHE").expect("set EVEN_FIRMWARE_CACHE");
+        let bytes =
+            std::fs::read(std::path::Path::new(&cache).join("g2/2.5.0.14/bundle.bin")).unwrap();
+        let (session, generation) = connected(DeviceRole::G2Right);
+        for (body, now) in [(&[][..], 1), (&[][..], 2), (&[][..], 3), (&[8, 1][..], 4)] {
+            let request = write(&session);
+            reply_g2(&session, generation, request, body, now);
+        }
+        let payload =
+            serde_json::json!({"role":"right","version":"2.5.0.14","data":bytes}).to_string();
+        session
+            .perform_action("action.firmware.g2-ota".into(), payload)
+            .unwrap();
+        let sub = session.drain_effects().pop().unwrap();
+        assert_eq!(sub.kind, EffectKind::Subscribe);
+        assert_eq!(sub.characteristic, G2_OTA_NOTIFY);
+        session
+            .report_subscribed(DeviceRole::G2Right, generation, None)
+            .unwrap();
+        let begin = write(&session);
+        assert_eq!(begin.characteristic, G2_OTA_WRITE);
+        let sequence = begin.data[2];
+        let ack = even_protocol::g2::ota::ota_ack_frame(sequence, 0xc0, 0, 0, 0);
+        session
+            .receive_notification(
+                DeviceRole::G2Right,
+                generation,
+                G2_OTA_NOTIFY.into(),
+                ack,
+                5,
+            )
+            .unwrap();
+        assert!(session.drain_effects().is_empty());
+        session
+            .report_effect_result(begin.effect_id, generation, None)
+            .unwrap();
+        let check = write(&session);
+        assert_eq!(check.characteristic, G2_OTA_WRITE);
+        assert_eq!(check.data[8], 1);
+        session.disconnect(DeviceRole::G2Right).unwrap();
+        session
+            .report_effect_result(check.effect_id, generation, Some("late".into()))
+            .unwrap();
+        assert_eq!(session.snapshot().links[0].phase, LinkPhase::Idle);
     }
     #[test]
     fn efs_upload_waits_for_write_ids_and_buffers_early_firmware_ack() {

@@ -539,6 +539,7 @@ impl State {
     pub(super) fn quicklist_action(&mut self, id: &str, p: &Value) -> Result<()> {
         if self.links[0].snapshot.phase != LinkPhase::Ready
             || self.links[0].pending.is_some()
+            || self.ota.is_some()
             || self.efs.is_some()
         {
             return Err(SdkError::InvalidState {
@@ -592,6 +593,7 @@ impl State {
         );
         if self.links[0].snapshot.phase != LinkPhase::Ready
             || self.links[0].pending.is_some() && !(audio_control && audio_pending)
+            || self.ota.is_some()
             || self.efs.is_some()
         {
             return Err(SdkError::InvalidState {
@@ -1221,7 +1223,10 @@ impl State {
     }
 
     fn receive_terminal(&mut self, cmd: Option<u64>, reader: &Reader, now: i64) -> Result<()> {
-        if self.links[0].snapshot.phase != LinkPhase::Ready || self.efs.is_some() {
+        if self.links[0].snapshot.phase != LinkPhase::Ready
+            || self.ota.is_some()
+            || self.efs.is_some()
+        {
             return Ok(());
         }
         match cmd {
@@ -1267,7 +1272,7 @@ impl State {
         }
     }
 
-    /// For a ready right lens.
+    /// For a ready right lens without a firmware transfer.
     pub(super) fn apps_deadline(&self, now: i64) -> Option<i64> {
         let apps = &self.apps;
         let queued = self.links[0].pending.is_none()
@@ -1299,7 +1304,7 @@ impl State {
         .min()
     }
     pub(super) fn tick_apps(&mut self, now: i64) -> Result<()> {
-        if self.links[0].snapshot.phase != LinkPhase::Ready {
+        if self.links[0].snapshot.phase != LinkPhase::Ready || self.ota.is_some() {
             return Ok(());
         }
         if self

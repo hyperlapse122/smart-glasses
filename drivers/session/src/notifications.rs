@@ -251,6 +251,7 @@ impl State {
 
     fn notification_g2_busy(&self) -> bool {
         self.efs.is_some()
+            || self.ota.is_some()
             || self.hub.active
             || self.links[0].pending.is_some()
             || self.notification_settings_busy()
@@ -374,6 +375,7 @@ impl State {
             && self.links[0].pending.is_none()
             && !self.hub.active
             && !self.ai.is_active()
+            && self.ota.is_none()
     }
 
     fn overlay(&mut self) -> Result<()> {
@@ -613,6 +615,7 @@ impl State {
         let after_close = emulator
             && self.page_leaving()
             && self.efs.is_none()
+            && self.ota.is_none()
             && !self.hub.busy()
             && !self.notification_settings_busy();
         if matches!(

@@ -729,7 +729,7 @@ impl DeviceSettings {
         Ok(())
     }
 
-    fn apply_report(&mut self, bytes: &[u8]) -> Result<()> {
+    fn apply_report(&mut self, bytes: &[u8]) -> Result<(Option<String>, Option<String>)> {
         let report = parse_fields(bytes)?;
         assign(&mut self.brightness, get_varint(&report, 2));
         assign(&mut self.y_coordinate, get_varint(&report, 3));
@@ -739,8 +739,9 @@ impl DeviceSettings {
                 .and_then(|bytes| std::str::from_utf8(bytes).ok())
                 .map(str::to_owned)
         };
-        assign(&mut self.firmware_left, firmware(5));
-        assign(&mut self.firmware_right, firmware(6));
+        let sample = (firmware(5), firmware(6));
+        assign(&mut self.firmware_left, sample.0.clone());
+        assign(&mut self.firmware_right, sample.1.clone());
         assign(&mut self.head_up_switch, flag(&report, 7));
         assign(&mut self.head_up_angle, get_varint(&report, 8));
         assign(&mut self.head_up_calibration_switch, flag(&report, 9));
@@ -753,7 +754,7 @@ impl DeviceSettings {
         assign(&mut self.head_up_calibration, get_varint(&report, 17));
         assign(&mut self.auto_brightness, flag(&report, 18));
         assign(&mut self.unread_messages, get_varint(&report, 19));
-        Ok(())
+        Ok(sample)
     }
 
     fn apply_module_report(&mut self, bytes: &[u8]) -> Result<()> {
@@ -884,10 +885,13 @@ impl State {
                         self.fail(RIGHT, detail);
                     }
                 } else if let Some(report) = get_bytes(&fields, 4) {
-                    self.device_settings.view.apply_report(report)?;
+                    // Read installation versions from this report alone. A missing
+                    // field must never reuse a previous connection's cached value.
+                    let (left, right) = self.device_settings.view.apply_report(report)?;
                     self.device_settings.finish(None, None);
                     self.finish_device_settings(None);
                     self.links[0].mark_ready();
+                    self.record_installation(left.as_deref(), right.as_deref());
                 }
                 return Ok(true);
             }
