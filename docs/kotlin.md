@@ -7,14 +7,15 @@ Change only `single()` to `dual()` for the two-link fixture.
 ```kotlin
 import uniffi.glasses_app.*
 fun main() {
-    val device = single()
-    device.connect()
-    try {
-        device.show("Hello")
-        check(device.pollTap())
-        println("Kotlin tap")
-    } finally {
-        device.disconnect()
+    single().use { device ->
+        try {
+            device.connect()
+            device.show("Hello")
+            check(device.pollTap())
+            println("Kotlin tap")
+        } finally {
+            device.disconnect()
+        }
     }
 }
 ```
