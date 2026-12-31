@@ -4,4 +4,5 @@ pub mod connection;
 
 pub use connection::*;
 
+#[cfg(feature = "uniffi")]
 uniffi::setup_scaffolding!();

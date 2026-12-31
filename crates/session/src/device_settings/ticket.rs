@@ -3,7 +3,8 @@ use super::{Result, SettingAcknowledgement, not_ready};
 use futures_channel::oneshot;
 use std::sync::{Arc, Mutex};
 
-#[derive(Debug, uniffi::Object)]
+#[derive(Debug)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Object))]
 pub struct SettingTicket {
     label: &'static str,
     sender: Mutex<Option<oneshot::Sender<SettingAcknowledgement>>>,
@@ -37,7 +38,7 @@ impl SettingTicket {
     }
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 impl SettingTicket {
     /// Await exactly once. Firmware refusal and timeout have ok=false.
     pub async fn await_result(&self) -> Result<SettingAcknowledgement> {

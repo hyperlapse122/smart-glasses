@@ -2,7 +2,8 @@
 use crate::ring::requests::Request;
 use crate::{CompanionSession, LinkPhase, Pending, R1ActionPhase, Result, SdkError, State};
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, uniffi::Enum)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Enum))]
 pub enum GoMoreSetupPhase {
     #[default]
     Idle,
@@ -16,7 +17,8 @@ pub enum GoMoreSetupPhase {
     Failed,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, uniffi::Enum)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Enum))]
 pub enum GoMoreKeySource {
     /// Saved earlier, or derived on this phone without an account.
     Local,
@@ -25,7 +27,8 @@ pub enum GoMoreKeySource {
     Ring,
 }
 
-#[derive(Debug, Clone, Default, uniffi::Record)]
+#[derive(Debug, Clone, Default)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct GoMoreSetupSnapshot {
     pub enabled: bool,
     pub generation: u64,
@@ -451,7 +454,7 @@ impl State {
     }
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 impl CompanionSession {
     pub fn set_gomore_auto_setup_enabled(&self, enabled: bool) -> Result<()> {
         let mut s = self.inner.lock().unwrap();

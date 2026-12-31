@@ -3,7 +3,8 @@ use super::dfu;
 use crate::{Result, SdkError};
 use std::sync::Mutex;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, uniffi::Enum)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Enum))]
 pub enum R1DfuEntryEffectKind {
     DisconnectSession,
     ConnectButtonless,
@@ -15,33 +16,38 @@ pub enum R1DfuEntryEffectKind {
     SubscribeBootloader,
     VerifyMtu,
 }
-#[derive(Debug, Clone, Copy, PartialEq, Eq, uniffi::Enum)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Enum))]
 pub enum R1DfuEntryOutcome {
     Succeeded,
     CharacteristicMissing,
     Failed,
 }
-#[derive(Debug, Clone, Copy, PartialEq, Eq, uniffi::Enum)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Enum))]
 pub enum R1DfuEntryPhase {
     Running,
     Ready,
     Failed,
     Cancelled,
 }
-#[derive(Debug, Clone, Copy, PartialEq, Eq, uniffi::Enum)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Enum))]
 pub enum R1DfuEntryEventKind {
     Buttonless,
     BootloaderMode,
     NoDisconnect,
 }
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct R1DfuEntryEvent {
     pub kind: R1DfuEntryEventKind,
     pub label: String,
     pub summary: String,
     pub at_ms: u64,
 }
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct R1DfuEntryEffect {
     pub kind: R1DfuEntryEffectKind,
     pub ticket: u64,
@@ -54,7 +60,8 @@ pub struct R1DfuEntryEffect {
     pub deadline_ms: u64,
     pub minimum_mtu: u16,
 }
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct R1DfuEntryProgress {
     pub phase: R1DfuEntryPhase,
     pub peer: String,
@@ -170,7 +177,7 @@ impl State {
 /// A connect effect probes the indicated characteristic; only an explicit missing
 /// result on the buttonless probe permits fallback. A rediscovered peer ID may be
 /// supplied on a successful connect. All times use one caller-owned monotonic clock.
-#[derive(uniffi::Object)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Object))]
 pub struct R1DfuEntry(Mutex<State>);
 impl R1DfuEntry {
     fn state(&self) -> Result<std::sync::MutexGuard<'_, State>> {
@@ -179,14 +186,14 @@ impl R1DfuEntry {
         })
     }
 }
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 impl R1DfuEntry {
-    #[uniffi::constructor]
+    #[cfg_attr(feature = "uniffi", uniffi::constructor)]
     pub fn new(peer: String, now_ms: u64) -> Result<Self> {
         Self::with_timing(peer, now_ms, 15_000, 1_200, 300)
     }
     /// Timings are configurable for deterministic bridge tests.
-    #[uniffi::constructor]
+    #[cfg_attr(feature = "uniffi", uniffi::constructor)]
     pub fn with_timing(
         peer: String,
         now_ms: u64,

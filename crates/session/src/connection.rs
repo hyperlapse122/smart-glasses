@@ -12,7 +12,7 @@ pub use target::*;
 
 /// Validate before forwarding bridge input to a transport. A well-formed
 /// message still needs a matching local request or active connection.
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn is_valid_gatt_server_message(text: String) -> bool {
     serde_json::from_str(&text)
         .is_ok_and(|message| even_protocol::gatt::bridge::valid_server_message(&message))

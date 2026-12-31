@@ -8,7 +8,8 @@ use std::sync::{Arc, Mutex, Weak};
 mod acquisition;
 pub use acquisition::{AcquiredFirmware, FirmwareAcquisition, FirmwareLoader};
 
-#[derive(Clone, Debug, uniffi::Error, thiserror::Error)]
+#[derive(Clone, Debug, thiserror::Error)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Error))]
 pub enum FirmwareRequestError {
     #[error("Use an absolute app-private cache directory")]
     InvalidDirectory,
@@ -48,7 +49,8 @@ impl From<CacheError> for FirmwareRequestError {
 
 /// Stable failure codes for applications that present provisioning separately
 /// from transport and installation. Preserve a failed acquisition's cause.
-#[derive(Debug, thiserror::Error, uniffi::Error)]
+#[derive(Debug, thiserror::Error)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Error))]
 pub enum FirmwareProvisionError {
     #[error("cache_error: {detail}")]
     CacheError { detail: String },
@@ -83,7 +85,8 @@ impl From<FirmwareRequestError> for FirmwareProvisionError {
     }
 }
 
-#[derive(Clone, Debug, PartialEq, Eq, uniffi::Record)]
+#[derive(Clone, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct FirmwareFiles {
     pub version: String,
     /// The G2 bundle. Empty for a ring.
@@ -93,7 +96,7 @@ pub struct FirmwareFiles {
     pub init_packet: Vec<u8>,
 }
 
-#[derive(uniffi::Object)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Object))]
 pub struct FirmwareRequest {
     cache: FirmwareCache,
     release: OfficialRelease,
@@ -145,9 +148,9 @@ impl FirmwareRequest {
     }
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 impl FirmwareRequest {
-    #[uniffi::constructor]
+    #[cfg_attr(feature = "uniffi", uniffi::constructor)]
     pub fn new(
         root: String,
         role: DeviceRole,

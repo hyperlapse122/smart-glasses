@@ -1,29 +1,29 @@
 //! Explicit local sample data and deterministic mock services; these are not AI models.
-#[derive(uniffi::Record)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct MockQuickItem {
     pub text: String,
     pub done: bool,
 }
-#[derive(uniffi::Record)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct MockWeather {
     pub city: String,
     pub condition: String,
     pub temp_c: i32,
 }
-#[derive(uniffi::Record)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct MockCalendarEvent {
     pub title: String,
     pub time: String,
 }
 /// Demo records keep the full signed identifier. They never enter the
 /// measured health or firmware streams.
-#[derive(uniffi::Record)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct SampleNote {
     pub id: i64,
     pub title: String,
     pub body: String,
 }
-#[derive(uniffi::Record)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct SampleTask {
     pub id: i64,
     pub text: String,
@@ -37,13 +37,13 @@ impl From<SampleTask> for MockQuickItem {
         }
     }
 }
-#[derive(uniffi::Record)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct SampleEvent {
     pub title: String,
     pub time: String,
     pub location: String,
 }
-#[derive(uniffi::Record)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct LocalSamples {
     pub weather: MockWeather,
     pub weather_icon: i32,
@@ -51,7 +51,7 @@ pub struct LocalSamples {
     pub notes: Vec<SampleNote>,
     pub quicklist: Vec<SampleTask>,
 }
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn local_samples() -> LocalSamples {
     let calendar = [
         ("Design review", "10:00-11:00", "Meeting room A"),
@@ -95,7 +95,7 @@ pub fn local_samples() -> LocalSamples {
     }
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn mock_translate(text: String, target_lang: String) -> String {
     let input = text.trim();
     if input.is_empty() {
@@ -136,7 +136,7 @@ pub fn mock_translate(text: String, target_lang: String) -> String {
     };
     format!("[Mock {label}] {input}")
 }
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn mock_transcribe_text(utterance: String) -> String {
     let input = utterance.trim();
     if input.is_empty() {
@@ -145,7 +145,7 @@ pub fn mock_transcribe_text(utterance: String) -> String {
         input.into()
     }
 }
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn mock_conversate_summary(turns: Vec<String>) -> String {
     if turns.is_empty() {
         "No conversation yet.".into()
@@ -156,7 +156,7 @@ pub fn mock_conversate_summary(turns: Vec<String>) -> String {
         )
     }
 }
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn mock_quicklist_text(items: Vec<MockQuickItem>) -> String {
     if items.is_empty() {
         return "No tasks.".into();
@@ -169,7 +169,7 @@ pub fn mock_quicklist_text(items: Vec<MockQuickItem>) -> String {
         .trim_end()
         .into()
 }
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn mock_briefing_text(weather: MockWeather, events: Vec<MockCalendarEvent>) -> String {
     let mut text = format!(
         "{} {} {}°C\n",
@@ -230,7 +230,7 @@ fn date_parts(ms: i64, offset: i32) -> (String, String) {
         ),
     )
 }
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn mock_ai_answer(
     question: String,
     context: String,

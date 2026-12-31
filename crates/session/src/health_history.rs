@@ -4,7 +4,8 @@ use crate::gomore::{GoMoreFrame, GoMoreObservedHealth, GoMorePoint};
 use crate::{DeviceRole, LinkSnapshot, Result, SdkError};
 use even_protocol::numeric::{double_to_int, format_fixed_decimal};
 
-#[derive(Debug, uniffi::Record)]
+#[derive(Debug)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct HealthHistory {
     pub vitals: String,
     pub raw_stats: String,
@@ -56,7 +57,7 @@ fn series(points: &[GoMorePoint], unit: &str, fixed: bool) -> Result<String> {
 
 /// Supply the result of go_more_observed_health, the retained count, and up to
 /// the last 200 frames in capture order. Exclude non-health modules from logs.
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn present_r1_health(
     health: GoMoreObservedHealth,
     raw_count: u32,

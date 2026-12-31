@@ -8,7 +8,8 @@ use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, LazyLock, Mutex, Weak};
 
-#[derive(Clone, Debug, PartialEq, Eq, uniffi::Record)]
+#[derive(Clone, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct AcquiredFirmware {
     pub files: FirmwareFiles,
     pub from_cache: bool,
@@ -97,7 +98,7 @@ impl Download {
 
 /// An independent subscriber. Dropping one subscriber never discards a
 /// result still needed by another one.
-#[derive(uniffi::Object)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Object))]
 pub struct FirmwareAcquisition {
     job: Arc<Download>,
     id: u64,
@@ -151,7 +152,7 @@ impl Drop for FirmwareAcquisition {
     }
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 impl FirmwareAcquisition {
     /// Exactly one caller receives a loader. Run it independently of that
     /// caller's cancellation scope and monitor await_stop for native I/O.
@@ -187,7 +188,7 @@ impl FirmwareAcquisition {
     }
 }
 
-#[derive(uniffi::Object)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Object))]
 pub struct FirmwareLoader {
     job: Arc<Download>,
     stop: Mutex<Option<Receiver<bool>>>,
@@ -240,7 +241,7 @@ impl Drop for FirmwareLoader {
     }
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 impl FirmwareLoader {
     /// Call on an I/O thread. Only false requires an HTTPS request.
     pub fn check_cache(&self) -> bool {

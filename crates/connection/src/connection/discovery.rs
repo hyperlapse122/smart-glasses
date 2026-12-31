@@ -3,19 +3,21 @@ use std::{collections::HashMap, net::Ipv6Addr, sync::Mutex};
 
 pub const EMULATOR_SERVICE_TYPE: &str = "_even-emu._tcp";
 
-#[derive(Clone, Debug, PartialEq, Eq, uniffi::Record)]
+#[derive(Clone, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct DiscoveredEmulator {
     pub id: String,
     pub url: String,
 }
 
-#[derive(Clone, Debug, Default, PartialEq, Eq, uniffi::Record)]
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct EmulatorDiscoverySnapshot {
     pub emulators: Vec<DiscoveredEmulator>,
     pub error: Option<String>,
 }
 
-#[derive(uniffi::Record)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct ResolvedEmulatorService {
     pub id: String,
     pub host: String,
@@ -23,7 +25,7 @@ pub struct ResolvedEmulatorService {
     pub txt: HashMap<String, String>,
 }
 
-#[derive(uniffi::Enum)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Enum))]
 pub enum EmulatorDiscoveryEvent {
     Found { service: ResolvedEmulatorService },
     Lost { id: String },
@@ -47,14 +49,15 @@ struct BrowseState {
 
 /// Create one run per native DNS-SD browse. Call start before attaching platform
 /// listeners, and stop before detaching them so late callbacks are ignored.
-#[derive(Default, uniffi::Object)]
+#[derive(Default)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Object))]
 pub struct EmulatorDiscoveryRun {
     state: Mutex<BrowseState>,
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 impl EmulatorDiscoveryRun {
-    #[uniffi::constructor]
+    #[cfg_attr(feature = "uniffi", uniffi::constructor)]
     pub fn new() -> Self {
         Self::default()
     }

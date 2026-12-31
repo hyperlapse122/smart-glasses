@@ -3,12 +3,14 @@ use crate::{Result, SdkError};
 use std::sync::Mutex;
 
 pub const RAW_STORE_HEADER: &str = "# GoMore local RAW export (no API) — epochMs/module/cmd/sub/status/metric/time/summary/values/hex";
-#[derive(Debug, Clone, PartialEq, Eq, uniffi::Record)]
+#[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct GoMoreValue {
     pub key: String,
     pub value: i64,
 }
-#[derive(Debug, Clone, PartialEq, Eq, uniffi::Record)]
+#[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct GoMoreFrame {
     pub epoch_ms: i64,
     pub module_wire: i32,
@@ -24,7 +26,7 @@ pub struct GoMoreFrame {
 fn clean(input: &str, tab: &str) -> String {
     input.replace('\t', tab).replace(['\n', '\r'], " ")
 }
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn go_more_format_frame(frame: GoMoreFrame) -> String {
     let values = frame
         .values
@@ -46,7 +48,7 @@ pub fn go_more_format_frame(frame: GoMoreFrame) -> String {
     ]
     .join("\t")
 }
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn go_more_parse_frame(line: String) -> Option<GoMoreFrame> {
     if line.trim().is_empty() || line.starts_with('#') {
         return None;
@@ -110,7 +112,7 @@ struct RawState {
     count: Option<u32>,
 }
 /// Applications persist `raw_tsv()` after changes and restore it on construction.
-#[derive(uniffi::Object)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Object))]
 pub struct GoMoreRawStore(Mutex<RawState>);
 impl GoMoreRawStore {
     fn state(&self) -> Result<std::sync::MutexGuard<'_, RawState>> {
@@ -119,9 +121,9 @@ impl GoMoreRawStore {
         })
     }
 }
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 impl GoMoreRawStore {
-    #[uniffi::constructor]
+    #[cfg_attr(feature = "uniffi", uniffi::constructor)]
     pub fn new(initial_tsv: String) -> Self {
         Self(Mutex::new(RawState {
             raw: initial_tsv,
@@ -293,13 +295,15 @@ mod tests {
 }
 
 // Observed-only health; no missing value is replaced by a synthetic measurement.
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct GoMorePoint {
     pub at: String,
     pub value: f64,
     pub unit: String,
 }
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct GoMoreSport {
     pub started_at: String,
     pub sport_type: String,
@@ -309,7 +313,8 @@ pub struct GoMoreSport {
     pub avg_hr: Option<i64>,
     pub state: String,
 }
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct GoMoreObservedHealth {
     pub source: String,
     pub sport_sessions: Vec<GoMoreSport>,
@@ -327,7 +332,8 @@ pub struct GoMoreObservedHealth {
     pub summary: String,
 }
 /// One night of the built-in demo. R1 frames never produce these totals.
-#[derive(Debug, Clone, PartialEq, uniffi::Record)]
+#[derive(Debug, Clone, PartialEq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct GoMoreSleepNight {
     pub date: String,
     pub score: i64,
@@ -340,14 +346,15 @@ pub struct GoMoreSleepNight {
     pub hrv_avg: i64,
     pub temp_avg: f64,
 }
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct GoMoreSyntheticDemo {
     pub health: GoMoreObservedHealth,
     pub sleep_nights: Vec<GoMoreSleepNight>,
 }
 
 /// One line for a sleep night, with the totals in minutes.
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn go_more_sleep_line(night: GoMoreSleepNight) -> String {
     format!(
         "{} · score {} · total {}min (deep {}/rem {}/light {}/wake {}) · HR {} · HRV {} · skin temp {:.1}°C",
@@ -365,7 +372,7 @@ pub fn go_more_sleep_line(night: GoMoreSleepNight) -> String {
 }
 
 /// One line for a sport session. A value the ring did not send stays unknown.
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn go_more_sport_line(sport: GoMoreSport) -> String {
     format!(
         "{} {} · {}s · {}m · {} · avg HR {}",
@@ -412,7 +419,7 @@ const OFFLINE_SEED: &str = "offline-r1";
 
 /// Derive the stable 64-character key that activates local ring health
 /// without a GoMore account.
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn go_more_local_key(seed: String) -> String {
     let seed = match seed.trim() {
         "" => "local-ring",
@@ -421,7 +428,7 @@ pub fn go_more_local_key(seed: String) -> String {
     even_protocol::bytes::sha256_hex(format!("{LOCAL_KEY_PREFIX}|{seed}").as_bytes())
 }
 /// Prefer the ring UUID, then its serial number, then a fixed offline seed.
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn go_more_local_key_for_device(uuid: Option<String>, serial: Option<String>) -> String {
     let seed = [uuid, serial]
         .into_iter()
@@ -461,7 +468,7 @@ fn frame_value(frame: &GoMoreFrame, key: &str) -> Option<i64> {
     frame.values.iter().find(|v| v.key == key).map(|v| v.value)
 }
 /// Uses only supplied observed frames; ACKs do not count as measurements.
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn go_more_observed_health(
     now_sec: i64,
     frames: Vec<GoMoreFrame>,
@@ -601,7 +608,7 @@ fn fixed(value: f64, digits: usize) -> Result<String> {
     })
 }
 /// Source-compatible ready JSON for measured data; raw bytes are never included.
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn go_more_observed_ready_json(
     health: GoMoreObservedHealth,
     generated_at_ms: i64,
@@ -609,7 +616,7 @@ pub fn go_more_observed_ready_json(
     go_more_ready_json(health, vec![], generated_at_ms)
 }
 /// Ready JSON with sleep nights. Raw bytes are never included.
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn go_more_ready_json(
     health: GoMoreObservedHealth,
     sleep_nights: Vec<GoMoreSleepNight>,
@@ -880,7 +887,7 @@ fn parse_daily_common(payload: &[u8], wide: bool, latest: bool) -> Option<Vec<Go
 }
 /// Parse an R1 health/sport wire packet with the source feature's documented layouts.
 /// Non-health packets are returned as protocol summaries; ACKs never become observations.
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn go_more_frame_from_wire(
     data: Vec<u8>,
     epoch_ms: i64,
@@ -1021,7 +1028,7 @@ pub fn go_more_frame_from_wire(
 }
 /// Built-in demo values with any supplied frames merged in. The source label
 /// always marks the result as synthetic.
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn go_more_synthetic_demo(
     now_sec: i64,
     seed: String,
@@ -1193,7 +1200,7 @@ pub fn go_more_synthetic_demo(
 const SYNTHETIC_SOURCE: &str = "Synthetic demo · Built-in local data (no GoMore API)";
 
 /// The synthetic demo as ready JSON, marked with `synthetic` and a summary.
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn go_more_synthetic_demo_json(
     now_sec: i64,
     seed: String,

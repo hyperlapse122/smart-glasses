@@ -15,7 +15,8 @@ const PAUSE: u64 = 3;
 const RESUME: u64 = 4;
 const HEARTBEAT_MS: i64 = 3000;
 
-#[derive(Clone, uniffi::Record)]
+#[derive(Clone)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct TranslationSnapshot {
     pub active: bool,
     pub paused: bool,

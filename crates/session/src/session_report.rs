@@ -4,12 +4,14 @@
 //! payloads, so an application can show or copy it as is.
 use crate::{CompanionSession, DeviceRole, LinkPhase, Result, State};
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, uniffi::Enum)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Enum))]
 pub enum TransportBackend {
     Hardware,
     Renode,
 }
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, uniffi::Enum)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Enum))]
 pub enum BluetoothStatus {
     #[default]
     Unchecked,
@@ -17,7 +19,8 @@ pub enum BluetoothStatus {
     Ready,
     Blocked,
 }
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, uniffi::Enum)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Enum))]
 pub enum OperationStatus {
     #[default]
     Idle,
@@ -26,18 +29,21 @@ pub enum OperationStatus {
     Failed,
 }
 /// What only the platform adapter knows about its transport.
-#[derive(Debug, Clone, Default, PartialEq, Eq, uniffi::Record)]
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct TransportEnvironment {
     pub backend: Option<TransportBackend>,
     pub executes_firmware: Option<bool>,
     pub bluetooth: BluetoothStatus,
 }
-#[derive(Debug, Clone, PartialEq, Eq, uniffi::Record)]
+#[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct DiscoveredGattService {
     pub uuid: String,
     pub characteristics: Vec<String>,
 }
-#[derive(Debug, Clone, PartialEq, Eq, uniffi::Record)]
+#[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct LinkReport {
     pub role: DeviceRole,
     pub phase: LinkPhase,
@@ -52,7 +58,8 @@ pub struct LinkReport {
     /// Absent until the adapter reports discovery for the open link.
     pub discovered_gatt: Option<Vec<DiscoveredGattService>>,
 }
-#[derive(Debug, Clone, Default, PartialEq, Eq, uniffi::Record)]
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct SessionOperations {
     pub g2_auth: OperationStatus,
     pub g2_pipe_role: OperationStatus,
@@ -60,7 +67,8 @@ pub struct SessionOperations {
     pub r1_pair: OperationStatus,
     pub r1_time_sync: OperationStatus,
 }
-#[derive(Debug, Clone, PartialEq, Eq, uniffi::Record)]
+#[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct SessionReport {
     pub environment: TransportEnvironment,
     pub closed: bool,
@@ -200,7 +208,7 @@ impl State {
     }
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 impl CompanionSession {
     /// Record what the adapter knows about its transport for `session_report`.
     pub fn report_environment(&self, environment: TransportEnvironment) -> Result<()> {

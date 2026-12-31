@@ -75,7 +75,8 @@ enum AudioReportRequest {
     Stop,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, uniffi::Enum)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Enum))]
 pub enum AppOperationPhase {
     #[default]
     Idle,
@@ -84,7 +85,8 @@ pub enum AppOperationPhase {
     Failed,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, uniffi::Enum)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Enum))]
 pub enum AudioReportErrorCode {
     Rejected,
     Timeout,
@@ -105,7 +107,8 @@ struct Script {
     scroll_mode: Option<u32>,
 }
 
-#[derive(Clone, uniffi::Record)]
+#[derive(Clone)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct TelepromptSnapshot {
     pub file_id: String,
     pub current_page: u32,
@@ -126,7 +129,8 @@ enum ConversationStep {
     Tag { packet: Vec<u8>, text: String },
 }
 
-#[derive(Clone, Default, uniffi::Record)]
+#[derive(Clone, Default)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct ConversateSnapshot {
     pub active: bool,
     pub paused: bool,
@@ -247,7 +251,7 @@ fn read_task(packet: &Reader) -> Option<LocalHubTask> {
     })
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 impl CompanionSession {
     pub fn quicklist_items(&self) -> Vec<LocalHubTask> {
         self.inner.lock().unwrap().apps.quicklist.clone()

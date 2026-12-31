@@ -3,13 +3,14 @@ use serde::Deserialize;
 use serde_json::{Value, json};
 use std::sync::Mutex;
 
-#[derive(Clone, Debug, PartialEq, Eq, uniffi::Enum)]
+#[derive(Clone, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Enum))]
 pub enum BridgeProbeResult {
     Accepted,
     Rejected { message: String },
 }
 
-#[derive(uniffi::Enum)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Enum))]
 pub enum BridgeProbeEffect {
     /// The authorization value must be passed as a header and kept out of logs.
     Open {
@@ -28,7 +29,7 @@ pub enum BridgeProbeEffect {
     },
 }
 
-#[derive(uniffi::Enum)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Enum))]
 pub enum BridgeProbeEvent {
     Opened,
     Message { text: String },
@@ -53,14 +54,15 @@ const SCAN_STOP_ID: &str = "2";
 
 /// Drives a single authorized probe. The platform owns the socket and timeout,
 /// executes effects in event order, and reports the corresponding events.
-#[derive(Default, uniffi::Object)]
+#[derive(Default)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Object))]
 pub struct EmulatorBridgeProbe {
     phase: Mutex<ProbePhase>,
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 impl EmulatorBridgeProbe {
-    #[uniffi::constructor]
+    #[cfg_attr(feature = "uniffi", uniffi::constructor)]
     pub fn new() -> Self {
         Self::default()
     }

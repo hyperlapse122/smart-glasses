@@ -6,7 +6,8 @@ use crate::{
 };
 use serde_json::Value;
 
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct NavigationSnapshot {
     pub active: bool,
     pub arrived: bool,

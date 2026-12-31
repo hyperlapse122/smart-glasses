@@ -4,7 +4,8 @@ use std::collections::VecDeque;
 
 const LIMIT: usize = 128;
 
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct SessionDiagnostic {
     pub label: String,
     pub role: DeviceRole,
@@ -17,7 +18,8 @@ pub struct SessionDiagnostic {
 /// A diagnostic with a short description. The description never quotes a
 /// payload or text supplied by a device. That of a failure can quote the
 /// transport's error, without the redacted secrets.
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct SessionLogEntry {
     pub label: String,
     pub role: DeviceRole,
@@ -168,7 +170,7 @@ impl State {
     }
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 impl CompanionSession {
     /// Diagnostic summaries retain neither frames nor credentials.
     pub fn session_diagnostics(&self) -> Vec<SessionDiagnostic> {
