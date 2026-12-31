@@ -16,6 +16,7 @@ testing/run.sh bindings
 
 The default suite uses independent simulator instances. For a new simulated
 behavior, run the same contract on the [firmware reference](docs/firmware.md).
-Keep a single Renode session active. Include the commands and any missing
-verification in the PR. See [maintenance](docs/maintenance.md) for archive
-checks and release preparation.
+Run one Renode session per host. Different hosts can run in parallel.
+Include the commands and any missing verification in the PR.
+See [maintenance](docs/maintenance.md) for archive checks and release
+preparation.

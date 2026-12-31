@@ -229,10 +229,10 @@ and do not establish successful device execution for every action.
 
 Keep the ordinary test gate independent of firmware. Compile first,
 then enforce a 60-second timeout on each of 20 workspace runs. Run
-firmware suites serially. One session may use a process for each device
-but two sessions may never overlap. The shared contract covers a single
-page and two successive taps. Additional host operations do not imply
-a simulated response.
+firmware suites serially on each host. Different hosts can run in parallel.
+One session may use a process for each device. The shared contract covers
+a single page and two successive taps. Additional host operations do not
+imply a simulated response.
 
 ## 023. Restore device updates after the prototype
 
