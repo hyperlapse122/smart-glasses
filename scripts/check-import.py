@@ -1,4 +1,5 @@
 """Check the retired source tree's inventory and all local build inputs."""
+
 import csv
 import hashlib
 import re
@@ -7,12 +8,39 @@ import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-FILES = set(subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode().split("\0")) - {""}
 SOURCE_PATHS_SHA256 = "82b69e29a500963f7cfa510aeaa74de667d98c1a3cf7eff08f70cf60baa1d42f"
 CHECKOUT = re.compile(
-    r"""EVEN_SOURCE|(?:/|:|repository:\s*["']?)hyperlapse122/(?:even-realities|recorders)\b|"""
-    r"\.\./(?:even-realities|recorders)\b|\bgit\b[^\n]*\barchive\b", re.I
+    r"""EVEN_SOURCE|(?:[/:"'=]|repository:\s*)hyperlapse122/(?:even-realities|recorders)\b|"""
+    r"\.\.[/\\]+(?:even-realities|recorders)\b|\bgit\b[^\n]*\barchive\b",
+    re.IGNORECASE,
 )
+
+
+def tracked_files():
+    entries = subprocess.check_output(["git", "ls-files", "--stage", "-z"], cwd=ROOT)
+    for entry in entries.decode().split("\0"):
+        if not entry:
+            continue
+        metadata, name = entry.split("\t", 1)
+        if metadata.startswith("160000 "):
+            raise SystemExit(f"External Git submodule in {name}")
+        yield name
+
+
+FILES = set(tracked_files())
+
+
+def check_symlink(path):
+    name = path.relative_to(ROOT)
+    try:
+        dest = path.resolve(strict=True)
+    except (OSError, RuntimeError):
+        raise SystemExit(f"Broken symbolic link in {name}") from None
+    if path.readlink().is_absolute() or not dest.is_relative_to(ROOT):
+        raise SystemExit(f"External symbolic link in {name}")
+    target = dest.relative_to(ROOT).as_posix()
+    if target not in FILES and not any(item.startswith(target + "/") for item in FILES):
+        raise SystemExit(f"Untracked symbolic link target in {name}")
 
 
 def rows(name):
@@ -93,15 +121,22 @@ def check_cargo(name, value):
 
 for name in sorted(FILES):
     path = ROOT / name
+    if path.is_symlink():
+        check_symlink(path)
+        continue
     if path.name in {"Cargo.toml", "Cargo.lock"}:
         check_cargo(name, tomllib.loads(path.read_text()))
-    elif path.suffix == ".md":
+    if path.suffix == ".md":
         check_links(path)
-    elif path != Path(__file__).resolve() and (
-        path.suffix in {".py", ".sh", ".rs", ".swift", ".kt"}
-        or name.startswith((".github/workflows/", ".github/actions/", "scripts/", "testing/firmware/bin/"))
-        or (not path.suffix and path.is_file() and path.read_bytes().startswith(b"#!"))
+    # Source attribution belongs in notices and the historical reference.
+    if (
+        path == Path(__file__).resolve()
+        or path.name.startswith(("NOTICE", "LICENSE"))
+        or name.startswith("docs/reference/")
+        or path.suffix == ".tsv"
     ):
-        if CHECKOUT.search(path.read_text()):
-            raise SystemExit(f"External checkout in {name}")
+        continue
+    contents = path.read_bytes()
+    if b"\0" not in contents and CHECKOUT.search(contents.decode(errors="replace")):
+        raise SystemExit(f"External checkout in {name}")
 check_inventory()

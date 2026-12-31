@@ -57,6 +57,11 @@ at `09bc6bb`, the primary destinations, and the native, firmware, and
 documentation maps. Each map can describe a different use of the same
 source file. Each retained file needs a destination in the primary inventory.
 
+The check also rejects submodules and symbolic links that point outside the
+checkout, break, or depend on untracked files. It scans text inputs for
+references to the retired repositories, including build configuration and
+native test tools. Keep historical links in notices and the reference archive.
+
 Update the destination when you move a file. Keep the source column stable.
 The inventory records provenance. Tests cover the local implementation,
 so changes to an imported module no longer need a new source digest.
