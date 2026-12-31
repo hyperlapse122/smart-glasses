@@ -4,3 +4,8 @@ hub/local/png.rs
 hub/local/storage.rs
 navigation.rs
 notes.rs
+gomore_setup.rs
+health_history.rs
+ring.rs
+ring/health_vectors.rs
+ring/requests.rs
