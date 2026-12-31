@@ -54,14 +54,14 @@ export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$root/target}"
 mkdir -p "$CARGO_TARGET_DIR"
 CARGO_TARGET_DIR=$(cd "$CARGO_TARGET_DIR" && pwd)
 dir="$CARGO_TARGET_DIR/native-reference"
-lock="$PWD/target/ref/running"
+if [[ $mode = run && $suite != apple-sdk ]]; then
+  source scripts/firmware-lock.sh
+fi
 mkdir -p "$dir/tmp"
 mkdir "$dir/building" || fail "Native reference work is already locked at $dir/building."
-run_locked=
 reference=
 cleanup() {
   if [[ -n $reference ]]; then rm -rf "$reference"; fi
-  if [[ -n $run_locked ]]; then rmdir "$lock"; fi
   rmdir "$dir/building"
 }
 trap cleanup EXIT
@@ -203,9 +203,6 @@ if [[ $suite = apple-sdk ]]; then
   exit 0
 fi
 if [[ $mode = run ]]; then
-  mkdir -p "$(dirname "$lock")"
-  mkdir "$lock" || fail "Firmware runs are already locked at $lock."
-  run_locked=1
   export EVEN_REQUIRE_RENODE=1 EVEN_EMULATOR_REPO="$root/testing/firmware"
   export EVEN_FIRMWARE_CACHE="${EVEN_FIRMWARE_CACHE:-$HOME/.cache/odd-realities/firmware}"
   export EVEN_TEST_HOST="$CARGO_TARGET_DIR/debug/even-test-host"
