@@ -2,7 +2,7 @@
 //! never authorize state transitions or stand in for a firmware response.
 use crate::{DeviceRole, G2_RENDER_NOTIFY, g2, r1};
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn summarize_gatt_traffic(
     role: DeviceRole,
     outgoing: bool,
@@ -87,7 +87,7 @@ fn ring(outgoing: bool, data: &[u8]) -> String {
 
 /// Console input uses complete bytes and allows only four ASCII separators.
 /// In particular, general-purpose hex importers accept extra punctuation.
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn parse_console_hex(input: String) -> Result<Vec<u8>, crate::SdkError> {
     let digits: String = input
         .chars()
@@ -110,7 +110,7 @@ pub fn parse_console_hex(input: String) -> Result<Vec<u8>, crate::SdkError> {
 
 /// Display a previously authorized log payload on a single line. A redaction
 /// marker remains opaque and incomplete trailing bytes are not interpreted.
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn log_payload_as_utf8(hex: Option<String>) -> Option<String> {
     use std::fmt::Write;
     let text = hex?;
@@ -147,7 +147,7 @@ pub fn log_payload_as_utf8(hex: Option<String>) -> Option<String> {
 /// contain the command field, so do not expose any part of split DevCfg or
 /// text-bearing app traffic.
 /// Unrecognized input cannot be classified safely.
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn should_redact_gatt_payload(role: DeviceRole, data: Vec<u8>) -> bool {
     if role == DeviceRole::R1 {
         return match r1::decode_observed(&data) {

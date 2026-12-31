@@ -27,7 +27,7 @@ fn rename(obj: &mut Value, old: &str, new: &str) {
 }
 
 /// Decode the reassembled payload of a service 7 notification.
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn decode_even_ai_packet(payload: Vec<u8>) -> Result<String> {
     let mut data = wire::try_parse_evenai(&payload).map_err(|e| invalid(e.to_string()))?;
     for (old, new) in [
@@ -404,7 +404,7 @@ fn skill_view(info: &Value, instance: u64) -> Value {
     })
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 impl CompanionSession {
     /// Return a copied JSON snapshot of the current Even AI session.
     pub fn even_ai_snapshot(&self) -> String {
@@ -1122,7 +1122,7 @@ fn agent_menu(magic: i64, params: &Value) -> Result<(Vec<u8>, i64, Value)> {
 
 /// Preview only the locally generated content of a demo before the glasses reply.
 /// Magic zero is reserved for the preview and never allocated by the session.
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn even_ai_demo_packet(action_id: String, payload_json: String) -> Result<String> {
     let p: Value = serde_json::from_str(&payload_json).map_err(|e| invalid(e.to_string()))?;
     if !p.is_object() {

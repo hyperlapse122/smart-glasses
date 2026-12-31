@@ -4,7 +4,8 @@
 //! whether the device answered: it is read from that state, never set by the app.
 use super::{CompanionSession, DeviceRole, LinkPhase, R1ActionPhase, Result, State};
 
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, uniffi::Enum)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Enum))]
 pub enum ActionPhase {
     #[default]
     Idle,
@@ -19,7 +20,8 @@ pub enum ActionPhase {
     Failed,
 }
 
-#[derive(Debug, Clone, Default, PartialEq, Eq, uniffi::Record)]
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct ActionProgress {
     /// Grows by one for each action, so two runs of one action stay apart.
     pub attempt: u64,

@@ -12,7 +12,8 @@ pub use transfer::{
 };
 
 /// Stable failure category for the R1 firmware transfer.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, uniffi::Enum)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Enum))]
 pub enum R1DfuErrorCode {
     /// The source SDK calls this `r1_dfu_crc_mismatch`.
     CrcMismatch,

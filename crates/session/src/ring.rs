@@ -7,7 +7,8 @@ use serde_json::Value;
 pub(crate) mod requests;
 
 /// Non-secret device ownership persisted by the platform application.
-#[derive(Debug, Clone, Default, PartialEq, Eq, uniffi::Record)]
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct RingOwnership {
     pub revision: u64,
     pub paired_ring_address: Option<String>,
@@ -16,7 +17,8 @@ pub struct RingOwnership {
     pub last_g2_address: Option<String>,
     pub last_g2_name: Option<String>,
 }
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, uniffi::Enum)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Enum))]
 pub enum OfflinePairingPhase {
     #[default]
     Idle,
@@ -28,7 +30,8 @@ pub enum OfflinePairingPhase {
     Cancelled,
     Failed,
 }
-#[derive(Debug, Clone, Default, uniffi::Record)]
+#[derive(Debug, Clone, Default)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct OfflinePairingProgress {
     pub phase: OfflinePairingPhase,
     pub status: String,
@@ -38,7 +41,8 @@ pub struct OfflinePairingProgress {
 }
 
 /// Public state of the last R1 action. This record never contains its payload.
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, uniffi::Enum)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Enum))]
 pub enum R1ActionPhase {
     #[default]
     Idle,
@@ -50,7 +54,8 @@ pub enum R1ActionPhase {
     Cancelled,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, uniffi::Enum)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Enum))]
 pub enum R1ActionErrorCode {
     AckTimeout,
     AckRejected,
@@ -61,14 +66,16 @@ pub enum R1ActionErrorCode {
     Other,
 }
 
-#[derive(Debug, Clone, Default, uniffi::Record)]
+#[derive(Debug, Clone, Default)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct R1ProvisioningStatus {
     pub status: u8,
     pub prefix_byte: u8,
     pub uuid: String,
 }
 
-#[derive(Debug, Clone, Default, uniffi::Record)]
+#[derive(Debug, Clone, Default)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct R1ActionStatus {
     /// Monotonic per-session request identifier; zero means no request yet.
     pub attempt_id: u64,

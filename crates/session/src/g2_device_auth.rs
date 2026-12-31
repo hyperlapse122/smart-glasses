@@ -2,14 +2,15 @@
 //! Regular clients should let CompanionSession manage the connection.
 use crate::{Result, SdkError, g2, get_bytes, get_varint, package, parse_fields};
 
-#[derive(Debug, PartialEq, Eq, uniffi::Record)]
+#[derive(Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct G2DeviceAuthReply {
     pub magic: u32,
     pub result: i32,
     pub sec_auth: bool,
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn g2_device_auth_frames(magic: u32, mtu: u16, sequence: u8) -> Result<Vec<Vec<u8>>> {
     let magic = u8::try_from(magic).map_err(|_| SdkError::InvalidInput {
         detail: "DevCfg request magic must fit in one byte".into(),
@@ -39,7 +40,7 @@ fn invalid_reply() -> SdkError {
 
 /// Decode one complete ordered control notification, including any fragments.
 /// The echo and the following firmware notification are independent messages.
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn decode_g2_device_auth(frames: Vec<Vec<u8>>) -> Result<G2DeviceAuthReply> {
     if frames.is_empty() || frames.len() > u8::MAX as usize {
         return Err(invalid_reply());

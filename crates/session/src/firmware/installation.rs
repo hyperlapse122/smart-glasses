@@ -2,7 +2,8 @@
 use super::cache::{G2VersionReadback, G2VersionVerification};
 use crate::{DiscoveredDevice, State};
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, uniffi::Enum)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Enum))]
 pub enum G2InstallationStatus {
     Accepted,
     Unavailable,
@@ -10,7 +11,8 @@ pub enum G2InstallationStatus {
     Confirmed,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, uniffi::Record)]
+#[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct G2Installation {
     pub status: G2InstallationStatus,
     pub expected_version: String,

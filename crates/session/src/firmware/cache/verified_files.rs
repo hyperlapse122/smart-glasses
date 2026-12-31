@@ -9,7 +9,8 @@ use std::io::Write;
 use std::path::Path;
 use std::sync::atomic::AtomicBool;
 
-#[derive(Debug, PartialEq, Eq, uniffi::Record)]
+#[derive(Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct VerifiedFirmwareFile {
     pub name: String,
     pub size: u64,
@@ -17,7 +18,8 @@ pub struct VerifiedFirmwareFile {
     pub uri: String,
 }
 
-#[derive(Debug, PartialEq, Eq, uniffi::Record)]
+#[derive(Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct VerifiedFirmwareDirectory {
     pub device: String,
     pub version: String,

@@ -16,7 +16,8 @@ use std::{
     sync::{Arc, Condvar, Mutex, OnceLock, Weak},
 };
 
-#[derive(Debug, thiserror::Error, uniffi::Error)]
+#[derive(Debug, thiserror::Error)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Error))]
 pub enum StorageError {
     #[error("Storage directory must be an absolute path")]
     InvalidDirectory,
@@ -39,7 +40,8 @@ pub enum StorageError {
 type Result<T> = std::result::Result<T, StorageError>;
 
 /// The JSON documents owned by the local features.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, uniffi::Enum)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Enum))]
 pub enum AppDocument {
     ToolsSettings,
     G2AppsData,
@@ -56,7 +58,8 @@ impl AppDocument {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, uniffi::Enum)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Enum))]
 pub enum HealthSource {
     Legacy,
     Hardware,
@@ -64,7 +67,8 @@ pub enum HealthSource {
     Unknown,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, uniffi::Record)]
+#[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct HealthExport {
     pub file: String,
     pub text: String,
@@ -132,7 +136,7 @@ type OpenDirectories = Mutex<HashMap<PathBuf, Weak<DirectoryState>>>;
 
 static OPEN_DIRECTORIES: OnceLock<OpenDirectories> = OnceLock::new();
 
-#[derive(uniffi::Object)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Object))]
 pub struct AppStorage {
     files: Files,
     state: Arc<DirectoryState>,
@@ -153,10 +157,10 @@ impl AppStorage {
     }
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 impl AppStorage {
     /// Opens a directory dedicated to this app. Calls may block on filesystem I/O.
-    #[uniffi::constructor]
+    #[cfg_attr(feature = "uniffi", uniffi::constructor)]
     pub fn new(directory: String) -> Result<Self> {
         let files = Files::open(PathBuf::from(directory))?;
         let mut open = OPEN_DIRECTORIES

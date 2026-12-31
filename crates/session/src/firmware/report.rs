@@ -4,7 +4,8 @@ use crate::{CompanionSession, DeviceRole, LinkPhase, Result, SdkError, State};
 
 /// A result of the ring update, which the platform drives with `R1DfuEntry`
 /// and `R1FirmwareTransfer`.
-#[derive(Debug, Clone, PartialEq, Eq, uniffi::Enum)]
+#[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Enum))]
 pub enum R1FirmwareResult {
     /// The update did not start. `r1_firmware_target` records its own refusals.
     Rejected {
@@ -138,7 +139,7 @@ impl OtaProgress {
     }
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 impl CompanionSession {
     /// Disconnect the ring so that a firmware update can open its own link.
     pub fn release_ring_for_firmware(&self) -> Result<()> {

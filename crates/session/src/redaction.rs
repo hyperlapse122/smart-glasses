@@ -29,7 +29,7 @@ static URL_USERINFO: LazyLock<Regex> =
 /// Replace the supplied secrets and any recognizable credential in `text`.
 /// Secrets shorter than three characters are ignored, because replacing them
 /// would destroy unrelated text.
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn redact_text(text: String, secrets: Vec<String>) -> String {
     let mut secrets: Vec<_> = secrets
         .iter()
@@ -47,7 +47,7 @@ pub fn redact_text(text: String, secrets: Vec<String>) -> String {
 }
 
 /// Keep only the scheme, host and path of a URL.
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn redact_url_for_display(url: String) -> String {
     display_url(&url).unwrap_or_else(|| "[invalid-url]".into())
 }
@@ -81,7 +81,7 @@ fn display_url(url: &str) -> Option<String> {
 
 /// Remove URL credentials, query tokens and authorization values from a
 /// firmware download or installation message.
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn redact_firmware_text(text: String) -> String {
     let text = HTTP_URL.replace_all(&text, |found: &regex_lite::Captures| {
         display_url(&found[0]).unwrap_or_else(|| "[invalid-url]".into())

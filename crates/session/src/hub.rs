@@ -13,7 +13,7 @@ use std::collections::VecDeque;
 
 /// Read an EvenHub service payload from ProtocolEvent (service 0xe0).
 /// A missing optional field is kept distinct from a numeric value of zero.
-#[derive(uniffi::Record)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct HubEvent {
     pub command: i64,
     pub magic: i64,
@@ -24,7 +24,7 @@ pub struct HubEvent {
     pub fields_json: String,
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn decode_hub_event(payload: Vec<u8>) -> Result<HubEvent> {
     parse_fields(&payload)?;
     let data = even_protocol::g2::hub::event(&payload);
@@ -48,7 +48,8 @@ const IMAGE_CANCELLED: &str = "EVENHUB_IMAGE_CANCELLED";
 
 /// Last image operation on this link, or the one cancelled on disconnect. No pixel data
 /// or device identifiers are included in the diagnostic trace.
-#[derive(Debug, Default, Clone, uniffi::Record)]
+#[derive(Debug, Default, Clone)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct HubImageReport {
     pub title: String,
     pub tiles: u32,
@@ -58,7 +59,8 @@ pub struct HubImageReport {
     pub events: Vec<String>,
 }
 
-#[derive(Debug, Clone, PartialEq, uniffi::Record)]
+#[derive(Debug, Clone, PartialEq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct HubMotion {
     pub x: f64,
     pub y: f64,
@@ -66,14 +68,16 @@ pub struct HubMotion {
     pub at_ms: i64,
 }
 
-#[derive(Debug, Clone, PartialEq, uniffi::Record)]
+#[derive(Debug, Clone, PartialEq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct HubMenu {
     pub title: String,
     pub items: Vec<String>,
 }
 
 /// What the glasses reported while a page is open.
-#[derive(Debug, Default, Clone, PartialEq, uniffi::Record)]
+#[derive(Debug, Default, Clone, PartialEq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct HubLiveReport {
     pub motion_enabled: bool,
     /// Last reading. It stays after motion is turned off, with its time.
@@ -153,7 +157,7 @@ impl HubLiveReport {
     }
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 impl CompanionSession {
     pub fn hub_live_report(&self) -> HubLiveReport {
         self.inner.lock().unwrap().hub.live.clone()

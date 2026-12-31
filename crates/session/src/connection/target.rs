@@ -3,13 +3,15 @@ use std::net::Ipv6Addr;
 
 pub const DEFAULT_BRIDGE_PORT: u16 = 47811;
 
-#[derive(Clone, PartialEq, Eq, uniffi::Record)]
+#[derive(Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct BuildEmulatorOverride {
     pub url: Option<String>,
     pub token: Option<String>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, uniffi::Enum)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Enum))]
 #[serde(rename_all = "lowercase")]
 pub enum ConnectionEmulatorSource {
     Mdns,
@@ -17,7 +19,8 @@ pub enum ConnectionEmulatorSource {
     Build,
 }
 
-#[derive(Clone, PartialEq, Eq, Serialize, Deserialize, uniffi::Enum)]
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Enum))]
 #[serde(tag = "kind", rename_all = "lowercase")]
 pub enum ConnectionTarget {
     Hardware,
@@ -32,7 +35,8 @@ pub enum ConnectionTarget {
     },
 }
 
-#[derive(Clone, PartialEq, Eq, uniffi::Record)]
+#[derive(Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 pub struct ConnectionSelection {
     pub locked: bool,
     pub target: ConnectionTarget,
@@ -40,7 +44,7 @@ pub struct ConnectionSelection {
 
 /// A present override always locks selection, even if its fields are invalid.
 /// Pass no persisted value when storage is empty or unreadable.
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn select_connection(
     build: Option<BuildEmulatorOverride>,
     persisted: Option<String>,
@@ -77,7 +81,7 @@ struct SavedTarget {
 const PERSISTED_VERSION: u32 = 1;
 
 /// The encoded value contains the token and belongs in platform credential storage.
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn encode_user_target(target: ConnectionTarget) -> Option<String> {
     let target = validate_user_target(target)?;
     serde_json::to_string(&SavedTarget {
@@ -87,7 +91,7 @@ pub fn encode_user_target(target: ConnectionTarget) -> Option<String> {
     .ok()
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn decode_user_target(text: Option<String>) -> Option<ConnectionTarget> {
     let saved: SavedTarget = serde_json::from_str(text.as_deref()?).ok()?;
     if saved.v != PERSISTED_VERSION {
@@ -147,7 +151,7 @@ pub(super) fn valid_token(token: &str) -> bool {
     !token.is_empty() && !token.chars().any(|c| c.is_whitespace() || c.is_control())
 }
 
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn parse_pairing_code(input: String) -> Option<String> {
     let code: String = input
         .chars()
@@ -167,7 +171,7 @@ pub fn parse_pairing_code(input: String) -> Option<String> {
 }
 
 /// Accepts a host with an optional port and an optional ws/wss scheme.
-#[uniffi::export]
+#[cfg_attr(feature = "uniffi", uniffi::export)]
 pub fn parse_bridge_address(input: String) -> Option<String> {
     let input = input.trim();
     let (scheme, authority) = input.split_once("://").unwrap_or(("ws", input));
