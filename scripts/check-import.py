@@ -8,10 +8,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES = set(subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode().split("\0")) - {""}
-# SHA-256 of the sorted, newline-terminated source paths at 09bc6bb.
-SOURCE_PATHS = "82b69e29a500963f7cfa510aeaa74de667d98c1a3cf7eff08f70cf60baa1d42f"
+SOURCE_PATHS_SHA256 = "82b69e29a500963f7cfa510aeaa74de667d98c1a3cf7eff08f70cf60baa1d42f"
 CHECKOUT = re.compile(
-    r"EVEN_SOURCE|(?:/|:)hyperlapse122/(?:even-realities|recorders)\b|"
+    r"""EVEN_SOURCE|(?:/|:|repository:\s*["']?)hyperlapse122/(?:even-realities|recorders)\b|"""
     r"\.\./(?:even-realities|recorders)\b|\bgit\b[^\n]*\barchive\b", re.I
 )
 
@@ -28,7 +27,7 @@ def require_file(name):
 
 
 def check_links(path):
-    for href in re.findall(r"\]\(([^) ]+)\)", path.read_text()):
+    for href in re.findall(r"""\]\(([^)\s]+)(?:\s+["'][^\n]*?["'])?\)""", path.read_text()):
         target = href.partition("#")[0]
         if not target or "://" in target or target.startswith("mailto:"):
             continue
@@ -40,7 +39,7 @@ def check_links(path):
 def check_inventory():
     entries = list(rows("docs/source-inventory.tsv"))
     paths = "".join(sorted(row["source"] + "\n" for row in entries))
-    if hashlib.sha256(paths.encode()).hexdigest() != SOURCE_PATHS:
+    if hashlib.sha256(paths.encode()).hexdigest() != SOURCE_PATHS_SHA256:
         raise SystemExit("Source paths differ from the inventory at 09bc6bb")
     sources = {}
     for row in entries:
@@ -98,7 +97,8 @@ for name in sorted(FILES):
         check_links(path)
     elif path != Path(__file__).resolve() and (
         path.suffix in {".py", ".sh", ".rs", ".swift", ".kt"}
-        or name.startswith((".github/workflows/", "testing/firmware/bin/"))
+        or name.startswith((".github/workflows/", ".github/actions/", "scripts/", "testing/firmware/bin/"))
+        or (not path.suffix and path.is_file() and path.read_bytes().startswith(b"#!"))
     ):
         if CHECKOUT.search(path.read_text()):
             raise SystemExit(f"External checkout in {name}")
