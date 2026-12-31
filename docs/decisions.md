@@ -71,3 +71,10 @@ No glasses connection or firmware process is required. The health store
 handles HealthReady. The other app documents remain open in the ledger.
 Synthetic examples carry an explicit demo label. No captured health records
 or device keys are inputs to these tests.
+
+## 008. Separate reference tests from driver parity
+
+Keep portable session tests in the default workspace. They exercise the
+pinned SDK with synthetic input and require no board. Track those tests
+independently of driver features. A passing reference test does not count
+as a new simulator response or a ported SDK declaration.
