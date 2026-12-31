@@ -1,6 +1,6 @@
 # Kotlin
 
-Run `bash scripts/bindings.sh` on macOS. Set JNA_JAR to your JNA jar if it is
+Run `testing/run.sh bindings` on macOS. Set JNA_JAR to your JNA jar if it is
 outside the Gradle cache. The JVM loads the app library through JNA.
 Change only `single()` to `dual()` for the two-link fixture.
 

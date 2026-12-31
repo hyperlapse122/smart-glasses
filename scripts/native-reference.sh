@@ -60,12 +60,14 @@ export TMPDIR="$dir/tmp"
 prepare() {
   local tests="$reference/apple/Tests/EvenRealitiesTests"
   mkdir -p "$tests"
-  cp -R bindings/apple/{Package.swift,Sources} "$reference/apple/"
+  cp testing/swift/Package.swift.in "$reference/apple/Package.swift"
+  cp -R testing/swift/Sources "$reference/apple/"
   mkdir -p "$reference/apple/HostTesting"
-  cp -R bindings/apple/HostTesting/{Package.swift,Sources,Tests} "$reference/apple/HostTesting/"
+  cp testing/swift/HostTesting/Package.swift.in "$reference/apple/HostTesting/Package.swift"
+  cp -R testing/swift/HostTesting/{Sources,Tests} "$reference/apple/HostTesting/"
   ln -sfn ../Generated "$reference/apple/HostTesting/Generated"
-  cp bindings/apple/Tests/EvenRealitiesTests/{LiveBridgeTransportTests,LiveR1FirmwareUpdaterTests,EmulatorTransportLifecycleTests}.swift "$tests/"
-  cp testing/swift-transport/Tests/EvenRealitiesTests/ManualPhone.swift "$tests/"
+  cp testing/swift/Tests/EvenRealitiesTests/{LiveBridgeTransportTests,LiveR1FirmwareUpdaterTests,EmulatorTransportLifecycleTests}.swift "$tests/"
+  cp testing/swift/ManualPhone.swift "$tests/"
 }
 
 build_native() {
@@ -131,7 +133,7 @@ cached_jar() {
 
 android_suite() {
   local jna junit hamcrest class module test_source resources compiler
-  local kotlin="$dir/kotlin" fixture="$root/bindings/android/host-testing/src/main/kotlin"
+  local kotlin="$dir/kotlin" fixture="$root/testing/kotlin/host-testing/src/main/kotlin"
   jna=${JNA_JAR:-$(cached_jar net.java.dev.jna jna 5.18.1 JNA_JAR)}
   junit=${JUNIT_JAR:-$(cached_jar junit junit 4.13.2 JUNIT_JAR)}
   hamcrest=${HAMCREST_JAR:-$(cached_jar org.hamcrest hamcrest-core 1.3 HAMCREST_JAR)}
@@ -169,7 +171,7 @@ android_suite() {
       module=host-consumer
       class=dev.h82.evenrealities.consumer.ConsumerTest ;;
   esac
-  test_source="$root/bindings/android/$module/src/test/kotlin/${class//./\/}.kt"
+  test_source="$root/testing/kotlin/$module/src/test/kotlin/${class//./\/}.kt"
   local tests="$kotlin/$1.jar"
   if [[ ! "$tests" -nt "$kotlin/fixture.jar" || "$junit" -nt "$tests" || "$hamcrest" -nt "$tests" ]]; then
     printf 'Building %s tests.\n' "$1" >&2

@@ -50,7 +50,7 @@ schedules one click. No public type or driver method changed.
 
 Run `bash scripts/firmware.sh displays` for dashboard connectivity, EvenHub
 acknowledgements, image and text rendering, CJK glyphs and lens input.
-The test sources in testing/g2-firmware/tests come from even-emulator-core
+The test sources in testing/firmware/crates/even-emulator-core/tests come from even-emulator-core
 at 09bc6bb under the adjacent Apache license. The shared fixture helper
 requires local cached firmware. It never calls a downloader or reports a
 missing image as a pass. Only this separate board job serializes test cases.
@@ -280,9 +280,17 @@ The Mac checkout at `5ddb5b2` had no common history with that snapshot.
 The comparison found 104 changed paths under crates and docs and no
 additional paths there. We used the remote snapshot for reproducibility.
 The source inventory records one primary destination per original file.
-The binding and firmware directories contain more detailed maps.
+See `docs/native-source-map.tsv` and `testing/firmware/mapping.tsv` for details.
 
 Cache tests now use the production session cache. The nested firmware
 workspace shares the protocol, SDK and audio implementations with the
 root workspace. It compiles independently and runs only on explicit
 request. Native clients generate their ABI modules from these local crates.
+
+## Native distribution boundary
+
+Follow recorders and keep distribution limited to Rust crates. The app owns
+its UniFFI bindings. CI generates both languages once from the app library,
+compiles the tutorial clients and exercises both drivers. The optional
+firmware runner stages separate test clients under target. It never publishes
+a native package.

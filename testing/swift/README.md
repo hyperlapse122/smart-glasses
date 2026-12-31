@@ -1,33 +1,11 @@
-# EvenRealities for Apple platforms
+# Swift test clients
 
-EvenRealities is an independent project and is not affiliated with Even
-Realities. The Swift package exposes the shared Rust session, native
-CoreBluetooth and firmware bridge transports, and a separate test-control
-library. The package supports iOS 16 and macOS 13 or later.
+Run `testing/run.sh bindings` to generate Swift and Kotlin from the same
+Rust app crate and exercise both device configurations.
 
-Generate the Swift modules and XCFrameworks from the local Rust SDK and host
-testing libraries before building. From the workspace root, run the macOS
-reference suites with the local runner.
-
-```sh
-scripts/native-reference.sh build apple-host
-scripts/native-reference.sh build apple-live
-```
-
-For a direct SwiftPM build, put the generated inputs in `bindings/apple/Generated`.
-Both packages share that directory through `HostTesting/Generated`. Each
-XCFramework must include the static library and FFI headers for the intended
-Apple target. The iOS SDK requires device or simulator slices as appropriate.
-
-| Rust library | Swift source | Static XCFramework |
-| --- | --- | --- |
-| `even_sdk` | `EvenRealitiesCore/EvenRealitiesCore.swift` | `EvenRealitiesCoreFFI.xcframework` |
-| `even_testing` | `EvenTesting/EvenTesting.swift` | `EvenTestingFFI.xcframework` |
-
-```sh
-xcrun swift test --package-path bindings/apple
-xcrun swift test --package-path bindings/apple/HostTesting
-```
+The sources here support the optional [firmware tests](../../docs/firmware.md).
+The runner stages SwiftPM test targets and their generated libraries under
+`target/native-reference` on macOS. The templates exist only for these tests.
 
 The LC3 tests find `crates/audio/fixtures` in the workspace or use the
 absolute path in `EVEN_LC3_FIXTURES`.
