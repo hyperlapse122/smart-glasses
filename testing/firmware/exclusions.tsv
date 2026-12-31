@@ -9,7 +9,7 @@ crates/even-emulator-core/tests/core.rs#schema_has_all_messages_and_auth_vector	
 crates/even-emulator-core/tests/g2_protocol.rs#full_research_schema_covers_all_original_messages	requires app-derived wire catalog	The named-message count of that catalog is outside the staged suite
 crates/even-emulator-cli/tests/cli.rs#doctor_reports_schema_and_scenarios	requires app-derived wire catalog	doctor_reports_independent_schema_and_scenarios checks the bundled schema
 crates/even-emulator-core/src/backend/renode/readings.rs#ring_readings_come_from_firmware_reports_and_logs	inline captured R1 payloads	Replaced with synthetic R1 parser inputs
-scripts/emulator/verify.sh	uses the research downloader and GPUI	Run scripts/firmware.sh for local checks
+scripts/emulator/verify.sh downloader and UI steps	Requires external downloads and the excluded workbench	Run scripts/firmware.sh scenarios with local inputs
 tools/firmware_tests.py; tools/test_firmware_tests.py	cross-platform gate targets excluded packages and mobile apps	Run the Rust suites through scripts/firmware.sh
 .cargo/**; rust-toolchain.toml	upstream workspace configuration	Resolve dependencies and use toolchain configuration during integration
 apple/**; android/**; other scripts and tools outside mapping.tsv	outside Rust firmware scope	Mobile applications, packaging, unrelated tooling and evidence stay outside the port

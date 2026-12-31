@@ -52,6 +52,12 @@ arguments select additional suites.
 | live | Local host session against the pinned board |
 | updates | G2 installation, R1 DFU, recovery, boot and storage verification |
 | tools | CLI, synthetic audio and offline health checks |
+| scenarios | CLI inspection of G2 and R1 files, a G2 message and six bundled Renode scenarios |
+
+The scenario suite checks every report and removes its private output on
+success. If a scenario fails, the runner prints a local evidence path.
+That folder may contain lens images. Keep it private and delete it after
+diagnosis.
 
 On macOS, `bash scripts/native-reference.sh list` builds and lists all the
 native reference tests. Use `run` in place of `list` to execute them.
