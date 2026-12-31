@@ -9,6 +9,7 @@ use crate::errors::{EmulatorError, Result};
 use crate::proto::{decode_message, encode_message, schema};
 use crate::util::{bytes_to_json, json_bool, json_i64, json_str, value_bytes};
 use serde_json::{Map, Value, json};
+use std::borrow::Cow;
 
 // ---- generic helpers -------------------------------------------------------
 
@@ -4205,7 +4206,13 @@ pub const DEFAULT_WHITELIST_APPS: &[(&str, &str)] = &[
 ];
 
 pub fn json_quote(value: &str) -> String {
-    let mut out = String::from("\"");
+    let mut out = String::with_capacity(value.len() + 2);
+    append_quoted(&mut out, value);
+    out
+}
+
+fn append_quoted(out: &mut String, value: &str) {
+    out.push('"');
     for ch in value.chars() {
         match ch {
             '"' => out.push_str("\\\""),
@@ -4222,7 +4229,30 @@ pub fn json_quote(value: &str) -> String {
         }
     }
     out.push('"');
-    out
+}
+
+const WHITELIST_LIMIT: usize = 60;
+
+fn whitelist_rows(apps: &Value) -> impl Iterator<Item = &Value> {
+    apps.as_array().into_iter().flatten().take(WHITELIST_LIMIT)
+}
+
+fn whitelist_app(app: &Value) -> Option<(Cow<'_, str>, Cow<'_, str>)> {
+    fn label(value: Option<&Value>) -> Cow<'_, str> {
+        match value {
+            Some(Value::String(text)) => text.as_str().into(),
+            None | Some(Value::Null) => "".into(),
+            Some(other) => other.to_string().into(),
+        }
+    }
+    match app {
+        Value::Object(row) => Some((label(row.get("id")), label(row.get("name")))),
+        Value::Array(pair) => Some((
+            txt_value(pair.first()).into(),
+            txt_value(pair.get(1)).into(),
+        )),
+        _ => None,
+    }
 }
 
 pub fn whitelist_json(
@@ -4233,46 +4263,35 @@ pub fn whitelist_json(
     app_enable: bool,
     apps: Option<&Value>,
 ) -> String {
-    let items: Vec<(String, String)> = if let Some(apps) = apps {
-        apps.as_array()
-            .cloned()
-            .unwrap_or_default()
-            .iter()
-            .map(|app| {
-                if app.is_object() {
-                    (pick_str(app, &["id"], ""), pick_str(app, &["name"], ""))
-                } else if let Some(arr) = app.as_array() {
-                    (
-                        arr.first().map(|v| txt_value(Some(v))).unwrap_or_default(),
-                        arr.get(1).map(|v| txt_value(Some(v))).unwrap_or_default(),
-                    )
-                } else {
-                    (String::new(), String::new())
-                }
-            })
-            .collect()
-    } else {
-        DEFAULT_WHITELIST_APPS
-            .iter()
-            .map(|(id, name)| (id.to_string(), name.to_string()))
-            .collect()
+    let mut out = format!(
+        r#"{{"calendar_enable":{calendar_enable},"call_enable":{call_enable},"msg_enable":{msg_enable},"ios_mail_enable":{ios_mail_enable},"app":{{"enable":{app_enable},"list":["#
+    );
+    let mut append = |index: usize, id: &str, name: &str| {
+        if index != 0 {
+            out.push(',');
+        }
+        out.push_str(r#"{"id":"#);
+        append_quoted(&mut out, id);
+        out.push_str(r#","name":"#);
+        append_quoted(&mut out, name);
+        out.push('}');
     };
-    let items: Vec<&(String, String)> = items.iter().take(60).collect();
-    let apps_json = items
-        .iter()
-        .map(|(id, name)| {
-            format!(
-                "{{\"id\":{},\"name\":{}}}",
-                json_quote(id),
-                json_quote(name)
-            )
-        })
-        .collect::<Vec<_>>()
-        .join(",");
-    format!(
-        "{{\"calendar_enable\":{},\"call_enable\":{},\"msg_enable\":{},\"ios_mail_enable\":{},\"app\":{{\"enable\":{},\"list\":[{}]}}}}",
-        calendar_enable, call_enable, msg_enable, ios_mail_enable, app_enable, apps_json
-    )
+    if let Some(apps) = apps {
+        for (index, app) in whitelist_rows(apps).enumerate() {
+            let (id, name) = whitelist_app(app).unwrap_or_default();
+            append(index, &id, &name);
+        }
+    } else {
+        for (index, (id, name)) in DEFAULT_WHITELIST_APPS
+            .iter()
+            .take(WHITELIST_LIMIT)
+            .enumerate()
+        {
+            append(index, id, name);
+        }
+    }
+    out.push_str("]}}");
+    out
 }
 
 fn civil_from_days(days: i64) -> (i64, u32, u32) {
@@ -4439,32 +4458,27 @@ pub fn parse_whitelist_apps(raw: Option<&str>) -> Option<Vec<Value>> {
     }
     let mut apps = Vec::new();
     for line in raw.split(['\r', '\n']) {
-        let parts: Vec<&str> = line.split('\t').take(2).collect();
-        if parts.len() >= 2 && !super::efs::is_blank(parts[0]) {
-            apps.push(json!({"id": parts[0], "name": parts[1]}));
+        let mut fields = line.split('\t');
+        if let (Some(id), Some(name)) = (fields.next(), fields.next())
+            && !super::efs::is_blank(id)
+        {
+            apps.push(json!({"id": id, "name": name}));
         }
     }
     Some(apps)
 }
 
 pub fn encode_whitelist_apps(apps: &Value) -> String {
-    let mut lines = Vec::new();
-    for app in apps.as_array().cloned().unwrap_or_default().iter().take(60) {
-        if app.is_object() {
-            lines.push(format!(
-                "{}\t{}",
-                pick_str(app, &["id"], ""),
-                pick_str(app, &["name"], "")
-            ));
-        } else if let Some(arr) = app.as_array() {
-            lines.push(format!(
-                "{}\t{}",
-                arr.first().map(|v| txt_value(Some(v))).unwrap_or_default(),
-                arr.get(1).map(|v| txt_value(Some(v))).unwrap_or_default()
-            ));
+    let mut out = String::new();
+    for (index, (id, name)) in whitelist_rows(apps).filter_map(whitelist_app).enumerate() {
+        if index != 0 {
+            out.push('\n');
         }
+        out.push_str(&id);
+        out.push('\t');
+        out.push_str(&name);
     }
-    lines.join("\n")
+    out
 }
 
 pub fn notification_control(
