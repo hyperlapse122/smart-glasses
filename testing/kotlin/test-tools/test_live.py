@@ -75,6 +75,25 @@ class LiveTests(unittest.TestCase):
             source.flush()
             self.assertEqual(read_startup(stream, timeout=1), b"{}")
 
+    def test_firmware_lock_support_is_optional_until_live_execution(self):
+        check = """
+import sys
+sys.modules["fcntl"] = None
+import live
+live.reference_suite("build", [], {})
+live.require_firmware_lock()
+"""
+        run = subprocess.run(
+            [sys.executable, "-B", "-c", check],
+            cwd=Path(__file__).resolve().parent,
+            check=False,
+            capture_output=True,
+            timeout=5,
+        )
+        self.assertNotEqual(run.returncode, 0)
+        self.assertIn(b"Live Android SDK tests require", run.stderr)
+        self.assertNotIn(b"Traceback", run.stderr)
+
     def test_live_runner_requires_the_inherited_board_lock(self):
         tools = Path(__file__).resolve().parent
         with tempfile.TemporaryDirectory() as directory:
