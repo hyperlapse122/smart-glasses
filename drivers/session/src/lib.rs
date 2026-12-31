@@ -23,3 +23,7 @@ pub enum SdkError {
     G2MagicExhausted { retryable: bool },
 }
 type Result<T> = std::result::Result<T, SdkError>;
+
+mod lc3;
+mod redaction;
+pub use redaction::{redact_firmware_text, redact_text, redact_url_for_display};
