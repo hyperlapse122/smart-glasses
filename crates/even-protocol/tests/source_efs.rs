@@ -175,3 +175,49 @@ fn crc_chunks_and_directional_responses() {
     );
     assert!(efs::Response::parse(&[0], true).is_none());
 }
+
+#[test]
+fn app_list_keeps_the_first_sixty_entries_in_wire_order() {
+    let mut entries = (0..60)
+        .map(|i| json!({"id":i.to_string(), "name":format!("App {i}")}))
+        .collect::<Vec<_>>();
+    let encode = |entries: &[Value]| {
+        wire::whitelist_json(true, false, true, false, true, Some(&json!(entries)))
+    };
+    let expected = encode(&entries);
+    assert_eq!(
+        wire::parse_whitelist_json(&expected).unwrap()["app"]["list"],
+        json!(entries)
+    );
+    entries.push(json!({"id":"ignored", "name":"must not appear"}));
+    assert_eq!(encode(&entries), expected);
+}
+
+#[test]
+fn app_list_preserves_legacy_tuple_bytes_and_object_values() {
+    let apps = json!([
+        {"id": 7, "name": [65, 66]},
+        [[65, 66], "한글\n\""],
+        [true],
+        {"name": null},
+        null
+    ]);
+    let text = wire::whitelist_json(true, false, false, true, true, Some(&apps));
+    assert_eq!(
+        text,
+        r#"{"calendar_enable":true,"call_enable":false,"msg_enable":false,"ios_mail_enable":true,"app":{"enable":true,"list":[{"id":"7","name":"[65,66]"},{"id":"AB","name":"한글\n\""},{"id":"true","name":""},{"id":"","name":""},{"id":"","name":""}]}}"#
+    );
+    assert_eq!(
+        wire::encode_whitelist_apps(&apps),
+        "7\t[65,66]\nAB\t한글\n\"\ntrue\t\n\t"
+    );
+    assert_eq!(
+        wire::parse_whitelist_apps(Some("id\tname\textra")).unwrap(),
+        [json!({"id":"id", "name":"name"})]
+    );
+    let invalid = wire::whitelist_json(true, false, false, true, true, Some(&Value::Null));
+    assert_eq!(
+        wire::parse_whitelist_json(invalid).unwrap()["app"]["list"],
+        json!([])
+    );
+}
