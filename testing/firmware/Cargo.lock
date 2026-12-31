@@ -390,7 +390,6 @@ version = "0.2.0"
 dependencies = [
  "base64",
  "even-emulator-core",
- "even-protocol",
  "form_urlencoded",
  "futures-util",
  "gethostname",
@@ -400,6 +399,7 @@ dependencies = [
  "mdns-sd",
  "serde_json",
  "sha2",
+ "smart-glasses-even-protocol",
  "socket2",
  "thiserror",
  "tokio",
@@ -423,26 +423,14 @@ name = "even-emulator-core"
 version = "0.2.0"
 dependencies = [
  "base64",
- "even-protocol",
  "flate2",
  "png",
  "serde",
  "serde_json",
  "sha2",
  "signal-hook",
+ "smart-glasses-even-protocol",
  "thiserror",
-]
-
-[[package]]
-name = "even-protocol"
-version = "0.2.0"
-dependencies = [
- "base64",
- "serde",
- "serde_json",
- "sha2",
- "thiserror",
- "time",
 ]
 
 [[package]]
@@ -453,12 +441,12 @@ dependencies = [
  "clap",
  "even-emulator-bridge",
  "even-emulator-core",
- "g2-driver",
- "glasses-session",
  "serde_json",
  "sha2",
  "signal-hook",
  "smart-glasses",
+ "smart-glasses-even",
+ "smart-glasses-even-session",
  "tempfile",
  "thiserror",
  "tiny_http",
@@ -569,21 +557,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "g2-audio"
-version = "0.1.0"
-dependencies = [
- "cc",
- "thiserror",
-]
-
-[[package]]
-name = "g2-driver"
-version = "0.1.0"
-dependencies = [
- "smart-glasses",
-]
-
-[[package]]
 name = "gethostname"
 version = "1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -603,22 +576,6 @@ dependencies = [
  "libc",
  "r-efi",
  "rand_core",
-]
-
-[[package]]
-name = "glasses-session"
-version = "0.1.0"
-dependencies = [
- "base64",
- "even-protocol",
- "flate2",
- "futures-channel",
- "g2-audio",
- "png",
- "regex-lite",
- "serde",
- "serde_json",
- "thiserror",
 ]
 
 [[package]]
@@ -1108,7 +1065,58 @@ checksum = "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
 
 [[package]]
 name = "smart-glasses"
-version = "0.1.0"
+version = "0.2.0"
+dependencies = [
+ "smart-glasses-core",
+]
+
+[[package]]
+name = "smart-glasses-core"
+version = "0.2.0"
+
+[[package]]
+name = "smart-glasses-even"
+version = "0.2.0"
+dependencies = [
+ "smart-glasses-core",
+ "smart-glasses-even-session",
+]
+
+[[package]]
+name = "smart-glasses-even-audio"
+version = "0.2.0"
+dependencies = [
+ "cc",
+ "thiserror",
+]
+
+[[package]]
+name = "smart-glasses-even-protocol"
+version = "0.2.0"
+dependencies = [
+ "base64",
+ "serde",
+ "serde_json",
+ "sha2",
+ "thiserror",
+ "time",
+]
+
+[[package]]
+name = "smart-glasses-even-session"
+version = "0.2.0"
+dependencies = [
+ "base64",
+ "flate2",
+ "futures-channel",
+ "png",
+ "regex-lite",
+ "serde",
+ "serde_json",
+ "smart-glasses-even-audio",
+ "smart-glasses-even-protocol",
+ "thiserror",
+]
 
 [[package]]
 name = "smawk"

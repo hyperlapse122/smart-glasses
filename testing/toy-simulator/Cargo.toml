@@ -1,8 +1,9 @@
 [package]
-name = "g2-driver"
+name = "toy-simulator"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 publish = false
+
 [dependencies]
-smart-glasses.workspace = true
+smart-glasses-core.workspace = true

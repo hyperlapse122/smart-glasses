@@ -4,15 +4,19 @@ members = [
     "crates/*",
     "testing/g2-simulator",
     "testing/toy-driver",
+    "testing/toy-simulator",
     "testing/protocol-tests",
     "testing/session-tests",
 ]
 exclude = ["testing/app", "testing/firmware", "testing/g2-firmware"]
 
 [workspace.package]
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 license = "MIT"
+rust-version = "1.101"
+repository = "https://github.com/hyperlapse122/smart-glasses"
+
 [workspace.dependencies]
-smart-glasses = { path = "crates/smart-glasses" }
-g2-driver = { path = "crates/g2" }
+smart-glasses-core = { version = "0.2.0", path = "crates/smart-glasses-core" }
+smart-glasses-even = { version = "0.2.0", path = "crates/smart-glasses-even" }

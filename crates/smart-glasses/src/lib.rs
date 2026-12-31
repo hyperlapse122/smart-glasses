@@ -1,29 +1,27 @@
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct Capabilities {
-    pub width: u16,
-    pub height: u16,
-    pub microphone: bool,
+//! Shared glasses interfaces and optional device drivers.
+pub use smart_glasses_core::*;
+#[cfg(feature = "even")]
+pub use smart_glasses_even as even;
+
+#[cfg(feature = "uniffi")]
+#[doc(hidden)]
+pub use smart_glasses_core::uniffi_reexport_scaffolding as __core;
+#[cfg(all(feature = "even", feature = "uniffi"))]
+#[doc(hidden)]
+pub use smart_glasses_even::session::uniffi_reexport_scaffolding as __even;
+#[cfg(all(not(feature = "even"), feature = "uniffi"))]
+#[doc(hidden)]
+#[macro_export]
+macro_rules! __even {
+    () => {};
 }
-#[derive(Debug, PartialEq, Eq)]
-pub enum Input {
-    Tap,
-}
-#[derive(Debug, PartialEq, Eq)]
-pub enum Error {
-    InvalidState,
-    Unsupported,
-    Transport,
-}
-pub trait Glasses: Send {
-    fn capabilities(&self) -> Capabilities;
-    fn connect(&mut self) -> Result<(), Error>;
-    fn show(&mut self, text: &str) -> Result<(), Error>;
-    fn poll(&mut self) -> Result<Option<Input>, Error>;
-    fn disconnect(&mut self) -> Result<(), Error>;
-}
-pub trait Ble: Send {
-    fn connect(&mut self, peer: u8, bond: bool, notify: u16) -> Result<(), Error>;
-    fn write(&mut self, peer: u8, characteristic: u16, bytes: &[u8]) -> Result<(), Error>;
-    fn receive(&mut self, peer: u8, characteristic: u16) -> Result<Option<Vec<u8>>, Error>;
-    fn disconnect(&mut self, peer: u8) -> Result<(), Error>;
+
+/// Export the enabled bindings from the application's library.
+#[cfg(feature = "uniffi")]
+#[macro_export]
+macro_rules! export_bindings {
+    () => {
+        $crate::__core!();
+        $crate::__even!();
+    };
 }
