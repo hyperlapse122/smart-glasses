@@ -12,7 +12,7 @@ with tempfile.TemporaryDirectory(dir="target") as directory:
         shutil.copytree(name,root/name)
     source=root/"testing/g2-simulator/src/lib.rs"
     text=source.read_text()
-    changed=text.replace("return Ok(Some(TAP.to_vec()));","return Ok(None);")
+    changed=text.replace("self.due = Some(self.now.saturating_add(500));","self.due = None;")
     if text==changed:
         raise SystemExit("Missing mutation site")
     source.write_text(changed)
