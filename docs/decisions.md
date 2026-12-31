@@ -121,3 +121,13 @@ revision Cargo already fetched. Keep using the reference session for
 integration tests until all modules compile together. Only the local
 test run can move a feature to ported. Remove a path from the verbatim
 list when adapting it and cover the change with a regression test.
+
+## 014. Activate the local host runtime
+
+The device-specific session emits transport effects and consumes reports
+from the platform. It owns protocol deadlines, per-peer generations and
+acknowledgements. It does not implement platform Bluetooth. The common
+Glasses and Ble traits are unchanged. The local session tests now depend
+on glasses-session instead of the original SDK. The protocol dependency
+stays pinned. Host behavior and simulator parity have separate evidence.
+The Hello driver still exercises the small shared board contract.
