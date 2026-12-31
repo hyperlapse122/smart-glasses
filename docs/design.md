@@ -6,9 +6,13 @@ links are ready. Close releases every link. Poll returns no input for an empty
 queue. Hardware capability does not imply a recording API.
 
 The G2 driver owns two endpoints. A platform adapter selects peripherals,
-requests bonding and routes characteristic operations. Keep the optional R1
-as a separate accessory with its own lifetime. Removing it must leave text and
-touch usable. A one-link driver needs no synthetic second endpoint.
+requests bonding and routes characteristic operations. When either G2 link
+has already closed, the adapter acknowledges a second release of that link.
+A failed release stays pending until the driver retries it on the next close.
+
+Keep the optional R1 as a separate accessory with its own lifetime. Removing
+it must leave text and touch usable. A one-link driver needs no synthetic
+second endpoint.
 
 Keep the test device below the driver. Give each instance a clock, peer state
 and an input queue. Reject interactions outside the observed fixture.
