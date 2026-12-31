@@ -165,7 +165,8 @@ def trial(binary, timeout):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--binary", type=Path, default=ROOT / "target/release/even-emu")
+    target = Path(os.environ.get("CARGO_TARGET_DIR", ROOT / "target"))
+    parser.add_argument("--binary", type=Path, default=target / "release/even-emu")
     parser.add_argument("--runs", type=int, default=5, help="fresh sessions (default: 5)")
     parser.add_argument("--timeout", type=int, default=180, help="seconds per session (default: 180)")
     args = parser.parse_args()

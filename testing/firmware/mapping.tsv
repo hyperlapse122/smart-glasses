@@ -6,7 +6,7 @@ LICENSE-DOCS	even-realities@09bc6bb:LICENSE-DOCS	copied	Unmodified source.
 NOTICE	even-realities@09bc6bb:NOTICE	copied	Unmodified source.
 THIRD_PARTY_NOTICES.md	even-realities@09bc6bb:THIRD_PARTY_NOTICES.md	adapted	Use local license and provenance links
 assets		local	Link to the shared board models in testing/g2-firmware/assets
-bin/even-emu	even-realities@09bc6bb:bin/even-emu	copied	Unmodified source.
+bin/even-emu	even-realities@09bc6bb:bin/even-emu	adapted	Run the locked CLI with the Cargo target directory
 crates/bindgen/Cargo.toml	even-realities@09bc6bb:crates/bindgen/Cargo.toml	copied	Unmodified source.
 crates/bindgen/src/main.rs	even-realities@09bc6bb:crates/bindgen/src/main.rs	copied	Unmodified source.
 crates/even-emulator-bridge/Cargo.toml	even-realities@09bc6bb:crates/even-emulator-bridge/Cargo.toml	adapted	Inherit the relocated protocol dependency
@@ -141,11 +141,11 @@ scenarios/g2_case_lifecycle.json	even-realities@09bc6bb:scenarios/g2_case_lifecy
 scenarios/g2_case_power.json	even-realities@09bc6bb:scenarios/g2_case_power.json	copied	Unmodified source.
 scenarios/g2_evenhub_page.json	even-realities@09bc6bb:scenarios/g2_evenhub_page.json	copied	Unmodified source.
 scenarios/r1_health_roundtrip.json	even-realities@09bc6bb:scenarios/r1_health_roundtrip.json	copied	Unmodified source.
-scripts/emulator/benchmark.py	even-realities@09bc6bb:scripts/emulator/benchmark.py	copied	Unmodified source.
+scripts/emulator/benchmark.py	even-realities@09bc6bb:scripts/emulator/benchmark.py	adapted	Resolve the release binary under CARGO_TARGET_DIR
 scripts/emulator/build-g2-fonts.py	even-realities@09bc6bb:scripts/emulator/build-g2-fonts.py	copied	Unmodified source.
 scripts/emulator/scenario-evidence.py	even-realities@09bc6bb:scripts/emulator/scenario-evidence.py	copied	Unmodified source.
 scripts/emulator/verify-g2-storage.py	even-realities@09bc6bb:scripts/emulator/verify-g2-storage.py	copied	Unmodified source.
 scripts/emulator/wake_input.py	even-realities@09bc6bb:scripts/emulator/wake_input.py	copied	Unmodified source.
-tools/host_server.py	even-realities@09bc6bb:tools/host_server.py	copied	Unmodified source.
+tools/host_server.py	even-realities@09bc6bb:tools/host_server.py	adapted	Honor CARGO_TARGET_DIR and default to one live host
 tools/remote-test-host	even-realities@09bc6bb:tools/remote-test-host	copied	Unmodified source.
 tools/test_host_server.py	even-realities@09bc6bb:tools/test_host_server.py	copied	Unmodified source.
