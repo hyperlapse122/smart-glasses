@@ -82,6 +82,8 @@ def check_cargo(name, value):
             resolved = ((ROOT / name).parent / path).resolve()
             if path.is_absolute() or not resolved.is_relative_to(ROOT):
                 raise SystemExit(f"External Cargo path in {name}: {path}")
+            if name.startswith("testing/") and resolved.parent == ROOT / "crates" and "version" in value:
+                raise SystemExit(f"Testing manifest pins a library version in {name}: {path}")
         for child in value.values():
             check_cargo(name, child)
     elif isinstance(value, list):
