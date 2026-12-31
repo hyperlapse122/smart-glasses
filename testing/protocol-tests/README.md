@@ -1,8 +1,8 @@
 # Portable protocol tests
 
 This workspace package adapts tests from EvenRealities revision
-`09bc6bb882c6cb784ed14bacde525220381fe07a`. It pins `even-protocol` to the
-same revision. See [NOTICE](NOTICE), [LICENSE](LICENSE), and
+`09bc6bb882c6cb784ed14bacde525220381fe07a`. It runs against the local
+[protocol crate](../../crates/even-protocol). See [NOTICE](NOTICE), [LICENSE](LICENSE), and
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for upstream attribution and
 terms.
 
@@ -50,5 +50,4 @@ synthetic data and runs without a device or emulator.
 The monitor tests use loopback TCP and no Renode process. The interrupted
 read regression runs on Linux only. It suspends its own test process
 briefly to reproduce a Linux socket timeout interrupted by SIGCONT.
-The implementation comes from the pinned core with its error import
-redirected to even-protocol.
+The local monitor uses error types from the protocol crate.

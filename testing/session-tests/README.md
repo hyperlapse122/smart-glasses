@@ -1,11 +1,11 @@
 # Session reference tests
 
-Run `cargo test -p session-tests` to exercise the pinned session engine
+Run `cargo test -p session-tests` to exercise the local session engine
 without firmware. These are host tests for the reference API. They do not
 prove that the new driver implements the same behavior. A ported test
 closes only the test row in the ledger.
 
-Each test keeps its original function name from even-sdk/tests at
+The original tests came from even-sdk/tests at
 09bc6bb882c6cb784ed14bacde525220381fe07a. The support module supplies
 synthetic responses and explicit time. Its scope is the SDK host boundary.
 It is never linked into the device simulator.

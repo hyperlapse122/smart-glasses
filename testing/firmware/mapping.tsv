@@ -1,10 +1,11 @@
 destination	source	status	note
+Cargo.lock	even-realities@09bc6bb:Cargo.lock	adapted	Local workspace resolution
 Cargo.toml	even-realities@09bc6bb:Cargo.toml	adapted	Explicit workspace members and relocated local dependencies
 LICENSE	even-realities@09bc6bb:LICENSE	copied	Unmodified source.
 LICENSE-DOCS	even-realities@09bc6bb:LICENSE-DOCS	copied	Unmodified source.
 NOTICE	even-realities@09bc6bb:NOTICE	copied	Unmodified source.
-PORT.md		generated	Integration instructions
-THIRD_PARTY_NOTICES.md	even-realities@09bc6bb:THIRD_PARTY_NOTICES.md	copied	Unmodified source.
+THIRD_PARTY_NOTICES.md	even-realities@09bc6bb:THIRD_PARTY_NOTICES.md	adapted	Use local license and provenance links
+assets		local	Link to the shared board models in testing/g2-firmware/assets
 bin/even-emu	even-realities@09bc6bb:bin/even-emu	copied	Unmodified source.
 crates/bindgen/Cargo.toml	even-realities@09bc6bb:crates/bindgen/Cargo.toml	copied	Unmodified source.
 crates/bindgen/src/main.rs	even-realities@09bc6bb:crates/bindgen/src/main.rs	copied	Unmodified source.
@@ -64,7 +65,7 @@ crates/even-emulator-core/src/session.rs	even-realities@09bc6bb:crates/even-emul
 crates/even-emulator-core/src/state.rs	even-realities@09bc6bb:crates/even-emulator-core/src/state.rs	copied	Unmodified source.
 crates/even-emulator-core/src/wire.rs	even-realities@09bc6bb:crates/even-emulator-core/src/wire.rs	copied	Unmodified source.
 crates/even-emulator-core/tests/case_lifecycle.rs	even-realities@09bc6bb:crates/even-emulator-core/tests/case_lifecycle.rs	copied	Unmodified source.
-crates/even-emulator-core/tests/common/mod.rs	smart-glasses:testing/g2-firmware/tests/common.rs	replacement	Local-only firmware fixture and scoped session helper
+crates/even-emulator-core/tests/common/mod.rs	even-realities@09bc6bb:crates/even-emulator-core/tests/common/mod.rs	replacement	Local-only firmware fixture and scoped session helper
 crates/even-emulator-core/tests/core.rs	even-realities@09bc6bb:crates/even-emulator-core/tests/core.rs	adapted	Omit the app-derived catalog assertion and keep the doctor schema check
 crates/even-emulator-core/tests/fixtures/report-contract.json	even-realities@09bc6bb:crates/even-emulator-core/tests/fixtures/report-contract.json	copied	Unmodified source.
 crates/even-emulator-core/tests/g2_protocol.rs	even-realities@09bc6bb:crates/even-emulator-core/tests/g2_protocol.rs	adapted	Omit the app-derived catalog assertion and report missing pinned OTA fixtures
@@ -84,7 +85,7 @@ crates/even-emulator-core/tests/renode_g2_io.rs	even-realities@09bc6bb:crates/ev
 crates/even-emulator-core/tests/renode_g2_lens_input.rs	even-realities@09bc6bb:crates/even-emulator-core/tests/renode_g2_lens_input.rs	copied	Unmodified source.
 crates/even-emulator-core/tests/renode_g2_ota.rs	even-realities@09bc6bb:crates/even-emulator-core/tests/renode_g2_ota.rs	adapted	Report the missing local bundle path directly
 crates/even-emulator-core/tests/renode_g2_phone_commands.rs	even-realities@09bc6bb:crates/even-emulator-core/tests/renode_g2_phone_commands.rs	copied	Unmodified source.
-crates/even-emulator-core/tests/renode_g2_recovery.rs	even-realities@09bc6bb:crates/even-emulator-core/tests/renode_g2_recovery.rs	copied	Unmodified source.
+crates/even-emulator-core/tests/renode_g2_recovery.rs	even-realities@09bc6bb:crates/even-emulator-core/tests/renode_g2_recovery.rs	adapted	Run each recovery step on one board at a time
 crates/even-emulator-core/tests/renode_g2_timer.rs	even-realities@09bc6bb:crates/even-emulator-core/tests/renode_g2_timer.rs	copied	Unmodified source.
 crates/even-emulator-core/tests/renode_harness.rs	even-realities@09bc6bb:crates/even-emulator-core/tests/renode_harness.rs	copied	Unmodified source.
 crates/even-emulator-core/tests/renode_r1.rs	even-realities@09bc6bb:crates/even-emulator-core/tests/renode_r1.rs	copied	Unmodified source.
@@ -98,7 +99,7 @@ crates/even-emulator-core/tests/renode_start_errors.rs	even-realities@09bc6bb:cr
 crates/even-emulator-core/tests/session.rs	even-realities@09bc6bb:crates/even-emulator-core/tests/session.rs	adapted	Use a scoped Renode session, matching the current firmware script
 crates/even-emulator-core/tests/session_contract.rs	even-realities@09bc6bb:crates/even-emulator-core/tests/session_contract.rs	copied	Unmodified source.
 crates/even-emulator-core/tests/wire_events.rs	even-realities@09bc6bb:crates/even-emulator-core/tests/wire_events.rs	adapted	Use scoped Renode sessions and drop G2 before starting R1
-crates/even-testing/Cargo.toml	even-realities@09bc6bb:crates/even-testing/Cargo.toml	adapted	Use glasses-session with renode-test-fixtures
+crates/even-testing/Cargo.toml	even-realities@09bc6bb:crates/even-testing/Cargo.toml	adapted	Use the local session with renode-test-fixtures
 crates/even-testing/build.rs	even-realities@09bc6bb:crates/even-testing/build.rs	copied	Unmodified source.
 crates/even-testing/src/actions.rs	even-realities@09bc6bb:crates/even-testing/src/actions.rs	copied	Unmodified source.
 crates/even-testing/src/bin/even-test-host.rs	even-realities@09bc6bb:crates/even-testing/src/bin/even-test-host.rs	copied	Unmodified source.
@@ -107,6 +108,7 @@ crates/even-testing/src/control.rs	even-realities@09bc6bb:crates/even-testing/sr
 crates/even-testing/src/evidence.rs	even-realities@09bc6bb:crates/even-testing/src/evidence.rs	copied	Unmodified source.
 crates/even-testing/src/guards.rs	even-realities@09bc6bb:crates/even-testing/src/guards.rs	copied	Unmodified source.
 crates/even-testing/src/lib.rs	even-realities@09bc6bb:crates/even-testing/src/lib.rs	copied	Unmodified source.
+crates/even-testing/tests/board.rs		local	Shared dual-lens contract and phone adapter
 crates/even-testing/tests/bridge_options.rs	even-realities@09bc6bb:crates/even-testing/tests/bridge_options.rs	copied	Unmodified source.
 crates/even-testing/tests/bridge_ownership.rs	even-realities@09bc6bb:crates/even-testing/tests/bridge_ownership.rs	copied	Unmodified source.
 crates/even-testing/tests/command_contract.rs	even-realities@09bc6bb:crates/even-testing/tests/command_contract.rs	copied	Unmodified source.

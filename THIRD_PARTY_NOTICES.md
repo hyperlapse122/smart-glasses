@@ -1,28 +1,26 @@
 # Third-party material and licensing status
 
-The SDK uses Expo, React Native, React and react-native-ble-plx as host
-dependencies. The optional LC3 archive includes Google liblc3.
-Review the installed dependency metadata with `pnpm -r licenses list`.
+The original SDK used Expo, React Native, React and react-native-ble-plx.
+The local LC3 decoder includes Google liblc3.
 Preserve applicable copyright, license and attribution notices in redistributions.
 
 - [G2 audio decoder](crates/audio/NOTICE.md) contains Google liblc3
   sources under Apache-2.0. The 31 vendored source files match the revision identified in the decoder notices.
 - [Emulator notices](testing/g2-firmware/EMULATOR-NOTICE.md) cover Renode, g2emu and Rust components.
   Review font conversion and the OFL files in the
-  [font directory](crates/even-emulator-core/fonts) before distribution.
-- [Research provenance](knowledge/docs/analysis/provenance.md) describes external inputs.
+  [font directory](testing/firmware/crates/even-emulator-core/fonts) before distribution.
+- [Research provenance](docs/reference/knowledge/analysis/provenance.md) describes external inputs.
   Manufacturer names and marks belong to their respective owners.
   No rights to firmware, app packages, extracts or trademarks are granted.
 
-Third-party terms and any prior grants remain in effect. See [NOTICE](NOTICE).
+Third-party terms and any prior grants remain in effect. See [NOTICE](docs/reference/NOTICE).
 
 ## Build tools and test inputs
 
 - The emulator's lens font is a bitmap conversion of Fusion Pixel 2026.11.10.
-  Retain all component copyright and OFL files with the font. The conversion
-  reproduces the digest recorded in scripts/binary-inventory.json.
-- The example gallery input is a synthetic test pattern, not a device capture.
-- The full app-derived wire catalog is an optional local research input.
+  Retain all component copyright and OFL files with the font.
+- The original example gallery used a synthetic test pattern.
+- The original research workspace supported an app-derived wire catalog.
   Do not include it in source distributions or package archives.
 
 ## OTA and protocol references

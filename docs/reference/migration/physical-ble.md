@@ -1,4 +1,4 @@
-# [Physical BLE validation](https://github.com/hyperlapse122/even-realities/issues/1)
+# Physical BLE validation
 
 > Historical source reference. Commands, paths, version claims, and results describe the archived checkout.
 > Adapted from EvenRealities and Odd Realities contributors, [09bc6bb](https://github.com/hyperlapse122/even-realities/tree/09bc6bb882c6cb784ed14bacde525220381fe07a), source path `docs/migration/physical-ble.md`. Original prose is [CC BY 4.0](../LICENSE-DOCS). This import updates links and may omit upstream material.
