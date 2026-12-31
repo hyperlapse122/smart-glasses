@@ -23,6 +23,14 @@ class JUnitSuite {
                 }
             }
         }
+        if (tests.isEmpty()) throw new IllegalStateException("No JUnit tests in " + args[0]);
+        if (args.length > 1 && args[1].equals("list")) {
+            for (Class<?> type : tests) {
+                Arrays.stream(type.getMethods()).filter(m -> m.isAnnotationPresent(Test.class))
+                    .map(m -> type.getName() + "#" + m.getName()).sorted().forEach(System.out::println);
+            }
+            return;
+        }
         JUnitCore junit = new JUnitCore();
         junit.addListener(new RunListener() {
             public void testAssumptionFailure(Failure failure) {
@@ -38,6 +46,8 @@ class JUnitSuite {
         int passed = result.getRunCount() - result.getFailureCount() - skipped;
         System.out.printf("%d classes, %d passed, %d failed, %d skipped, %d ignored%n",
             tests.size(), passed, result.getFailureCount(), skipped, result.getIgnoreCount());
-        if (!result.wasSuccessful() || passed == 0) System.exit(1);
+        boolean requireAll = args.length > 1 && args[1].equals("run");
+        if (!result.wasSuccessful() || passed == 0 ||
+            (requireAll && (skipped != 0 || result.getIgnoreCount() != 0))) System.exit(1);
     }
 }

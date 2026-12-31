@@ -7,7 +7,7 @@ same lock within a checkout. The workflow serializes scheduled and
 manual runs. Use one checkout on the runner for local runs.
 
 Use one dedicated macOS runner with Renode, Xcode, Python 3.11 or later,
-Rust, a JDK, Kotlin and the dependency caches listed by
+Rust, JDK 21, Kotlin and the dependency caches listed by
 `scripts/native-reference.sh --help`. The local Rust workspace uses its own lockfile.
 The tests do not download release files.
 
@@ -42,13 +42,28 @@ arguments select additional suites.
 | updates | G2 installation, R1 DFU, recovery, boot and storage verification |
 | tools | CLI, synthetic audio and offline health checks |
 
-Run `bash scripts/native-reference.sh list` to build and inspect the
-native suite. Run `bash scripts/native-reference.sh run` to execute it.
-The native reference clients use the local session library. The separate
-app binding check uses the new library. The two firmware scripts share
-a lock in `target/ref/running`. Never run another checkout concurrently
-on the same machine. All generated inputs and outputs stay under target.
-Do not upload this directory as a CI artifact.
+On macOS, `bash scripts/native-reference.sh list` builds and lists all the
+native reference tests. Use `run` in place of `list` to execute them.
+The Swift host package and live installations require macOS. The
+[Swift SDK suite](../testing/swift/README.md) can run on macOS without
+private inputs. The [Kotlin adapter tests](../testing/kotlin/README.md)
+also run without Renode.
+
+Both Linux and macOS can run the Kotlin firmware clients with JDK 21,
+Kotlin, JNA, JUnit 4 and Hamcrest. Use the paths in
+`scripts/native-reference.sh --help` to override the local Gradle cache.
+The host suite exercises the bridge, clock and fixture lifecycle. The
+consumer loads the native library from a temporary JAR for the host CPU.
+
+```sh
+bash scripts/native-reference.sh list android-host
+bash scripts/native-reference.sh run android-host
+bash scripts/native-reference.sh run android-consumer
+```
+
+The two firmware scripts share a lock in `target/ref/running`. Never run
+another checkout concurrently on the same machine. Keep private test
+outputs under the target directory and out of CI artifacts.
 
 For updates, install uv and make littlefs-python 0.19.2 available to
 the pinned storage verifier. The board runner enables capture in the

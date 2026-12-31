@@ -6,7 +6,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
 import org.junit.Test
 import java.net.HttpURLConnection
-import java.net.URL
+import java.net.URI
 
 class EmulatorFixtureTest {
     @Test fun hostSessionAndControlShareFirmware() {
@@ -16,7 +16,7 @@ class EmulatorFixtureTest {
             val bridge = fixture.startBridge()
             val url = Regex("\"controlUrl\":\"([^\"]+)\"").find(bridge)?.groupValues?.get(1) ?: error("Missing test control URL")
             val token = Regex("\"controlToken\":\"([^\"]+)\"").find(bridge)?.groupValues?.get(1) ?: error("Missing test control token")
-            val connection = URL("$url/command").openConnection() as HttpURLConnection
+            val connection = URI.create("$url/command").toURL().openConnection() as HttpURLConnection
             try {
                 connection.requestMethod = "POST"
                 connection.setRequestProperty("Authorization", "Bearer $token")
