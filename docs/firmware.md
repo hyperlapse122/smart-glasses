@@ -60,3 +60,25 @@ reference client. The Rust host tests use the local session.
 Run the tests that need private release files without starting Renode
 by setting `EVEN_FIRMWARE_CACHE` to the absolute cache path and running
 `cargo test --locked -p smart-glasses-even-session -p session-tests -- --ignored --test-threads=1`.
+
+## Verify the microphone with synthetic speech
+
+Use one to four seconds of synthetic English speech in signed 16-bit
+little-endian mono PCM at 16 kHz. Keep the input, packets, and decoded
+audio in a private temporary directory. Both output files must be new.
+The commands below assume the input is `target/input.pcm`.
+
+```sh
+EVEN_G2_SPEECH_PCM="$PWD/target/input.pcm" \
+EVEN_G2_SPEECH_PACKETS="$PWD/target/mic.packets" \
+    bash scripts/firmware.sh speech
+uv run scripts/lc3-speech-check.py target/input.pcm target/mic.packets \
+    target/decoded.wav --phrase "The quick brown fox jumps over the lazy dog" \
+    --model /path/to/local/faster-whisper-model
+```
+
+The board test injects the PCM and verifies the ordered notifications.
+The checker compiles the local C decoder, rejects incomplete or concealed
+frames, and requires a waveform correlation of at least 0.90. Both
+transcripts must match the supplied phrase. The model stays local.
+The ordinary workspace and firmware contract tests need no speech model.

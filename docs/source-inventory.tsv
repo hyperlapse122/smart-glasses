@@ -1093,8 +1093,8 @@ scripts/emulator/verify-g2-storage.py	testing/firmware/scripts/emulator/verify-g
 scripts/emulator/verify.sh		Retired source validation, release or example tooling
 scripts/emulator/wake_input.py	testing/firmware/scripts/emulator/wake_input.py	Emulator workspace
 scripts/emulator/with-linux-deps.sh		Retired source validation, release or example tooling
-scripts/lc3-speech-check.py		Retired source validation, release or example tooling
-scripts/lc3-speech-decode.c		Retired source validation, release or example tooling
+scripts/lc3-speech-check.py	scripts/lc3-speech-check.py	Check the local decoder against synthetic input and a local speech model
+scripts/lc3-speech-decode.c	scripts/lc3-speech-decode.c	Decode 205-byte speech packets with the vendored audio codec
 scripts/licenses.py		Retired source validation, release or example tooling
 scripts/public-check.py		Retired source validation, release or example tooling
 scripts/test_archive.py		Retired source validation, release or example tooling
