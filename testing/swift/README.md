@@ -3,9 +3,16 @@
 Run `testing/run.sh bindings` to generate Swift and Kotlin from the same
 Rust app crate and exercise both device configurations.
 
-The sources here support the optional [firmware tests](../../docs/firmware.md).
-The runner stages SwiftPM test targets and their generated libraries under
-`target/native-reference` on macOS. The templates exist only for these tests.
+On macOS with Xcode, run `bash scripts/native-reference.sh run apple-sdk`
+to exercise the retained SDK, including Bluetooth state transitions,
+connection teardown, transport queues, audio decoding and lifecycle tests.
+The runner builds the session library from this checkout and stages a
+temporary Swift package under Cargo's target directory. File-based cases
+skip when the public suite hides the private firmware cache.
+
+The optional [firmware tests](../../docs/firmware.md) use `apple-live`
+to include the private files and exercise both installations. The
+`apple-host` suite tests the separate emulator host package.
 
 The LC3 tests find `crates/audio/fixtures` in the workspace or use the
 absolute path in `EVEN_LC3_FIXTURES`.
