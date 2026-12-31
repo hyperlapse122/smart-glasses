@@ -115,3 +115,10 @@ matching version, signed init packet and application. Drive `next_write`,
 `progress` and forward the terminal result to `report_r1_firmware_result`.
 Cancel the active owner on user cancellation. The ring runs independently
 of the lens transfer.
+
+## Native exports
+
+When building the session directly for the reference tests, use
+`cargo build -p smart-glasses-even-session --features uniffi`.
+A default Rust build has no UniFFI exports. Applications should use the
+[app facade](../testing/app/consumer/src/lib.rs) to link all selected drivers.

@@ -16,3 +16,8 @@ The layout follows recorders at `f71e626`.
 Run `python3 scripts/check.py` for the default suite and
 `python3 scripts/mutation.py` to verify that a missing tap fails the
 contract. See [firmware verification](firmware.md) for opt-in tests.
+
+The root test job runs on Linux to exercise the POSIX monitor and filesystem
+cases. Apple and Android targets have separate builds. The binding job runs
+on macOS. The checked examples are headless. The firmware workspace has
+its own build job and lockfile so the default suite needs no board runtime.
