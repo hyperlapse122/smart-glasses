@@ -46,8 +46,12 @@ def main():
                 raise SystemExit(f"Missing decision or evidence: {key}")
             if state == "ported":
                 for path in ("implementation", "test"):
-                    if not (ROOT / row[path]).is_file():
+                    file_path = (ROOT / row[path]).resolve()
+                    if not file_path.is_relative_to(ROOT) or not file_path.is_file():
                         raise SystemExit(f"Missing {path}: {key}")
+                test = ROOT / row["test"]
+                if key.startswith("sdk/") and test.suffix == ".rs" and "#[test]" not in test.read_text():
+                    raise SystemExit(f"SDK evidence must point to a test: {key}")
             counts[state] += 1
     if args.pending:
         for key, symbol in remaining.items():

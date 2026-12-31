@@ -1,5 +1,11 @@
 # Running the firmware reference tests
 
+Run one test session at a time. A session can start a separate Renode
+process for each participating device. Do not launch another session
+until all of those processes have stopped. Both test scripts use the
+same lock within a checkout. The workflow serializes scheduled and
+manual runs. Use one checkout on the runner for local runs.
+
 Use one dedicated macOS runner with Renode, Xcode, Python 3.11 or later,
 Rust, a JDK, Kotlin and the dependency caches listed by
 `scripts/native-reference.sh --help`. Set `EVEN_SOURCE` to a read-only

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 
 use even_protocol::device::{Family, Side, classify};
 use even_protocol::g2::ota::ota_block_frame_size;
