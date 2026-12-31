@@ -143,7 +143,9 @@ jobs:
       - *cache
       - *enable-cache
       - run: diff -r crates/audio/fixtures crates/session/fixtures
+      - run: cargo fetch --locked
       - run: cargo package --locked -p 'smart-glasses*'
+      - run: python3 scripts/check-packages.py
 
   dependencies:
     runs-on: ubuntu-latest
