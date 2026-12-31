@@ -124,8 +124,9 @@ def main():
     parser.add_argument("--listen", required=True, action="append",
                         help="address of this computer that clients can reach; repeat it for more networks")
     parser.add_argument("--port", type=int, default=PORT)
-    parser.add_argument("--host", type=Path, default=ROOT / "target/debug/even-test-host")
-    parser.add_argument("--limit", type=int, default=4, help="hosts that can run at the same time (default: 4)")
+    target = Path(os.environ.get("CARGO_TARGET_DIR", ROOT / "target"))
+    parser.add_argument("--host", type=Path, default=target / "debug/even-test-host")
+    parser.add_argument("--limit", type=int, default=1, help="hosts that can run at the same time (default: 1)")
     options = parser.parse_args()
     key = os.environ.get("EVEN_HOST_KEY", "")
     if len(key) < 32:
