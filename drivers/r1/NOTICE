@@ -1,0 +1,22 @@
+EvenRealities
+Adapted from Odd Realities (15e8ddfdfd4d1980e1d8b70ac7f482dd0fd9afce).
+https://github.com/hyperlapse122/odd-realities-expo
+Changes include native bindings, test controls, platform adapters and revised documentation.
+
+Odd Realities
+Copyright 2026 Odd Realities contributors
+
+Original software, code samples and machine-readable interfaces are licensed
+under Apache-2.0 (LICENSE). Original documentation and narrative protocol
+specifications are licensed under CC BY 4.0 (LICENSE-DOCS). When adapting
+prose, credit the contributors, link to the source and license, and describe
+changes. Source: https://github.com/hyperlapse122/odd-realities
+
+These grants cover only rights held by the contributors. Third-party material
+retains its own terms. See THIRD_PARTY_NOTICES.md. Even Realities, G2 and R1
+identify products. This project is independent and has no manufacturer endorsement.
+
+R1 Health
+Ported from https://github.com/hyperlapse122/even-realities at commit
+09bc6bb882c6cb784ed14bacde525220381fe07a. Changes include extracting the
+R1 health library and adapting its Rust types, storage scope, and tests.
