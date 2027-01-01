@@ -20,6 +20,8 @@ tap or ring status, incorrect setting echoes and readbacks, and settings
 lost on reconnect. See
 [firmware verification](firmware.md) for opt-in tests.
 
+The test job checks the common API and dependency rules before fetching crates.
+It then runs the same default suite offline as the local check script.
 The root test job runs on Linux to exercise the POSIX monitor and filesystem
 cases. Apple and Android targets have separate builds. The binding job runs
 on macOS. The checked examples are headless. The firmware workspace has
