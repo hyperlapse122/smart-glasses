@@ -43,11 +43,31 @@ feed the next release proposal. Review the version, changelog, dependency
 requirements and all three lockfiles before merging a release PR.
 Merging it can publish crates and create a tag.
 
-Before enabling releases, configure the release environment, crates.io
-trusted publishing for the release workflow and the GitHub App secrets
-CLIENT_ID and APP_PRIVATE_KEY. The App needs write access to contents and
-pull requests for proposals. The publish job uses GitHub OIDC. Never put
+Before enabling releases, configure the GitHub `release` environment and
+the GitHub App secrets `CLIENT_ID` and `APP_PRIVATE_KEY`. The App needs
+write access to contents and pull requests for proposals. Never put
 credentials in this repository.
+
+### Publish the first release
+
+Each crate must exist on crates.io before you can configure
+[Trusted Publishing](https://crates.io/docs/trusted-publishing/) for GitHub OIDC.
+
+1. In a clean checkout of the merged release commit, run
+   `cargo publish --workspace --locked --dry-run` from the repository root.
+2. Check the six crate names and versions. When ready to publish them publicly,
+   set `CARGO_REGISTRY_TOKEN` locally to a temporary crates.io API token with
+   permission to publish new crates. Run `cargo publish --workspace --locked`.
+   If crates.io returns HTTP 429, wait until the time in the response.
+   Check which versions are already on crates.io, then retry only the remaining
+   crates in dependency order with `cargo publish --locked -p <crate>`.
+3. Revoke the token on crates.io and unset `CARGO_REGISTRY_TOKEN`.
+4. For each crate, configure Trusted Publishing with the repository
+   `hyperlapse122/smart-glasses`, workflow `release.yml`, and environment `release`.
+5. If the original **Release** run failed on first publication, rerun it
+   for the same merge commit. Verify the tag and GitHub release separately.
+   When release-plz skips already published versions, create any missing
+   tag and release on that merge commit using the version's changelog entry.
 
 ## Source inventory
 
