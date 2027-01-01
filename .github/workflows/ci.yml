@@ -65,10 +65,15 @@ jobs:
       - *checkout
       - *cache
       - *enable-cache
+      - name: Check the common API and workspace dependencies
+        run: |
+          python3 -B -c 'from scripts.check import check_workspace; check_workspace()'
+          python3 -B scripts/test_check.py
       - run: GIT_ALLOW_PROTOCOL="file" cargo fetch --locked
       - run: GIT_ALLOW_PROTOCOL="file" cargo fetch --locked --manifest-path testing/app/Cargo.toml
       - run: echo "CARGO_NET_OFFLINE=true" >> "$GITHUB_ENV"
-      - run: python3 scripts/check.py
+      - name: Run the offline suite 20 times
+        run: python3 -B -c 'from scripts.check import run_tests; run_tests()'
       - run: cargo test --locked --workspace --all-features
       - run: cargo test --locked -p protocol-tests --test monitor -- --ignored --exact tests::an_interrupted_read_keeps_waiting_for_the_prompt
       - run: python3 scripts/mutation.py
