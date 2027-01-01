@@ -48,6 +48,7 @@ jobs:
           echo "CARGO_INCREMENTAL=0" >> "$GITHUB_ENV"
       - run: cargo fmt --all --check
       - run: cargo fmt --manifest-path testing/app/Cargo.toml --all --check
+      - run: cargo fmt --manifest-path testing/firmware/Cargo.toml --all --check
       - run: cargo clippy --locked --workspace --all-targets
       - run: cargo clippy --locked --workspace --all-targets --all-features
       - run: cargo doc --locked --workspace --all-features --no-deps

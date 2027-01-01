@@ -193,7 +193,10 @@ fn parse_ack(notification: &Value, channel: &str) -> Option<OtaAck> {
 fn previous_bundle() -> std::path::PathBuf {
     let path = common::cache_root().join("g2/2.4.1.4/bundle.bin");
     let data = std::fs::read(&path).unwrap_or_else(|err| {
-        panic!("cannot read local G2 2.4.1.4 bundle at {}: {err}", path.display())
+        panic!(
+            "cannot read local G2 2.4.1.4 bundle at {}: {err}",
+            path.display()
+        )
     });
     assert_eq!(
         ota::sha256_hex(&data),

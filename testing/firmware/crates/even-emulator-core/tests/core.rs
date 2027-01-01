@@ -171,10 +171,7 @@ fn firmware_cache_supplies_newest_version_only_when_nothing_is_named() {
 fn doctor_report_sees_loaded_schema_and_scenarios() {
     let report = doctor_report(&EmulatorConfig::default());
     assert_eq!(report["schema"]["ok"], true);
-    assert_eq!(
-        report["schema"]["messages"],
-        schema().messages.len()
-    );
+    assert_eq!(report["schema"]["messages"], schema().messages.len());
     assert_eq!(report["scenarios"].as_array().unwrap().len(), 6);
 }
 
