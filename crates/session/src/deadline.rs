@@ -20,8 +20,7 @@ impl Link {
         let retry = self
             .recovery
             .as_ref()
-            .and_then(|recovery| recovery.wait.as_ref())
-            .map(|wait| after(wait.since, wait.delay, now));
+            .and_then(|recovery| recovery.deadline(now));
         let reply = self
             .pending
             .as_ref()
