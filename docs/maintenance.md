@@ -65,7 +65,9 @@ Each crate must exist on crates.io before you can configure
 4. For each crate, configure Trusted Publishing with the repository
    `hyperlapse122/smart-glasses`, workflow `release.yml`, and environment `release`.
 5. If the original **Release** run failed on first publication, rerun it
-   for the same merge commit.
+   for the same merge commit. Verify the tag and GitHub release separately.
+   When release-plz skips already published versions, create any missing
+   tag and release on that merge commit using the version's changelog entry.
 
 ## Source inventory
 
