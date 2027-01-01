@@ -25,5 +25,3 @@ if-addrs = "0.16"
 
 [dev-dependencies]
 tokio-tungstenite = { version = "0.30", default-features = false, features = ["connect"] }
-tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "time"] }
-futures-util = { version = "0.3", default-features = false, features = ["sink", "std"] }
