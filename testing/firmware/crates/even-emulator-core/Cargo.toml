@@ -15,6 +15,3 @@ png.workspace = true
 flate2 = "1"
 base64.workspace = true
 signal-hook.workspace = true
-
-[dev-dependencies]
-serde_json.workspace = true
