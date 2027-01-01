@@ -22,6 +22,13 @@ keywords = ["smart-glasses", "ble", "wearables"]
 categories = ["hardware-support"]
 
 [workspace.dependencies]
+base64 = "0.23"
+flate2 = "1"
+serde = "1"
+serde_json = "1"
+sha2 = "0.11"
+thiserror = "2"
+uniffi = "=0.33.0"
 smart-glasses-core = { version = "0.2.0", path = "crates/smart-glasses-core" }
 smart-glasses-even = { version = "0.2.0", path = "crates/smart-glasses-even" }
 even-sdk = { package = "smart-glasses-even-session", version = "0.2.0", path = "crates/session" }
