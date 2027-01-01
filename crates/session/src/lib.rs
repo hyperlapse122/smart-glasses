@@ -9,6 +9,8 @@ use std::{
     sync::Mutex,
 };
 
+use recovery::Recovery;
+
 mod action_progress;
 pub mod connection;
 mod console_transport;
@@ -25,6 +27,7 @@ pub mod gomore;
 pub mod health_history;
 pub mod hub;
 mod lc3;
+mod recovery;
 pub use lc3::{AudioError, Lc3Decoder, MicrophonePacket};
 pub mod mock;
 pub mod navigation;
@@ -419,19 +422,6 @@ impl Link {
         self.snapshot.phase = LinkPhase::Ready;
         self.recovery = None;
     }
-
-    fn schedule_retry(&mut self, now: Option<i64>) {
-        if let Some(recovery) = &mut self.recovery {
-            if recovery.attempt >= RECONNECT_DELAYS.len() {
-                self.recovery = None;
-            } else if recovery.wait.is_none() {
-                recovery.wait = Some(RetryWait {
-                    since: now,
-                    delay: RECONNECT_DELAYS[recovery.attempt],
-                });
-            }
-        }
-    }
 }
 
 /// The leading code of a loss that a new connection must not hide.
@@ -449,30 +439,6 @@ const BRIDGE_LEFT_HEARTBEAT_MS: i64 = 5_000;
 const BRIDGE_LEFT_LENS: &str = "g2_l";
 const EFS_REPLY_MS: i64 = 8_000;
 
-// The first attempt runs immediately. Later delays start when an attempt fails.
-const RECONNECT_DELAYS: [i64; 4] = [0, 1000, 3000, 8000];
-
-#[derive(Debug)]
-struct Recovery {
-    attempt: usize,
-    wait: Option<RetryWait>,
-}
-
-#[derive(Debug)]
-struct RetryWait {
-    since: Option<i64>,
-    delay: i64,
-}
-
-impl RetryWait {
-    fn due(&mut self, now: i64) -> bool {
-        let started = self.since.get_or_insert(now);
-        if now < *started {
-            *started = now;
-        }
-        now.saturating_sub(*started) >= self.delay
-    }
-}
 #[derive(Clone, Debug)]
 struct OtaProgress {
     stage: firmware::Stage,
@@ -752,7 +718,7 @@ impl State {
         let link = &self.links[Self::index(role)];
         !self.closed
             && link.snapshot.generation == generation
-            && !link.recovery.as_ref().is_some_and(|r| r.wait.is_some())
+            && !link.recovery.as_ref().is_some_and(Recovery::waiting)
     }
     fn clear_link_error(&mut self, role: DeviceRole) {
         self.transport_errors[Self::index(role)] = None;
@@ -809,9 +775,7 @@ impl State {
             let Some(recovery) = &mut link.recovery else {
                 continue;
             };
-            if recovery.wait.as_mut().is_some_and(|wait| wait.due(now)) {
-                recovery.attempt += 1;
-                recovery.wait = None;
+            if recovery.take_due(now) {
                 let role = link.snapshot.role;
                 self.clear_link_error(role);
                 self.links[i].prepare_connection();
@@ -1970,10 +1934,7 @@ impl CompanionSession {
             link.snapshot.phase = LinkPhase::Idle;
             link.snapshot.error = None;
         } else if retry {
-            link.recovery = Some(Recovery {
-                attempt: 1,
-                wait: None,
-            });
+            link.recovery = Some(Recovery::first_attempt());
             link.prepare_connection();
             s.push_effect(EffectKind::Connect, Some(role), "", Vec::new());
         } else {
@@ -4867,6 +4828,40 @@ mod tests {
         assert_eq!(session.snapshot().links[1].phase, LinkPhase::Failed);
         assert!(session.drain_effects().is_empty());
     }
+    #[test]
+    fn reconnect_waits_from_failure_and_stops_after_four_attempts() {
+        let role = DeviceRole::G2Left;
+        let (session, generation) = connected(role);
+        session
+            .report_transport_lost(role, generation, "lost".into(), true)
+            .unwrap();
+        let mut connect = session.drain_effects().pop().unwrap();
+        assert_eq!(connect.kind, EffectKind::Connect);
+        for (start, deadline) in [(100, 1100), (1100, 4100), (4100, 12100)] {
+            session
+                .report_transport_lost(role, connect.generation, "lost".into(), true)
+                .unwrap();
+            if start == 100 {
+                session.tick(500).unwrap();
+            }
+            session.tick(start).unwrap();
+            session.tick(deadline - 1).unwrap();
+            assert!(session.drain_effects().is_empty());
+            session.tick(deadline).unwrap();
+            let effects = session.drain_effects();
+            assert_eq!(effects.len(), 1);
+            assert_eq!(effects[0].kind, EffectKind::Connect);
+            assert_eq!(effects[0].role, Some(role));
+            assert_ne!(effects[0].generation, connect.generation);
+            connect = effects.into_iter().next().unwrap();
+        }
+        session
+            .report_transport_lost(role, connect.generation, "lost".into(), true)
+            .unwrap();
+        session.tick(100_000).unwrap();
+        assert!(session.drain_effects().is_empty());
+    }
+
     #[test]
     fn classify_names_consistently_with_original() {
         assert_eq!(
