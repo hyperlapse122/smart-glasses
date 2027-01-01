@@ -254,7 +254,7 @@ dependencies = [
 
 [[package]]
 name = "even-testkit"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "g2-simulator",
  "smart-glasses",
@@ -321,7 +321,7 @@ checksum = "92d699e522242e69e3003b94ecc1f960f3a5e015aa7c5d7486e65ad01dd94f5e"
 
 [[package]]
 name = "g2-simulator"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "smart-glasses-core",
  "smart-glasses-even",
@@ -692,7 +692,7 @@ dependencies = [
 
 [[package]]
 name = "smart-glasses"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "smart-glasses-core",
  "smart-glasses-even",
@@ -700,14 +700,14 @@ dependencies = [
 
 [[package]]
 name = "smart-glasses-core"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "uniffi",
 ]
 
 [[package]]
 name = "smart-glasses-even"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "smart-glasses-core",
  "smart-glasses-even-session",
@@ -715,7 +715,7 @@ dependencies = [
 
 [[package]]
 name = "smart-glasses-even-audio"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "base64",
  "cc",
@@ -726,7 +726,7 @@ dependencies = [
 
 [[package]]
 name = "smart-glasses-even-protocol"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "base64",
  "serde",
@@ -738,7 +738,7 @@ dependencies = [
 
 [[package]]
 name = "smart-glasses-even-session"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "base64",
  "flate2",
@@ -906,14 +906,14 @@ checksum = "009dbb7700f11c55ef83aebbe4c0e9cf1f1ac0844bd8d6f00dc38f302026e13a"
 
 [[package]]
 name = "toy-driver"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "smart-glasses-core",
 ]
 
 [[package]]
 name = "toy-simulator"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "smart-glasses-core",
 ]
