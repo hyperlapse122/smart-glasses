@@ -35,7 +35,10 @@ native clients are private build inputs.
 Keep the five internal dependency requirements in the root
 `[workspace.dependencies]` table. Root tests inherit them. Separate test
 workspaces use paths to local crates so a minor version change needs no
-second edit there. Refresh all three lockfiles after a version change.
+second edit there. When release-plz opens or updates
+a release PR, the proposal job refreshes the app and firmware lockfiles
+and commits any changes to the PR branch. For manual version changes,
+run `cargo fetch` at the root and in both test workspaces.
 
 On a push to main in the upstream repository, release-plz first checks
 for a merged release PR. With release_always disabled, ordinary changes

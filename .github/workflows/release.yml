@@ -56,7 +56,46 @@ jobs:
           permission-contents: write
           permission-pull-requests: write
       - uses: release-plz/action@657f8e1af14ddd2a742c9aa156dcf4074329f273 # v0.5.150
+        id: proposal
         with:
           command: release-pr
         env:
           GITHUB_TOKEN: ${{ steps.app.outputs.token }}
+      - name: Check out the release proposal
+        if: steps.proposal.outputs.prs_created == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ fromJSON(steps.proposal.outputs.pr).head_branch }}
+          persist-credentials: false
+      - name: Refresh test workspace lockfiles
+        if: steps.proposal.outputs.prs_created == 'true'
+        shell: bash
+        run: |
+          cargo fetch --manifest-path testing/app/Cargo.toml
+          cargo fetch --manifest-path testing/firmware/Cargo.toml
+      - name: Commit changed lockfiles as the release bot
+        if: steps.proposal.outputs.prs_created == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          BRANCH: ${{ fromJSON(steps.proposal.outputs.pr).head_branch }}
+        shell: bash
+        run: |
+          files=$(git diff --name-only -- testing/app/Cargo.lock testing/firmware/Cargo.lock)
+          if [[ -z "$files" ]]; then
+            exit 0
+          fi
+          args=()
+          while IFS= read -r file; do
+            contents=$(base64 -w0 < "$file")
+            args+=(-f "input[fileChanges][additions][][path]=$file"
+                   -f "input[fileChanges][additions][][contents]=$contents")
+          done <<< "$files"
+          gh api graphql -f query="
+            mutation(\$input: CreateCommitOnBranchInput!) {
+              createCommitOnBranch(input: \$input) { commit { url } }
+            }" \
+            -f "input[branch][repositoryNameWithOwner]=$GITHUB_REPOSITORY" \
+            -f "input[branch][branchName]=$BRANCH" \
+            -f "input[expectedHeadOid]=$(git rev-parse HEAD)" \
+            -f 'input[message][headline]=chore(release): sync test workspace lockfiles' \
+            "${args[@]}"
