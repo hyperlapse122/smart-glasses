@@ -6,4 +6,4 @@ license = "MIT"
 publish = false
 
 [dependencies]
-uniffi = "=0.33.0"
+uniffi = "0.33"

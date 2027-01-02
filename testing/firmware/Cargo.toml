@@ -24,7 +24,7 @@ png = "0.18"
 base64 = "0.23"
 clap = { version = "4", features = ["derive"] }
 signal-hook = "0.4"
-uniffi = "=0.33.0"
+uniffi = "0.33"
 
 [profile.release]
 opt-level = "s"

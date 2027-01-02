@@ -25,5 +25,5 @@ smart-glasses = { path = "../../../crates/smart-glasses", features = ["even", "u
 thiserror = "2"
 toy-driver = { path = "../../toy-driver" }
 toy-simulator = { path = "../../toy-simulator" }
-uniffi = "=0.33.0"
+uniffi = "0.33"
 unrelated = { path = "../unrelated" }
