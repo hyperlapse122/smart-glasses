@@ -13,4 +13,4 @@ tests.tsv records test declarations and source locations. An `each` declaration 
 
 ## Changes to bindings
 
-Pin the same exact UniFFI version in the workspace for both runtime and generator. Regenerate all targets and rerun the independent native consumers. Check that the SDK's normal Cargo dependency tree contains no host engine, UI or test-only dependencies. Use a fresh local Maven version when sharing packages. Only local publication is supported here.
+The manifests accept any UniFFI 0.33 release. The committed `Cargo.lock`, not the manifest, keeps the runtime and the generator on one version, so build both from the same workspace with `--locked`. An application does the same by building `uniffi-bindgen` from its own workspace. When you update UniFFI, update all three lockfiles to the same version. Regenerate all targets and rerun the independent native consumers. Check that the SDK's normal Cargo dependency tree contains no host engine, UI or test-only dependencies. Use a fresh local Maven version when sharing packages. Only local publication is supported here.
